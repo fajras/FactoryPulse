@@ -1,0 +1,16 @@
+﻿namespace FIT_Api_Example.Data.Models
+{
+    public class User
+    {
+        public int UserID { get; set; } // PK
+        public string FirstName { get; set; }
+        public string LastName { get; set; }
+        public string Email { get; set; }
+        public string PasswordHash { get; set; }
+        public string Role { get; set; } // Enum (admin, radnik, šef)
+        public string PhoneNumber { get; set; }
+        public bool Status { get; set; } // Boolean (aktivan/neaktivan)
+        public int LocationID { get; set; } // FK
+
+    }
+}
