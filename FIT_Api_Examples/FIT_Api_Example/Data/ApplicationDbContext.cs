@@ -5,11 +5,6 @@ namespace FIT_Api_Example.Data;
 
 public class ApplicationDbContext : DbContext
 {
-    public DbSet<City> Cities { get; set; }
-    public DbSet<Country> Countries{ get; set; }
-    public DbSet<MyAppUser> MyAppUsers { get; set; }
-
-
     public DbSet<User> Users { get; set; }
     public DbSet<Customer> Customers { get; set; }
     public DbSet<Product> Products { get; set; }
@@ -39,6 +34,11 @@ public class ApplicationDbContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<Documents>().HasKey(d => new { d.DocumentID, d.ID });
+        modelBuilder.Entity<OrderDetails>().HasKey(d => new { d.OrderDetailID, d.ProductID});
+        modelBuilder.Entity<Product>().HasKey(d => new { d.MaterialID, d.ProductID });
+        modelBuilder.Entity<PurchaseOrderDetails>().HasKey(d => new { d.OrderDetailID, d.ProductID });
 
         foreach (var relationship in modelBuilder.Model.GetEntityTypes().SelectMany(e => e.GetForeignKeys()))
         {
