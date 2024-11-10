@@ -1,0 +1,23 @@
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace FIT_Api_Example.Data.Models
+{
+    public class Order
+    {
+        [Key]
+        public int OrderID { get; set; } // PK
+
+        [ForeignKey(nameof(Customer))]
+        public int CustomerID { get; set; } // FK
+
+        public DateTime OrderDate { get; set; }
+        public DateTime? DeliveryDate { get; set; } // Nullable if delivery date can be undefined initially
+        public string Status { get; set; } // Enum (u toku, završeno, odbijeno)
+        public decimal TotalAmount { get; set; }
+
+        [ForeignKey(nameof(Supplier))]
+        public int SupplierID { get; set; }
+
+    }
+}
