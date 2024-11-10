@@ -1,5 +1,6 @@
 ﻿using FIT_Api_Example.Data.Models;
 using Microsoft.EntityFrameworkCore;
+using RS1_2024_25.API.Data.Models;
 using RS1_2024_25.API.Data.Models.Auth;
 
 namespace RS1_2024_25.API.Data;
@@ -23,6 +24,11 @@ public class ApplicationDbContext : DbContext
     public DbSet<Documents> Documents { get; set; }
 
 
+
+
+    
+
+
     public DbSet<MyAppUser> MyAppUsers { get; set; }
     public DbSet<MyAuthenticationToken> MyAuthenticationTokens { get; set; }
 
@@ -39,6 +45,42 @@ public class ApplicationDbContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<Material>()
+       .Property(m => m.QuantityAvailable)
+       .HasPrecision(18, 2); 
+
+        modelBuilder.Entity<Material>()
+            .Property(m => m.ReorderLevel)
+            .HasPrecision(18, 2);
+
+        modelBuilder.Entity<Order>()
+            .Property(o => o.TotalAmount)
+            .HasPrecision(18, 2);
+
+        modelBuilder.Entity<OrderDetails>()
+            .Property(od => od.UnitPrice)
+            .HasPrecision(18, 2);
+
+        modelBuilder.Entity<Product>()
+            .Property(p => p.UnitPrice)
+            .HasPrecision(18, 2);
+
+        modelBuilder.Entity<PurchaseOrderDetails>()
+            .Property(pod => pod.UnitPrice)
+            .HasPrecision(18, 2);
+
+        modelBuilder.Entity<OrderDetails>()
+      .Property(od => od.UnitPrice)
+      .HasPrecision(18, 2);
+
+        modelBuilder.Entity<Product>()
+            .Property(p => p.UnitPrice)
+            .HasPrecision(18, 2);
+
+        modelBuilder.Entity<PurchaseOrderDetails>()
+            .Property(pod => pod.UnitPrice)
+            .HasPrecision(18, 2);
 
         modelBuilder.Entity<Documents>().HasKey(d => new { d.DocumentID, d.ID });
         modelBuilder.Entity<OrderDetails>().HasKey(d => new { d.OrderDetailID, d.ProductID });
