@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Collections;
+using static FIT_Api_Example.Endpoints.CityController;
 
 namespace FIT_Api_Example.Endpoints
 {
@@ -24,77 +25,77 @@ namespace FIT_Api_Example.Endpoints
         }
     }
 
-        //// GET: api/City
-        //[HttpGet]
-        //public ActionResult<CityResponse[]> GetCities()
-        //{
-        //    var cities = _db.Cities
-        //                    .Include(c => c.Country)
-        //                    .Select(c => new CityResponse
-        //                    {
-        //                        ID = c.ID,
-        //                        Name = c.Name,
-        //                        CountryName = c.Country != null ? c.Country.Name : "Unknown"
-        //                    })
-        //                    .ToArray();
+   // //GET: api/City
+   //[HttpGet]
+   // public ActionResult<CityResponse[]> GetCities()
+   // {
+   //     var cities = _db.Cities
+   //                     .Include(c => c.Country)
+   //                     .Select(c => new CityResponse
+   //                     {
+   //                         ID = c.ID,
+   //                         Name = c.Name,
+   //                         CountryName = c.Country != null ? c.Country.Name : "Unknown"
+   //                     })
+   //                     .ToArray();
 
-        //    return cities;
-        //}
+   //     return cities;
+   // }
 
-        //// GET: api/City/5
-        //[HttpGet("{id}")]
-        //public ActionResult<CityResponse> GetCity(int id)
-        //{
-        //    var city = _db.Cities
-        //                  .Include(c => c.Country)
-        //                  .Where(c => c.ID == id)
-        //                  .Select(c => new CityResponse
-        //                  {
-        //                      ID = c.ID,
-        //                      Name = c.Name,
-        //                      CountryName = c.Country != null ? c.Country.Name : "Unknown"
-        //                  })
-        //                  .First(); // Ako grad nije pronađen, generira se izuzetak
+    //// GET: api/City/5
+    //[HttpGet("{id}")]
+    //public ActionResult<CityResponse> GetCity(int id)
+    //{
+    //    var city = _db.Cities
+    //                  .Include(c => c.Country)
+    //                  .Where(c => c.ID == id)
+    //                  .Select(c => new CityResponse
+    //                  {
+    //                      ID = c.ID,
+    //                      Name = c.Name,
+    //                      CountryName = c.Country != null ? c.Country.Name : "Unknown"
+    //                  })
+    //                  .First(); // Ako grad nije pronađen, generira se izuzetak
 
-        //    return city;
-        //}
+    //    return city;
+    //}
 
-        //// POST: api/City
-        //[HttpPost]
-        //public ActionResult<CityResponse> PostCity(CityRequest request)
-        //{
-        //    var city = new City
-        //    {
-        //        Name = request.Name,
-        //        CountryId = request.CountryId
-        //    };
+    //// POST: api/City
+    //[HttpPost]
+    //public ActionResult<CityResponse> PostCity(CityRequest request)
+    //{
+    //    var city = new City
+    //    {
+    //        Name = request.Name,
+    //        CountryId = request.CountryId
+    //    };
 
-        //    _db.Cities.Add(city);
-        //    _db.SaveChanges();
+    //    _db.Cities.Add(city);
+    //    _db.SaveChanges();
 
-        //    var response = new CityResponse
-        //    {
-        //        ID = city.ID,
-        //        Name = city.Name,
-        //        CountryName = _db.Countries.Find(city.CountryId)?.Name ?? "Unknown"
-        //    };
+    //    var response = new CityResponse
+    //    {
+    //        ID = city.ID,
+    //        Name = city.Name,
+    //        CountryName = _db.Countries.Find(city.CountryId)?.Name ?? "Unknown"
+    //    };
 
-        //    return Ok(response);
-        //}
+    //    return Ok(response);
+    //}
 
-        //// PUT: api/City/5
-        //[HttpPut("{id}")]
-        //public ActionResult<string> PutCity(int id, CityRequest request)
-        //{
-        //    var city = _db.Cities.Find(id) ?? throw new KeyNotFoundException("City not found");
+    //// PUT: api/City/5
+    //[HttpPut("{id}")]
+    //public ActionResult<string> PutCity(int id, CityRequest request)
+    //{
+    //    var city = _db.Cities.Find(id) ?? throw new KeyNotFoundException("City not found");
 
-        //    city.Name = request.Name;
-        //    city.CountryId = request.CountryId;
+    //    city.Name = request.Name;
+    //    city.CountryId = request.CountryId;
 
-        //    _db.SaveChanges();
+    //    _db.SaveChanges();
 
-        //    return Ok("City updated successfully");
-        //}
+    //    return Ok("City updated successfully");
+    //}
 
     //    // DELETE: api/City/5
     //    [HttpDelete("{id}")]

@@ -20,5 +20,8 @@ namespace FIT_Api_Example.Data.Models
         public string Status { get; set; } // Enum
         public string Priority { get; set; } // Enum
 
+        [ForeignKey(nameof(Order))]
+        public int OrderID { get; set; }
+
     }
 }

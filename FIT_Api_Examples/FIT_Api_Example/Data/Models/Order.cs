@@ -15,9 +15,7 @@ namespace FIT_Api_Example.Data.Models
         public DateTime? DeliveryDate { get; set; } // Nullable if delivery date can be undefined initially
         public string Status { get; set; } // Enum (u toku, završeno, odbijeno)
         public decimal TotalAmount { get; set; }
-
-        [ForeignKey(nameof(Supplier))]
-        public int SupplierID { get; set; }
-
+        public bool IsAssignedToCooperator { get; set; }
+        public int AssignedToCooperatorId { get; set; }
     }
 }

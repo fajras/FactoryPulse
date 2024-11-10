@@ -1,24 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\38762\\Desktop\\FactoryPulse\\backend\\RS1_2024_25.API\\RS1_2024_25.API.csproj": {}
+    "C:\\Work\\FactoryPulse\\backend\\RS1_2024_25.API\\RS1_2024_25.API.csproj": {}
   },
   "projects": {
-    "C:\\Users\\38762\\Desktop\\FactoryPulse\\backend\\RS1_2024_25.API\\RS1_2024_25.API.csproj": {
+    "C:\\Work\\FactoryPulse\\backend\\RS1_2024_25.API\\RS1_2024_25.API.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\38762\\Desktop\\FactoryPulse\\backend\\RS1_2024_25.API\\RS1_2024_25.API.csproj",
+        "projectUniqueName": "C:\\Work\\FactoryPulse\\backend\\RS1_2024_25.API\\RS1_2024_25.API.csproj",
         "projectName": "RS1_2024_25.API",
-        "projectPath": "C:\\Users\\38762\\Desktop\\FactoryPulse\\backend\\RS1_2024_25.API\\RS1_2024_25.API.csproj",
-        "packagesPath": "C:\\Users\\38762\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\38762\\Desktop\\FactoryPulse\\backend\\RS1_2024_25.API\\obj\\",
+        "projectPath": "C:\\Work\\FactoryPulse\\backend\\RS1_2024_25.API\\RS1_2024_25.API.csproj",
+        "packagesPath": "C:\\Users\\Tarik\\.nuget\\packages\\",
+        "outputPath": "C:\\Work\\FactoryPulse\\backend\\RS1_2024_25.API\\obj\\",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\38762\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Users\\Tarik\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -26,7 +22,6 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -39,6 +34,11 @@
           "warnAsError": [
             "NU1605"
           ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
         }
       },
       "frameworks": {
@@ -83,7 +83,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.102/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.303/PortableRuntimeIdentifierGraph.json"
         }
       }
     }
