@@ -21,8 +21,7 @@ public class ApplicationDbContext : DbContext
     public DbSet<Tasks> Tasks { get; set; }
     public DbSet<Facility> Facilities { get; set; }
     public DbSet<Location> Locations { get; set; }
-    public DbSet<Documents> Documents { get; set; }
-    public DbSet<Role> Roles { get; set; }
+    public DbSet<Document> Documents { get; set; }
 
 
 
@@ -83,22 +82,7 @@ public class ApplicationDbContext : DbContext
             .Property(pod => pod.UnitPrice)
             .HasPrecision(18, 2);
 
-        modelBuilder.Entity<User>()
-        .HasOne(u => u.Supplier)
-        .WithOne(s => s.User)
-        .HasForeignKey<Supplier>(s => s.UserID);
-
-        modelBuilder.Entity<User>()
-       .HasOne(u => u.Cooperator)
-       .WithOne(s => s.User)
-       .HasForeignKey<Cooperator>(s => s.UserID);
-
-        modelBuilder.Entity<User>()
-       .HasOne(u => u.Customer)
-       .WithOne(s => s.User)
-       .HasForeignKey<Customer>(s => s.UserID);
-
-        modelBuilder.Entity<Documents>().HasKey(d => new { d.DocumentID, d.ID });
+        modelBuilder.Entity<Document>().HasKey(d => new { d.DocumentID, d.ID });
         modelBuilder.Entity<OrderDetails>().HasKey(d => new { d.OrderDetailID, d.ProductID });
         modelBuilder.Entity<Product>().HasKey(d => new { d.MaterialID, d.ProductID });
         modelBuilder.Entity<PurchaseOrderDetails>().HasKey(d => new { d.OrderDetailID, d.ProductID });

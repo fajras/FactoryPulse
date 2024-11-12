@@ -3,13 +3,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace RS1_2024_25.API.Data.Models.Domain
 {
-    public class Documents
+    public class Document
     {
         public int ID { get; set; } // General ID
         public string DocumentID { get; set; } // ID for document type
 
         public string DocumentType { get; set; }
-        public string Content { get; set; }
+        public byte[] Content { get; set; }
         public DateTime CreatedDate { get; set; }
 
         [ForeignKey(nameof(User))]
@@ -18,6 +18,8 @@ namespace RS1_2024_25.API.Data.Models.Domain
         public int? CooperatorID { get; set; }
 
         public bool Status { get; set; } // Boolean
+
+
 
     }
 }
