@@ -9,7 +9,8 @@ import {TwoFactorComponent} from './two-factor/two-factor.component';
 import {FormsModule} from '@angular/forms';
 import { LogoutComponent } from './logout/logout.component';
 import { AuthLayoutComponent } from './auth-layout/auth-layout.component';
-
+import { RegisterUserComponent } from './register-user/register-user.component';
+import { ReactiveFormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -18,13 +19,17 @@ import { AuthLayoutComponent } from './auth-layout/auth-layout.component';
     ForgetPasswordComponent,
     TwoFactorComponent,
     LogoutComponent,
-    AuthLayoutComponent
+    AuthLayoutComponent,
+    RegisterUserComponent
   ],
   imports: [
     CommonModule,
     AuthRoutingModule,
-    FormsModule
-  ]
+    FormsModule,
+    ReactiveFormsModule
+  ],
+  exports:
+    [RegisterUserComponent]
 })
 export class AuthModule {
 }

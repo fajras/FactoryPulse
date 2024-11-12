@@ -1,0 +1,33 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import {MyConfig} from '../../my-config';
+import { Supplier } from '../../models/supplier.model';
+import {CreateSupplierDto} from '../../models/CreateUserDto';
+@Injectable({
+  providedIn: 'root'
+})
+export class SupplierService {
+  private baseUrl = `${MyConfig.api_address}/api/supplier`;
+  constructor(private http: HttpClient) { }
+
+  getSuppliers(): Observable<Supplier[]> {
+    return this.http.get<Supplier[]>(`${this.baseUrl}`);
+  }
+
+  getSupplier(id: number): Observable<Supplier> {
+    return this.http.get<Supplier>(`${this.baseUrl}/${id}`);
+  }
+
+  createSupplier(data: CreateSupplierDto): Observable<Supplier> {
+    return this.http.post<Supplier>(`${this.baseUrl}`, data);
+  }
+
+  updateSupplier(id: number, data: Supplier): Observable<Supplier> {
+    return this.http.put<Supplier>(`${this.baseUrl}/${id}`, data);
+  }
+
+  deleteSupplier(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.baseUrl}/${id}`);
+  }
+}
