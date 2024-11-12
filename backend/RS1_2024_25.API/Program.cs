@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using RS1_2024_25.API.Data;
 using RS1_2024_25.API.Helper.Auth;
 using RS1_2024_25.API.Services;
-
+using Microsoft.Data.SqlClient;
 
 var config = new ConfigurationBuilder()
 .AddJsonFile("appsettings.json", false)
