@@ -1,0 +1,27 @@
+export interface CreateUserDto {
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
+  roleID: number;
+  phoneNumber: string;
+  status: boolean;
+  locationID: number;
+}
+
+export interface CreateCustomerDto extends CreateUserDto {
+  companyName: string;
+  customerIdNumber: string;
+}
+
+export interface CreateCooperatorDto extends CreateUserDto {
+  companyName: string;
+  cooperatorIdNumber: string;
+}
+
+
+export interface CreateSupplierDto extends CreateUserDto {
+  supplierName: string;
+  supplierIdNumber: string;
+}
+

@@ -1,7 +1,7 @@
-﻿using FIT_Api_Example.Data.Models;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using RS1_2024_25.API.Data.Models;
 using RS1_2024_25.API.Data.Models.Auth;
+using RS1_2024_25.API.Data.Models.Domain;
 
 namespace RS1_2024_25.API.Data;
 
@@ -26,7 +26,7 @@ public class ApplicationDbContext : DbContext
 
 
 
-    
+
 
 
     public DbSet<MyAppUser> MyAppUsers { get; set; }
@@ -86,6 +86,15 @@ public class ApplicationDbContext : DbContext
         modelBuilder.Entity<OrderDetails>().HasKey(d => new { d.OrderDetailID, d.ProductID });
         modelBuilder.Entity<Product>().HasKey(d => new { d.MaterialID, d.ProductID });
         modelBuilder.Entity<PurchaseOrderDetails>().HasKey(d => new { d.OrderDetailID, d.ProductID });
+
+        modelBuilder.Entity<Role>().HasData(
+       new Role { RoleID = 1, RoleName = "Admin" },
+       new Role { RoleID = 2, RoleName = "Worker" },
+       new Role { RoleID = 3, RoleName = "Cooperator" },
+       new Role { RoleID = 4, RoleName = "Customer" },
+       new Role { RoleID = 5, RoleName = "Supplier" }
+   );
+
 
         foreach (var relationship in modelBuilder.Model.GetEntityTypes().SelectMany(e => e.GetForeignKeys()))
         {

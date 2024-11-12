@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace FIT_Api_Example.Data.Models
+namespace RS1_2024_25.API.Data.Models.Domain
 {
     public class Document
     {

@@ -1,33 +1,53 @@
-import {NgModule} from '@angular/core';
-import {RouterModule, Routes} from '@angular/router';
-import {AdminLayoutComponent} from './admin-layout/admin-layout.component';
-import {DestinationComponent} from './destination/destination.component';
-import {DashboardComponent} from './dashboard/dashboard.component';
-import {ReservationComponent} from './reservation/reservation.component';
-import {AdminErrorPageComponent} from './admin-error-page/admin-error-page.component';
-import {CitiesComponent} from './cities/cities.component';
-import {CitiesEditComponent} from './cities/cities-edit/cities-edit.component';
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { AdminLayoutComponent } from './admin-layout/admin-layout.component';
+import { DashboardComponent } from './dashboard/dashboard.component';
+import { AdminErrorPageComponent } from './admin-error-page/admin-error-page.component';
+
+import { SupplierEditComponent } from './supplier-management/supplier-edit/supplier-edit.component';
+import { SupplierListComponent } from './supplier-management/supplier-list/supplier-list.component';
+
+import { CustomerEditComponent } from './customer-management/customer-edit/customer-edit.component';
+import { CustomerListComponent } from './customer-management/customer-list/customer-list.component';
+
+import { CooperatorEditComponent } from './cooperator-management/cooperator-edit/cooperator-edit.component';
+import { CooperatorListComponent } from './cooperator-management/cooperator-list/cooperator-list.component';
+
+import { UserEditComponent } from './user-management/user-edit/user-edit.component';
+import { UserListComponent } from './user-management/user-list/user-list.component';
 
 const routes: Routes = [
   {
     path: '',
     component: AdminLayoutComponent,
     children: [
-      {path: '', redirectTo: 'dashboard', pathMatch: 'full'},
-      {path: 'dashboard', component: DashboardComponent},
-      {path: 'cities', component: CitiesComponent},
-      {path: 'cities/new', component: CitiesEditComponent},
-      {path: 'cities/edit/:id', component: CitiesEditComponent},
-      {path: 'destination', component: DestinationComponent},
-      {path: 'order', component: ReservationComponent},
-      {path: '**', component: AdminErrorPageComponent} // Default ruta
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      { path: 'dashboard', component: DashboardComponent },
+
+      // Routes for User Management
+      { path: 'users', component: UserListComponent },
+      { path: 'users/edit/:id', component: UserEditComponent },
+
+      // Routes for Supplier Management
+      { path: 'suppliers', component: SupplierListComponent },
+      { path: 'suppliers/edit/:id', component: SupplierEditComponent },
+
+      // Routes for Customer Management
+      { path: 'customers', component: CustomerListComponent },
+      { path: 'customers/edit/:id', component: CustomerEditComponent },
+
+      // Routes for Cooperator Management
+      { path: 'cooperators', component: CooperatorListComponent },
+      { path: 'cooperators/edit/:id', component: CooperatorEditComponent },
+
+      // Error Page for non-existing routes
+      { path: '**', component: AdminErrorPageComponent }
     ]
-  },
+  }
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule]
 })
-export class AdminRoutingModule {
-}
+export class AdminRoutingModule {}

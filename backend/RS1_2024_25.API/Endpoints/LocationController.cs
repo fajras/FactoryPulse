@@ -1,8 +1,8 @@
-﻿using FIT_Api_Example.Data;
-using FIT_Api_Example.Data.Models;
+﻿
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using RS1_2024_25.API.Data;
+using RS1_2024_25.API.Data.Models.Domain;
 using System.Collections;
 using static FIT_Api_Example.Endpoints.LocationController;
 
