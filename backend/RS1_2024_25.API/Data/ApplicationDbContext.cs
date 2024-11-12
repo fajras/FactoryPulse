@@ -1,7 +1,7 @@
-﻿using FIT_Api_Example.Data.Models;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using RS1_2024_25.API.Data.Models;
 using RS1_2024_25.API.Data.Models.Auth;
+using RS1_2024_25.API.Data.Models.Domain;
 
 namespace RS1_2024_25.API.Data;
 
@@ -22,11 +22,12 @@ public class ApplicationDbContext : DbContext
     public DbSet<Facility> Facilities { get; set; }
     public DbSet<Location> Locations { get; set; }
     public DbSet<Documents> Documents { get; set; }
+    public DbSet<Role> Roles { get; set; }
 
 
 
 
-    
+
 
 
     public DbSet<MyAppUser> MyAppUsers { get; set; }
@@ -82,10 +83,34 @@ public class ApplicationDbContext : DbContext
             .Property(pod => pod.UnitPrice)
             .HasPrecision(18, 2);
 
+        modelBuilder.Entity<User>()
+        .HasOne(u => u.Supplier)
+        .WithOne(s => s.User)
+        .HasForeignKey<Supplier>(s => s.UserID);
+
+        modelBuilder.Entity<User>()
+       .HasOne(u => u.Cooperator)
+       .WithOne(s => s.User)
+       .HasForeignKey<Cooperator>(s => s.UserID);
+
+        modelBuilder.Entity<User>()
+       .HasOne(u => u.Customer)
+       .WithOne(s => s.User)
+       .HasForeignKey<Customer>(s => s.UserID);
+
         modelBuilder.Entity<Documents>().HasKey(d => new { d.DocumentID, d.ID });
         modelBuilder.Entity<OrderDetails>().HasKey(d => new { d.OrderDetailID, d.ProductID });
         modelBuilder.Entity<Product>().HasKey(d => new { d.MaterialID, d.ProductID });
         modelBuilder.Entity<PurchaseOrderDetails>().HasKey(d => new { d.OrderDetailID, d.ProductID });
+
+        modelBuilder.Entity<Role>().HasData(
+       new Role { RoleID = 1, RoleName = "Admin" },
+       new Role { RoleID = 2, RoleName = "Worker" },
+       new Role { RoleID = 3, RoleName = "Cooperator" },
+       new Role { RoleID = 4, RoleName = "Customer" },
+       new Role { RoleID = 5, RoleName = "Supplier" }
+   );
+
 
         foreach (var relationship in modelBuilder.Model.GetEntityTypes().SelectMany(e => e.GetForeignKeys()))
         {

@@ -1,0 +1,72 @@
+<div class="registration-container">
+  <div class="registration-form">
+
+    <h2>REGISTER USER</h2>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="firstName">FIRST NAME</label>
+        <input id="firstName" formControlName="firstName" type="text" class="form-control" />
+      </div>
+
+      <div class="form-group">
+        <label for="lastName">LAST NAME</label>
+        <input id="lastName" formControlName="lastName" type="text" class="form-control" />
+      </div>
+
+      <div class="form-group">
+        <label for="email">EMAIL</label>
+        <input id="email" formControlName="email" type="email" class="form-control" />
+      </div>
+
+      <div class="form-group">
+        <label for="password">PASSWORD</label>
+        <input id="password" formControlName="password" type="password" class="form-control" />
+      </div>
+      <div class="form-group">
+        <label for="location">LOCATION</label>
+        <input id="location" formControlName="location" type="location" class="form-control" />
+      </div>
+      <div class="form-group">
+        <label for="role">ROLE</label>
+        <select id="role" formControlName="role" class="form-control" >
+          <option value="" disabled selected>SELECT ROLE</option>
+          <option *ngFor="let role of roles" [value]="role">{{ role }}</option>
+        </select>
+      </div>
+
+      <div *ngIf="isSupplier" class="form-group additional-field">
+        <label for="companyName">COMPANY NAME</label>
+        <input id="companyName" formControlName="companyName" type="text" class="form-control" />
+
+        <div class="spacer"></div>
+
+        <label for="supplierIdNumber">SUPPLIER ID NUMBER</label>
+        <input id="supplierIdNumber" formControlName="supplierIdNumber" type="text" class="form-control" />
+      </div>
+
+      <div *ngIf="isCooperator" class="form-group additional-field">
+        <label for="cooperatorName">COOPERATOR NAME</label>
+        <input id="cooperatorName" formControlName="cooperatorName" type="text" class="form-control" />
+
+        <div class="spacer"></div>
+
+        <label for="cooperatorIdNumber">COOPERATOR ID NUMBER</label>
+        <input id="cooperatorIdNumber" formControlName="cooperatorIdNumber" type="text" class="form-control" />
+      </div>
+
+      <div *ngIf="isCustomer" class="form-group additional-field">
+        <label for="companyNamee">COMPANY NAME</label>
+        <input id="companyNamee" formControlName="companyName" type="text" class="form-control" />
+
+        <div class="spacer"></div>
+        c
+        <label for="customerIdNumber">COMPANY ID NUMBER<</label>
+        <input id="customerIdNumber" formControlName="customerIdNumber" type="text" class="form-control" />
+      </div>
+
+
+      <button type="submit" class="btn btn-primary" (click)="onSubmit()" >REGISTER</button>
+    </form>
+  </div>
+</div>
