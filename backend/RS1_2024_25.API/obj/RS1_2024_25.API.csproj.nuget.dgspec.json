@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Work\\FactoryPulse\\backend\\RS1_2024_25.API\\RS1_2024_25.API.csproj": {}
+    "C:\\Users\\botbo\\OneDrive\\Documents\\Work\\FactoryPulse\\backend\\RS1_2024_25.API\\RS1_2024_25.API.csproj": {}
   },
   "projects": {
-    "C:\\Work\\FactoryPulse\\backend\\RS1_2024_25.API\\RS1_2024_25.API.csproj": {
+    "C:\\Users\\botbo\\OneDrive\\Documents\\Work\\FactoryPulse\\backend\\RS1_2024_25.API\\RS1_2024_25.API.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Work\\FactoryPulse\\backend\\RS1_2024_25.API\\RS1_2024_25.API.csproj",
+        "projectUniqueName": "C:\\Users\\botbo\\OneDrive\\Documents\\Work\\FactoryPulse\\backend\\RS1_2024_25.API\\RS1_2024_25.API.csproj",
         "projectName": "RS1_2024_25.API",
-        "projectPath": "C:\\Work\\FactoryPulse\\backend\\RS1_2024_25.API\\RS1_2024_25.API.csproj",
-        "packagesPath": "C:\\Users\\Tarik\\.nuget\\packages\\",
-        "outputPath": "C:\\Work\\FactoryPulse\\backend\\RS1_2024_25.API\\obj\\",
+        "projectPath": "C:\\Users\\botbo\\OneDrive\\Documents\\Work\\FactoryPulse\\backend\\RS1_2024_25.API\\RS1_2024_25.API.csproj",
+        "packagesPath": "C:\\Users\\botbo\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\botbo\\OneDrive\\Documents\\Work\\FactoryPulse\\backend\\RS1_2024_25.API\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\Tarik\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\botbo\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -34,11 +34,6 @@
           "warnAsError": [
             "NU1605"
           ]
-        },
-        "restoreAuditProperties": {
-          "enableAudit": "true",
-          "auditLevel": "low",
-          "auditMode": "direct"
         }
       },
       "frameworks": {
@@ -83,7 +78,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.303/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.100/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

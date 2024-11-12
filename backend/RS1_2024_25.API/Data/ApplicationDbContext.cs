@@ -21,7 +21,7 @@ public class ApplicationDbContext : DbContext
     public DbSet<Tasks> Tasks { get; set; }
     public DbSet<Facility> Facilities { get; set; }
     public DbSet<Location> Locations { get; set; }
-    public DbSet<Documents> Documents { get; set; }
+    public DbSet<Document> Documents { get; set; }
 
 
 
@@ -82,7 +82,7 @@ public class ApplicationDbContext : DbContext
             .Property(pod => pod.UnitPrice)
             .HasPrecision(18, 2);
 
-        modelBuilder.Entity<Documents>().HasKey(d => new { d.DocumentID, d.ID });
+        modelBuilder.Entity<Document>().HasKey(d => new { d.DocumentID, d.ID });
         modelBuilder.Entity<OrderDetails>().HasKey(d => new { d.OrderDetailID, d.ProductID });
         modelBuilder.Entity<Product>().HasKey(d => new { d.MaterialID, d.ProductID });
         modelBuilder.Entity<PurchaseOrderDetails>().HasKey(d => new { d.OrderDetailID, d.ProductID });
