@@ -49,16 +49,6 @@
         </div>
       </div>
 
-      <!-- Location -->
-      <div class="form-group">
-        <label for="location">LOCATION</label>
-        <input id="location" formControlName="location" type="text" class="form-control"
-               [ngClass]="{ 'is-invalid': registerForm.get('location')?.invalid && submitted }" />
-        <div *ngIf="registerForm.get('location')?.invalid && submitted" class="text-danger">
-          Location is required.
-        </div>
-      </div>
-
       <!-- Phone Number -->
       <div class="form-group">
         <label for="phoneNumber">PHONE NUMBER</label>
@@ -81,7 +71,18 @@
           Role is required.
         </div>
       </div>
-
+      <div class="form-group additional-field">
+        <label for="country">Country</label>
+        <input id="country" formControlName="country" type="text" class="form-control" />
+        <label for="city">City</label>
+        <input id="city" formControlName="city" type="text" class="form-control" />
+        <label for="postalCode">PostalCode</label>
+        <input id="postalCode" formControlName="postalCode" type="text" class="form-control" />
+        <label for="StateOrProvince">State or province</label>
+        <input id="StateOrProvince" formControlName="StateOrProvince" type="text" class="form-control" />
+        <label for="address">Address</label>
+        <input id="address" formControlName="address" type="text" class="form-control" />
+      </div>
       <!-- Additional fields based on role selection -->
       <div *ngIf="isSupplier" class="form-group additional-field">
         <label for="companyName">COMPANY NAME</label>
@@ -130,22 +131,7 @@
           Customer ID Number is required.
         </div>
       </div>
-
-<<<<<<< HEAD
-      <button type="submit" class="btn btn-primary">REGISTER</button>
-=======
-
-      <div class="form-group"></div>
-      <label for="countryIdNumber">COUNTRY</label>
-      <input id="countryIdNumber" formControlName="cooperatorIdNumber" type="text" class="form-control" />
-
-      <div class="form-group"></div>
-      <label for="countryIdNumber">COUNTRY</label>
-      <input id="countryIdNumber" formControlName="cooperatorIdNumber" type="text" class="form-control" />
-
-
       <button type="submit" class="btn btn-primary" (click)="onSubmit()" >REGISTER</button>
->>>>>>> 256ddaa4fefa704b61b08f4b81f6fd6e73d0e8de
     </form>
   </div>
 </div>

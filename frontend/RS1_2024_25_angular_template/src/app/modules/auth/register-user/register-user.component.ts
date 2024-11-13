@@ -8,6 +8,9 @@ import { CreateUserDto } from '../../../models/CreateUserDto';
 import { CreateCustomerDto } from '../../../models/CreateUserDto';
 import { CreateCooperatorDto } from '../../../models/CreateUserDto';
 import { CreateSupplierDto } from '../../../models/CreateUserDto';
+import {LocationModel} from '../../../models/location.model';
+import {LocationService} from '../../../endpoints/location-endpoints/location.service';
+import {LocationDto} from '../../../models/LocationDto';
 
 @Component({
   selector: 'app-register-user',
@@ -17,6 +20,8 @@ import { CreateSupplierDto } from '../../../models/CreateUserDto';
 export class RegisterUserComponent implements OnInit {
   registerForm!: FormGroup;
   roles: string[] = ['Worker', 'Supplier', 'Cooperator', 'Customer'];
+
+  locationId: number = 0;
 
   isSupplier = false;
   isCooperator = false;
@@ -28,7 +33,8 @@ export class RegisterUserComponent implements OnInit {
     private cooperatorService: CooperatorService,
     private supplierService: SupplierService,
     private customerService: CustomerService,
-    private userService: UserService
+    private userService: UserService,
+    private locationService : LocationService
   ) {}
 
 
@@ -40,7 +46,6 @@ export class RegisterUserComponent implements OnInit {
       lastName: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(6)]],
-      location: ['', Validators.required],
       role: ['', Validators.required],
       phoneNumber: ['', Validators.required],
       companyName: ['', Validators.required],
@@ -48,7 +53,13 @@ export class RegisterUserComponent implements OnInit {
       cooperatorName: ['', Validators.required],
       cooperatorIdNumber: ['', Validators.required],
       customerIdNumber: ['', Validators.required],
-      companyNamee: ['', Validators.required]
+      companyNamee: ['', Validators.required],
+
+      country: [''],
+      city: [''],
+      postalCode: [''],
+      StateOrProvince: [''],
+      address: ['']
     });
   }
 
@@ -63,6 +74,30 @@ export class RegisterUserComponent implements OnInit {
 
   onSubmit(): void {
     this.submitted = true;
+
+    //Za lokaciju dodaje je automatski useru kad se kreira
+    const locationData: LocationDto = {
+      locationID: 0,
+      country: this.registerForm.get('country')?.value,
+      city: this.registerForm.get('city')?.value,
+      postalCode: this.registerForm.get('postalCode')?.value,
+      stateOrProvince: this.registerForm.get('StateOrProvince')?.value,
+      address: this.registerForm.get('address')?.value
+    }
+
+    this.locationService.createLocation(locationData).subscribe({
+      next: (response:LocationDto) => {
+        console.log('Location created:', response);
+        this.locationId= response.locationID;
+        console.log(this.locationId);
+      },
+      error: (error) => {
+        console.error('Error creating Location:', error);
+      }
+    });
+
+
+    ///////////////////////////////////////////////
     if (this.registerForm.valid) {
       const role = this.registerForm.get('role')?.value;
       console.log('Submitting form with role:', role);
@@ -78,7 +113,7 @@ export class RegisterUserComponent implements OnInit {
           roleID: 2,
           phoneNumber: this.registerForm.get('phoneNumber')?.value,
           status: true,
-          locationID: this.registerForm.get('locationID')?.value
+          locationID: this.locationId
         };
         this.userService.createUser(userData).subscribe({
           next: (response) => {
