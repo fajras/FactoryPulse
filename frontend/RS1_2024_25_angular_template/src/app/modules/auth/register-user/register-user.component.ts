@@ -31,27 +31,30 @@ export class RegisterUserComponent implements OnInit {
     private userService: UserService
   ) {}
 
+
+  submitted = false;
+
   ngOnInit(): void {
     this.registerForm = this.fb.group({
       firstName: ['', Validators.required],
       lastName: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
-      password: ['', Validators.required],
+      password: ['', [Validators.required, Validators.minLength(6)]],
+      location: ['', Validators.required],
       role: ['', Validators.required],
-      companyName: [''],
-      supplierIdNumber: [''],
-      cooperatorName: [''],
-      cooperatorIdNumber: [''],
-      customerIdNumber: [''],
       phoneNumber: ['', Validators.required],
-      locationID: [1] // podrazumevana lokacija
+      companyName: ['', Validators.required],
+      supplierIdNumber: ['', Validators.required],
+      cooperatorName: ['', Validators.required],
+      cooperatorIdNumber: ['', Validators.required],
+      customerIdNumber: ['', Validators.required],
+      companyNamee: ['', Validators.required]
     });
   }
 
+
   onRoleChange(): void {
     const role = this.registerForm.get('role')?.value;
-
-    // Resetovanje flagova
     this.isWorker = role === 'Worker';
     this.isSupplier = role === 'Supplier';
     this.isCooperator = role === 'Cooperator';
@@ -59,8 +62,10 @@ export class RegisterUserComponent implements OnInit {
   }
 
   onSubmit(): void {
-    const role = this.registerForm.get('role')?.value;
-    console.log('Submitting form with role:', role);
+    this.submitted = true;
+    if (this.registerForm.valid) {
+      const role = this.registerForm.get('role')?.value;
+      console.log('Submitting form with role:', role);
 
 
       // Kreiranje podataka u zavisnosti od uloge
@@ -114,7 +119,7 @@ export class RegisterUserComponent implements OnInit {
           phoneNumber: this.registerForm.get('phoneNumber')?.value,
           status: true,
           locationID: this.registerForm.get('locationID')?.value,
-          companyName: this.registerForm.get('companyName')?.value,
+          companyName: this.registerForm.get('companyNamee')?.value,
           customerIdNumber: this.registerForm.get('customerIdNumber')?.value
         };
         this.customerService.createCustomer(customerData).subscribe({
@@ -148,6 +153,6 @@ export class RegisterUserComponent implements OnInit {
         });
       }
 
-
+    }
   }
 }

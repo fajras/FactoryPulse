@@ -1,72 +1,137 @@
 <div class="registration-container">
   <div class="registration-form">
-
     <h2>REGISTER USER</h2>
 
     <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <!-- First Name -->
       <div class="form-group">
         <label for="firstName">FIRST NAME</label>
-        <input id="firstName" formControlName="firstName" type="text" class="form-control" />
+        <input id="firstName" formControlName="firstName" type="text" class="form-control"
+               [ngClass]="{ 'is-invalid': registerForm.get('firstName')?.invalid && submitted }" />
+        <div *ngIf="registerForm.get('firstName')?.invalid && submitted" class="text-danger">
+          First Name is required.
+        </div>
       </div>
 
+      <!-- Last Name -->
       <div class="form-group">
         <label for="lastName">LAST NAME</label>
-        <input id="lastName" formControlName="lastName" type="text" class="form-control" />
+        <input id="lastName" formControlName="lastName" type="text" class="form-control"
+               [ngClass]="{ 'is-invalid': registerForm.get('lastName')?.invalid && submitted }" />
+        <div *ngIf="registerForm.get('lastName')?.invalid && submitted" class="text-danger">
+          Last Name is required.
+        </div>
       </div>
 
+      <!-- Email -->
       <div class="form-group">
         <label for="email">EMAIL</label>
-        <input id="email" formControlName="email" type="email" class="form-control" />
+        <input id="email" formControlName="email" type="email" class="form-control"
+               [ngClass]="{ 'is-invalid': registerForm.get('email')?.invalid && submitted }" />
+        <div *ngIf="registerForm.get('email')?.hasError('required') && submitted" class="text-danger">
+          Email is required.
+        </div>
+        <div *ngIf="registerForm.get('email')?.hasError('email') && submitted" class="text-danger">
+          Invalid email format.
+        </div>
       </div>
 
+      <!-- Password -->
       <div class="form-group">
         <label for="password">PASSWORD</label>
-        <input id="password" formControlName="password" type="password" class="form-control" />
+        <input id="password" formControlName="password" type="password" class="form-control"
+               [ngClass]="{ 'is-invalid': registerForm.get('password')?.invalid && submitted }" />
+        <div *ngIf="registerForm.get('password')?.hasError('required') && submitted" class="text-danger">
+          Password is required.
+        </div>
+        <div *ngIf="registerForm.get('password')?.hasError('minlength') && submitted" class="text-danger">
+          Password must be at least 6 characters.
+        </div>
       </div>
+
+      <!-- Location -->
       <div class="form-group">
         <label for="location">LOCATION</label>
-        <input id="location" formControlName="location" type="location" class="form-control" />
+        <input id="location" formControlName="location" type="text" class="form-control"
+               [ngClass]="{ 'is-invalid': registerForm.get('location')?.invalid && submitted }" />
+        <div *ngIf="registerForm.get('location')?.invalid && submitted" class="text-danger">
+          Location is required.
+        </div>
       </div>
+
+      <!-- Phone Number -->
+      <div class="form-group">
+        <label for="phoneNumber">PHONE NUMBER</label>
+        <input id="phoneNumber" formControlName="phoneNumber" type="text" class="form-control"
+               [ngClass]="{ 'is-invalid': registerForm.get('phoneNumber')?.invalid && submitted }" />
+        <div *ngIf="registerForm.get('phoneNumber')?.invalid && submitted" class="text-danger">
+          Phone Number is required.
+        </div>
+      </div>
+
+      <!-- Role -->
       <div class="form-group">
         <label for="role">ROLE</label>
-        <select id="role" formControlName="role" class="form-control" >
+        <select id="role" formControlName="role" class="form-control"
+                [ngClass]="{ 'is-invalid': registerForm.get('role')?.invalid && submitted }" (change)="onRoleChange()">
           <option value="" disabled selected>SELECT ROLE</option>
           <option *ngFor="let role of roles" [value]="role">{{ role }}</option>
         </select>
+        <div *ngIf="registerForm.get('role')?.invalid && submitted" class="text-danger">
+          Role is required.
+        </div>
       </div>
 
+      <!-- Additional fields based on role selection -->
       <div *ngIf="isSupplier" class="form-group additional-field">
         <label for="companyName">COMPANY NAME</label>
-        <input id="companyName" formControlName="companyName" type="text" class="form-control" />
-
-        <div class="spacer"></div>
+        <input id="companyName" formControlName="companyName" type="text" class="form-control"
+               [ngClass]="{ 'is-invalid': registerForm.get('companyName')?.invalid && submitted }" />
+        <div *ngIf="registerForm.get('companyName')?.invalid && submitted" class="text-danger">
+          Company Name is required.
+        </div>
 
         <label for="supplierIdNumber">SUPPLIER ID NUMBER</label>
-        <input id="supplierIdNumber" formControlName="supplierIdNumber" type="text" class="form-control" />
+        <input id="supplierIdNumber" formControlName="supplierIdNumber" type="text" class="form-control"
+               [ngClass]="{ 'is-invalid': registerForm.get('supplierIdNumber')?.invalid && submitted }" />
+        <div *ngIf="registerForm.get('supplierIdNumber')?.invalid && submitted" class="text-danger">
+          Supplier ID Number is required.
+        </div>
       </div>
 
       <div *ngIf="isCooperator" class="form-group additional-field">
         <label for="cooperatorName">COOPERATOR NAME</label>
-        <input id="cooperatorName" formControlName="cooperatorName" type="text" class="form-control" />
-
-        <div class="spacer"></div>
+        <input id="cooperatorName" formControlName="cooperatorName" type="text" class="form-control"
+               [ngClass]="{ 'is-invalid': registerForm.get('cooperatorName')?.invalid && submitted }" />
+        <div *ngIf="registerForm.get('cooperatorName')?.invalid && submitted" class="text-danger">
+          Cooperator Name is required.
+        </div>
 
         <label for="cooperatorIdNumber">COOPERATOR ID NUMBER</label>
-        <input id="cooperatorIdNumber" formControlName="cooperatorIdNumber" type="text" class="form-control" />
+        <input id="cooperatorIdNumber" formControlName="cooperatorIdNumber" type="text" class="form-control"
+               [ngClass]="{ 'is-invalid': registerForm.get('cooperatorIdNumber')?.invalid && submitted }" />
+        <div *ngIf="registerForm.get('cooperatorIdNumber')?.invalid && submitted" class="text-danger">
+          Cooperator ID Number is required.
+        </div>
       </div>
 
       <div *ngIf="isCustomer" class="form-group additional-field">
-        <label for="companyNamee">COMPANY NAME</label>
-        <input id="companyNamee" formControlName="companyName" type="text" class="form-control" />
+        <label for="companyName">COMPANY NAME</label>
+        <input id="companyNamee" formControlName="companyNamee" type="text" class="form-control"
+               [ngClass]="{ 'is-invalid': registerForm.get('companyNamee')?.invalid && submitted }" />
+        <div *ngIf="registerForm.get('companyNamee')?.invalid && submitted" class="text-danger">
+          Company Name is required.
+        </div>
 
-        <div class="spacer"></div>
-        c
-        <label for="customerIdNumber">COMPANY ID NUMBER<</label>
-        <input id="customerIdNumber" formControlName="customerIdNumber" type="text" class="form-control" />
+        <label for="customerIdNumber">CUSTOMER ID NUMBER</label>
+        <input id="customerIdNumber" formControlName="customerIdNumber" type="text" class="form-control"
+               [ngClass]="{ 'is-invalid': registerForm.get('customerIdNumber')?.invalid && submitted }" />
+        <div *ngIf="registerForm.get('customerIdNumber')?.invalid && submitted" class="text-danger">
+          Customer ID Number is required.
+        </div>
       </div>
 
-
-      <button type="submit" class="btn btn-primary" (click)="onSubmit()" >REGISTER</button>
+      <button type="submit" class="btn btn-primary">REGISTER</button>
     </form>
   </div>
 </div>

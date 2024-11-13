@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Azure.Core;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Data.Models.DTO;
 using RS1_2024_25.API.Repositories.Implementation;
@@ -13,10 +15,16 @@ namespace RS1_2024_25.API.Endpoints
     public class CustomerController : ControllerBase
     {
         private readonly ICustomerRepository customerRepository;
+        private readonly UserManager<IdentityUser> userManager;
+        private readonly PasswordHasher<Customer> passwordHasher = new PasswordHasher<Customer>();
 
-        public CustomerController(ICustomerRepository customerRepository)
+
+        public CustomerController(ICustomerRepository customerRepository, UserManager<IdentityUser> userManager)
         {
             this.customerRepository = customerRepository;
+            this.userManager = userManager;
+        
+
         }
 
         [HttpGet]
@@ -85,8 +93,8 @@ namespace RS1_2024_25.API.Endpoints
                     FirstName = customerDto.FirstName,
                     LastName = customerDto.LastName,
                     Email = customerDto.Email,
-                    PasswordHash = customerDto.Password,
-                    RoleID = 4, // Pretpostavimo da je 4 ID za Customer
+                    PasswordHash = passwordHasher.HashPassword(null, customerDto.Password),
+                    RoleID = 4, 
                     PhoneNumber = customerDto.PhoneNumber,
                     Status = true,
                     LocationID = customerDto.LocationID
@@ -94,6 +102,20 @@ namespace RS1_2024_25.API.Endpoints
                 CompanyName = customerDto.CompanyName,
                 CustomerIdNumber = customerDto.CustomerIdNumber
             };
+            var user = new IdentityUser
+            {
+                UserName = $"{customerDto.FirstName}.{customerDto.LastName}",
+                Email = customerDto.Email?.Trim()
+            };
+            //create user 
+            var identityResult = await userManager.CreateAsync(user, customerDto.Password);
+            if (identityResult.Succeeded)
+            {
+
+                identityResult = await userManager.AddToRoleAsync(user, "Customer");
+               
+            }
+            
 
             await customerRepository.CreateCustomerAsync(customer);
 
