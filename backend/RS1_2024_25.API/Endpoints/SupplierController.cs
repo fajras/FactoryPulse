@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Data.Models.DTO;
 using RS1_2024_25.API.Repositories.Implementation;
@@ -13,10 +14,15 @@ namespace RS1_2024_25.API.Endpoints
     public class SupplierController : ControllerBase
     {
         private readonly ISupplierRepository supplierRepository;
+        private readonly UserManager<IdentityUser> userManager;
+        private readonly IPasswordHasher<User> passwordHasher;
 
-        public SupplierController(ISupplierRepository supplierRepository)
+        public SupplierController(ISupplierRepository supplierRepository, UserManager<IdentityUser> userManager, IPasswordHasher<User> passwordHasher)
         {
             this.supplierRepository = supplierRepository;
+            this.userManager = userManager;
+            this.passwordHasher = passwordHasher;
+
         }
 
         [HttpGet]
@@ -68,13 +74,35 @@ namespace RS1_2024_25.API.Endpoints
             return Ok(supplierDto);
         }
 
-
         [HttpPost]
         public async Task<ActionResult> CreateSupplier([FromBody] CreateSupplierDto supplierDto)
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
+            // Step 1: Create User (for identity and password hashing)
+            var user = new IdentityUser
+            {
+                UserName = $"{supplierDto.FirstName}.{supplierDto.LastName}",
+                Email = supplierDto.Email?.Trim()
+            };
+            var identityResult = await userManager.CreateAsync(user, supplierDto.Password);
+
+            if (!identityResult.Succeeded)
+            {
+                // Return errors if user creation fails
+                return BadRequest(identityResult.Errors);
+            }
+
+            // Step 2: Assign Role
+            identityResult = await userManager.AddToRoleAsync(user, "Supplier");
+            if (!identityResult.Succeeded)
+            {
+                // Return errors if role assignment fails
+                return BadRequest(identityResult.Errors);
+            }
+
+            // Step 3: Save Supplier data including User as a navigation property
             var supplier = new Supplier
             {
                 User = new User
@@ -82,20 +110,22 @@ namespace RS1_2024_25.API.Endpoints
                     FirstName = supplierDto.FirstName,
                     LastName = supplierDto.LastName,
                     Email = supplierDto.Email,
-                    PasswordHash = supplierDto.Password,
-                    RoleID = 5, 
                     PhoneNumber = supplierDto.PhoneNumber,
                     Status = true,
-                    LocationID = supplierDto.LocationID
+                    LocationID = supplierDto.LocationID,
+                    RoleID = 5, // Supplier RoleID
+                    PasswordHash = passwordHasher.HashPassword(null, supplierDto.Password)
                 },
                 SupplierName = supplierDto.SupplierName,
                 SupplierIdNumber = supplierDto.SupplierIdNumber
             };
 
+            // Save Supplier to database
             await supplierRepository.CreateSupplierAsync(supplier);
 
             return CreatedAtAction(nameof(GetSupplierById), new { id = supplier.SupplierID }, supplier);
         }
+
 
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateSupplier(int id, EditSupplierDto supplierDto)

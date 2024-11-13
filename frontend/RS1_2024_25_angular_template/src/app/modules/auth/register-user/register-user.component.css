@@ -29,6 +29,9 @@ body{
   text-align: center;
   position: relative;
 }
+.is-invalid {
+  border-color: red;
+}
 
 
 h2 {
