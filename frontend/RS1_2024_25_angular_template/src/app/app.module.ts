@@ -3,21 +3,26 @@ import {BrowserModule} from '@angular/platform-browser';
 
 import {AppRoutingModule} from './app-routing.module';
 import {AppComponent} from './app.component';
-import {HTTP_INTERCEPTORS, HttpClientModule} from '@angular/common/http';
+import {HTTP_INTERCEPTORS} from '@angular/common/http';
 import {MyAuthInterceptor} from './services/auth-services/my-auth-interceptor.service';
 import {MyAuthService} from './services/auth-services/my-auth.service';
 import {SharedModule} from './modules/shared/shared.module';
+import { HttpClientModule } from '@angular/common/http';
 import { AuthModule } from './modules/auth/auth.module';
+import { LandingPageComponent } from './modules/landing-page/landing-page/landing-page.component';
+import {RegisterUserComponent} from './modules/auth/register-user/register-user.component';
+import {LoginComponent} from './modules/auth/login/login.component';
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    LandingPageComponent
+
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
-    HttpClientModule,
     SharedModule,
-    AuthModule
+    HttpClientModule
   ],
   providers: [
     {

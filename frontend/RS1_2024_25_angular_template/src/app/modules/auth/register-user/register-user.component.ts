@@ -8,6 +8,7 @@ import { CreateUserDto } from '../../../models/CreateUserDto';
 import { CreateCustomerDto } from '../../../models/CreateUserDto';
 import { CreateCooperatorDto } from '../../../models/CreateUserDto';
 import { CreateSupplierDto } from '../../../models/CreateUserDto';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-register-user',
@@ -17,6 +18,9 @@ import { CreateSupplierDto } from '../../../models/CreateUserDto';
 export class RegisterUserComponent implements OnInit {
   registerForm!: FormGroup;
   roles: string[] = ['Worker', 'Supplier', 'Cooperator', 'Customer'];
+  currentStep = 1;
+  submitted = false;
+
 
   isSupplier = false;
   isCooperator = false;
@@ -28,11 +32,11 @@ export class RegisterUserComponent implements OnInit {
     private cooperatorService: CooperatorService,
     private supplierService: SupplierService,
     private customerService: CustomerService,
-    private userService: UserService
+    private userService: UserService,
+    private http: HttpClient
   ) {}
 
 
-  submitted = false;
 
   ngOnInit(): void {
     this.registerForm = this.fb.group({
@@ -40,15 +44,20 @@ export class RegisterUserComponent implements OnInit {
       lastName: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(6)]],
-      location: ['', Validators.required],
-      role: ['', Validators.required],
       phoneNumber: ['', Validators.required],
+      role: ['', Validators.required],
+      // Step 2 fields
+      country: ['', Validators.required],
+      city: ['', Validators.required],
+      postalCode: ['', Validators.required],
+      stateOrProvince: ['', Validators.required],
+      address: ['', Validators.required],
+      // Additional fields based on role
       companyName: ['', Validators.required],
       supplierIdNumber: ['', Validators.required],
       cooperatorName: ['', Validators.required],
       cooperatorIdNumber: ['', Validators.required],
       customerIdNumber: ['', Validators.required],
-      companyNamee: ['', Validators.required]
     });
   }
 
@@ -59,6 +68,32 @@ export class RegisterUserComponent implements OnInit {
     this.isSupplier = role === 'Supplier';
     this.isCooperator = role === 'Cooperator';
     this.isCustomer = role === 'Customer';
+  }
+
+  goToNextStep() {
+    if (this.currentStep === 1 && this.validateStepOneFields()) {
+      this.currentStep = 2;
+      this.submitted = false; // Reset validation state for step 2
+    } else {
+      this.submitted = true;
+    }
+  }
+
+  validateStepOneFields(): boolean {
+    return (
+      !!this.registerForm.get('firstName')?.valid &&
+      !!this.registerForm.get('lastName')?.valid &&
+      !!this.registerForm.get('email')?.valid &&
+      !!this.registerForm.get('password')?.valid &&
+      !!this.registerForm.get('phoneNumber')?.valid &&
+      !!this.registerForm.get('role')?.valid
+    );
+  }
+
+  goBack() {
+    if (this.currentStep > 1) {
+      this.currentStep--;
+    }
   }
 
   onSubmit(): void {

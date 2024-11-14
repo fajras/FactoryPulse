@@ -20,6 +20,8 @@ import { ReactiveFormsModule } from '@angular/forms';
     TwoFactorComponent,
     LogoutComponent,
     AuthLayoutComponent,
+    RegisterUserComponent,
+    LoginComponent,
     RegisterUserComponent
   ],
   imports: [
@@ -29,7 +31,7 @@ import { ReactiveFormsModule } from '@angular/forms';
     ReactiveFormsModule
   ],
   exports:
-    [RegisterUserComponent]
+    [RegisterUserComponent,LoginComponent, RegisterUserComponent]
 })
 export class AuthModule {
 }
