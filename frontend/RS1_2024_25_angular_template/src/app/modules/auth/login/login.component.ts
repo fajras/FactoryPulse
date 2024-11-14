@@ -1,7 +1,7 @@
 import {Component} from '@angular/core';
 import {Router} from '@angular/router';
 import {AuthLoginEndpointService, LoginRequest} from '../../../endpoints/auth-endpoints/auth-login-endpoint.service';
-
+import { HttpClient } from '@angular/common/http';
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
@@ -11,7 +11,7 @@ export class LoginComponent {
   loginRequest: LoginRequest = {username: 'admin1', password: 'admin123'};
   errorMessage: string | null = null;
 
-  constructor(private authLoginService: AuthLoginEndpointService, private router: Router) {
+  constructor(private authLoginService: AuthLoginEndpointService, private router: Router,private http: HttpClient) {
   }
 
   onLogin(): void {
