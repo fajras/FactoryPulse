@@ -87,6 +87,7 @@ namespace FIT_Api_Example.Endpoints
 
             var response = new LocationResponse
             {
+                LocationID=location.LocationID,
                 Country = location.Country,
                 City = location.City,
                 PostalCode = location.PostalCode,
