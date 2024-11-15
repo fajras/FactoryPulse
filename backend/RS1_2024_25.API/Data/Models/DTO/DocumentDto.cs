@@ -9,7 +9,7 @@ namespace RS1_2024_25.API.Data.Models.DTO
         {
             public string DocumentName { get; set; } 
             public string DocumentType { get; set; }
-            public byte[] Content { get; set; }
+            public string Content { get; set; }
             public DateTime CreatedDate { get; set; }
             public int? UserID { get; set; }
             public int? CooperatorID { get; set; }
@@ -20,7 +20,7 @@ namespace RS1_2024_25.API.Data.Models.DTO
             public int ID { get; set; } 
             public string DocumentName { get; set; } // ID for document type
             public string DocumentType { get; set; }
-            public byte[] Content { get; set; }
+            public string Content { get; set; }
             public DateTime CreatedDate { get; set; }
             public int? UserID { get; set; }
             public int? CooperatorID { get; set; }

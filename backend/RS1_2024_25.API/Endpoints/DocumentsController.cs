@@ -23,7 +23,7 @@ namespace FIT_Api_Example.Endpoints
                             {
                                 ID=c.ID,
                                 DocumentType=c.DocumentType,
-                                Content=c.Content,  
+                                Content=Convert.ToBase64String(c.Content),  
                                 CreatedDate=c.CreatedDate,
                                 CooperatorID=c.CooperatorID,
                                 Status=c.Status,
@@ -40,7 +40,7 @@ namespace FIT_Api_Example.Endpoints
         {
             var document = new Document
             {
-                Content = request.Content,
+                Content = Convert.FromBase64String(request.Content.ToString()),
                 CreatedDate = request.CreatedDate,
                 CooperatorID = request.CooperatorID,
                 Status = request.Status,
@@ -55,7 +55,7 @@ namespace FIT_Api_Example.Endpoints
             var response = new DocumentResponse
             {
                 ID=document.ID,
-               Content= document.Content,
+               Content= Convert.ToBase64String(document.Content),
                CreatedDate=document.CreatedDate,
                DocumentType=document.DocumentType,
                Status=document.Status,

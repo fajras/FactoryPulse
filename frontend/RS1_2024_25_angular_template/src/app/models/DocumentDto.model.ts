@@ -1,11 +1,11 @@
 export interface DocumentDto
 {
-  ID: number,
-  DocumentName: string,
-  DocumentType: string,
-  Content: string,
-  CreatedDate: string,
-  UserID: number,
-  Status: boolean,
-  CooperatorID: number,
+  id: number,
+  documentName: string,
+  documentType: string,
+  content: string,
+  createdDate: string,
+  userID: number,
+  status: boolean,
+  cooperatorID: number,
 }
