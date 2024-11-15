@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RS1_2024_25.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d05831e2ac87c770e11fcad30f81397208f1d2d3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9ad78092b6729bb75a7ffb4145a6f63bc5b6da70")]
 [assembly: System.Reflection.AssemblyProductAttribute("RS1_2024_25.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RS1_2024_25.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

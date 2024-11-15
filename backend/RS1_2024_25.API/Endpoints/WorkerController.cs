@@ -16,8 +16,8 @@ namespace RS1_2024_25.API.Endpoints
 {
     [Route("api/[controller]")]
     [ApiController]
-     public class WorkerController : ControllerBase
-        {
+    public class WorkerController : ControllerBase
+    {
         private readonly ApplicationDbContext dbContext;
         private readonly IWorkerRepository workerRepository;
         private readonly UserManager<IdentityUser> userManager;
@@ -113,7 +113,7 @@ namespace RS1_2024_25.API.Endpoints
                 return BadRequest(identityResult.Errors);
             }
 
-            
+
 
             var worker = new Worker
             {
@@ -122,13 +122,13 @@ namespace RS1_2024_25.API.Endpoints
                     FirstName = workerDto.FirstName,
                     LastName = workerDto.LastName,
                     Email = workerDto.Email,
-                    PasswordHash = passwordHasher.HashPassword(null,workerDto.Password),
+                    PasswordHash = passwordHasher.HashPassword(null, workerDto.Password),
                     RoleID = workerDto.RoleID,
                     PhoneNumber = workerDto.PhoneNumber,
                     Status = workerDto.Status,
                     LocationID = workerDto.LocationID
                 },
-            
+
                 Position = workerDto.Position,
                 TenantID = tenantId
             };
