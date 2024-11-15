@@ -8,10 +8,11 @@ import { CreateUserDto } from '../../../models/CreateUserDto';
 import { CreateCustomerDto } from '../../../models/CreateUserDto';
 import { CreateCooperatorDto } from '../../../models/CreateUserDto';
 import { CreateSupplierDto } from '../../../models/CreateUserDto';
- import {LocationModel} from '../../../models/location.model';
+ // import {LocationModel} from '../../../models/location.model';
  import {LocationService} from '../../../endpoints/location-endpoints/location.service';
- import {LocationDto} from '../../../models/LocationDto';
+ // import {LocationDto} from '../../../models/LocationDto';
 import { HttpClient } from '@angular/common/http';
+import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-register-user',
@@ -39,7 +40,12 @@ export class RegisterUserComponent implements OnInit {
     private customerService: CustomerService,
     private userService: UserService,
     private http: HttpClient,
-     private locationService : LocationService
+
+     private locationService : LocationService,
+
+    private router: Router
+    // private locationService : LocationService
+
   ) {}
 
 
@@ -108,26 +114,26 @@ export class RegisterUserComponent implements OnInit {
   onSubmit(): void {
     this.submitted = true;
 
-     //Za lokaciju dodaje je automatski useru kad se kreira
-     const locationData: LocationDto = {
-       locationID: 0,
-       country: this.registerForm.get('country')?.value,
-       city: this.registerForm.get('city')?.value,
-       postalCode: this.registerForm.get('postalCode')?.value,
-       stateOrProvince: this.registerForm.get('StateOrProvince')?.value,
-       address: this.registerForm.get('address')?.value
-     }
-
-     this.locationService.createLocation(locationData).subscribe({
-       next: (response:LocationDto) => {
-         console.log('Location created:', response);
-         this.locationId= response.locationID;
-         console.log(this.locationId);
-       },
-       error: (error) => {
-         console.error('Error creating Location:', error);
-       }
-     });
+     // //Za lokaciju dodaje je automatski useru kad se kreira
+     // const locationData: LocationDto = {
+     //   locationID: 0,
+     //   country: this.registerForm.get('country')?.value,
+     //   city: this.registerForm.get('city')?.value,
+     //   postalCode: this.registerForm.get('postalCode')?.value,
+     //   stateOrProvince: this.registerForm.get('StateOrProvince')?.value,
+     //   address: this.registerForm.get('address')?.value
+     // }
+     //
+     // this.locationService.createLocation(locationData).subscribe({
+     //   next: (response:LocationDto) => {
+     //     console.log('Location created:', response);
+     //     this.locationId= response.locationID;
+     //     console.log(this.locationId);
+     //   },
+     //   error: (error) => {
+     //     console.error('Error creating Location:', error);
+     //   }
+     // });
 
 
     if (this.registerForm.valid) {
@@ -213,6 +219,7 @@ export class RegisterUserComponent implements OnInit {
         this.cooperatorService.createCooperator(cooperatorData).subscribe({
           next: (response) => {
             console.log('Cooperator created:', response);
+            this.router.navigateByUrl('/dashboard');
           },
           error: (error) => {
             console.error('Error creating Cooperator:', error);
