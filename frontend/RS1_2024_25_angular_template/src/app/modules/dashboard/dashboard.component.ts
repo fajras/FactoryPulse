@@ -1,0 +1,33 @@
+import {Component, OnInit} from '@angular/core';
+import {User} from '../../models/user.model';
+import {AuthService} from '../../services/auth-services/auth.service';
+import {Router} from '@angular/router';
+import {HttpClient} from '@angular/common/http';
+
+@Component({
+  selector: 'app-dashboard',
+  templateUrl: './dashboard.component.html',
+  styleUrl: './dashboard.component.css'
+})
+export class DashboardComponent implements OnInit {
+  user?: User;
+
+  constructor(private authService: AuthService, private router: Router, private http: HttpClient) {
+
+  }
+
+  ngOnInit(): void {
+    this.authService.user()
+      .subscribe({
+        next: (response => {
+          this.user = response;
+        })
+      });
+    this.user = this.authService.getuser();
+  }
+
+  onLogout(): void {
+    this.authService.logout();
+    this.router.navigateByUrl('/');
+  }
+}
