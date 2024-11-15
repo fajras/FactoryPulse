@@ -9,7 +9,7 @@ import {HomeComponent} from './home/home.component';
 import {PublicLayoutComponent} from './public-layout/public-layout.component';
 import {TravelsComponent} from './travels/travels.component';
 import {FormsModule} from '@angular/forms';
-import { DocumentManagementComponent } from './document-management/document-management.component';
+import {DocumentComponent} from './document-management/document.component';
 
 @NgModule({
   declarations: [
@@ -19,7 +19,7 @@ import { DocumentManagementComponent } from './document-management/document-mana
     HomeComponent,
     PublicLayoutComponent,
     TravelsComponent,
-    DocumentManagementComponent
+    DocumentComponent
   ],
   imports: [
     CommonModule,

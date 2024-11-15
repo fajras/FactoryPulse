@@ -8,9 +8,8 @@ import { CreateUserDto } from '../../../models/CreateUserDto';
 import { CreateCustomerDto } from '../../../models/CreateUserDto';
 import { CreateCooperatorDto } from '../../../models/CreateUserDto';
 import { CreateSupplierDto } from '../../../models/CreateUserDto';
- import {LocationModel} from '../../../models/location.model';
  import {LocationService} from '../../../endpoints/location-endpoints/location.service';
- import {LocationDto} from '../../../models/LocationDto';
+ import {LocationDto} from '../../../models/LocationDto.model';
 import { HttpClient } from '@angular/common/http';
 
 @Component({

@@ -1,5 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using RS1_2024_25.API.Data.Models;
 using RS1_2024_25.API.Data.Models.Auth;
 using RS1_2024_25.API.Data.Models.Domain;
 
