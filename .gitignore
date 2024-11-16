@@ -371,3 +371,6 @@ FodyWeavers.xsd
 /backend/RS1_2024_25.API/obj/project.nuget.cache
 /backend/RS1_2024_25.API/obj/project.assets.json
 /backend/.vs/RS1_2024_25_API_template_1/v17/.futdcache.v2
+/backend/RS1_2024_25.API/obj/Debug/net8.0/RS1_2024_25.API.AssemblyInfo.cs
+/backend/RS1_2024_25.API/obj/Debug/net8.0/RS1_2024_25.API.AssemblyInfoInputs.cache
+/backend/RS1_2024_25.API/obj/Debug/net8.0/RS1_2024_25.API.assets.cache
