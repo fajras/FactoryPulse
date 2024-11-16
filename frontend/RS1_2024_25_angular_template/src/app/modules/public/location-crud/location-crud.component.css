@@ -1,0 +1,106 @@
+:root {
+  --primary-red: #d32f2f;
+  --dark-gray: #333333;
+  --light-gray: #e0e0e0;
+  --white: #ffffff;
+  --black: #000000;
+}
+h1
+{
+  color:red;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  border: 1px solid black;
+  padding: 8px;
+  text-align: left;
+}
+th {
+  background-color:red;
+}
+td
+{
+  background-color:white;
+}
+
+h2
+{
+  color:red;
+ margin:30px auto;
+  text-align:center;
+}
+p {
+  color:red;
+  text-align:center;
+  margin-bottom:5px;
+}
+.layout {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #333333;
+  color: var(--white);
+}
+
+form {
+  background-color: #e0e0e0;
+  color: var(--black);
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+label {
+  color: var(--dark-gray);
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--light-gray);
+  border-radius: 5px;
+  background-color: var(--light-gray);
+  color: var(--black);
+}
+
+input:focus {
+  border-color: var(--primary-red);
+  background-color: var(--white);
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  font-weight: bold;
+  border: 1px solid black;
+  border-radius: 5px;
+  cursor: pointer;
+  background-color: red;
+  color: black;
+  margin: 5px;
+}
+
+button:hover {
+  background-color: var(--dark-gray);
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+
+}
+
+@media (max-width: 600px) {
+  .buttons {
+    flex-direction: column;
+  }
+}
