@@ -7,6 +7,7 @@ import {BlogComponent} from './blog/blog.component';
 import {ContactUsComponent} from './contact-us/contact-us.component';
 import {TravelsComponent} from './travels/travels.component';
 import {DocumentComponent} from './document-management/document.component';
+import {LocationCrudComponent} from './location-crud/location-crud.component';
 
 const routes: Routes = [
   {
@@ -18,6 +19,7 @@ const routes: Routes = [
       {path: 'contact-us', component: ContactUsComponent},
       {path: 'travels', component: TravelsComponent},
       {path: 'document-management', component: DocumentComponent},
+      {path: 'location-crud',component: LocationCrudComponent},
       {path: '**', redirectTo: 'home', pathMatch: 'full'}  // Default ruta koja vodi na public
     ]
   }

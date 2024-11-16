@@ -10,6 +10,7 @@ import {PublicLayoutComponent} from './public-layout/public-layout.component';
 import {TravelsComponent} from './travels/travels.component';
 import {FormsModule} from '@angular/forms';
 import {DocumentComponent} from './document-management/document.component';
+import { LocationCrudComponent } from './location-crud/location-crud.component';
 
 @NgModule({
   declarations: [
@@ -19,7 +20,8 @@ import {DocumentComponent} from './document-management/document.component';
     HomeComponent,
     PublicLayoutComponent,
     TravelsComponent,
-    DocumentComponent
+    DocumentComponent,
+    LocationCrudComponent
   ],
   imports: [
     CommonModule,
