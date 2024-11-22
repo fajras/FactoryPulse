@@ -7,7 +7,6 @@ import {BlogComponent} from './blog/blog.component';
 import {ContactUsComponent} from './contact-us/contact-us.component';
 import {HomeComponent} from './home/home.component';
 import {PublicLayoutComponent} from './public-layout/public-layout.component';
-import {TravelsComponent} from './travels/travels.component';
 import {FormsModule} from '@angular/forms';
 
 @NgModule({
@@ -16,8 +15,7 @@ import {FormsModule} from '@angular/forms';
     BlogComponent,
     ContactUsComponent,
     HomeComponent,
-    PublicLayoutComponent,
-    TravelsComponent
+    PublicLayoutComponent
   ],
   imports: [
     CommonModule,

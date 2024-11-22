@@ -1,16 +1,12 @@
-﻿
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using RS1_2024_25.API.Data;
 using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Data.Models.DTO;
-using RS1_2024_25.API.Repositories.Implementation;
 using RS1_2024_25.API.Repositories.Interface;
-using RS1_2024_25.API.Services;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-
 
 namespace RS1_2024_25.API.Endpoints
 {
@@ -29,18 +25,16 @@ namespace RS1_2024_25.API.Endpoints
             this.workerRepository = workerRepository;
             this.userManager = userManager;
             this.passwordHasher = passwordHasher;
-
         }
 
         // GET: api/Worker
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Worker>>> GetAllWorkers(string tenantId)
         {
-
             var workers = await dbContext.Workers
                 .Where(w => w.TenantID == tenantId)
-                 .Include(w => w.User)
-                 .ToListAsync();
+                .Include(w => w.User)
+                .ToListAsync();
 
             var workerDtos = workers.Select(worker => new WorkerDto
             {
@@ -63,9 +57,9 @@ namespace RS1_2024_25.API.Endpoints
         public async Task<ActionResult<Worker>> GetWorkerById(int id, string tenantId)
         {
             var worker = await dbContext.Workers
-               .Where(w => w.TenantID == tenantId && w.WorkerID == id)
-               .Include(w => w.User)
-               .FirstOrDefaultAsync();
+                .Where(w => w.TenantID == tenantId && w.WorkerID == id)
+                .Include(w => w.User)
+                .FirstOrDefaultAsync();
 
             if (worker == null)
             {
@@ -90,9 +84,11 @@ namespace RS1_2024_25.API.Endpoints
 
         // POST: api/Worker
         [HttpPost]
-        public async Task<ActionResult<Worker>> CreateWorker([FromBody] CreateWorkerDto workerDto, string tenantId)
+        public async Task<ActionResult<Worker>> CreateWorker([FromBody] CreateWorkerDto workerDto)
         {
+            string tenantId = "worker"; // Automatski dodjeljuje TenantID za Workera
 
+            // Step 1: Create User in Identity
             var user = new IdentityUser
             {
                 UserName = $"{workerDto.FirstName}.{workerDto.LastName}",
@@ -102,19 +98,17 @@ namespace RS1_2024_25.API.Endpoints
 
             if (!identityResult.Succeeded)
             {
-                // Return errors if user creation fails
                 return BadRequest(identityResult.Errors);
             }
 
+            // Step 2: Assign Worker Role
             identityResult = await userManager.AddToRoleAsync(user, "Worker");
             if (!identityResult.Succeeded)
             {
-                // Return errors if role assignment fails
                 return BadRequest(identityResult.Errors);
             }
 
-
-
+            // Step 3: Create Worker in Database
             var worker = new Worker
             {
                 User = new User
@@ -128,7 +122,6 @@ namespace RS1_2024_25.API.Endpoints
                     Status = workerDto.Status,
                     LocationID = workerDto.LocationID
                 },
-
                 Position = workerDto.Position,
                 TenantID = tenantId
             };
@@ -184,6 +177,3 @@ namespace RS1_2024_25.API.Endpoints
         }
     }
 }
-
-
-

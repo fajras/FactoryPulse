@@ -5,6 +5,7 @@ using RS1_2024_25.API.Data.Models.DTO;
 using RS1_2024_25.API.Repositories.Implementation;
 using RS1_2024_25.API.Repositories.Interface;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace RS1_2024_25.API.Endpoints
@@ -17,18 +18,25 @@ namespace RS1_2024_25.API.Endpoints
         private readonly UserManager<IdentityUser> userManager;
         private readonly IPasswordHasher<User> passwordHasher;
 
-        public SupplierController(ISupplierRepository supplierRepository, UserManager<IdentityUser> userManager, IPasswordHasher<User> passwordHasher)
+        public SupplierController(
+            ISupplierRepository supplierRepository,
+            UserManager<IdentityUser> userManager,
+            IPasswordHasher<User> passwordHasher)
         {
             this.supplierRepository = supplierRepository;
             this.userManager = userManager;
             this.passwordHasher = passwordHasher;
-
         }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<SupplierDto>>> GetAllSuppliers()
+        public async Task<ActionResult<IEnumerable<SupplierDto>>> GetAllSuppliers([FromQuery] string tenantId)
         {
-            var suppliers = await supplierRepository.GetAllSuppliersAsync();
+            if (string.IsNullOrWhiteSpace(tenantId))
+            {
+                return BadRequest("TenantID is required.");
+            }
+
+            var suppliers = await supplierRepository.GetAllSuppliersAsync(tenantId);
 
             var supplierDtos = suppliers.Select(supplier => new SupplierDto
             {
@@ -47,11 +55,15 @@ namespace RS1_2024_25.API.Endpoints
             return Ok(supplierDtos);
         }
 
-
         [HttpGet("{id}")]
-        public async Task<ActionResult<SupplierDto>> GetSupplierById(int id)
+        public async Task<ActionResult<SupplierDto>> GetSupplierById(int id, [FromQuery] string tenantId)
         {
-            var supplier = await supplierRepository.GetSupplierByIdAsync(id);
+            if (string.IsNullOrWhiteSpace(tenantId))
+            {
+                return BadRequest("TenantID is required.");
+            }
+
+            var supplier = await supplierRepository.GetSupplierByIdAsync(id, tenantId);
             if (supplier == null)
             {
                 return NotFound();
@@ -73,12 +85,14 @@ namespace RS1_2024_25.API.Endpoints
 
             return Ok(supplierDto);
         }
-
         [HttpPost]
         public async Task<ActionResult> CreateSupplier([FromBody] CreateSupplierDto supplierDto)
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
+
+            // Postavi TenantID na 'supplier' direktno
+            string tenantId = "supplier";
 
             // Step 1: Create User (for identity and password hashing)
             var user = new IdentityUser
@@ -90,7 +104,6 @@ namespace RS1_2024_25.API.Endpoints
 
             if (!identityResult.Succeeded)
             {
-                // Return errors if user creation fails
                 return BadRequest(identityResult.Errors);
             }
 
@@ -98,7 +111,6 @@ namespace RS1_2024_25.API.Endpoints
             identityResult = await userManager.AddToRoleAsync(user, "Supplier");
             if (!identityResult.Succeeded)
             {
-                // Return errors if role assignment fails
                 return BadRequest(identityResult.Errors);
             }
 
@@ -117,10 +129,10 @@ namespace RS1_2024_25.API.Endpoints
                     PasswordHash = passwordHasher.HashPassword(null, supplierDto.Password)
                 },
                 SupplierName = supplierDto.SupplierName,
-                SupplierIdNumber = supplierDto.SupplierIdNumber
+                SupplierIdNumber = supplierDto.SupplierIdNumber,
+                TenantID = tenantId // Automatski dodijeljen TenantID 'supplier'
             };
 
-            // Save Supplier to database
             await supplierRepository.CreateSupplierAsync(supplier);
 
             return CreatedAtAction(nameof(GetSupplierById), new { id = supplier.SupplierID }, supplier);
@@ -128,9 +140,14 @@ namespace RS1_2024_25.API.Endpoints
 
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateSupplier(int id, EditSupplierDto supplierDto)
+        public async Task<IActionResult> UpdateSupplier(int id, [FromBody] EditSupplierDto supplierDto, [FromQuery] string tenantId)
         {
-            var existingSupplier = await supplierRepository.GetSupplierByIdAsync(id);
+            if (string.IsNullOrWhiteSpace(tenantId))
+            {
+                return BadRequest("TenantID is required.");
+            }
+
+            var existingSupplier = await supplierRepository.GetSupplierByIdAsync(id, tenantId);
             if (existingSupplier == null)
             {
                 return NotFound();
@@ -150,9 +167,20 @@ namespace RS1_2024_25.API.Endpoints
         }
 
         [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteSupplier(int id)
+        public async Task<IActionResult> DeleteSupplier(int id, [FromQuery] string tenantId)
         {
-            await supplierRepository.DeleteSupplierAsync(id);
+            if (string.IsNullOrWhiteSpace(tenantId))
+            {
+                return BadRequest("TenantID is required.");
+            }
+
+            var supplier = await supplierRepository.GetSupplierByIdAsync(id, tenantId);
+            if (supplier == null)
+            {
+                return NotFound();
+            }
+
+            await supplierRepository.DeleteSupplierAsync(id, tenantId);
             return NoContent();
         }
     }

@@ -15,7 +15,13 @@ export class DashboardComponent implements OnInit {
   constructor(private authService: AuthService, private router: Router, private http: HttpClient) {
 
   }
-
+  currentStep=1;
+  goBack() {
+    if(this.currentStep == 1)
+    {
+      this.router.navigate(['/landing-page']);
+    }
+  }
   ngOnInit(): void {
     this.authService.user()
       .subscribe({

@@ -103,6 +103,11 @@ public class ApplicationDbContext : DbContext
        new Role { RoleID = 5, RoleName = "Supplier" }
    );
         modelBuilder.Entity<Worker>().HasQueryFilter(a => a.TenantID == CurrentTenantID);
+        modelBuilder.Entity<Supplier>().HasQueryFilter(a => a.TenantID == CurrentTenantID);
+        modelBuilder.Entity<Cooperator>().HasQueryFilter(a => a.TenantID == CurrentTenantID);
+        modelBuilder.Entity<Customer>().HasQueryFilter(a => a.TenantID == CurrentTenantID);
+        modelBuilder.Entity<Order>().HasQueryFilter(a => a.TenantID == CurrentTenantID);
+
 
         foreach (var relationship in modelBuilder.Model.GetEntityTypes().SelectMany(e => e.GetForeignKeys()))
         {

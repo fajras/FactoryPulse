@@ -13,6 +13,14 @@ import { CreateSupplierDto } from '../../../models/CreateUserDto';
  // import {LocationDto} from '../../../models/LocationDto';
 import { HttpClient } from '@angular/common/http';
 import {Router} from '@angular/router';
+import {LocationDto} from '../../../models/LocationDto.model';
+import {CreateWorkerDto, WorkerService} from '../../../endpoints/worker-endpoint/worker-endpoint.service';
+import { AbstractControl, ValidationErrors } from '@angular/forms';
+
+export function noWhitespaceValidator(control: AbstractControl): ValidationErrors | null {
+  const isValid = control.value && control.value.trim().length >= 2;
+  return isValid ? null : { whitespace: true };
+}
 
 @Component({
   selector: 'app-register-user',
@@ -38,13 +46,12 @@ export class RegisterUserComponent implements OnInit {
     private cooperatorService: CooperatorService,
     private supplierService: SupplierService,
     private customerService: CustomerService,
+    private workerService:WorkerService,
     private userService: UserService,
-    private http: HttpClient,
-
-     private locationService : LocationService,
-
+    private httpClient:HttpClient,
+    private locationService : LocationService,
     private router: Router
-    // private locationService : LocationService
+
 
   ) {}
 
@@ -53,27 +60,29 @@ export class RegisterUserComponent implements OnInit {
 
   ngOnInit(): void {
     this.registerForm = this.fb.group({
-      firstName: ['', Validators.required],
-      lastName: ['', Validators.required],
+      firstName: ['', [Validators.required, noWhitespaceValidator]],
+      lastName: ['', [Validators.required, noWhitespaceValidator]],
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(6)]],
-      location: ['', Validators.required],
+      location: ['', [Validators.required, noWhitespaceValidator]],
       role: ['', Validators.required],
       phoneNumber: ['', Validators.required],
       // Step 2 fields
-      country: ['', Validators.required],
-      city: ['', Validators.required],
+      country: ['', [Validators.required, noWhitespaceValidator]],
+      city: ['', [Validators.required, noWhitespaceValidator]],
       postalCode: ['', Validators.required],
-      stateOrProvince: ['', Validators.required],
-      address: ['', Validators.required],
+      stateOrProvince: ['', [Validators.required, noWhitespaceValidator]],
+      address: ['', [Validators.required, noWhitespaceValidator]],
       // Additional fields based on role
-      companyName: ['', Validators.required],
+      position: ['', [Validators.required, noWhitespaceValidator]],
+      companyName: ['', [Validators.required, noWhitespaceValidator]],
       supplierIdNumber: ['', Validators.required],
-      cooperatorName: ['', Validators.required],
+      cooperatorName: ['', [Validators.required, noWhitespaceValidator]],
       cooperatorIdNumber: ['', Validators.required],
       customerIdNumber: ['', Validators.required],
-      companyNamee: ['', Validators.required]
+      companyNamee: ['', [Validators.required, noWhitespaceValidator]]
     });
+
   }
 
 
@@ -109,31 +118,34 @@ export class RegisterUserComponent implements OnInit {
     if (this.currentStep > 1) {
       this.currentStep--;
     }
+    else if(this.currentStep == 1)
+    {
+      this.router.navigate(['/landing-page']);
+    }
   }
 
   onSubmit(): void {
     this.submitted = true;
 
-     // //Za lokaciju dodaje je automatski useru kad se kreira
-     // const locationData: LocationDto = {
-     //   locationID: 0,
-     //   country: this.registerForm.get('country')?.value,
-     //   city: this.registerForm.get('city')?.value,
-     //   postalCode: this.registerForm.get('postalCode')?.value,
-     //   stateOrProvince: this.registerForm.get('StateOrProvince')?.value,
-     //   address: this.registerForm.get('address')?.value
-     // }
-     //
-     // this.locationService.createLocation(locationData).subscribe({
-     //   next: (response:LocationDto) => {
-     //     console.log('Location created:', response);
-     //     this.locationId= response.locationID;
-     //     console.log(this.locationId);
-     //   },
-     //   error: (error) => {
-     //     console.error('Error creating Location:', error);
-     //   }
-     // });
+     const locationData: LocationDto = {
+       locationID: 0,
+       country: this.registerForm.get('country')?.value,
+       city: this.registerForm.get('city')?.value,
+       postalCode: this.registerForm.get('postalCode')?.value,
+       stateOrProvince: this.registerForm.get('StateOrProvince')?.value,
+       address: this.registerForm.get('address')?.value
+     }
+
+     this.locationService.createLocation(locationData).subscribe({
+       next: (response:LocationDto) => {
+         console.log('Location created:', response);
+         this.locationId= response.locationID;
+         console.log(this.locationId);
+       },
+       error: (error) => {
+         console.error('Error creating Location:', error);
+       }
+     });
 
 
     if (this.registerForm.valid) {
@@ -141,9 +153,8 @@ export class RegisterUserComponent implements OnInit {
       console.log('Submitting form with role:', role);
 
 
-      // Kreiranje podataka u zavisnosti od uloge
       if (role === 'Worker') {
-        const userData: CreateUserDto = {
+        const workerData: CreateWorkerDto = {
           firstName: this.registerForm.get('firstName')?.value,
           lastName: this.registerForm.get('lastName')?.value,
           email: this.registerForm.get('email')?.value,
@@ -151,11 +162,13 @@ export class RegisterUserComponent implements OnInit {
           roleID: 2,
           phoneNumber: this.registerForm.get('phoneNumber')?.value,
           status: true,
-          locationID: this.locationId
+          locationID: this.locationId,
+          position:this.registerForm.get('position')?.value,
         };
-        this.userService.createUser(userData).subscribe({
+        this.userService.createUser(workerData).subscribe({
           next: (response) => {
             console.log('Worker created:', response);
+            this.router.navigateByUrl('/dashboard');
           },
           error: (error) => {
             console.error('Error creating Worker:', error);
@@ -177,6 +190,7 @@ export class RegisterUserComponent implements OnInit {
         this.supplierService.createSupplier(supplierData).subscribe({
           next: (response) => {
             console.log('Supplier created:', response);
+            this.router.navigateByUrl('/dashboard');
           },
           error: (error) => {
             console.error('Error creating Supplier:', error);
@@ -198,6 +212,7 @@ export class RegisterUserComponent implements OnInit {
         this.customerService.createCustomer(customerData).subscribe({
           next: (response) => {
             console.log('Customer created:', response);
+            this.router.navigateByUrl('/dashboard');
           },
           error: (error) => {
             console.error('Error creating Customer:', error);

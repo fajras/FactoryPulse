@@ -10,7 +10,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using RS1_2024_25.API.Data.Models.Domain;
-using RS1_2024_25.API.Data.Repositories;
+using RS1_2024_25.API.Repositories;
 using RS1_2024_25.API.Middleware;
 using Microsoft.Extensions.Configuration;
 

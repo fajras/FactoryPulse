@@ -4,8 +4,9 @@ import {MyConfig} from '../../my-config';
 import {Observable} from 'rxjs';
 import {User} from '../../models/user.model';
 import {CreateUserDto} from '../../models/CreateUserDto';
-import {LocationModel} from '../../models/location.model';
-import {LocationDto} from '../../models/LocationDto';
+
+import {LocationDto} from '../../models/LocationDto.model';
+
 
 @Injectable({
   providedIn: 'root'
@@ -15,20 +16,20 @@ export class LocationService {
 
   constructor(private http: HttpClient) { }
 
-  getLocations(): Observable<LocationModel[]> {
-    return this.http.get<LocationModel[]>(`${this.baseUrl}`);
+  getLocations(): Observable<LocationDto[]> {
+    return this.http.get<LocationDto[]>(`${this.baseUrl}`);
   }
 
-  getLocation(id: number): Observable<LocationModel> {
-    return this.http.get<LocationModel>(`${this.baseUrl}/${id}`);
+  getLocation(id: number): Observable<LocationDto> {
+    return this.http.get<LocationDto>(`${this.baseUrl}/${id}`);
   }
 
   createLocation(data: LocationDto): Observable<LocationDto> {
     return this.http.post<LocationDto>(`${this.baseUrl}`, data);
   }
 
-  updateLocation(id: number, data: LocationModel): Observable<LocationModel> {
-    return this.http.put<LocationModel>(`${this.baseUrl}/${id}`, data);
+  updateLocation(id: number, data: LocationDto): Observable<LocationDto> {
+    return this.http.put<LocationDto>(`${this.baseUrl}/${id}`, data);
   }
 
   deleteLocatoin(id: number): Observable<void> {
