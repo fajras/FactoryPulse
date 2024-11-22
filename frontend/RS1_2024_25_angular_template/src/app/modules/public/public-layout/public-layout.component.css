@@ -1,0 +1,15 @@
+:root {
+  --primary-red: #d32f2f; /* Main red for accents */
+  --dark-gray: #333333; /* Dark gray for backgrounds */
+  --light-gray: #e0e0e0; /* Light gray for input backgrounds */
+  --white: #ffffff; /* Pure white for contrast */
+  --black: #000000; /* Pure black for text */
+}
+
+.layout {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--dark-gray);
+  color: var(--white);
+}

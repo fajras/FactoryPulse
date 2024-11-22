@@ -8,6 +8,8 @@ import {ContactUsComponent} from './contact-us/contact-us.component';
 import {HomeComponent} from './home/home.component';
 import {PublicLayoutComponent} from './public-layout/public-layout.component';
 import {FormsModule} from '@angular/forms';
+import {DocumentComponent} from './document-management/document.component';
+import { LocationCrudComponent } from './location-crud/location-crud.component';
 
 @NgModule({
   declarations: [

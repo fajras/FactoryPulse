@@ -149,10 +149,8 @@ namespace RS1_2024_25.API.Migrations
 
             modelBuilder.Entity("RS1_2024_25.API.Data.Models.Domain.Document", b =>
                 {
-                    b.Property<string>("DocumentID")
-                        .HasColumnType("nvarchar(450)");
-
                     b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
                     b.Property<byte[]>("Content")
@@ -165,6 +163,10 @@ namespace RS1_2024_25.API.Migrations
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("DocumentName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("DocumentType")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -175,7 +177,7 @@ namespace RS1_2024_25.API.Migrations
                     b.Property<int?>("UserID")
                         .HasColumnType("int");
 
-                    b.HasKey("DocumentID", "ID");
+                    b.HasKey("ID");
 
                     b.ToTable("Documents");
                 });

@@ -7,3 +7,4 @@ export interface LocationDto
   stateOrProvince: string,
   address: string
 }
+
