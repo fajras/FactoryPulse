@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import {MyConfig} from '../../my-config';
 import {HttpClient} from '@angular/common/http';
 import {Observable} from 'rxjs';
-import {DocumentDto} from '../../models/DocumentDto.model';
+import {DocumentDto} from '../../models/documentDto';
 
 @Injectable({
   providedIn: 'root'
@@ -21,15 +21,15 @@ export class DocumentService {
     return this.http.get<DocumentDto>(`${this.baseUrl}/${id}`);
   }
 
-  createDocuments(data: DocumentDto): Observable<DocumentDto> {
+  createDocument(data: DocumentDto): Observable<DocumentDto> {
     return this.http.post<DocumentDto>(`${this.baseUrl}`, data);
   }
 
-  updateDocuments(id: number, data: DocumentDto): Observable<DocumentDto> {
+  updateDocument(id: number, data: DocumentDto): Observable<DocumentDto> {
     return this.http.put<DocumentDto>(`${this.baseUrl}/${id}`, data);
   }
 
-  deleteDocuments(id: number): Observable<void> {
+  deleteDocument(id: number): Observable<void> {
     return this.http.delete<void>(`${this.baseUrl}/${id}`);
   }
 }

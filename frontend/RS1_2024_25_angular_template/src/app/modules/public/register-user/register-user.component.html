@@ -7,9 +7,8 @@
       </svg>
     </button>
     <h2>REGISTER USER</h2>
-
     <!-- Step 1: Basic Information -->
-    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" >
       <div *ngIf="currentStep === 1">
         <div class="form-group">
           <label for="firstName">FIRST NAME</label>
@@ -76,6 +75,16 @@
         </div>
 
         <!-- Additional fields based on role selection -->
+        <div *ngIf="isWorker" class="form-group additional-field">
+          <label for="position">POSITION</label>
+          <input id="position" formControlName="position" type="text" class="form-control"
+                 [ngClass]="{ 'is-invalid': registerForm.get('position')?.invalid && submitted }" required />
+          <div *ngIf="registerForm.get('position')?.invalid && submitted" class="text-danger">
+            Position is required.
+          </div>
+
+        </div>
+
         <div *ngIf="isSupplier" class="form-group additional-field">
           <label for="companyName">COMPANY NAME</label>
           <input id="companyName" formControlName="companyName" type="text" class="form-control"

@@ -2,7 +2,12 @@ import { Injectable } from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {MyConfig} from '../../my-config';
 import {Observable} from 'rxjs';
-import {LocationDto} from '../../models/LocationDto.model';
+import {User} from '../../models/user.model';
+import {CreateUserDto} from '../../models/CreateUserDto';
+import {LocationModel} from '../../models/location.model';
+import {LocationDto} from '../../models/LocationDto';
+
+
 
 @Injectable({
   providedIn: 'root'

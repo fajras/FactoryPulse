@@ -1,10 +1,9 @@
 ﻿using RS1_2024_25.API.Data.Models.Domain;
-using System.Collections.Generic;
-using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
+using RS1_2024_25.API.Data;
 using RS1_2024_25.API.Repositories.Interface;
 
-namespace RS1_2024_25.API.Data.Repositories
+namespace RS1_2024_25.API.Repositories.Implementation
 {
     public class WorkerRepository : IWorkerRepository
     {
@@ -40,15 +39,39 @@ namespace RS1_2024_25.API.Data.Repositories
 
         public async Task<Worker> UpdateWorkerAsync(Worker worker)
         {
-            dbContext.Workers.Update(worker);
+            var existingWorker = await dbContext.Workers
+                .Where(w => w.TenantID == worker.TenantID && w.WorkerID == worker.WorkerID)
+                .FirstOrDefaultAsync();
+
+            if (existingWorker == null)
+            {
+                return null;
+            }
+
+            existingWorker.Position = worker.Position;
+            existingWorker.User.FirstName = worker.User.FirstName;
+            existingWorker.User.LastName = worker.User.LastName;
+            existingWorker.User.Email = worker.User.Email;
+            existingWorker.User.PhoneNumber = worker.User.PhoneNumber;
+            existingWorker.User.Status = worker.User.Status;
+            existingWorker.User.LocationID = worker.User.LocationID;
+
+            dbContext.Workers.Update(existingWorker);
             await dbContext.SaveChangesAsync();
-            return worker;
+
+            return existingWorker;
         }
 
         public async Task<bool> DeleteWorkerAsync(int id, string tenantId)
         {
-            var worker = await GetWorkerByIdAsync(id, tenantId);
-            if (worker == null) return false;
+            var worker = await dbContext.Workers
+                .Where(w => w.TenantID == tenantId && w.WorkerID == id)
+                .FirstOrDefaultAsync();
+
+            if (worker == null)
+            {
+                return false;
+            }
 
             dbContext.Workers.Remove(worker);
             await dbContext.SaveChangesAsync();

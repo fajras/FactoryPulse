@@ -18,7 +18,7 @@ namespace FIT_Api_Example.Endpoints
         [HttpGet]
         public ActionResult<DocumentResponse[]> GetDocuments()
         {
-            var locations = _db.Documents
+            var documents = _db.Documents
                             .Select(c => new DocumentResponse
                             {
                                 ID=c.ID,
@@ -32,7 +32,7 @@ namespace FIT_Api_Example.Endpoints
                             })
                             .ToArray();
 
-            return locations;
+            return documents;
         }
 
         [HttpPost]

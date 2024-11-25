@@ -1,4 +1,24 @@
-<input type="file" #myInputRef id="fileInput" (change)="onFileSelected($event)" />
-<button (click)="uploadFile()" >Upload</button>
-<button (click)="downloadImage(0,'FinalTest')" >Download</button>
-<!-- TODO: NAPRAVITI IZGLED STRANICE -->
+<div class="document-management-main">
+  <div class="document-table">
+    <table id="documents">
+      <thead>
+      <tr>
+        <th>Document ID</th>
+        <th>Document Name</th>
+        <th>Document Type</th>
+        <th>Upload Date</th>
+        <th>Uploaded By</th>
+        <th>Status</th>
+        <th>CooperatorID</th>
+      </tr>
+      </thead>
+      <tbody>
+      </tbody>
+    </table>
+  </div>
+  <div class="upload-section">
+    <input type="file" #myInputRef id="fileInput" (change)="onFileSelected($event)" />
+    <button (click)="uploadFile()" >Upload</button>
+    <!-- TODO: NAPRAVITI IZGLED STRANICE -->
+  </div>
+</div>

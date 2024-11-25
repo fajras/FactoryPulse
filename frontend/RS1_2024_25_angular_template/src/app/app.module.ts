@@ -10,31 +10,31 @@ import {SharedModule} from './modules/shared/shared.module';
 import { HttpClientModule } from '@angular/common/http';
 import { AuthModule } from './modules/auth/auth.module';
 import { LandingPageComponent } from './modules/landing-page/landing-page/landing-page.component';
-import {RegisterUserComponent} from './modules/auth/register-user/register-user.component';
-import {LoginComponent} from './modules/auth/login/login.component';
+import {RegisterUserComponent} from './modules/public/register-user/register-user.component';
+import {LoginComponent} from './modules/public/login/login.component';
 import { DashboardComponent } from './modules/dashboard/dashboard.component';
+
 @NgModule({
   declarations: [
     AppComponent,
     LandingPageComponent,
     DashboardComponent
-
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     SharedModule,
-    HttpClientModule
+    HttpClientModule,
+    AuthModule
   ],
   providers: [
     {
       provide: HTTP_INTERCEPTORS,
       useClass: MyAuthInterceptor,
-      multi: true // Ensures multiple interceptors can be used if needed
+      multi: true
     },
-    MyAuthService // Ensure MyAuthService is available for the interceptor
+    MyAuthService
   ],
   bootstrap: [AppComponent]
 })
-export class AppModule {
-}
+export class AppModule { }

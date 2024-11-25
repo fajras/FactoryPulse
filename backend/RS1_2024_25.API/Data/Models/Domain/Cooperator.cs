@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace RS1_2024_25.API.Data.Models.Domain
 {
 
-    public class Cooperator
+    public class Cooperator:IMustHaveTenant
     {
         [Key]
         public int CooperatorID { get; set; } 
@@ -15,5 +15,6 @@ namespace RS1_2024_25.API.Data.Models.Domain
 
 
         public User User { get; set; }
+        public string TenantID { get; set; }
     }
 }
