@@ -7,7 +7,6 @@ import {CreateUserDto} from '../../models/CreateUserDto';
 import {LocationModel} from '../../models/location.model';
 import {LocationDto} from '../../models/LocationDto';
 
-import {LocationDto} from '../../models/LocationDto.model';
 
 
 @Injectable({

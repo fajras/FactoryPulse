@@ -1,6 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
-using RS1_2024_25.API.Data.Models;
 using RS1_2024_25.API.Data.Models.Auth;
 using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Services;
@@ -90,7 +89,7 @@ public class ApplicationDbContext : DbContext
             .Property(pod => pod.UnitPrice)
             .HasPrecision(18, 2);
 
-        modelBuilder.Entity<Document>().HasKey(d => new { d.DocumentID, d.ID });
+        modelBuilder.Entity<Document>().HasKey(d => new {d.ID });
         modelBuilder.Entity<OrderDetails>().HasKey(d => new { d.OrderDetailID, d.ProductID });
         modelBuilder.Entity<Product>().HasKey(d => new { d.MaterialID, d.ProductID });
         modelBuilder.Entity<PurchaseOrderDetails>().HasKey(d => new { d.OrderDetailID, d.ProductID });

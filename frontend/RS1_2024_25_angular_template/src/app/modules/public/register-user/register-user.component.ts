@@ -8,12 +8,10 @@ import { CreateUserDto } from '../../../models/CreateUserDto';
 import { CreateCustomerDto } from '../../../models/CreateUserDto';
 import { CreateCooperatorDto } from '../../../models/CreateUserDto';
 import { CreateSupplierDto } from '../../../models/CreateUserDto';
- // import {LocationModel} from '../../../models/location.model';
  import {LocationService} from '../../../endpoints/location-endpoints/location.service';
- // import {LocationDto} from '../../../models/LocationDto';
 import { HttpClient } from '@angular/common/http';
 import {Router} from '@angular/router';
-import {LocationDto} from '../../../models/LocationDto.model';
+import {LocationDto} from '../../../models/LocationDto';
 import {CreateWorkerDto, WorkerService} from '../../../endpoints/worker-endpoint/worker-endpoint.service';
 import { AbstractControl, ValidationErrors } from '@angular/forms';
 
@@ -71,7 +69,7 @@ export class RegisterUserComponent implements OnInit {
       country: ['', [Validators.required, noWhitespaceValidator]],
       city: ['', [Validators.required, noWhitespaceValidator]],
       postalCode: ['', Validators.required],
-      stateOrProvince: ['', [Validators.required, noWhitespaceValidator]],
+      stateOrProvince: ['', Validators.required],
       address: ['', [Validators.required, noWhitespaceValidator]],
       // Additional fields based on role
       position: ['', [Validators.required, noWhitespaceValidator]],
@@ -132,7 +130,7 @@ export class RegisterUserComponent implements OnInit {
        country: this.registerForm.get('country')?.value,
        city: this.registerForm.get('city')?.value,
        postalCode: this.registerForm.get('postalCode')?.value,
-       stateOrProvince: this.registerForm.get('StateOrProvince')?.value,
+       stateOrProvince: this.registerForm.get('stateOrProvince')?.value,
        address: this.registerForm.get('address')?.value
      }
 

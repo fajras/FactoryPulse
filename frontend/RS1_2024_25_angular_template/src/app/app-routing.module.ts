@@ -6,6 +6,7 @@ import { LandingPageComponent } from './modules/landing-page/landing-page/landin
 import { RegisterUserComponent } from './modules/public/register-user/register-user.component';
 import { LoginComponent } from './modules/public/login/login.component';
 import { DashboardComponent } from './modules/dashboard/dashboard.component';
+import {DocumentManagementComponent} from './modules/public/document-management/document-management.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/landing-page', pathMatch: 'full' }, // Default ruta
@@ -13,6 +14,7 @@ const routes: Routes = [
   { path: 'register', component: RegisterUserComponent },
   { path: 'login', component: LoginComponent },
   { path: 'unauthorized', component: UnauthorizedComponent },
+  { path: 'document-management', component: DocumentManagementComponent },
   { path: 'dashboard', component: DashboardComponent },
 
   // Lazy loading za admin module
