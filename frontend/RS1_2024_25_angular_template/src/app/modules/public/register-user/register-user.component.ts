@@ -112,6 +112,17 @@ export class RegisterUserComponent implements OnInit {
     );
   }
 
+  validateStepTwoFields(): boolean {
+    return (
+      !!this.registerForm.get('country')?.valid &&
+      !!this.registerForm.get('city')?.valid &&
+      !!this.registerForm.get('postalCode')?.valid &&
+      !!this.registerForm.get('stateOrProvince')?.valid &&
+      !!this.registerForm.get('address')?.valid
+    );
+  }
+
+
   goBack() {
     if (this.currentStep > 1) {
       this.currentStep--;
@@ -123,123 +134,133 @@ export class RegisterUserComponent implements OnInit {
   }
 
   onSubmit(): void {
+    console.log('Registracija..')
     this.submitted = true;
 
-     const locationData: LocationDto = {
-       locationID: 0,
-       country: this.registerForm.get('country')?.value,
-       city: this.registerForm.get('city')?.value,
-       postalCode: this.registerForm.get('postalCode')?.value,
-       stateOrProvince: this.registerForm.get('stateOrProvince')?.value,
-       address: this.registerForm.get('address')?.value
-     }
+if(this.validateStepOneFields())
+{
+  console.log('Validan unos lokacije..')
 
-     this.locationService.createLocation(locationData).subscribe({
-       next: (response:LocationDto) => {
-         console.log('Location created:', response);
-         this.locationId= response.locationID;
-         console.log(this.locationId);
-       },
-       error: (error) => {
-         console.error('Error creating Location:', error);
-       }
-     });
+      const locationData: LocationDto = {
+        locationID: 0,
+        country: this.registerForm.get('country')?.value,
+        city: this.registerForm.get('city')?.value,
+        postalCode: this.registerForm.get('postalCode')?.value,
+        stateOrProvince: this.registerForm.get('stateOrProvince')?.value,
+        address: this.registerForm.get('address')?.value
+      };
 
+      // Create location first
+      this.locationService.createLocation(locationData).subscribe({
+        next: (response: LocationDto) => {
+          console.log('Location created:', response);
+          this.locationId = response.locationID;
 
-    if (this.registerForm.valid) {
-      const role = this.registerForm.get('role')?.value;
-      console.log('Submitting form with role:', role);
+          // Now create the user based on the role
+          this.createUser();
+        },
+        error: (error) => {
+          console.error('Error creating Location:', error);
+        }
+      });
 
+  }}
 
-      if (role === 'Worker') {
-        const workerData: CreateWorkerDto = {
-          firstName: this.registerForm.get('firstName')?.value,
-          lastName: this.registerForm.get('lastName')?.value,
-          email: this.registerForm.get('email')?.value,
-          password: this.registerForm.get('password')?.value,
-          roleID: 2,
-          phoneNumber: this.registerForm.get('phoneNumber')?.value,
-          status: true,
-          locationID: this.locationId,
-          position:this.registerForm.get('position')?.value,
-        };
-        this.userService.createUser(workerData).subscribe({
-          next: (response) => {
-            console.log('Worker created:', response);
-            this.router.navigateByUrl('/dashboard');
-          },
-          error: (error) => {
-            console.error('Error creating Worker:', error);
-          }
-        });
-      } else if (role === 'Supplier') {
-        const supplierData: CreateSupplierDto = {
-          firstName: this.registerForm.get('firstName')?.value,
-          lastName: this.registerForm.get('lastName')?.value,
-          email: this.registerForm.get('email')?.value,
-          password: this.registerForm.get('password')?.value,
-          roleID: 5,
-          phoneNumber: this.registerForm.get('phoneNumber')?.value,
-          status: true,
-          locationID: this.locationId,
-          supplierName: this.registerForm.get('companyName')?.value,
-          supplierIdNumber: this.registerForm.get('supplierIdNumber')?.value
-        };
-        this.supplierService.createSupplier(supplierData).subscribe({
-          next: (response) => {
-            console.log('Supplier created:', response);
-            this.router.navigateByUrl('/dashboard');
-          },
-          error: (error) => {
-            console.error('Error creating Supplier:', error);
-          }
-        });
-      } else if (role === 'Customer') {
-        const customerData: CreateCustomerDto = {
-          firstName: this.registerForm.get('firstName')?.value,
-          lastName: this.registerForm.get('lastName')?.value,
-          email: this.registerForm.get('email')?.value,
-          password: this.registerForm.get('password')?.value,
-          roleID: 4,
-          phoneNumber: this.registerForm.get('phoneNumber')?.value,
-          status: true,
-          locationID: this.locationId,
-          companyName: this.registerForm.get('companyNamee')?.value,
-          customerIdNumber: this.registerForm.get('customerIdNumber')?.value
-        };
-        this.customerService.createCustomer(customerData).subscribe({
-          next: (response) => {
-            console.log('Customer created:', response);
-            this.router.navigateByUrl('/dashboard');
-          },
-          error: (error) => {
-            console.error('Error creating Customer:', error);
-          }
-        });
-      } else if (role === 'Cooperator') {
-        const cooperatorData: CreateCooperatorDto = {
-          firstName: this.registerForm.get('firstName')?.value,
-          lastName: this.registerForm.get('lastName')?.value,
-          email: this.registerForm.get('email')?.value,
-          password: this.registerForm.get('password')?.value,
-          roleID: 3,
-          phoneNumber: this.registerForm.get('phoneNumber')?.value,
-          status: true,
-          locationID: this.locationId,
-          companyName: this.registerForm.get('companyName')?.value,
-          cooperatorIdNumber: this.registerForm.get('cooperatorIdNumber')?.value
-        };
-        this.cooperatorService.createCooperator(cooperatorData).subscribe({
-          next: (response) => {
-            console.log('Cooperator created:', response);
-            this.router.navigateByUrl('/dashboard');
-          },
-          error: (error) => {
-            console.error('Error creating Cooperator:', error);
-          }
-        });
-      }
+  private createUser(): void {
+    const role = this.registerForm.get('role')?.value;
+    console.log('Submitting form with role:', role);
 
+    if (role === 'Worker') {
+      const workerData: CreateWorkerDto = {
+        firstName: this.registerForm.get('firstName')?.value,
+        lastName: this.registerForm.get('lastName')?.value,
+        email: this.registerForm.get('email')?.value,
+        password: this.registerForm.get('password')?.value,
+        roleID: 2,
+        phoneNumber: this.registerForm.get('phoneNumber')?.value,
+        status: true,
+        locationID: this.locationId,
+        position: this.registerForm.get('position')?.value
+      };
+      this.userService.createUser(workerData).subscribe({
+        next: (response) => {
+          console.log('Worker created:', response);
+          this.router.navigateByUrl('/dashboard-worker');
+        },
+        error: (error) => {
+          console.error('Error creating Worker:', error);
+        }
+      });
+    } else if (role === 'Supplier') {
+      const supplierData: CreateSupplierDto = {
+        firstName: this.registerForm.get('firstName')?.value,
+        lastName: this.registerForm.get('lastName')?.value,
+        email: this.registerForm.get('email')?.value,
+        password: this.registerForm.get('password')?.value,
+        roleID: 5,
+        phoneNumber: this.registerForm.get('phoneNumber')?.value,
+        status: true,
+        locationID: this.locationId,
+        supplierName: this.registerForm.get('companyName')?.value,
+        supplierIdNumber: this.registerForm.get('supplierIdNumber')?.value
+      };
+      this.supplierService.createSupplier(supplierData).subscribe({
+        next: (response) => {
+          console.log('Supplier created:', response);
+          this.router.navigateByUrl('/dashboard-supplier');
+        },
+        error: (error) => {
+          console.error('Error creating Supplier:', error);
+        }
+      });
+    } else if (role === 'Customer') {
+      const customerData: CreateCustomerDto = {
+        firstName: this.registerForm.get('firstName')?.value,
+        lastName: this.registerForm.get('lastName')?.value,
+        email: this.registerForm.get('email')?.value,
+        password: this.registerForm.get('password')?.value,
+        roleID: 4,
+        phoneNumber: this.registerForm.get('phoneNumber')?.value,
+        status: true,
+        locationID: this.locationId,
+        companyName: this.registerForm.get('companyNamee')?.value,
+        customerIdNumber: this.registerForm.get('customerIdNumber')?.value
+      };
+      this.customerService.createCustomer(customerData).subscribe({
+        next: (response) => {
+          console.log('Customer created:', response);
+          this.router.navigateByUrl('/dashboard-customer');
+        },
+        error: (error) => {
+          console.error('Error creating Customer:', error);
+        }
+      });
+    } else if (role === 'Cooperator') {
+      const cooperatorData: CreateCooperatorDto = {
+        firstName: this.registerForm.get('firstName')?.value,
+        lastName: this.registerForm.get('lastName')?.value,
+        email: this.registerForm.get('email')?.value,
+        password: this.registerForm.get('password')?.value,
+        roleID: 3,
+        phoneNumber: this.registerForm.get('phoneNumber')?.value,
+        status: true,
+        locationID: this.locationId,
+        companyName: this.registerForm.get('companyName')?.value,
+        cooperatorIdNumber: this.registerForm.get('cooperatorIdNumber')?.value
+      };
+      this.cooperatorService.createCooperator(cooperatorData).subscribe({
+        next: (response) => {
+          console.log('Cooperator created:', response);
+          this.router.navigateByUrl('/dashboard-cooperator');
+        },
+        error: (error) => {
+          console.error('Error creating Cooperator:', error);
+        }
+      });
     }
   }
+
+
+
+
 }

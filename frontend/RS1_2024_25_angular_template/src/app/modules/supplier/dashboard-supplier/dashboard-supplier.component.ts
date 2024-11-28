@@ -1,15 +1,15 @@
-import {Component, OnInit} from '@angular/core';
-import {User} from '../../models/user.model';
-import {AuthService} from '../../services/auth-services/auth.service';
+import { Component } from '@angular/core';
+import {User} from '../../../models/user.model';
+import {AuthService} from '../../../services/auth-services/auth.service';
 import {Router} from '@angular/router';
 import {HttpClient} from '@angular/common/http';
 
 @Component({
-  selector: 'app-dashboard',
-  templateUrl: './dashboard.component.html',
-  styleUrl: './dashboard.component.css'
+  selector: 'app-dashboard-supplier',
+  templateUrl: './dashboard-supplier.component.html',
+  styleUrl: './dashboard-supplier.component.css'
 })
-export class DashboardComponent implements OnInit {
+export class DashboardSupplierComponent {
   user?: User;
 
   constructor(private authService: AuthService, private router: Router, private http: HttpClient) {

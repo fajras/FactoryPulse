@@ -5,6 +5,15 @@ import { CookieService } from 'ngx-cookie-service';
 import { LoginRequest } from '../../../models/login-request.model';
 import { LoginResponse } from '../../../models/login-response';
 
+// Role-specific routes mapping
+const RoleRoutes: { [key: string]: string } = {
+  admin: '/dashboard',
+  worker: '/dashboard-worker',
+  cooperator: '/dashboard-cooperator',
+  supplier: '/dashboard-supplier',
+  customer: '/dashboard-customer',
+};
+
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
@@ -41,8 +50,17 @@ export class LoginComponent {
   onFormSubmit(): void {
     this.clearErrors();
 
+    if (!this.model.email.trim() || !this.model.password.trim()) {
+      this.errorMessage.email = 'Email is required.';
+      this.errorMessage.password = 'Password is required.';
+      return;
+    }
+
     this.authService.login(this.model).subscribe({
       next: (response: LoginResponse) => {
+        console.log('Login response:', response);
+        console.log('Role received:', response.role);
+
         // Set auth cookie
         this.cookieService.set(
           'Authorization',
@@ -60,8 +78,8 @@ export class LoginComponent {
           role: response.role
         });
 
-        // Redirect to dashboard
-        this.router.navigateByUrl('/dashboard');
+        // Redirect to role-specific dashboard
+        this.redirectToDashboard(response.role);
       },
       error: (err) => {
         this.handleLoginError(err);
@@ -83,4 +101,27 @@ export class LoginComponent {
       this.errorMessage.password = 'Please try again later.';
     }
   }
+  private redirectToDashboard(role: string): void {
+    // Split roles in case of multiple roles
+    const rolesArray = role.split(',').map(r => r.trim().toLowerCase());
+
+    // Check if admin role exists
+    if (rolesArray.includes('admin')) {
+      this.router.navigateByUrl(RoleRoutes['admin']);
+      return;
+    }
+
+    // Check the first matching role in RoleRoutes
+    for (const userRole of rolesArray) {
+      if (RoleRoutes[userRole]) {
+        this.router.navigateByUrl(RoleRoutes[userRole]);
+        return;
+      }
+    }
+
+    // Default fallback if no roles match
+    console.error('No valid role found for redirection:', rolesArray);
+    this.router.navigateByUrl('/unauthorized');
+  }
+
 }
