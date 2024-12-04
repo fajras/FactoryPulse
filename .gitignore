@@ -361,3 +361,7 @@ MigrationBackup/
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
 /frontend/RS1_2024_25_angular_template
+/backend/.vs/RS1_2024_25_API_template_1/DesignTimeBuild/.dtbcache.v2
+/backend/RS1_2024_25.API/obj/Debug/net8.0/RS1_2024_25.API.AssemblyInfoInputs.cache
+/backend/RS1_2024_25.API/obj/Debug/net8.0/RS1_2024_25.API.AssemblyInfo.cs
+/backend/.vs/RS1_2024_25_API_template_1/v17/.suo
