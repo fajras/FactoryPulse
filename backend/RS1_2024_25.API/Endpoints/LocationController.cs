@@ -87,6 +87,7 @@ namespace FIT_Api_Example.Endpoints
 
             var response = new LocationResponse
             {
+                LocationID=location.LocationID,
                 Country = location.Country,
                 City = location.City,
                 PostalCode = location.PostalCode,
@@ -110,9 +111,20 @@ namespace FIT_Api_Example.Endpoints
             location.Address = request.Address;
             location.Country = request.Country;
 
+            var response = new LocationResponse
+            {
+                LocationID = location.LocationID,
+                Country = location.Country,
+                City = location.City,
+                PostalCode = location.PostalCode,
+                StateOrProvince = location.StateOrProvince,
+                Address = location.Address
+
+            };
+
             _db.SaveChanges();
 
-            return Ok("City updated successfully");
+            return Ok(response);
         }
 
         // DELETE: api/City/5
@@ -121,10 +133,23 @@ namespace FIT_Api_Example.Endpoints
         {
             var location = _db.Locations.Find(id) ?? throw new KeyNotFoundException("Location not found");
 
+            var response = new LocationResponse
+            {
+                LocationID = location.LocationID,
+                Country = location.Country,
+                City = location.City,
+                PostalCode = location.PostalCode,
+                StateOrProvince = location.StateOrProvince,
+                Address = location.Address
+
+            };
+
             _db.Locations.Remove(location);
             _db.SaveChanges();
 
-            return Ok("Location deleted successfully");
+
+
+            return Ok(response);
         }
 
         ////}   [HttpGet]

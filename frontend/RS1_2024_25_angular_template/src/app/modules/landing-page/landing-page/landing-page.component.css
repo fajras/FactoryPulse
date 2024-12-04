@@ -1,0 +1,66 @@
+body,  btn {
+  font-family: 'Poppins', sans-serif;
+  letter-spacing: 1px;
+  font-size: large !important;
+}
+
+
+.landing-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: url("/assets/img/bodyBack.jpg") center center no-repeat;
+  background-size: cover;
+  color: #ffffff;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  color: #A10000;
+  letter-spacing: 1px;
+}
+
+
+.button-container {
+  display: flex;
+  gap: 1rem;
+}
+
+
+.btn {
+  padding: 1rem 2rem;
+  font-size: 1.2rem;
+  background-color: #A10000;
+  color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.btn-primary {
+  width: 100%;
+  padding: 1rem;
+  background-color: #A10000;
+  color: #fff;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+
+.btn:hover {
+  background-color: #820000;
+  transform: scale(1.05);
+}
+

@@ -1,9 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Data.Models.DTO;
-using RS1_2024_25.API.Repositories.Implementation;
 using RS1_2024_25.API.Repositories.Interface;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace RS1_2024_25.API.Endpoints
@@ -13,16 +14,19 @@ namespace RS1_2024_25.API.Endpoints
     public class CooperatorController : ControllerBase
     {
         private readonly ICooperatorRepository cooperatorRepository;
+        private readonly UserManager<IdentityUser> userManager;
+        private readonly PasswordHasher<Cooperator> passwordHasher = new PasswordHasher<Cooperator>();
 
-        public CooperatorController(ICooperatorRepository cooperatorRepository)
+        public CooperatorController(ICooperatorRepository cooperatorRepository, UserManager<IdentityUser> userManager)
         {
             this.cooperatorRepository = cooperatorRepository;
+            this.userManager = userManager;
         }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<CooperatorDto>>> GetAllCooperators()
+        public async Task<ActionResult<IEnumerable<CooperatorDto>>> GetAllCooperators(string tenantId)
         {
-            var cooperators = await cooperatorRepository.GetAllCooperatorsAsync();
+            var cooperators = await cooperatorRepository.GetAllCooperatorsAsync(tenantId);
             var cooperatorDtos = cooperators.Select(c => new CooperatorDto
             {
                 CooperatorID = c.CooperatorID,
@@ -40,10 +44,53 @@ namespace RS1_2024_25.API.Endpoints
             return Ok(cooperatorDtos);
         }
 
-        [HttpGet("{id}")]
-        public async Task<ActionResult<CooperatorDto>> GetCooperatorById(int id)
+        [HttpPost]
+        public async Task<ActionResult> CreateCooperator([FromBody] CreateCooperatorDto cooperatorDto, string tenantId)
         {
-            var cooperator = await cooperatorRepository.GetCooperatorByIdAsync(id);
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            var cooperator = new Cooperator
+            {
+                User = new User
+                {
+                    FirstName = cooperatorDto.FirstName,
+                    LastName = cooperatorDto.LastName,
+                    Email = cooperatorDto.Email,
+                    PasswordHash = passwordHasher.HashPassword(null, cooperatorDto.Password),
+                    RoleID = 3,
+                    PhoneNumber = cooperatorDto.PhoneNumber,
+                    Status = true,
+                    LocationID = cooperatorDto.LocationID
+                },
+                CooperatorName = cooperatorDto.CompanyName,
+                CooperatorIdNumber = cooperatorDto.CooperatorIdNumber,
+                TenantID = tenantId
+            };
+
+            var user = new IdentityUser
+            {
+                UserName = $"{cooperatorDto.FirstName}.{cooperatorDto.LastName}",
+                Email = cooperatorDto.Email?.Trim()
+            };
+
+            var identityResult = await userManager.CreateAsync(user, cooperatorDto.Password);
+            if (!identityResult.Succeeded)
+            {
+                return BadRequest(identityResult.Errors);
+            }
+
+            await userManager.AddToRoleAsync(user, "Cooperator");
+
+            await cooperatorRepository.CreateCooperatorAsync(cooperator);
+
+            return CreatedAtAction(nameof(GetCooperatorById), new { id = cooperator.CooperatorID, tenantId }, cooperator);
+        }
+
+        [HttpGet("{id}")]
+        public async Task<ActionResult<CooperatorDto>> GetCooperatorById(int id, string tenantId)
+        {
+            var cooperator = await cooperatorRepository.GetCooperatorByIdAsync(id, tenantId);
             if (cooperator == null)
             {
                 return NotFound();
@@ -66,40 +113,10 @@ namespace RS1_2024_25.API.Endpoints
             return Ok(cooperatorDto);
         }
 
-
-        [HttpPost]
-        public async Task<ActionResult> CreateCooperator([FromBody] CreateCooperatorDto cooperatorDto)
-        {
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState);
-
-            var cooperator = new Cooperator
-            {
-                User = new User
-                {
-                    FirstName = cooperatorDto.FirstName,
-                    LastName = cooperatorDto.LastName,
-                    Email = cooperatorDto.Email,
-                    PasswordHash = cooperatorDto.Password,
-                    RoleID = cooperatorDto.RoleID,
-                    PhoneNumber = cooperatorDto.PhoneNumber,
-                    Status = cooperatorDto.Status,
-                    LocationID = cooperatorDto.LocationID
-                },
-                CooperatorName = cooperatorDto.CompanyName,
-                CooperatorIdNumber = cooperatorDto.CooperatorIdNumber
-            };
-
-            await cooperatorRepository.CreateCooperatorAsync(cooperator);
-
-            return CreatedAtAction(nameof(GetCooperatorById), new { id = cooperator.CooperatorID }, cooperator);
-        }
-
-
         [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateCooperator(int id, EditCooperatorDto cooperatorDto)
+        public async Task<IActionResult> UpdateCooperator(int id, EditCooperatorDto cooperatorDto, string tenantId)
         {
-            var existingCooperator = await cooperatorRepository.GetCooperatorByIdAsync(id);
+            var existingCooperator = await cooperatorRepository.GetCooperatorByIdAsync(id, tenantId);
             if (existingCooperator == null)
             {
                 return NotFound();
@@ -119,9 +136,14 @@ namespace RS1_2024_25.API.Endpoints
         }
 
         [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteCooperator(int id)
+        public async Task<IActionResult> DeleteCooperator(int id, string tenantId)
         {
-            await cooperatorRepository.DeleteCooperatorAsync(id);
+            var success = await cooperatorRepository.DeleteCooperatorAsync(id, tenantId);
+            if (!success)
+            {
+                return NotFound();
+            }
+
             return NoContent();
         }
     }
