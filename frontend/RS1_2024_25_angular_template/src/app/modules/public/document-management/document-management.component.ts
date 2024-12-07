@@ -189,7 +189,7 @@ export class DocumentManagementComponent implements OnInit{
           documents=response;
           documents.forEach((document : DocumentDto) =>
           {
-            table.innerHTML += `<tr class="row">` +
+            table.innerHTML += `<tr class="tablerow">` +
               `<td>${document.id}</td>` +
               `<td>${document.documentName}</td>` +
               `<td>${document.documentType}</td>` +

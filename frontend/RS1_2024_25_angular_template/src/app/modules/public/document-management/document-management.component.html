@@ -1,4 +1,8 @@
 <div class="document-management-main">
+  <div class="side-nav">
+    <img class="logo" src="/assets/img/loogooo-removebg-preview.png" alt="Logo">
+    <app-side-nav></app-side-nav>
+  </div>
   <div class="document-table">
     <table id="documents">
       <thead>
@@ -15,10 +19,11 @@
       <tbody>
       </tbody>
     </table>
-  </div>
-  <div class="upload-section">
-    <input type="file" #myInputRef id="fileInput" (change)="onFileSelected($event)" />
-    <button (click)="uploadFile()" >Upload</button>
-    <!-- TODO: NAPRAVITI IZGLED STRANICE -->
+    <div class="upload-section">
+      <input type="file" #myInputRef id="fileInput" (change)="onFileSelected($event)" />
+      <button (click)="uploadFile()" >Upload</button>
+      <!--     TODO: NAPRAVITI IZGLED STRANICE -->
+    </div>
   </div>
 </div>
+

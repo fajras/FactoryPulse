@@ -9,6 +9,7 @@ import {HomeComponent} from './home/home.component';
 import {PublicLayoutComponent} from './public-layout/public-layout.component';
 import {FormsModule} from '@angular/forms';
 import {DocumentManagementComponent} from './document-management/document-management.component';
+import {AdminModule} from "../admin/admin.module";
 
 @NgModule({
   declarations: [
@@ -19,11 +20,12 @@ import {DocumentManagementComponent} from './document-management/document-manage
     PublicLayoutComponent,
     DocumentManagementComponent
   ],
-  imports: [
-    CommonModule,
-    PublicRoutingModule,
-    FormsModule
-  ],
+    imports: [
+        CommonModule,
+        PublicRoutingModule,
+        FormsModule,
+        AdminModule
+    ],
 
 })
 export class PublicModule {

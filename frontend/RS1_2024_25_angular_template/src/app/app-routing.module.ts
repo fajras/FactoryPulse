@@ -5,8 +5,12 @@ import { AuthGuard } from './auth-guards/auth-guard.service';
 import { LandingPageComponent } from './modules/landing-page/landing-page/landing-page.component';
 import { RegisterUserComponent } from './modules/public/register-user/register-user.component';
 import { LoginComponent } from './modules/public/login/login.component';
-import { DashboardComponent } from './modules/dashboard/dashboard.component';
+import { DashboardComponent } from './modules/admin/dashboard/dashboard.component';
 import {DocumentManagementComponent} from './modules/public/document-management/document-management.component';
+import {DashboardWorkerComponent} from './modules/worker/dashboard-worker/dashboard-worker.component';
+import {DashboardCooperatorComponent} from './modules/cooperator/dashboard-cooperator/dashboard-cooperator.component';
+import {DashboardCustomerComponent} from './modules/customer/dashboard-customer/dashboard-customer.component';
+import {DashboardSupplierComponent} from './modules/supplier/dashboard-supplier/dashboard-supplier.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/landing-page', pathMatch: 'full' }, // Default ruta
@@ -16,6 +20,11 @@ const routes: Routes = [
   { path: 'unauthorized', component: UnauthorizedComponent },
   { path: 'document-management', component: DocumentManagementComponent },
   { path: 'dashboard', component: DashboardComponent },
+  { path: 'dashboard-worker', component: DashboardWorkerComponent },
+  { path: 'dashboard-cooperator', component: DashboardCooperatorComponent },
+  { path: 'dashboard-customer', component: DashboardCustomerComponent },
+  { path: 'dashboard-supplier', component: DashboardSupplierComponent },
+
 
   // Lazy loading za admin module
   {

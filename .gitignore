@@ -232,3 +232,14 @@ _Pvt_Extensions
 
 # FAKE - F# Make
 .fake/
+/backend/.vs/RS1_2024_25_API_template_1/v17/.suo
+/backend/.vs/RS1_2024_25_API_template_1/v17/.futdcache.v2
+/backend/RS1_2024_25.API/obj/Debug/net8.0/RS1_2024_25.API.AssemblyInfo.cs
+/backend/RS1_2024_25.API/obj/Debug/net8.0/RS1_2024_25.API.AssemblyInfoInputs.cache
+/backend/RS1_2024_25.API/obj/Debug/net8.0/RS1_2024_25.API.assets.cache
+/backend/RS1_2024_25.API/obj/Debug/net8.0/RS1_2024_25.API.GeneratedMSBuildEditorConfig.editorconfig
+/backend/RS1_2024_25.API/obj/project.assets.json
+/backend/RS1_2024_25.API/obj/project.nuget.cache
+/backend/RS1_2024_25.API/obj/RS1_2024_25.API.csproj.nuget.dgspec.json
+/backend/RS1_2024_25.API/obj/RS1_2024_25.API.csproj.nuget.g.props
+/backend/.vs/RS1_2024_25_API_template_1/DesignTimeBuild/.dtbcache.v2
