@@ -13,69 +13,35 @@ export class DocumentManagementComponent implements OnInit{
   fileContent: ArrayBuffer | null = null; // Pretvara fajl u ARRAY BUFFER (NIZ BYTES)
   fileContentResponse:string=''; // ZA POTREBE TEST-A
   fileName:string ='';
+  fileuploded:boolean = false;
+  filesToUpload:any;
 
   constructor(private router: Router, private documentService: DocumentService) {}
 
   ngOnInit()
   {
+    this.manualfileUpload();
     this.getDocuments();
   }
 
   uploadFile() {
+    if(this.filesToUpload.length > 0) {
+      this.filesToUpload.forEach((f: DocumentDto)  => {
+        this.documentService.createDocument(f).subscribe({
+          next: (response: DocumentDto) => {
+            console.log('Document created:', response);
+            this.fileContentResponse = response.content;
+            const backToFIle = this.base64ToArrayBuffer(this.fileContentResponse);
+            this.downloadWordProccesingFile(backToFIle, this.fileName);
 
-    // Convert the ArrayBuffer to Base64 string before sending
-    const base64Content = this.arrayBufferToBase64(this.fileContent);
-    const date=new Date();
-
-    const file: DocumentDto = {
-      id: 0,
-      documentName: this.fileName,
-      documentType: 'Invoice', // TODO:Napraviti dropdown meni za izbor tipa fajla
-      cooperatorID: 1, // TODO: Napraviti da automatski povlaci ukoliko je cooperator njegov id
-      userID: 1, //TODO: Napraviti da automatski povlaci id
-      status: true,
-      createdDate: date.toISOString(), // TODO: Napraviti Format datuma
-      content: base64Content // Send Base64 string to backend
-    };
-
-    this.documentService.createDocument(file).subscribe({
-      next: (response: DocumentDto) => { //TODO: Izbrisati nepotrebne stvari koje su dodane samo za porebe testiranja
-        console.log('Document created:', response);
-        console.log('CONTENT: ',base64Content);
-        this.fileContentResponse=response.content;
-        const backToFIle = this.base64ToArrayBuffer(this.fileContentResponse);
-
-        //const imgUrl = this.arrayBufferToJpg(backToFIle);
-
-    // Set the image URL to an img tag
-       // const imgElement = document.createElement('img');
-       // imgElement.src = imgUrl;
-        //document.body.appendChild(imgElement);
-
-        this.downloadWordProccesingFile(backToFIle,this.fileName);
-
-      },
-      error: (error:any) => {
-        console.error('Error creating Document:', error);
-      }
-    });
-    this.getDocuments();
-  }
-
-  onFileSelected(event: Event) {
-    const input = event.target as HTMLInputElement;
-    if (input.files && input.files.length > 0) {
-      this.fileData = input.files[0];
-      this.fileName = input.files[0].name;
-
-      // File reader to read file as ArrayBuffer
-      const reader = new FileReader();
-      reader.onload = (e: any) => {
-        this.fileContent = e.target.result;
-        console.log('File content (ArrayBuffer):', this.fileContent);
-      };
-      reader.readAsArrayBuffer(this.fileData); // Read the file as ArrayBuffer
+          },
+          error: (error: any) => {
+            console.error('Error creating Document:', error);
+          }
+        });
+      })
     }
+    this.getDocuments();
   }
 
   // Convert ArrayBuffer to Base64 string
@@ -120,7 +86,8 @@ export class DocumentManagementComponent implements OnInit{
   }
 
 
-  downloadWordProccesingFile(content: ArrayBuffer, filename: string): void { //TODO: Napraviti da radi za word, pdf i excel file
+  downloadWordProccesingFile(content: ArrayBuffer, filename: string): void
+  { //TODO: Napraviti da radi za word, pdf i excel file
     // Create a Blob with the Word file MIME type
     if (this.fileName.endsWith('.docx'))
     {
@@ -202,6 +169,55 @@ export class DocumentManagementComponent implements OnInit{
         }
       }
     );
-
   }
+
+  manualfileUpload() {
+    document.getElementById('fileInput')?.addEventListener('change', (event: Event) => {
+      const input = event.target as HTMLInputElement;
+      const fileList = document.getElementById('fileList')!;
+      let filesArrayTemp:Array<DocumentDto>=new Array<DocumentDto>();
+      fileList.innerHTML = '';
+      this.fileContent=null;
+      let base64Content:string='';
+
+      if (input.files?.length) {
+        Array.from(input.files).forEach((file) => {
+          const li = document.createElement('li');
+          li.textContent = file.name;
+          fileList.appendChild(li);
+          this.fileuploded=true;
+          ////////Logika punjenja niza za fajlove///////
+          const fileName = file.name;
+
+          // File reader to read file as ArrayBuffer
+          const reader = new FileReader();
+          reader.onload = (e: any) => {
+            this.fileContent = e.target.result;
+            base64Content = this.arrayBufferToBase64(this.fileContent);
+            const date=new Date();
+
+            const fileForArray: DocumentDto = {
+              id: 0,
+              documentName: fileName,
+              documentType: 'Invoice', // TODO:Napraviti dropdown meni za izbor tipa fajla
+              cooperatorID: 1, // TODO: Napraviti da automatski povlaci ukoliko je cooperator njegov id
+              userID: 1, //TODO: Napraviti da automatski povlaci id
+              status: true,
+              createdDate: date.toISOString(), // TODO: Napraviti Format datuma
+              content: base64Content // Send Base64 string to backend
+            };
+
+            filesArrayTemp.push(fileForArray);
+          };
+          reader.readAsArrayBuffer(file); // Read the file as ArrayBuffer
+          //////////////////////////////////////////////////////
+        });
+        this.filesToUpload=filesArrayTemp;
+      } else {
+        fileList.innerHTML = '<li>Nije izabran fajl</li>';
+      }
+    });
+  }
+
+
 }

@@ -20,9 +20,20 @@
       </tbody>
     </table>
     <div class="upload-section">
-      <input type="file" #myInputRef id="fileInput" (change)="onFileSelected($event)" />
-      <button (click)="uploadFile()" >Upload</button>
-      <!--     TODO: NAPRAVITI IZGLED STRANICE -->
+      <div id="drop-area">
+        Drag here to preview
+      </div>
+      <input type="file" id="file-input" multiple hidden>
+      <div id="preview-container"></div>
+
+      <label for="fileInput" class="custom-buttton" >Choose File</label>
+      <input type="file" #myInputRef id="fileInput" multiple hidden />
+        <div class="fileListAndUplaod">
+          <div class="divFileList">
+          <span id="fileList">File is not chosen</span>
+          </div>
+          <div class="upload-button" *ngIf="fileuploded==true" (click)="uploadFile()"></div>
+        </div>
     </div>
   </div>
 </div>
