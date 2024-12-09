@@ -8,7 +8,8 @@ import { DocumentDto} from '../../../models/documentDto';
   templateUrl: './document-management.component.html',
   styleUrls: ['./document-management.component.css']
 })
-export class DocumentManagementComponent implements OnInit{
+export class DocumentManagementComponent implements OnInit
+{
   fileData: File | null = null; // FILE KOJI SE SELEKTA ZA UPLOAD RAW
   fileContent: ArrayBuffer | null = null; // Pretvara fajl u ARRAY BUFFER (NIZ BYTES)
   fileContentResponse:string=''; // ZA POTREBE TEST-A
@@ -219,5 +220,26 @@ export class DocumentManagementComponent implements OnInit{
     });
   }
 
+  dragAndDrop()
+  {
+    const dropArea = document.getElementById('drop-area');
+    const fileInput = document.getElementById('file-input');
 
+
+
+// Preventing default browser behavior when dragging a file over the container
+    if(dropArea!=null) {
+      dropArea.addEventListener('dragover', this.preventDefaults);
+      dropArea.addEventListener('dragenter', this.preventDefaults);
+      dropArea.addEventListener('dragleave', this.preventDefaults);
+      // Handling dropping files into the area
+      dropArea.addEventListener('drop', handleDrop);
+    }
+  }
+  // Utility function to prevent default browser behavior
+
+  preventDefaults(e) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
 }

@@ -15,6 +15,7 @@ import { CooperatorListComponent } from './cooperator-management/cooperator-list
 
 import { UserEditComponent } from './user-management/user-edit/user-edit.component';
 import { UserListComponent } from './user-management/user-list/user-list.component';
+import {DocumentManagementComponent} from './document-management/document-management.component';
 
 const routes: Routes = [
   {
@@ -39,6 +40,8 @@ const routes: Routes = [
       // Routes for Cooperator Management
       { path: 'cooperators', component: CooperatorListComponent },
       { path: 'cooperators/edit/:id', component: CooperatorEditComponent },
+
+      {path:'document-management', component: DocumentManagementComponent },
 
       // Error Page for non-existing routes
       { path: '**', component: AdminErrorPageComponent }

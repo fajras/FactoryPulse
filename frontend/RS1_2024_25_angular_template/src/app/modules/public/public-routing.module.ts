@@ -5,7 +5,7 @@ import {HomeComponent} from './home/home.component';
 import {AboutComponent} from './about/about.component';
 import {BlogComponent} from './blog/blog.component';
 import {ContactUsComponent} from './contact-us/contact-us.component';
-import {DocumentManagementComponent} from './document-management/document-management.component';
+import {DocumentManagementComponent} from '../admin/document-management/document-management.component';
 
 const routes: Routes = [
   {

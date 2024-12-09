@@ -8,7 +8,7 @@ import {ContactUsComponent} from './contact-us/contact-us.component';
 import {HomeComponent} from './home/home.component';
 import {PublicLayoutComponent} from './public-layout/public-layout.component';
 import {FormsModule} from '@angular/forms';
-import {DocumentManagementComponent} from './document-management/document-management.component';
+import {DocumentManagementComponent} from '../admin/document-management/document-management.component';
 import {AdminModule} from "../admin/admin.module";
 
 @NgModule({
