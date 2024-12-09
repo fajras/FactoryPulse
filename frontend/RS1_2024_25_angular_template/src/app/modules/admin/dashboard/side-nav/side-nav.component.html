@@ -1,11 +1,11 @@
 <div class="nav-items">
+
   <div class="nav-item">
     <i class="bi bi-speedometer2"></i>
     <span>Dashboard</span>
   </div>
 
-
-  <div class="nav-item">
+  <div class="nav-item" [class.active]="isActive('/worker-list')" (click)="goToPage(2)">
     <i class="bi bi-person"></i>
     <span>Workers</span>
   </div>
@@ -14,23 +14,27 @@
     <i class="bi bi-list-task"></i>
     <span>Tasks</span>
   </div>
-  <div class="nav-item">
+
+  <div class="nav-item" [class.active]="isActive('/cooperator-list')" (click)="goToPage(4)">
     <i class="bi bi-people"></i>
     <span>Cooperators</span>
   </div>
-  <div class="nav-item">
+
+  <div class="nav-item" [class.active]="isActive('/customer-list')" (click)="goToPage(5)">
     <i class="bi bi-person-badge"></i>
     <span>Customers</span>
   </div>
+
+
 
   <div class="nav-item">
     <i class="bi bi-box-seam"></i>
     <span>Orders</span>
   </div>
 
-  <div class="nav-item">
+  <div class="nav-item" [class.active]="isActive('/supplier-list')" (click)="goToPage(7)">
     <i class="bi bi-truck"></i>
-    <span (click)="goToPage(7)" >Suppliers</span>
+    <span>Suppliers</span>
   </div>
   <div class="nav-item">
     <i class="bi bi-cart"></i>
@@ -42,7 +46,7 @@
     <span>Storage</span>
   </div>
 
-  <div class="nav-item">
+  <div class="nav-item" [class.active]="isActive('/document-management')" >
     <i class="bi bi-file-earmark-text"></i>
     <span (click)="goToPage(10)" >Documents</span>
   </div>

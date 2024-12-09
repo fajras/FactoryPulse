@@ -28,63 +28,122 @@ namespace RS1_2024_25.API.Endpoints
             this.passwordHasher = passwordHasher;
         }
 
+
+
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<SupplierDto>>> GetAllSuppliers([FromQuery] string tenantId)
+        public async Task<ActionResult<IEnumerable<SupplierDto>>> GetAllSuppliers()
         {
-            if (string.IsNullOrWhiteSpace(tenantId))
+            try
             {
-                return BadRequest("TenantID is required.");
+                var suppliers = await supplierRepository.GetAllSuppliersAsync();
+
+                if (suppliers == null || !suppliers.Any())
+                {
+                    return NotFound("No suppliers found.");
+                }
+
+                var supplierDtos = suppliers.Select(supplier => new GetAllSuppliersDto
+                {
+                    Id=supplier.UserID,
+                    SupplierName = supplier.SupplierName,
+                    SupplierIdNumber = supplier.SupplierIdNumber,
+                    FirstName = supplier.User?.FirstName,
+                    LastName = supplier.User?.LastName,
+                    Email = supplier.User?.Email,
+                    PhoneNumber = supplier.User?.PhoneNumber
+                }).ToList();
+
+                return Ok(supplierDtos);
             }
-
-            var suppliers = await supplierRepository.GetAllSuppliersAsync(tenantId);
-
-            var supplierDtos = suppliers.Select(supplier => new SupplierDto
+            catch (Exception ex)
             {
-                SupplierID = supplier.SupplierID,
-                UserID = supplier.UserID,
-                SupplierName = supplier.SupplierName,
-                SupplierIdNumber = supplier.SupplierIdNumber,
-                FirstName = supplier.User?.FirstName,
-                LastName = supplier.User?.LastName,
-                Email = supplier.User?.Email,
-                PhoneNumber = supplier.User?.PhoneNumber,
-                Status = supplier.User?.Status ?? false,
-                LocationID = supplier.User?.LocationID ?? 0
-            }).ToList();
-
-            return Ok(supplierDtos);
+                Console.WriteLine($"Error in GetAllSuppliers: {ex.Message}");
+                return StatusCode(500, "An error occurred while fetching suppliers.");
+            }
         }
+
+
+
+
+
+
+
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<SupplierDto>> GetSupplierById(int id, [FromQuery] string tenantId)
+        public async Task<ActionResult<SupplierDto>> GetSupplierById(int id)
         {
-            if (string.IsNullOrWhiteSpace(tenantId))
+            try
             {
-                return BadRequest("TenantID is required.");
+                // Fetch the supplier with the related User entity
+                var supplier = await supplierRepository.GetSupplierByIdAsync(id);
+
+                if (supplier == null)
+                {
+                    return NotFound(new { message = "Supplier not found." });
+                }
+
+                // Map the supplier data to a SupplierDto
+                var supplierDto = new SupplierDto
+                {
+                    SupplierID = supplier.SupplierID,
+                    UserID = supplier.UserID,
+                    SupplierName = supplier.SupplierName,
+                    SupplierIdNumber = supplier.SupplierIdNumber,
+                    FirstName = supplier.User?.FirstName ?? string.Empty, // Fallback to empty string if null
+                    LastName = supplier.User?.LastName ?? string.Empty,
+                    Email = supplier.User?.Email ?? string.Empty,
+                    PhoneNumber = supplier.User?.PhoneNumber ?? string.Empty,
+                    Status = supplier.User?.Status ?? false,
+                    LocationID = supplier.User?.LocationID ?? 0
+                };
+
+                return Ok(supplierDto);
             }
-
-            var supplier = await supplierRepository.GetSupplierByIdAsync(id, tenantId);
-            if (supplier == null)
+            catch (Exception ex)
             {
-                return NotFound();
+                // Log the error for debugging purposes
+                Console.WriteLine($"Error in GetSupplierById: {ex.Message}");
+
+                // Return an appropriate error response
+                return StatusCode(500, new { message = "An error occurred while fetching the supplier details." });
             }
-
-            var supplierDto = new SupplierDto
-            {
-                SupplierID = supplier.SupplierID,
-                UserID = supplier.UserID,
-                SupplierName = supplier.SupplierName,
-                SupplierIdNumber = supplier.SupplierIdNumber,
-                FirstName = supplier.User?.FirstName,
-                LastName = supplier.User?.LastName,
-                Email = supplier.User?.Email,
-                PhoneNumber = supplier.User?.PhoneNumber,
-                Status = supplier.User?.Status ?? false,
-                LocationID = supplier.User?.LocationID ?? 0
-            };
-
-            return Ok(supplierDto);
         }
+
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateSupplier(int id, [FromBody] EditSupplierDto supplierDto)
+        {
+            try
+            {
+                var existingSupplier = await supplierRepository.GetSupplierByIdAsync(id);
+                if (existingSupplier == null)
+                {
+                    return NotFound();
+                }
+
+                // Update supplier fields
+                existingSupplier.SupplierName = supplierDto.SupplierName;
+                existingSupplier.SupplierIdNumber = supplierDto.SupplierIdNumber;
+
+                // Update associated user fields
+                if (existingSupplier.User != null)
+                {
+                    existingSupplier.User.FirstName = supplierDto.FirstName;
+                    existingSupplier.User.LastName = supplierDto.LastName;
+                    existingSupplier.User.Email = supplierDto.Email;
+                    existingSupplier.User.PhoneNumber = supplierDto.PhoneNumber;
+                }
+
+                await supplierRepository.UpdateSupplierAsync(existingSupplier);
+                return Ok(new { message = "Supplier updated successfully." });
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error in UpdateSupplier: {ex.Message}");
+                return StatusCode(500, "An error occurred while updating supplier details.");
+            }
+        }
+
         [HttpPost]
         public async Task<ActionResult> CreateSupplier([FromBody] CreateSupplierDto supplierDto)
         {
@@ -130,7 +189,6 @@ namespace RS1_2024_25.API.Endpoints
                 },
                 SupplierName = supplierDto.SupplierName,
                 SupplierIdNumber = supplierDto.SupplierIdNumber,
-                TenantID = tenantId // Automatski dodijeljen TenantID 'supplier'
             };
 
             await supplierRepository.CreateSupplierAsync(supplier);
@@ -139,48 +197,20 @@ namespace RS1_2024_25.API.Endpoints
         }
 
 
-        [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateSupplier(int id, [FromBody] EditSupplierDto supplierDto, [FromQuery] string tenantId)
-        {
-            if (string.IsNullOrWhiteSpace(tenantId))
-            {
-                return BadRequest("TenantID is required.");
-            }
-
-            var existingSupplier = await supplierRepository.GetSupplierByIdAsync(id, tenantId);
-            if (existingSupplier == null)
-            {
-                return NotFound();
-            }
-
-            existingSupplier.SupplierName = supplierDto.SupplierName;
-            existingSupplier.SupplierIdNumber = supplierDto.SupplierIdNumber;
-
-            existingSupplier.User.FirstName = supplierDto.FirstName;
-            existingSupplier.User.LastName = supplierDto.LastName;
-            existingSupplier.User.Email = supplierDto.Email;
-            existingSupplier.User.PhoneNumber = supplierDto.PhoneNumber;
-            existingSupplier.User.Status = supplierDto.Status;
-
-            await supplierRepository.UpdateSupplierAsync(existingSupplier);
-            return Ok(supplierDto);
-        }
+       
 
         [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteSupplier(int id, [FromQuery] string tenantId)
+        public async Task<IActionResult> DeleteSupplier(int id)
         {
-            if (string.IsNullOrWhiteSpace(tenantId))
-            {
-                return BadRequest("TenantID is required.");
-            }
+            
 
-            var supplier = await supplierRepository.GetSupplierByIdAsync(id, tenantId);
+            var supplier = await supplierRepository.GetSupplierByIdAsync(id);
             if (supplier == null)
             {
                 return NotFound();
             }
 
-            await supplierRepository.DeleteSupplierAsync(id, tenantId);
+            await supplierRepository.DeleteSupplierAsync(id);
             return NoContent();
         }
     }

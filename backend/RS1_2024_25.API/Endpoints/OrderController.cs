@@ -28,7 +28,7 @@ namespace RS1_2024_25.API.Endpoints
             if (string.IsNullOrEmpty(tenantId))
                 return BadRequest("TenantID is required.");
 
-            var orders = await orderRepository.GetAllOrdersAsync(tenantId);
+            var orders = await orderRepository.GetAllOrdersAsync();
             return Ok(orders);
         }
 
@@ -40,7 +40,7 @@ namespace RS1_2024_25.API.Endpoints
             if (string.IsNullOrEmpty(tenantId))
                 return BadRequest("TenantID is required.");
 
-            var order = await orderRepository.GetOrderByIdAsync(id, tenantId);
+            var order = await orderRepository.GetOrderByIdAsync(id);
             if (order == null)
                 return NotFound();
 
@@ -65,7 +65,6 @@ namespace RS1_2024_25.API.Endpoints
             var newOrder = new Order
             {
                 CustomerID = customerId,
-                TenantID = tenantId,
                 OrderDate = createOrderDto.OrderDate,
                 DeliveryDate = createOrderDto.DeliveryDate,
                 TotalAmount = createOrderDto.TotalAmount,
@@ -89,7 +88,7 @@ namespace RS1_2024_25.API.Endpoints
                 return Unauthorized("Customer ID is missing.");
 
             var customerId = int.Parse(customerIdClaim.Value);
-            var order = await orderRepository.GetOrderByIdAsync(id, tenantId);
+            var order = await orderRepository.GetOrderByIdAsync(id);
 
             if (order == null)
                 return NotFound("Order not found.");
@@ -119,7 +118,7 @@ namespace RS1_2024_25.API.Endpoints
             if (!roles.Contains("Admin"))
                 return Forbid("Only admins can perform this action.");
 
-            var order = await orderRepository.GetOrderByIdAsync(id, tenantId);
+            var order = await orderRepository.GetOrderByIdAsync(id);
             if (order == null)
                 return NotFound("Order not found.");
 
@@ -140,7 +139,7 @@ namespace RS1_2024_25.API.Endpoints
             if (string.IsNullOrEmpty(tenantId))
                 return BadRequest("TenantID is required.");
 
-            var deleted = await orderRepository.DeleteOrderAsync(id, tenantId);
+            var deleted = await orderRepository.DeleteOrderAsync(id);
             if (!deleted)
                 return NotFound();
 

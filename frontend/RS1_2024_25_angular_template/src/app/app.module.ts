@@ -19,21 +19,14 @@ import { MainComponent } from './modules/admin/dashboard/main/main.component';
 import { DashboardCooperatorComponent } from './modules/cooperator/dashboard-cooperator/dashboard-cooperator.component';
 import { DashboardWorkerComponent } from './modules/worker/dashboard-worker/dashboard-worker.component';
 import {AdminModule} from './modules/admin/admin.module';
-import { DashboardSupplierComponent } from './modules/supplier/dashboard-supplier/dashboard-supplier.component';
-import { SideNavSupplierComponent } from './modules/supplier/dashboard-supplier/side-nav-supplier/side-nav-supplier.component';
-import { MainSupplierComponent } from './modules/supplier/dashboard-supplier/main-supplier/main-supplier.component';
-import { SideNavWorkerComponent } from './modules/worker/dashboard-worker/side-nav-worker/side-nav-worker.component';
-import { MainWorkerComponent } from './modules/worker/dashboard-worker/main-worker/main-worker.component';
-import { SideNavCooperatorComponent } from './modules/cooperator/dashboard-cooperator/side-nav-cooperator/side-nav-cooperator.component';
-import { MainCooperatorComponent } from './modules/cooperator/dashboard-cooperator/main-cooperator/main-cooperator.component';
-import { MainCustomerComponent } from './modules/customer/dashboard-customer/main-customer/main-customer.component';
-import { SideNavCustomerComponent } from './modules/customer/dashboard-customer/side-nav-customer/side-nav-customer.component';
+;
 import {RouterModule} from '@angular/router';
 import {WorkerModule} from './modules/worker/worker.module';
 import {SupplierModule} from './modules/supplier/supplier.module';
 import {CustomerModule} from './modules/customer/customer.module';
 import {CooperatorModule} from './modules/cooperator/cooperator.module';
-
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { ToastrModule } from 'ngx-toastr';
 @NgModule({
   declarations: [
     AppComponent,
@@ -51,7 +44,14 @@ import {CooperatorModule} from './modules/cooperator/cooperator.module';
     WorkerModule,
     SupplierModule,
     CustomerModule,
-    CooperatorModule
+    CooperatorModule,
+    BrowserAnimationsModule,
+    ToastrModule.forRoot({
+      timeOut: 2000, // 3 seconds
+      positionClass: 'toast-top-right',
+      preventDuplicates: true,
+    }),
+
   ],
   providers: [
     {

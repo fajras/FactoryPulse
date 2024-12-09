@@ -4,13 +4,14 @@ using Microsoft.EntityFrameworkCore;
 using RS1_2024_25.API.Data;
 using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Data.Models.DTO;
+using RS1_2024_25.API.Repositories.Implementation;
 using RS1_2024_25.API.Repositories.Interface;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace RS1_2024_25.API.Endpoints
 {
-    [Route("api/[controller]")]
+    [Route("[controller]")]
     [ApiController]
     public class WorkerController : ControllerBase
     {
@@ -29,23 +30,17 @@ namespace RS1_2024_25.API.Endpoints
 
         // GET: api/Worker
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Worker>>> GetAllWorkers(string tenantId)
+        public async Task<ActionResult<IEnumerable<WorkerDto>>> GetAllWorkers( )
         {
-            var workers = await dbContext.Workers
-                .Where(w => w.TenantID == tenantId)
-                .Include(w => w.User)
-                .ToListAsync();
+            var workers = await workerRepository.GetAllWorkersAsync();
 
-            var workerDtos = workers.Select(worker => new WorkerDto
+            var workerDtos = workers.Select(worker => new GetAllWorkersDto
             {
-                WorkerID = worker.WorkerID,
-                UserID = worker.UserID,
+                Id = worker.UserID,
                 FirstName = worker.User?.FirstName,
                 LastName = worker.User?.LastName,
                 Email = worker.User?.Email,
                 PhoneNumber = worker.User?.PhoneNumber,
-                Status = worker.User?.Status ?? false,
-                LocationID = worker.User?.LocationID ?? 0,
                 Position = worker.Position
             }).ToList();
 
@@ -54,12 +49,9 @@ namespace RS1_2024_25.API.Endpoints
 
         // GET: api/Worker/5
         [HttpGet("{id}")]
-        public async Task<ActionResult<Worker>> GetWorkerById(int id, string tenantId)
+        public async Task<ActionResult<Worker>> GetWorkerById(int id )
         {
-            var worker = await dbContext.Workers
-                .Where(w => w.TenantID == tenantId && w.WorkerID == id)
-                .Include(w => w.User)
-                .FirstOrDefaultAsync();
+            var worker = await workerRepository.GetWorkerByIdAsync(id);
 
             if (worker == null)
             {
@@ -123,56 +115,52 @@ namespace RS1_2024_25.API.Endpoints
                     LocationID = workerDto.LocationID
                 },
                 Position = workerDto.Position,
-                TenantID = tenantId
+                
             };
 
             await workerRepository.CreateWorkerAsync(worker);
 
-            return CreatedAtAction(nameof(GetWorkerById), new { id = worker.WorkerID, tenantId = tenantId }, worker);
+            return CreatedAtAction(nameof(GetWorkerById), new { id = worker.WorkerID }, worker);
         }
 
         // PUT: api/Worker/5
         [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateWorker(int id, CreateWorkerDto workerDto, string tenantId)
+        public async Task<IActionResult> UpdateWorker(int id, EditWorkerDto workerDto )
         {
-            var worker = await dbContext.Workers
-                .Where(w => w.TenantID == tenantId && w.WorkerID == id)
-                .Include(w => w.User)
-                .FirstOrDefaultAsync();
+            var existingWorker = await workerRepository.GetWorkerByIdAsync(id);
 
-            if (worker == null)
+            if (existingWorker == null)
             {
                 return NotFound();
             }
 
-            worker.User.FirstName = workerDto.FirstName;
-            worker.User.LastName = workerDto.LastName;
-            worker.User.Email = workerDto.Email;
-            worker.User.PhoneNumber = workerDto.PhoneNumber;
-            worker.User.Status = workerDto.Status;
-            worker.User.LocationID = workerDto.LocationID;
-            worker.Position = workerDto.Position;
+            existingWorker.Position = workerDto.Position;
+            if (existingWorker.User != null)
+            {
+                existingWorker.User.FirstName = workerDto.FirstName;
+                existingWorker.User.LastName = workerDto.LastName;
+                existingWorker.User.Email = workerDto.Email;
+                existingWorker.User.PhoneNumber = workerDto.PhoneNumber;
 
-            await workerRepository.UpdateWorkerAsync(worker);
+            }
+
+            await workerRepository.UpdateWorkerAsync(existingWorker);
             return Ok(workerDto);
         }
 
         // DELETE: api/Worker/5
         [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteWorker(int id, string tenantId)
+        public async Task<IActionResult> DeleteWorker(int id)
         {
-            var worker = await dbContext.Workers
-                .Where(w => w.TenantID == tenantId && w.WorkerID == id)
-                .FirstOrDefaultAsync();
+            
+            var worker = await workerRepository.GetWorkerByIdAsync(id);
 
             if (worker == null)
             {
                 return NotFound();
             }
 
-            dbContext.Workers.Remove(worker);
-            await dbContext.SaveChangesAsync();
-
+            await workerRepository.DeleteWorkerAsync(id);
             return NoContent();
         }
     }

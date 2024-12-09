@@ -161,3 +161,8 @@ select.form-control {
   margin-top: 2rem;
 }
 
+input.form-control {
+  color: white;
+  width: 100%;
+  box-sizing: border-box;
+}

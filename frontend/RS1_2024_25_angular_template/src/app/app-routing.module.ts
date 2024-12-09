@@ -11,6 +11,14 @@ import {DashboardWorkerComponent} from './modules/worker/dashboard-worker/dashbo
 import {DashboardCooperatorComponent} from './modules/cooperator/dashboard-cooperator/dashboard-cooperator.component';
 import {DashboardCustomerComponent} from './modules/customer/dashboard-customer/dashboard-customer.component';
 import {DashboardSupplierComponent} from './modules/supplier/dashboard-supplier/dashboard-supplier.component';
+import {SupplierListComponent} from './modules/admin/supplier-list/supplier-list.component';
+import {SupplierEditComponent} from './modules/admin/supplier-edit/supplier-edit.component';
+import {CooperatorListComponent} from './modules/admin/cooperator-list/cooperator-list.component';
+import {CooperatorEditComponent} from './modules/admin/cooperator-edit/cooperator-edit.component';
+import {CustomerEditComponent} from './modules/admin/customer-edit/customer-edit.component';
+import {CustomerListComponent} from './modules/admin/customer-list/customer-list.component';
+import {WorkerListComponent} from './modules/admin/worker-list/worker-list.component';
+import {WorkerEditComponent} from './modules/admin/worker-edit/worker-edit.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/landing-page', pathMatch: 'full' }, // Default ruta
@@ -25,6 +33,17 @@ const routes: Routes = [
   { path: 'dashboard-customer', component: DashboardCustomerComponent },
   { path: 'dashboard-supplier', component: DashboardSupplierComponent },
 
+  { path: 'supplier-list', component: SupplierListComponent },
+  { path: 'supplier-edit/:id', component: SupplierEditComponent },
+  { path: 'cooperator-list', component: CooperatorListComponent },
+  { path: 'cooperator-edit/:id', component: CooperatorEditComponent },
+
+  { path: 'customer-list', component: CustomerListComponent },
+  { path: 'customer-edit/:id', component: CustomerEditComponent },
+
+
+  { path: 'worker-list', component: WorkerListComponent },
+  { path: 'worker-edit/:id', component: WorkerEditComponent },
 
   // Lazy loading za admin module
   {
@@ -43,27 +62,7 @@ const routes: Routes = [
         (m) => m.UserManagementModule
       ),
   },
-  {
-    path: 'admin/suppliers',
-    loadChildren: () =>
-      import(
-        './modules/admin/supplier-management/supplier-management.module'
-        ).then((m) => m.SupplierManagementModule),
-  },
-  {
-    path: 'admin/customers',
-    loadChildren: () =>
-      import(
-        './modules/admin/customer-management/customer-management.module'
-        ).then((m) => m.CustomerManagementModule),
-  },
-  {
-    path: 'admin/cooperators',
-    loadChildren: () =>
-      import(
-        './modules/admin/cooperator-management/cooperator-management.module'
-        ).then((m) => m.CooperatorManagementModule),
-  },
+
 
   // Public module lazy loading
   {
