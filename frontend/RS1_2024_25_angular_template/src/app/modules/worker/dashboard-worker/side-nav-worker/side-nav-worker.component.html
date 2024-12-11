@@ -1,12 +1,11 @@
 <div class="nav-items">
-  <!-- Dashboard: Overview of assigned tasks -->
-  <div class="nav-item">
+  <div class="nav-item" [class.active]="isActive('/dashboard-worker')" (click)="goToPage(1)">
     <i class="bi bi-speedometer2"></i>
     <span>Dashboard</span>
   </div>
 
   <!-- Tasks: View and update assigned tasks -->
-  <div class="nav-item">
+  <div class="nav-item" [class.active]="isActive('/worker-tasks')" (click)="goToPage(2)">
     <i class="bi bi-list-task"></i>
     <span>Tasks</span>
   </div>

@@ -23,6 +23,17 @@ import {CreateOrderComponent} from './modules/customer/create-order/create-order
 import {CustomerOrderListComponent} from './modules/customer/customer-order-list/customer-order-list.component';
 import {FacilityListComponent} from './modules/admin/facility/facility.component';
 import {MachineAddComponent} from './modules/admin/machine-add/machine-add.component';
+import {AdminTasksComponent} from './modules/admin/admin-tasks/admin-tasks.component';
+import {AdminOrdersComponent} from './modules/admin/admin-orders/admin-orders.component';
+import {AdminPurchasesComponent} from './modules/admin/admin-purchases/admin-purchases.component';
+import {AdminStorageComponent} from './modules/admin/admin-storage/admin-storage.component';
+import {
+  CooperatorAvailableOrdersComponent
+} from './modules/cooperator/cooperator-available-orders/cooperator-available-orders.component';
+import {CooperatorMyOrdersComponent} from './modules/cooperator/cooperator-my-orders/cooperator-my-orders.component';
+import {WorkerTasksComponent} from './modules/worker/worker-tasks/worker-tasks.component';
+import {SupplierOrdersComponent} from './modules/supplier/supplier-orders/supplier-orders.component';
+import {SupplierOffersComponent} from './modules/supplier/supplier-offers/supplier-offers.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/landing-page', pathMatch: 'full' }, // Default ruta
@@ -30,28 +41,47 @@ const routes: Routes = [
   { path: 'register', component: RegisterUserComponent },
   { path: 'login', component: LoginComponent },
   { path: 'unauthorized', component: UnauthorizedComponent },
-  { path: 'document-management', component: DocumentManagementComponent },
+
+
+// ADMIN
   { path: 'dashboard', component: DashboardComponent },
-  { path: 'dashboard-worker', component: DashboardWorkerComponent },
-  { path: 'dashboard-cooperator', component: DashboardCooperatorComponent },
-  { path: 'dashboard-supplier', component: DashboardSupplierComponent },
-
-  { path: 'supplier-list', component: SupplierListComponent },
-  { path: 'supplier-edit/:id', component: SupplierEditComponent },
-  { path: 'cooperator-list', component: CooperatorListComponent },
-  { path: 'cooperator-edit/:id', component: CooperatorEditComponent },
-
-  { path: 'customer-list', component: CustomerListComponent },
-  { path: 'customer-edit/:id', component: CustomerEditComponent },
-
-
   { path: 'worker-list', component: WorkerListComponent },
   { path: 'worker-edit/:id', component: WorkerEditComponent },
+  { path: 'admin-tasks', component: AdminTasksComponent },
+  { path: 'cooperator-list', component: CooperatorListComponent },
+  { path: 'cooperator-edit/:id', component: CooperatorEditComponent },
+  { path: 'customer-list', component: CustomerListComponent },
+  { path: 'customer-edit/:id', component: CustomerEditComponent },
+  { path: 'admin-orders', component: AdminOrdersComponent },
+  { path: 'supplier-list', component: SupplierListComponent },
+  { path: 'supplier-edit/:id', component: SupplierEditComponent },
+  { path: 'admin-purchases', component: AdminPurchasesComponent },
+  { path: 'admin-storage', component: AdminStorageComponent },
+  { path: 'document-management', component: DocumentManagementComponent },
   { path: 'facility', component: FacilityListComponent },
+  { path: 'machine-add', component: MachineAddComponent },
+
+
+// COOPERATOR
+  { path: 'dashboard-cooperator', component: DashboardCooperatorComponent },
+  { path: 'cooperator-available-orders', component: CooperatorAvailableOrdersComponent },
+  { path: 'cooperator-my-orders', component: CooperatorMyOrdersComponent },
+
+// CUSTOMER
   { path: 'dashboard-customer', component: DashboardCustomerComponent },
   { path: 'create-order', component: CreateOrderComponent },
   { path: 'customer-order-list', component: CustomerOrderListComponent },
-  { path: 'machine-add', component: MachineAddComponent },
+
+// WORKER
+  { path: 'dashboard-worker', component: DashboardWorkerComponent },
+  { path: 'worker-tasks', component: WorkerTasksComponent },
+
+
+  // SUPPLIER
+  { path: 'dashboard-supplier', component: DashboardSupplierComponent },
+  { path: 'supplier-orders', component: SupplierOrdersComponent },
+  { path: 'supplier-offers', component: SupplierOffersComponent },
+
 
   // Lazy loading za admin module
   {

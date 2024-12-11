@@ -21,6 +21,10 @@ import {SupplierListComponent} from './supplier-list/supplier-list.component';
 import {SupplierEditComponent} from './supplier-edit/supplier-edit.component';
 import { FacilityListComponent } from './facility/facility.component';
 import { MachineAddComponent } from './machine-add/machine-add.component';
+import { AdminTasksComponent } from './admin-tasks/admin-tasks.component';
+import { AdminOrdersComponent } from './admin-orders/admin-orders.component';
+import { AdminPurchasesComponent } from './admin-purchases/admin-purchases.component';
+import { AdminStorageComponent } from './admin-storage/admin-storage.component';
 
 
 @NgModule({
@@ -42,6 +46,10 @@ import { MachineAddComponent } from './machine-add/machine-add.component';
     SupplierEditComponent,
     FacilityListComponent,
     MachineAddComponent,
+    AdminTasksComponent,
+    AdminOrdersComponent,
+    AdminPurchasesComponent,
+    AdminStorageComponent,
 
   ],
   imports: [

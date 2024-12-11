@@ -18,7 +18,7 @@ export class SideNavComponent {
         this.router.navigateByUrl('/worker-list');
         break;
       case 3:
-        this.router.navigateByUrl('/tasks');
+        this.router.navigateByUrl('/admin-tasks');
         break;
       case 4:
         this.router.navigateByUrl('/cooperator-list');
@@ -26,8 +26,17 @@ export class SideNavComponent {
       case 5:
         this.router.navigateByUrl('/customer-list');
         break;
+      case 6:
+        this.router.navigateByUrl('/admin-orders');
+        break;
       case 7:
         this.router.navigateByUrl('/supplier-list');
+        break;
+      case 8:
+        this.router.navigateByUrl('/admin-purchases');
+        break;
+      case 9:
+        this.router.navigateByUrl('/admin-storage');
         break;
       case 10:
 //window.location.href = "http://localhost:4200/document-management";
@@ -52,7 +61,7 @@ export class SideNavComponent {
           this.router.navigate(['/worker-list']);
           break;
         case '3':
-          this.router.navigate(['/tasks']);
+          this.router.navigate(['/admin-tasks']);
           break;
         case '4':
           this.router.navigate(['/cooperator-list']);
@@ -61,16 +70,16 @@ export class SideNavComponent {
           this.router.navigate(['/customer-list']);
           break;
         case '6':
-          this.router.navigate(['/orders']);
+          this.router.navigate(['/admin-orders']);
           break;
         case '7':
           this.router.navigate(['/supplier-list']);
           break;
         case '8':
-          this.router.navigate(['/purchases']);
+          this.router.navigate(['/admin-purchases']);
           break;
         case '9':
-          this.router.navigate(['/storage']);
+          this.router.navigate(['/admin-storage']);
           break;
         case '0':
           this.router.navigate(['/document-management']);
