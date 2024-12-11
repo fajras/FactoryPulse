@@ -60,6 +60,10 @@ tr:hover {
   background-color: #fde1e1;
   color: #A10000;
 }
+.suggestions li.active {
+  background-color: #600808;
+  color: white;
+}
 
 
 tr:hover td {
@@ -133,6 +137,10 @@ h2 {
   flex: 1;
   padding: 30px;
   overflow-y: auto;
+}
+.suggestions li.active {
+  background-color: #600808;
+  color: white;
 }
 
 .btn-back {

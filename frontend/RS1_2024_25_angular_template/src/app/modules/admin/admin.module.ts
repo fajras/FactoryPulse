@@ -19,6 +19,8 @@ import { CustomerEditComponent } from './customer-edit/customer-edit.component';
 import { CustomerListComponent } from './customer-list/customer-list.component';
 import {SupplierListComponent} from './supplier-list/supplier-list.component';
 import {SupplierEditComponent} from './supplier-edit/supplier-edit.component';
+import { FacilityListComponent } from './facility/facility.component';
+import { MachineAddComponent } from './machine-add/machine-add.component';
 
 
 @NgModule({
@@ -36,8 +38,10 @@ import {SupplierEditComponent} from './supplier-edit/supplier-edit.component';
     WorkerEditComponent,
     CustomerEditComponent,
     CustomerListComponent,
-SupplierListComponent,
+    SupplierListComponent,
     SupplierEditComponent,
+    FacilityListComponent,
+    MachineAddComponent,
 
   ],
   imports: [

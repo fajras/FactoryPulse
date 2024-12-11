@@ -19,6 +19,10 @@ import {CustomerEditComponent} from './modules/admin/customer-edit/customer-edit
 import {CustomerListComponent} from './modules/admin/customer-list/customer-list.component';
 import {WorkerListComponent} from './modules/admin/worker-list/worker-list.component';
 import {WorkerEditComponent} from './modules/admin/worker-edit/worker-edit.component';
+import {CreateOrderComponent} from './modules/customer/create-order/create-order.component';
+import {CustomerOrderListComponent} from './modules/customer/customer-order-list/customer-order-list.component';
+import {FacilityListComponent} from './modules/admin/facility/facility.component';
+import {MachineAddComponent} from './modules/admin/machine-add/machine-add.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/landing-page', pathMatch: 'full' }, // Default ruta
@@ -30,7 +34,6 @@ const routes: Routes = [
   { path: 'dashboard', component: DashboardComponent },
   { path: 'dashboard-worker', component: DashboardWorkerComponent },
   { path: 'dashboard-cooperator', component: DashboardCooperatorComponent },
-  { path: 'dashboard-customer', component: DashboardCustomerComponent },
   { path: 'dashboard-supplier', component: DashboardSupplierComponent },
 
   { path: 'supplier-list', component: SupplierListComponent },
@@ -44,6 +47,11 @@ const routes: Routes = [
 
   { path: 'worker-list', component: WorkerListComponent },
   { path: 'worker-edit/:id', component: WorkerEditComponent },
+  { path: 'facility', component: FacilityListComponent },
+  { path: 'dashboard-customer', component: DashboardCustomerComponent },
+  { path: 'create-order', component: CreateOrderComponent },
+  { path: 'customer-order-list', component: CustomerOrderListComponent },
+  { path: 'machine-add', component: MachineAddComponent },
 
   // Lazy loading za admin module
   {

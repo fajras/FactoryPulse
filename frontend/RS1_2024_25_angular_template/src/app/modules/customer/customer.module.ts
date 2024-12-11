@@ -10,17 +10,23 @@ import {MainCooperatorComponent} from '../cooperator/dashboard-cooperator/main-c
 import {DashboardCustomerComponent} from './dashboard-customer/dashboard-customer.component';
 import {SideNavCustomerComponent} from './dashboard-customer/side-nav-customer/side-nav-customer.component';
 import {MainCustomerComponent} from './dashboard-customer/main-customer/main-customer.component';
+import { CreateOrderComponent } from './create-order/create-order.component';
+import { CustomerOrderListComponent } from './customer-order-list/customer-order-list.component';
+import {FormsModule} from '@angular/forms';
 
 
 @NgModule({
   declarations: [
     DashboardCustomerComponent,
     SideNavCustomerComponent,
-    MainCustomerComponent
+    MainCustomerComponent,
+    CreateOrderComponent,
+    CustomerOrderListComponent
   ],
   imports: [
     CommonModule,
-    CustomerRoutingModule
+    CustomerRoutingModule,
+    FormsModule
   ]
 })
 export class CustomerModule { }

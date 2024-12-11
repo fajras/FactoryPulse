@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 namespace RS1_2024_25.API.Endpoints
 {
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("[controller]")]
     public class OrderController : ControllerBase
     {
         private readonly IOrderRepository orderRepository;
@@ -24,9 +24,7 @@ namespace RS1_2024_25.API.Endpoints
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Order>>> GetAllOrders()
         {
-            var tenantId = Request.Headers["Tenant-ID"].FirstOrDefault();
-            if (string.IsNullOrEmpty(tenantId))
-                return BadRequest("TenantID is required.");
+            
 
             var orders = await orderRepository.GetAllOrdersAsync();
             return Ok(orders);
@@ -36,9 +34,7 @@ namespace RS1_2024_25.API.Endpoints
         [HttpGet("{id}")]
         public async Task<ActionResult<Order>> GetOrderById(int id)
         {
-            var tenantId = Request.Headers["Tenant-ID"].FirstOrDefault();
-            if (string.IsNullOrEmpty(tenantId))
-                return BadRequest("TenantID is required.");
+           
 
             var order = await orderRepository.GetOrderByIdAsync(id);
             if (order == null)
@@ -51,9 +47,7 @@ namespace RS1_2024_25.API.Endpoints
         [HttpPost]
         public async Task<ActionResult<Order>> CreateOrder([FromBody] CreateOrderDto createOrderDto)
         {
-            var tenantId = Request.Headers["Tenant-ID"].FirstOrDefault();
-            if (string.IsNullOrEmpty(tenantId))
-                return BadRequest("TenantID is required.");
+          
 
             // Extract CustomerID from the token
             var customerIdClaim = User.Claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier);
@@ -79,9 +73,7 @@ namespace RS1_2024_25.API.Endpoints
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateOrder(int id, [FromBody] UpdateOrderDto updateOrderDto)
         {
-            var tenantId = Request.Headers["Tenant-ID"].FirstOrDefault();
-            if (string.IsNullOrEmpty(tenantId))
-                return BadRequest("TenantID is required.");
+            
 
             var customerIdClaim = User.Claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier);
             if (customerIdClaim == null)
@@ -110,9 +102,7 @@ namespace RS1_2024_25.API.Endpoints
         [HttpPut("{id}/admin")]
         public async Task<IActionResult> AdminUpdateOrder(int id, [FromBody] AdminUpdateOrderDto adminUpdateOrderDto)
         {
-            var tenantId = Request.Headers["Tenant-ID"].FirstOrDefault();
-            if (string.IsNullOrEmpty(tenantId))
-                return BadRequest("TenantID is required.");
+          
 
             var roles = User.Claims.Where(c => c.Type == ClaimTypes.Role).Select(c => c.Value).ToList();
             if (!roles.Contains("Admin"))
@@ -135,9 +125,7 @@ namespace RS1_2024_25.API.Endpoints
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteOrder(int id)
         {
-            var tenantId = Request.Headers["Tenant-ID"].FirstOrDefault();
-            if (string.IsNullOrEmpty(tenantId))
-                return BadRequest("TenantID is required.");
+          
 
             var deleted = await orderRepository.DeleteOrderAsync(id);
             if (!deleted)

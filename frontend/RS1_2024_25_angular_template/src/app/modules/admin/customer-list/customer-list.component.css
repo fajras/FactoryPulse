@@ -248,7 +248,10 @@ h2 {
   cursor: pointer;
   font-size: 1.5rem;
 }
-
+.suggestions li.active {
+  background-color: #600808;
+  color: white;
+}
 .dark-icon {
   color: #838383;
   cursor: pointer;

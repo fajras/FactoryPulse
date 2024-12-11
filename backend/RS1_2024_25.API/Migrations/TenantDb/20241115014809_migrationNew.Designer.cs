@@ -45,7 +45,7 @@ namespace RS1_2024_25.API.Migrations.TenantDb
 
                     b.HasKey("ID");
 
-                    b.ToTable("Tenants");
+                  
                 });
 #pragma warning restore 612, 618
         }

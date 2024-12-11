@@ -16,6 +16,8 @@ import {CustomerListComponent} from './customer-list/customer-list.component';
 import {CustomerEditComponent} from './customer-edit/customer-edit.component';
 import {WorkerListComponent} from './worker-list/worker-list.component';
 import {WorkerEditComponent} from './worker-edit/worker-edit.component';
+import {FacilityListComponent} from './facility/facility.component';
+import {MachineAddComponent} from './machine-add/machine-add.component';
 
 const routes: Routes = [
   {
@@ -45,6 +47,9 @@ const routes: Routes = [
 
       { path: 'worker-list', component: WorkerListComponent },
       { path: 'worker-edit/:id', component: WorkerEditComponent },
+      { path: 'facility', component: FacilityListComponent },
+
+      { path: 'machine-add', component: MachineAddComponent },
 
       // Error Page for non-existing routes
       { path: '**', component: AdminErrorPageComponent }

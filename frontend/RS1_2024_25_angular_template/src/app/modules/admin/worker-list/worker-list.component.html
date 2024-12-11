@@ -26,6 +26,7 @@
       <div class="search-bar">
         <div class="search-container">
           <input
+            #searchInput
             type="text"
             placeholder="Search by First Name..."
             [(ngModel)]="searchQuery"
@@ -33,7 +34,10 @@
             class="search-input"
           />
           <ul class="suggestions" *ngIf="suggestedWorkers.length > 0">
-            <li *ngFor="let suggestion of suggestedWorkers" (click)="applySuggestion(suggestion)">
+            <li
+              *ngFor="let suggestion of suggestedWorkers; let i = index"
+              [class.active]="i === selectedSuggestionIndex"
+              (click)="applySuggestion(suggestion)">
               {{ suggestion }}
             </li>
           </ul>
@@ -62,7 +66,7 @@
         </tr>
         </thead>
         <tbody>
-        <tr *ngFor="let worker of workers; let i = index">
+        <tr *ngFor="let worker of filteredWorkers; let i = index">
           <td>{{ i + 1 }}</td>
           <td>
             <input
