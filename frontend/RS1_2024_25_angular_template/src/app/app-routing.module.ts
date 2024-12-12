@@ -22,18 +22,16 @@ import {WorkerEditComponent} from './modules/admin/worker-edit/worker-edit.compo
 import {CreateOrderComponent} from './modules/customer/create-order/create-order.component';
 import {CustomerOrderListComponent} from './modules/customer/customer-order-list/customer-order-list.component';
 import {FacilityListComponent} from './modules/admin/facility/facility.component';
-import {MachineAddComponent} from './modules/admin/machine-add/machine-add.component';
 import {AdminTasksComponent} from './modules/admin/admin-tasks/admin-tasks.component';
 import {AdminOrdersComponent} from './modules/admin/admin-orders/admin-orders.component';
 import {AdminPurchasesComponent} from './modules/admin/admin-purchases/admin-purchases.component';
 import {AdminStorageComponent} from './modules/admin/admin-storage/admin-storage.component';
-import {
-  CooperatorAvailableOrdersComponent
-} from './modules/cooperator/cooperator-available-orders/cooperator-available-orders.component';
+import {CooperatorAvailableOrdersComponent} from './modules/cooperator/cooperator-available-orders/cooperator-available-orders.component';
 import {CooperatorMyOrdersComponent} from './modules/cooperator/cooperator-my-orders/cooperator-my-orders.component';
 import {WorkerTasksComponent} from './modules/worker/worker-tasks/worker-tasks.component';
 import {SupplierOrdersComponent} from './modules/supplier/supplier-orders/supplier-orders.component';
 import {SupplierOffersComponent} from './modules/supplier/supplier-offers/supplier-offers.component';
+import {FacilityAddComponent} from './modules/admin/facility-add/facility-add.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/landing-page', pathMatch: 'full' }, // Default ruta
@@ -59,7 +57,8 @@ const routes: Routes = [
   { path: 'admin-storage', component: AdminStorageComponent },
   { path: 'document-management', component: DocumentManagementComponent },
   { path: 'facility', component: FacilityListComponent },
-  { path: 'machine-add', component: MachineAddComponent },
+  { path: 'facility-add', component: FacilityAddComponent },
+
 
 
 // COOPERATOR

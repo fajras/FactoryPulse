@@ -5,6 +5,7 @@ import {Router} from '@angular/router';
 import {HttpClient} from '@angular/common/http';
 import {ToastrService} from 'ngx-toastr';
 import {Cooperator} from './CooperatorsVM';
+import {ThemeService} from '../../../services/theme.service';
 @Component({
   selector: 'app-cooperator-list',
   templateUrl: './cooperator-list.component.html',
@@ -26,10 +27,16 @@ export class CooperatorListComponent {
     private authService: AuthService,
     private router: Router,
     private http: HttpClient,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    public themeService: ThemeService
   ) {}
 
   ngOnInit(): void {
+    this.themeService.darkMode$.subscribe((mode) => {
+      this.isDarkMode = mode;
+    });
+
+
     this.loadCooperators();
     this.authService.user().subscribe({
       next: (response) => {

@@ -7,6 +7,7 @@ import {HttpClient} from '@angular/common/http';
 import {ToastrService} from 'ngx-toastr';
 import { FormsModule } from '@angular/forms';
 import {Customer} from './CustomerVM';
+import {ThemeService} from '../../../services/theme.service';
 
 @Component({
   selector: 'app-customer-list',
@@ -28,10 +29,15 @@ export class CustomerListComponent {
     private authService: AuthService,
     private router: Router,
     private http: HttpClient,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    public themeService: ThemeService
   ) {}
   isDarkMode: boolean = false;
   ngOnInit(): void {
+    this.themeService.darkMode$.subscribe((mode) => {
+      this.isDarkMode = mode;
+    });
+
     this.loadCustomers();
     this.authService.user().subscribe({
       next: (response) => {

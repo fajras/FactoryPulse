@@ -3,9 +3,13 @@ import { RouterModule, Routes } from '@angular/router';
 import { AdminLayoutComponent } from './admin-layout/admin-layout.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { AdminErrorPageComponent } from './admin-error-page/admin-error-page.component';
+import {FacilityAddComponent} from './facility-add/facility-add.component';
+import {FacilityListComponent} from './facility/facility.component';
 
 
 const routes: Routes = [
+  { path: 'facility-list', component: FacilityListComponent },
+  { path: 'add-facility', component: FacilityAddComponent },
   {
     path: '',
     component: AdminLayoutComponent,

@@ -6,6 +6,7 @@ import {Router} from '@angular/router';
 import {HttpClient} from '@angular/common/http';
 import {ToastrService} from 'ngx-toastr';
 import {Worker} from './WorkerVM';
+import {ThemeService} from '../../../services/theme.service';
 
 @Component({
   selector: 'app-worker-list',
@@ -27,9 +28,13 @@ export class WorkerListComponent {
     private authService: AuthService,
     private router: Router,
     private http: HttpClient,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    public themeService : ThemeService
   ) {}
   ngOnInit(): void {
+    this.themeService.darkMode$.subscribe((mode) => {
+      this.isDarkMode = mode;
+    });
     this.loadSWorkers();
     this.authService.user().subscribe({
       next: (response) => {

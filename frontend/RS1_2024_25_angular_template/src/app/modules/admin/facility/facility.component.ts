@@ -5,6 +5,7 @@ import { AuthService } from '../../../services/auth-services/auth.service';
 import { Facility,Machine, Location } from './facilityVM';
 import { User } from '../../../models/user.model';
 import {ToastrService} from 'ngx-toastr';
+import {ThemeService} from '../../../services/theme.service';
 
 @Component({
   selector: 'app-facility',
@@ -31,9 +32,14 @@ export class FacilityListComponent {
     private authService: AuthService,
     private router: Router,
     private http: HttpClient,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    public  themeService: ThemeService
   ) {}
   ngOnInit(): void {
+    this.themeService.darkMode$.subscribe((mode) => {
+      this.isDarkMode = mode;
+    });
+
     this.loadFacilities();
     this.loadLocations();
     this.authService.user().subscribe({
