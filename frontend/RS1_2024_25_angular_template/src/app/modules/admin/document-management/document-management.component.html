@@ -1,9 +1,9 @@
 <div class="document-management-main">
   <div class="side-nav">
-    <img class="logo" src="/assets/img/loogooo-removebg-preview.png" alt="Logo">
+    <img class="logo" src="/src/assets/img/loogooo-removebg-preview.png" alt="Logo">
     <app-side-nav></app-side-nav>
   </div>
-  <div class="document-table">
+  <div id="document-table">
     <table id="documents">
       <thead>
       <tr>
@@ -21,19 +21,16 @@
     </table>
     <div class="upload-section">
       <div id="drop-area">
-        Drag here to preview
+        <label for="fileInput" class="custom-buttton">Choose File</label>
+        <input type="file" #myInputRef id="fileInput" multiple hidden/>
       </div>
-      <input type="file" id="file-input" multiple hidden>
-      <div id="preview-container"></div>
-
-      <label for="fileInput" class="custom-buttton" >Choose File</label>
-      <input type="file" #myInputRef id="fileInput" multiple hidden />
         <div class="fileListAndUplaod">
-          <div class="divFileList">
-          <span id="fileList">File is not chosen</span>
+          <div id="divFileList">
+            <span id="fileList">File is not chosen</span>
           </div>
           <div class="upload-button" *ngIf="fileuploded==true" (click)="uploadFile()"></div>
         </div>
+        <div id="preview-container"></div>
     </div>
   </div>
 </div>

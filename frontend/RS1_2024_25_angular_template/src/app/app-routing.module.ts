@@ -6,7 +6,7 @@ import { LandingPageComponent } from './modules/landing-page/landing-page/landin
 import { RegisterUserComponent } from './modules/public/register-user/register-user.component';
 import { LoginComponent } from './modules/public/login/login.component';
 import { DashboardComponent } from './modules/admin/dashboard/dashboard.component';
-import {DocumentManagementComponent} from './modules/public/document-management/document-management.component';
+import {DocumentManagementComponent} from './modules/admin/document-management/document-management.component';
 import {DashboardWorkerComponent} from './modules/worker/dashboard-worker/dashboard-worker.component';
 import {DashboardCooperatorComponent} from './modules/cooperator/dashboard-cooperator/dashboard-cooperator.component';
 import {DashboardCustomerComponent} from './modules/customer/dashboard-customer/dashboard-customer.component';

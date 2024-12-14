@@ -19,7 +19,6 @@ import { MainComponent } from './modules/admin/dashboard/main/main.component';
 import { DashboardCooperatorComponent } from './modules/cooperator/dashboard-cooperator/dashboard-cooperator.component';
 import { DashboardWorkerComponent } from './modules/worker/dashboard-worker/dashboard-worker.component';
 import {AdminModule} from './modules/admin/admin.module';
-;
 import {RouterModule} from '@angular/router';
 import {WorkerModule} from './modules/worker/worker.module';
 import {SupplierModule} from './modules/supplier/supplier.module';
