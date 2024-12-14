@@ -9,7 +9,6 @@ using RS1_2024_25.API.Data;
 
 namespace RS1_2024_25.API.Migrations.TenantDb
 {
-    [DbContext(typeof(TenantDbContext))]
     partial class TenantDbContextModelSnapshot : ModelSnapshot
     {
         protected override void BuildModel(ModelBuilder modelBuilder)

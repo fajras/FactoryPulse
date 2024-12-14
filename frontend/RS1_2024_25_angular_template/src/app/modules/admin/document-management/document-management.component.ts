@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, ElementRef, OnInit} from '@angular/core';
 import { Router } from '@angular/router';
 import { DocumentService} from '../../../endpoints/document-endpoints/document.service';
 import { DocumentDto} from '../../../models/documentDto';
@@ -16,6 +16,9 @@ export class DocumentManagementComponent implements OnInit
   fileName:string ='';
   fileuploded:boolean = false;
   filesToUpload:any;
+
+   dropArea = document.getElementById('drop-area');
+  fileInput = document.getElementById('file-input');
 
   constructor(private router: Router, private documentService: DocumentService) {}
 
@@ -157,14 +160,14 @@ export class DocumentManagementComponent implements OnInit
           documents=response;
           documents.forEach((document : DocumentDto) =>
           {
-            table.innerHTML += `<tr class="tablerow">` +
-              `<td>${document.id}</td>` +
-              `<td>${document.documentName}</td>` +
-              `<td>${document.documentType}</td>` +
-              `<td>${document.createdDate}</td>` +
-              `<td>${document.userID}</td>` +
-              `<td>${document.status ? 'Aktivan' : 'Neakitavn'}</td>` +
-              `<td>${document.cooperatorID ? document.cooperatorID : '-'}</td>` +
+            table.innerHTML += `<tr id="tablerow">` +
+              `<td id="cell">${document.id}</td>` +
+              `<td id="cell">${document.documentName}</td>` +
+              `<td id="cell">${document.documentType}</td>` +
+              `<td id="cell">${document.createdDate}</td>` +
+              `<td id="cell">${document.userID}</td>` +
+              `<td id="cell">${document.status ? 'Aktivan' : 'Neakitavn'}</td>` +
+              `<td id="cell">${document.cooperatorID ? document.cooperatorID : '-'}</td>` +
               `</tr>`;
           })
         }
@@ -184,6 +187,7 @@ export class DocumentManagementComponent implements OnInit
       if (input.files?.length) {
         Array.from(input.files).forEach((file) => {
           const li = document.createElement('li');
+          li.id="list";
           li.textContent = file.name;
           fileList.appendChild(li);
           this.fileuploded=true;
@@ -219,27 +223,12 @@ export class DocumentManagementComponent implements OnInit
       }
     });
   }
-
-  dragAndDrop()
+file:any;
+  getFile(event:any)
   {
-    const dropArea = document.getElementById('drop-area');
-    const fileInput = document.getElementById('file-input');
+    this.file=event.target.files[0];
 
-
-
-// Preventing default browser behavior when dragging a file over the container
-    if(dropArea!=null) {
-      dropArea.addEventListener('dragover', this.preventDefaults);
-      dropArea.addEventListener('dragenter', this.preventDefaults);
-      dropArea.addEventListener('dragleave', this.preventDefaults);
-      // Handling dropping files into the area
-      dropArea.addEventListener('drop', handleDrop);
-    }
+    console.log(this.file);
   }
-  // Utility function to prevent default browser behavior
 
-  preventDefaults(e) {
-    e.preventDefault();
-    e.stopPropagation();
-  }
 }

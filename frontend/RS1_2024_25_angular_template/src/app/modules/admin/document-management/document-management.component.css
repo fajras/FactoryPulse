@@ -1,11 +1,3 @@
-body {
-  font-family: 'Poppins', sans-serif;
-  margin: 0;
-  padding: 0;
-
-  color: #ffffff;
-}
-
 .side-nav {
   width: 13%;
   position:fixed;
@@ -28,7 +20,7 @@ body {
 .document-management-main {
   display: flex;
   text-align: center;
-  background: url("/assets/img/bodyBack.jpg") center center no-repeat;
+  background: url("/src/assets/img/bodyBack.jpg") center center no-repeat;
   background-size: cover;
   flex-direction: row;
   height: 100%;
@@ -48,12 +40,8 @@ body {
   left:55%;
   transform: translate(-50%,-40%);
 }
-#fileInput
-{
-  margin: 10px;
-}
 
-.document-table
+div#document-table
 {
   display: flex;
   position:relative;
@@ -65,19 +53,19 @@ body {
   height: 100%;
   margin-left:14%;
 }
-table {
+table#documents {
   width: 100%;
   border-collapse: collapse;
   margin-top: 20px;
   color:white;
   margin-bottom: 20px;
 }
-th, td {
+th, td#cell {
   border: 1px solid #ddd;
   padding: 12px;
   text-align: center;
 }
-#documents tr
+tr#tablerow
 {
   border: 1px solid #ddd;
 }
@@ -102,18 +90,10 @@ th {
   border-radius: 50%;
   border: 2px solid #ddd;
 }
-.custom-button {
-  display: inline-block;
-  padding: 10px 20px;
-  background-color: #007bff;
-  color: white;
-  cursor: pointer;
-  border-radius: 5px;
-  text-align: center;
-}
 
-.custom-button:hover {
-  background-color: #0056b3;
+
+label#custom-button:hover {
+  background-color: #0056b3 !important;
 }
 
 #fileList {
@@ -123,17 +103,21 @@ th {
 }
 
 .upload-button {
-  height: 100px;
-  width: 100px;
-  background: url("/assets/img/upload-image.png") center center no-repeat;
+  height: 100%;
+  width: 30%;
+  background: url("/src/assets/img/upload-image.png") center center no-repeat;
   background-size: cover;
+  justify-content: center;
 }
 #drop-area {
-  width: 400px;
-  height: 200px;
+  display:flex;
+  flex-direction: column;
+  justify-content: center;
+  padding:0px;
+  width: 500px;
+  height: 300px;
   margin: 20px auto;
   text-align: center;
-  line-height: 200px;
   border: 2px dashed #ccc;
   cursor: pointer;
 }
@@ -144,13 +128,37 @@ th {
 .fileListAndUplaod
 {
   width:100%;
+  height: 49%;
   display:flex;
   flex-direction: row;
   justify-content: center;
 }
-.divFileList
+div#divFileList
 {
   justify-content: center;
   display:flex;
   flex-direction: column;
+  padding:0;
+}
+li#list
+{
+  margin:0px;
+}
+
+#drop-area.drag-over {
+  background-color: #eee;
+}
+.preview-image {
+  object-fit: cover;
+  width: 100px;
+  height: 100px;
+  margin: 10px;
+  border: 1px solid #ddd;
+
+  .custom-buttton
+  {
+    height: 100%;
+    width: 100%;
+    color:wheat;
+  }
 }

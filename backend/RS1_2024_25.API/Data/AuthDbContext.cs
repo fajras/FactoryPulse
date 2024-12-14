@@ -61,11 +61,16 @@ namespace CodePulse.API.Data
                 }
             };
 
-            // Seedujemo uloge
+            // Seed roles
             builder.Entity<IdentityRole>().HasData(roles);
 
-            // Kreiramo admin korisnika
+            // Create admin 
             var adminUserId = "b5b77b5d-65b6-4f32-93f4-3f76b14e6f3c";
+            var workerUserId = "work7b5d-65b6-4f32-93f4-126sko5e6f3c";
+            var supplierUserId = "sub77b5d-65b6-4f32-93f4-126sko5sdf1c";
+            var cooperatorUserId = "coo77bhd-65b6-4f32-93f4-126s3o2e6f5c";
+            var customerUserId = "cust7bhd-65b6-4f32-93f4-hs03mg2e6f5c";
+
             var adminUser = new IdentityUser
             {
                 Id = adminUserId,
@@ -73,13 +78,52 @@ namespace CodePulse.API.Data
                 NormalizedEmail = "ADMIN@FACTORYPULSE.COM",
             };
 
-            // Generišemo hash za admin lozinku
+            var workerUser = new IdentityUser
+            {
+                Id = workerUserId,
+                Email = "worker@factorypulse.com",
+                NormalizedEmail = "WORKER@FACTORYPULSE.COM",
+            };
+
+            var supplierUser = new IdentityUser
+            {
+                Id = supplierUserId,
+                Email = "supplier@factorypulse.com",
+                NormalizedEmail = "SUPPLIER@FACTORYPULSE.COM",
+            };
+
+            var cooperatorUser = new IdentityUser
+            {
+                Id = cooperatorUserId,
+                Email = "cooperator@factorypulse.com",
+                NormalizedEmail = "COOPERATOR@FACTORYPULSE.COM",
+            };
+
+            var customerUser = new IdentityUser
+            {
+                Id = customerUserId,
+                Email = "customer@factorypulse.com",
+                NormalizedEmail = "CUSTOMER@FACTORYPULSE.COM",
+            };
+
+
+
+
+            // Generate hash
             adminUser.PasswordHash = new PasswordHasher<IdentityUser>().HashPassword(adminUser, "admin");
+            adminUser.PasswordHash = new PasswordHasher<IdentityUser>().HashPassword(workerUser, "test");
+            adminUser.PasswordHash = new PasswordHasher<IdentityUser>().HashPassword(supplierUser, "test");
+            adminUser.PasswordHash = new PasswordHasher<IdentityUser>().HashPassword(cooperatorUser, "test");
+            adminUser.PasswordHash = new PasswordHasher<IdentityUser>().HashPassword(customerUser, "test");
 
-            // Seedujemo admin korisnika
+            // Seed admin
             builder.Entity<IdentityUser>().HasData(adminUser);
+            builder.Entity<IdentityUser>().HasData(workerUser);
+            builder.Entity<IdentityUser>().HasData(supplierUser);
+            builder.Entity<IdentityUser>().HasData(cooperatorUser);
+            builder.Entity<IdentityUser>().HasData(customerUser);
 
-            // Dodajemo adminu uloge `Admin` i `Worker`
+            // Add roles
             var adminRoles = new List<IdentityUserRole<string>>
             {
                 new ()
@@ -108,7 +152,52 @@ namespace CodePulse.API.Data
                     RoleId = cooperatorRoleId
                 }
             };
+
+            var workerRoles = new List<IdentityUserRole<string>>
+            {
+               
+                new ()
+                {
+                    UserId = workerUserId,
+                    RoleId = workerRoleId
+                }
+            };
+
+            var supplierRoles = new List<IdentityUserRole<string>>
+            {
+
+                new ()
+                {
+                    UserId = supplierUserId,
+                    RoleId = supplierRoleId
+                }
+            };
+
+            var cooperatorRoles = new List<IdentityUserRole<string>>
+            {
+
+                new ()
+                {
+                    UserId = cooperatorUserId,
+                    RoleId = cooperatorRoleId
+                }
+            };
+
+            var customerRoles = new List<IdentityUserRole<string>>
+            {
+
+                new ()
+                {
+                    UserId = customerUserId,
+                    RoleId = customerRoleId
+                }
+            };
+
             builder.Entity<IdentityUserRole<string>>().HasData(adminRoles);
+            builder.Entity<IdentityUserRole<string>>().HasData(workerRoles);
+            builder.Entity<IdentityUserRole<string>>().HasData(supplierRoles);
+            builder.Entity<IdentityUserRole<string>>().HasData(cooperatorRoles);
+            builder.Entity<IdentityUserRole<string>>().HasData(customerRoles);
         }
     }
 }

@@ -12,4 +12,26 @@
         public int LocationID { get; set; }
         public string Position { get; set; }
     }
+
+    public class EditWorkerDto
+    {
+        public string Position { get; set; }
+
+        public string FirstName { get; set; }
+        public string LastName { get; set; }
+        public string Email { get; set; }
+        public string PhoneNumber { get; set; }
+
+    }
+
+
+    public class GetAllWorkersDto
+    {
+        public int Id { get; set; }
+        public string Position { get; set; }
+        public string FirstName { get; set; }
+        public string LastName { get; set; }
+        public string Email { get; set; }
+        public string PhoneNumber { get; set; }
+    }
 }

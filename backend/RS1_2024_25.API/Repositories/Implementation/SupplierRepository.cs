@@ -23,18 +23,18 @@ namespace RS1_2024_25.API.Repositories.Implementation
             return supplier;
         }
 
-        public async Task<Supplier> GetSupplierByIdAsync(int id, string tenantId)
+        public async Task<Supplier> GetSupplierByIdAsync(int id)
         {
             return await dbContext.Suppliers
-                .Include(s => s.User)
-                .FirstOrDefaultAsync(s => s.SupplierID == id && s.TenantID == tenantId); // Dodano filtriranje po TenantID
+                .Where(s => s.UserID == id)
+                .Include(s => s.User) 
+                .FirstOrDefaultAsync();
         }
 
-        public async Task<IEnumerable<Supplier>> GetAllSuppliersAsync(string tenantId)
+        public async Task<IEnumerable<Supplier>> GetAllSuppliersAsync()
         {
             return await dbContext.Suppliers
-                .Include(s => s.User)
-                .Where(s => s.TenantID == tenantId) // Dodano filtriranje po TenantID
+                .Include(s => s.User) 
                 .ToListAsync();
         }
 
@@ -44,9 +44,9 @@ namespace RS1_2024_25.API.Repositories.Implementation
             await dbContext.SaveChangesAsync();
         }
 
-        public async Task DeleteSupplierAsync(int id, string tenantId)
+        public async Task DeleteSupplierAsync(int id)
         {
-            var supplier = await GetSupplierByIdAsync(id, tenantId);
+            var supplier = await GetSupplierByIdAsync(id);
             if (supplier != null)
             {
                 dbContext.Suppliers.Remove(supplier);

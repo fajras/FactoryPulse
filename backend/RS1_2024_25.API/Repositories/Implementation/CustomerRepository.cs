@@ -24,17 +24,17 @@ namespace RS1_2024_25.API.Repositories.Implementation
             return customer;
         }
 
-        public async Task<Customer> GetCustomerByIdAsync(int id, string tenantId)
+        public async Task<Customer> GetCustomerByIdAsync(int id)
         {
             return await dbContext.Customers
                 .Include(c => c.User)
-                .FirstOrDefaultAsync(c => c.CustomerID == id && c.TenantID == tenantId);
+                .FirstOrDefaultAsync(c => c.UserID == id);
         }
 
-        public async Task<IEnumerable<Customer>> GetAllCustomersAsync(string tenantId)
+        public async Task<IEnumerable<Customer>> GetAllCustomersAsync()
         {
             return await dbContext.Customers
-                .Where(c => c.TenantID == tenantId)
+               
                 .Include(c => c.User)
                 .ToListAsync();
         }
@@ -45,9 +45,9 @@ namespace RS1_2024_25.API.Repositories.Implementation
             await dbContext.SaveChangesAsync();
         }
 
-        public async Task<bool> DeleteCustomerAsync(int id, string tenantId)
+        public async Task<bool> DeleteCustomerAsync(int id )
         {
-            var customer = await GetCustomerByIdAsync(id, tenantId);
+            var customer = await GetCustomerByIdAsync(id);
             if (customer == null)
             {
                 return false;
@@ -56,6 +56,9 @@ namespace RS1_2024_25.API.Repositories.Implementation
             dbContext.Customers.Remove(customer);
             await dbContext.SaveChangesAsync();
             return true;
+
+
+          
         }
     }
 }
