@@ -6,6 +6,7 @@ import {Router} from '@angular/router';
 import {HttpClient} from '@angular/common/http';
 import {ToastrService} from 'ngx-toastr';
 import {Worker} from './WorkerVM';
+import {ThemeService} from '../../../services/theme.service';
 
 @Component({
   selector: 'app-worker-list',
@@ -20,16 +21,20 @@ export class WorkerListComponent {
   searchQuery: string = '';
   currentStep = 1;
   isDarkMode: boolean = false;
-
+  selectedSuggestionIndex: number = -1;
   private apiUrl = 'http://localhost:7000/worker';
 
   constructor(
     private authService: AuthService,
     private router: Router,
     private http: HttpClient,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    public themeService : ThemeService
   ) {}
   ngOnInit(): void {
+    this.themeService.darkMode$.subscribe((mode) => {
+      this.isDarkMode = mode;
+    });
     this.loadSWorkers();
     this.authService.user().subscribe({
       next: (response) => {
@@ -57,6 +62,7 @@ export class WorkerListComponent {
           a.firstName.localeCompare(b.firstName)
         );
         this.filteredWorkers = [...this.workers];
+        this.selectedSuggestionIndex = -1;
       },
       error: (err) => {
         console.error('Failed to load suppliers:', err);
@@ -77,12 +83,14 @@ export class WorkerListComponent {
     this.suggestedWorkers = this.filteredWorkers
       .map((worker) => worker.firstName)
       .slice(0, 5);
+    this.selectedSuggestionIndex = -1;
   }
 
   applySuggestion(suggestion: string): void {
     this.searchQuery = suggestion;
     this.filterWorkers();
     this.suggestedWorkers = [];
+    this.selectedSuggestionIndex = -1;
   }
 
   @HostListener('document:click', ['$event'])
@@ -93,23 +101,26 @@ export class WorkerListComponent {
       !target.closest('.search-container')
     ) {
       this.suggestedWorkers = [];
+      this.selectedSuggestionIndex = -1;
     }
   }
 
 
-  deleteWorker(supplierId: number): void {
-    this.http.delete(`${this.apiUrl}/${supplierId}`).subscribe({
+  deleteWorker(workerId: number): void {
+    this.http.delete(`${this.apiUrl}/${workerId}`).subscribe({
       next: () => {
-        this.workers = this.workers.filter(s => s.id !== supplierId);
-        this.filteredWorkers = this.filteredWorkers.filter(s => s.id !== supplierId);
-        this.toastr.success('Worker deleted successfully.', 'Success');
+        this.workers = this.workers.filter(worker => worker.id !== workerId);
+        this.filteredWorkers = this.filteredWorkers.filter(worker => worker.id !== workerId);
+
+        this.toastr.success('Worker deleted successfully!', 'Success');
       },
       error: (err) => {
-        this.toastr.error('Failed to delete worker:', 'Error');
+        console.error('Failed to delete worker:', err);
+        this.toastr.error('Failed to delete worker.', 'Error');
       }
     });
-
   }
+
 
   updateWorker(worker: Worker): void {
     this.http.put(`${this.apiUrl}/${worker.id}`, worker).subscribe({
@@ -123,4 +134,26 @@ export class WorkerListComponent {
     });
   }
 
+  @HostListener('keydown', ['$event'])
+  handleKeydown(event: KeyboardEvent): void {
+    if (this.suggestedWorkers.length > 0) {
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        this.selectedSuggestionIndex =
+          (this.selectedSuggestionIndex + 1) % this.suggestedWorkers.length;
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        this.selectedSuggestionIndex =
+          (this.selectedSuggestionIndex - 1 + this.suggestedWorkers.length) %
+          this.suggestedWorkers.length;
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        if (this.selectedSuggestionIndex >= 0) {
+          this.applySuggestion(
+            this.suggestedWorkers[this.selectedSuggestionIndex]
+          );
+        }
+      }
+    }
+  }
 }

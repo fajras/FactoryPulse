@@ -9,7 +9,7 @@ import {CreateUserDto} from '../../models/CreateUserDto';
   providedIn: 'root'
 })
 export class UserService {
-  private baseUrl = `${MyConfig.api_address}/api/user`;
+  private baseUrl = `${MyConfig.api_address}/user`;
 
   constructor(private http: HttpClient) { }
 

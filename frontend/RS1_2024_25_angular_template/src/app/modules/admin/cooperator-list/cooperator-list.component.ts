@@ -5,6 +5,7 @@ import {Router} from '@angular/router';
 import {HttpClient} from '@angular/common/http';
 import {ToastrService} from 'ngx-toastr';
 import {Cooperator} from './CooperatorsVM';
+import {ThemeService} from '../../../services/theme.service';
 @Component({
   selector: 'app-cooperator-list',
   templateUrl: './cooperator-list.component.html',
@@ -18,6 +19,7 @@ export class CooperatorListComponent {
   searchQuery: string = '';
   currentStep = 1;
   isDarkMode: boolean = false;
+  selectedSuggestionIndex: number = -1;
 
   private apiUrl = 'http://localhost:7000/cooperator';
 
@@ -25,10 +27,16 @@ export class CooperatorListComponent {
     private authService: AuthService,
     private router: Router,
     private http: HttpClient,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    public themeService: ThemeService
   ) {}
 
   ngOnInit(): void {
+    this.themeService.darkMode$.subscribe((mode) => {
+      this.isDarkMode = mode;
+    });
+
+
     this.loadCooperators();
     this.authService.user().subscribe({
       next: (response) => {
@@ -58,6 +66,8 @@ export class CooperatorListComponent {
           a.cooperatorName.localeCompare(b.cooperatorName)
         );
         this.filteredCooperator = [...this.cooperators];
+        this.suggestedCooperator = [];
+        this.selectedSuggestionIndex = -1;
       },
       error: (err) => {
         console.error('Failed to load suppliers:', err);
@@ -81,12 +91,14 @@ export class CooperatorListComponent {
     this.suggestedCooperator = this.filteredCooperator
       .map((cooperator) => cooperator.cooperatorName)
       .slice(0, 5);
+    this.selectedSuggestionIndex = -1;
   }
 
   applySuggestion(suggestion: string): void {
     this.searchQuery = suggestion;
     this.filterCooperators();
     this.suggestedCooperator = [];
+    this.selectedSuggestionIndex = -1;
   }
 
   @HostListener('document:click', ['$event'])
@@ -97,6 +109,7 @@ export class CooperatorListComponent {
       !target.closest('.search-container')
     ) {
       this.suggestedCooperator = [];
+      this.selectedSuggestionIndex = -1;
     }
   }
 
@@ -113,6 +126,29 @@ export class CooperatorListComponent {
       }
     });
 
+  }
+
+  @HostListener('keydown', ['$event'])
+  handleKeydown(event: KeyboardEvent): void {
+    if (this.suggestedCooperator.length > 0) {
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        this.selectedSuggestionIndex =
+          (this.selectedSuggestionIndex + 1) % this.suggestedCooperator.length;
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        this.selectedSuggestionIndex =
+          (this.selectedSuggestionIndex - 1 + this.suggestedCooperator.length) %
+          this.suggestedCooperator.length;
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        if (this.selectedSuggestionIndex >= 0) {
+          this.applySuggestion(
+            this.suggestedCooperator[this.selectedSuggestionIndex]
+          );
+        }
+      }
+    }
   }
 
 }

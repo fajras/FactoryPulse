@@ -335,3 +335,7 @@ table.dark-mode tr:hover {
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
   font-family: 'Poppins', sans-serif;
 }
+.suggestions li.active {
+  background-color: #600808;
+  color: white;
+}

@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { Supplier } from './SupplierVM';
 import {ToastrService} from 'ngx-toastr';
+import {ThemeService} from '../../../services/theme.service';
 
 @Component({
   selector: 'app-supplier-list',
@@ -18,6 +19,7 @@ export class SupplierListComponent {
   suggestedSuppliers: string[] = [];
   searchQuery: string = '';
   currentStep = 1;
+  selectedSuggestionIndex: number = -1;
 
   private apiUrl = 'http://localhost:7000/api/supplier';
 
@@ -25,10 +27,14 @@ export class SupplierListComponent {
     private authService: AuthService,
     private router: Router,
     private http: HttpClient,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    public themeService:ThemeService
   ) {}
   isDarkMode: boolean = false;
   ngOnInit(): void {
+    this.themeService.darkMode$.subscribe((mode) => {
+      this.isDarkMode = mode;
+    });
     this.loadSuppliers();
     this.authService.user().subscribe({
       next: (response) => {
@@ -56,6 +62,7 @@ export class SupplierListComponent {
           a.supplierName.localeCompare(b.supplierName)
         );
         this.filteredSuppliers = [...this.suppliers];
+        this.selectedSuggestionIndex = -1;
       },
       error: (err) => {
         console.error('Failed to load suppliers:', err);
@@ -78,12 +85,14 @@ export class SupplierListComponent {
     this.suggestedSuppliers = this.filteredSuppliers
       .map((supplier) => supplier.supplierName)
       .slice(0, 5);
+    this.selectedSuggestionIndex = -1;
   }
 
   applySuggestion(suggestion: string): void {
     this.searchQuery = suggestion;
     this.filterSuppliers();
     this.suggestedSuppliers = [];
+    this.selectedSuggestionIndex = -1;
   }
 
   @HostListener('document:click', ['$event'])
@@ -94,6 +103,7 @@ export class SupplierListComponent {
       !target.closest('.search-container')
     ) {
       this.suggestedSuppliers = [];
+      this.selectedSuggestionIndex = -1;
     }
   }
 
@@ -112,7 +122,28 @@ export class SupplierListComponent {
       });
 
   }
-
+  @HostListener('keydown', ['$event'])
+  handleKeydown(event: KeyboardEvent): void {
+    if (this.suggestedSuppliers.length > 0) {
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        this.selectedSuggestionIndex =
+          (this.selectedSuggestionIndex + 1) % this.suggestedSuppliers.length;
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        this.selectedSuggestionIndex =
+          (this.selectedSuggestionIndex - 1 + this.suggestedSuppliers.length) %
+          this.suggestedSuppliers.length;
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        if (this.selectedSuggestionIndex >= 0) {
+          this.applySuggestion(
+            this.suggestedSuppliers[this.selectedSuggestionIndex]
+          );
+        }
+      }
+    }
+  }
 
 
 }

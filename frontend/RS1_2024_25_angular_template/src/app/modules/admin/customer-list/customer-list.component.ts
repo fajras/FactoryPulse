@@ -7,6 +7,7 @@ import {HttpClient} from '@angular/common/http';
 import {ToastrService} from 'ngx-toastr';
 import { FormsModule } from '@angular/forms';
 import {Customer} from './CustomerVM';
+import {ThemeService} from '../../../services/theme.service';
 
 @Component({
   selector: 'app-customer-list',
@@ -20,6 +21,7 @@ export class CustomerListComponent {
   suggestedCustomers: string[] = [];
   searchQuery: string = '';
   currentStep = 1;
+  selectedSuggestionIndex: number = -1;
 
   private apiUrl = 'http://localhost:7000/customer';
 
@@ -27,10 +29,15 @@ export class CustomerListComponent {
     private authService: AuthService,
     private router: Router,
     private http: HttpClient,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    public themeService: ThemeService
   ) {}
   isDarkMode: boolean = false;
   ngOnInit(): void {
+    this.themeService.darkMode$.subscribe((mode) => {
+      this.isDarkMode = mode;
+    });
+
     this.loadCustomers();
     this.authService.user().subscribe({
       next: (response) => {
@@ -58,6 +65,7 @@ export class CustomerListComponent {
           a.companyName.localeCompare(b.companyName)
         );
         this.filteredCustomers = [...this.customers];
+        this.selectedSuggestionIndex = -1;
       },
       error: (err) => {
         console.error('Failed to load customers:', err);
@@ -80,12 +88,14 @@ export class CustomerListComponent {
     this.suggestedCustomers = this.filteredCustomers
       .map((costumer) => costumer.companyName)
       .slice(0, 5);
+    this.selectedSuggestionIndex = -1;
   }
 
   applySuggestion(suggestion: string): void {
     this.searchQuery = suggestion;
     this.filterCustomer();
     this.suggestedCustomers = [];
+    this.selectedSuggestionIndex = -1;
   }
 
   @HostListener('document:click', ['$event'])
@@ -96,6 +106,7 @@ export class CustomerListComponent {
       !target.closest('.search-container')
     ) {
       this.suggestedCustomers = [];
+      this.selectedSuggestionIndex = -1;
     }
   }
 
@@ -113,5 +124,28 @@ export class CustomerListComponent {
       }
     });
 
+  }
+
+  @HostListener('keydown', ['$event'])
+  handleKeydown(event: KeyboardEvent): void {
+    if (this.suggestedCustomers.length > 0) {
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        this.selectedSuggestionIndex =
+          (this.selectedSuggestionIndex + 1) % this.suggestedCustomers.length;
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        this.selectedSuggestionIndex =
+          (this.selectedSuggestionIndex - 1 + this.suggestedCustomers.length) %
+          this.suggestedCustomers.length;
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        if (this.selectedSuggestionIndex >= 0) {
+          this.applySuggestion(
+            this.suggestedCustomers[this.selectedSuggestionIndex]
+          );
+        }
+      }
+    }
   }
 }

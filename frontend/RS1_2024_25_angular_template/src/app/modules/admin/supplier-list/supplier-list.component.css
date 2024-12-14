@@ -311,3 +311,7 @@ table.dark-mode tr:hover {
   color: #000000;
   transform: scale(1.05);
 }
+.suggestions li.active {
+  background-color: #600808;
+  color: white;
+}

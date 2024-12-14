@@ -26,6 +26,7 @@
       <div class="search-bar">
         <div class="search-container">
           <input
+            #searchInput
             type="text"
             placeholder="Search by Supplier Name..."
             [(ngModel)]="searchQuery"
@@ -33,7 +34,10 @@
             class="search-input"
           />
           <ul class="suggestions" *ngIf="suggestedSuppliers.length > 0">
-            <li *ngFor="let suggestion of suggestedSuppliers" (click)="applySuggestion(suggestion)">
+            <li
+              *ngFor="let suggestion of suggestedSuppliers; let i = index"
+              [class.active]="i === selectedSuggestionIndex"
+              (click)="applySuggestion(suggestion)">
               {{ suggestion }}
             </li>
           </ul>
@@ -58,7 +62,7 @@
             <i
               class="bi bi-lightbulb-fill toggle-theme" style="margin-left: 50px"
               [ngClass]="{ 'dark-icon': isDarkMode, 'light-icon': !isDarkMode }"
-              (click)="toggleTheme()"></i>
+              (click)="themeService.toggleTheme()"></i>
           </th>
 
         </tr>

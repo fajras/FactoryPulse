@@ -62,20 +62,16 @@ namespace RS1_2024_25.API.Repositories.Implementation
             return existingWorker;
         }
 
-        public async Task<bool> DeleteWorkerAsync(int id)
+        public async Task DeleteWorkerAsync(int id)
         {
-            var worker = await dbContext.Workers
-                .Where(w =>  w.WorkerID == id)
-                .FirstOrDefaultAsync();
+           
 
-            if (worker == null)
+            var worker = await GetWorkerByIdAsync(id);
+            if (worker != null)
             {
-                return false;
+                dbContext.Workers.Remove(worker);
+                await dbContext.SaveChangesAsync();
             }
-
-            dbContext.Workers.Remove(worker);
-            await dbContext.SaveChangesAsync();
-            return true;
         }
     }
 }

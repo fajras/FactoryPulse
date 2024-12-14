@@ -78,7 +78,7 @@ namespace RS1_2024_25.API.Endpoints
         [HttpPost]
         public async Task<ActionResult<Worker>> CreateWorker([FromBody] CreateWorkerDto workerDto)
         {
-            string tenantId = "worker"; // Automatski dodjeljuje TenantID za Workera
+           
 
             // Step 1: Create User in Identity
             var user = new IdentityUser
@@ -162,6 +162,7 @@ namespace RS1_2024_25.API.Endpoints
 
             await workerRepository.DeleteWorkerAsync(id);
             return NoContent();
+
         }
     }
 }

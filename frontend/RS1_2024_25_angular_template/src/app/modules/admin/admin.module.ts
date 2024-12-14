@@ -19,6 +19,12 @@ import { CustomerEditComponent } from './customer-edit/customer-edit.component';
 import { CustomerListComponent } from './customer-list/customer-list.component';
 import {SupplierListComponent} from './supplier-list/supplier-list.component';
 import {SupplierEditComponent} from './supplier-edit/supplier-edit.component';
+import { FacilityListComponent } from './facility/facility.component';
+import { AdminTasksComponent } from './admin-tasks/admin-tasks.component';
+import { AdminOrdersComponent } from './admin-orders/admin-orders.component';
+import { AdminPurchasesComponent } from './admin-purchases/admin-purchases.component';
+import { AdminStorageComponent } from './admin-storage/admin-storage.component';
+import { FacilityAddComponent } from './facility-add/facility-add.component';
 
 
 @NgModule({
@@ -36,8 +42,14 @@ import {SupplierEditComponent} from './supplier-edit/supplier-edit.component';
     WorkerEditComponent,
     CustomerEditComponent,
     CustomerListComponent,
-SupplierListComponent,
+    SupplierListComponent,
     SupplierEditComponent,
+    FacilityListComponent,
+    AdminTasksComponent,
+    AdminOrdersComponent,
+    AdminPurchasesComponent,
+    AdminStorageComponent,
+    FacilityAddComponent,
 
   ],
   imports: [

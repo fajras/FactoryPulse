@@ -12,6 +12,7 @@ using Microsoft.IdentityModel.Tokens;
 using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Repositories;
 using Microsoft.Extensions.Configuration;
+using RS1_2024_25.API.Data.Repositories;
 
 var config = new ConfigurationBuilder()
 .AddJsonFile("appsettings.json", false)
@@ -41,6 +42,9 @@ builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
 builder.Services.AddScoped<ICooperatorRepository, CooperatorRepository>();
 builder.Services.AddScoped<IWorkerRepository, WorkerRepository>();
 builder.Services.AddScoped<ITokenRepository, TokenRepository>();
+builder.Services.AddScoped<IFacilityRepository, FacilityRepository>();
+builder.Services.AddScoped<IMachineRepository, MachineRepository>();
+builder.Services.AddScoped<IMaterialRepository, MaterialRepository>();
 
 
 builder.Services.AddIdentityCore<IdentityUser>()

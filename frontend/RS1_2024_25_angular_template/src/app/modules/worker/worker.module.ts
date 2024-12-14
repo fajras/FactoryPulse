@@ -8,13 +8,15 @@ import {MainSupplierComponent} from '../supplier/dashboard-supplier/main-supplie
 import {DashboardWorkerComponent} from './dashboard-worker/dashboard-worker.component';
 import {SideNavWorkerComponent} from './dashboard-worker/side-nav-worker/side-nav-worker.component';
 import {MainWorkerComponent} from './dashboard-worker/main-worker/main-worker.component';
+import { WorkerTasksComponent } from './worker-tasks/worker-tasks.component';
 
 
 @NgModule({
   declarations: [
     DashboardWorkerComponent,
     SideNavWorkerComponent,
-    MainWorkerComponent
+    MainWorkerComponent,
+    WorkerTasksComponent
 
   ],
   imports: [

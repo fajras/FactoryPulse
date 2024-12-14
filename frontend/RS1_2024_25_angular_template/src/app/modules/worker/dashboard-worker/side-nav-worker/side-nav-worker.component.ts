@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import {Component, HostListener} from '@angular/core';
+import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-side-nav-worker',
@@ -6,5 +7,39 @@ import { Component } from '@angular/core';
   styleUrl: './side-nav-worker.component.css'
 })
 export class SideNavWorkerComponent {
+  constructor(private router: Router) {}
 
+  goToPage(pageNumber: number): void {
+    switch (pageNumber) {
+      case 1:
+        this.router.navigateByUrl('/dashboard-worker');
+        break;
+      case 2:
+        this.router.navigateByUrl('/worker-tasks');
+        break;
+
+      default:
+        console.error(`Invalid page number: ${pageNumber}`);
+        break;
+    }
+  }
+  @HostListener('document:keydown', ['$event'])
+  handleKeyboardEvent(event: KeyboardEvent) {
+    if (event.ctrlKey) {
+      switch (event.key) {
+        case '1':
+          this.router.navigate(['/dashboard-worker']);
+          break;
+        case '2':
+          this.router.navigate(['/worker-tasks']);
+          break;
+
+
+
+      }
+    }
+  }
+  isActive(route: string): boolean {
+    return this.router.url === route;
+  }
 }

@@ -1,0 +1,75 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using RS1_2024_25.API.Data.Models.Domain;
+using RS1_2024_25.API.Data.Models.DTO;
+using RS1_2024_25.API.Repositories.Implementation;
+using RS1_2024_25.API.Repositories.Interface;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using static RS1_2024_25.API.Data.Models.DTO.MachineDto;
+
+[ApiController]
+[Route("[controller]")]
+public class MachinesController : ControllerBase
+{
+    private readonly IMachineRepository _repository;
+
+    public MachinesController(IMachineRepository repository)
+    {
+        _repository = repository;
+    }
+
+    [HttpGet("facility/{facilityId}")]
+    public async Task<ActionResult<IEnumerable<MachineDto>>> GetMachinesByFacility(int facilityId)
+    {
+        var machines = await _repository.GetAllByFacilityAsync(facilityId);
+        var result = machines.Select(m => new GetMachineDto
+        {
+            id=m.MachineID,
+            MachineName = m.MachineName,
+            MachineType = m.MachineType
+        });
+
+        return Ok(result);
+    }
+
+
+    [HttpGet("{id}")]
+    public async Task<ActionResult<MachineDto>> GetById(int id)
+    {
+        var machine = await _repository.GetByIdAsync(id);
+        if (machine == null) return NotFound();
+
+        return Ok(new GetMachineDto
+        {
+            id = machine.MachineID,
+            MachineName = machine.MachineName,
+            MachineType = machine.MachineType
+        });
+    }
+
+
+    [HttpPost]
+    public async Task<ActionResult<Machine>> Create(CreateMachineDto dto)
+    {
+        var machine = new Machine
+        {
+            MachineName = dto.MachineName,
+            MachineType = dto.MachineType,
+            FacilityID = dto.FacilityID,
+            Status = true // Default active status
+        };
+
+        var created = await _repository.CreateAsync(machine);
+        return CreatedAtAction(nameof(GetMachinesByFacility), new { facilityId = created.FacilityID }, created);
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<ActionResult> Delete(int id)
+    {
+        var deleted = await _repository.DeleteAsync(id);
+        if (!deleted) return NotFound();
+
+        return NoContent();
+    }
+}
