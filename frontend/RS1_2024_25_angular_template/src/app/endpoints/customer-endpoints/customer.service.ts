@@ -10,7 +10,7 @@ import { EditCustomerDto } from '../../models/edit-customer.dto';
   providedIn: 'root'
 })
 export class CustomerService {
-  private baseUrl = `${MyConfig.api_address}/api/customer`;
+  private baseUrl = `${MyConfig.api_address}/customer`;
 
   constructor(private http: HttpClient) {}
 

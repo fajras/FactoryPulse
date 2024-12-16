@@ -8,7 +8,7 @@ import {CreateCooperatorDto} from '../../models/CreateUserDto';
   providedIn: 'root'
 })
 export class CooperatorService {
-  private baseUrl = `${MyConfig.api_address}/api/cooperator`;
+  private baseUrl = `${MyConfig.api_address}/cooperator`;
 
   constructor(private http: HttpClient) { }
 

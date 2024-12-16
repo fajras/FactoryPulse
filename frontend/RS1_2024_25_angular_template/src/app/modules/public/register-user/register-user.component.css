@@ -101,7 +101,7 @@ h2 {
   text-align: left;
 }
 
-label {
+label#rclbll {
   color: #A10000;
   font-size: 0.9rem;
   margin-bottom: 0.3rem;
@@ -161,3 +161,8 @@ select.form-control {
   margin-top: 2rem;
 }
 
+input.form-control {
+  color: white;
+  width: 100%;
+  box-sizing: border-box;
+}

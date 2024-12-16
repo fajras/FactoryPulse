@@ -231,72 +231,15 @@ _Pvt_Extensions
 .paket/paket.exe
 
 # FAKE - F# Make
-<<<<<<< HEAD
 .fake/
-
-# CodeRush personal settings
-.cr/personal
-
-# Python Tools for Visual Studio (PTVS)
-__pycache__/
-*.pyc
-
-# Cake - Uncomment if you are using it
-# tools/**
-# !tools/packages.config
-
-# Tabs Studio
-*.tss
-
-# Telerik's JustMock configuration file
-*.jmconfig
-
-# BizTalk build output
-*.btp.cs
-*.btm.cs
-*.odx.cs
-*.xsd.cs
-
-# OpenCover UI analysis results
-OpenCover/
-
-# Azure Stream Analytics local run output
-ASALocalRun/
-
-# MSBuild Binary and Structured Log
-*.binlog
-
-# NVidia Nsight GPU debugger configuration file
-*.nvuser
-
-# MFractors (Xamarin productivity tool) working folder
-.mfractor/
-
-# Local History for Visual Studio
-.localhistory/
-
-# BeatPulse healthcheck temp database
-healthchecksdb
-
-# Backup folder for Package Reference Convert tool in Visual Studio 2017
-MigrationBackup/
-
-# Ionide (cross platform F# VS Code tools) working folder
-.ionide/
-
-# Fody - auto-generated XML schema
-FodyWeavers.xsd
-/frontend/RS1_2024_25_angular_template
-/backend/.vs/RS1_2024_25_API_template_1/DesignTimeBuild/.dtbcache.v2
-/backend/RS1_2024_25.API/obj/Debug/net8.0/RS1_2024_25.API.AssemblyInfoInputs.cache
-/backend/RS1_2024_25.API/obj/Debug/net8.0/RS1_2024_25.API.AssemblyInfo.cs
 /backend/.vs/RS1_2024_25_API_template_1/v17/.suo
-=======
-.fake/
->>>>>>> d4f025976c974029ffed4f661778d72dd76fbffc
+/backend/.vs/RS1_2024_25_API_template_1/v17/.futdcache.v2
+/backend/RS1_2024_25.API/obj/Debug/net8.0/RS1_2024_25.API.AssemblyInfo.cs
+/backend/RS1_2024_25.API/obj/Debug/net8.0/RS1_2024_25.API.AssemblyInfoInputs.cache
 /backend/RS1_2024_25.API/obj/Debug/net8.0/RS1_2024_25.API.assets.cache
 /backend/RS1_2024_25.API/obj/Debug/net8.0/RS1_2024_25.API.GeneratedMSBuildEditorConfig.editorconfig
 /backend/RS1_2024_25.API/obj/project.assets.json
 /backend/RS1_2024_25.API/obj/project.nuget.cache
 /backend/RS1_2024_25.API/obj/RS1_2024_25.API.csproj.nuget.dgspec.json
 /backend/RS1_2024_25.API/obj/RS1_2024_25.API.csproj.nuget.g.props
+/backend/.vs/RS1_2024_25_API_template_1/DesignTimeBuild/.dtbcache.v2

@@ -6,11 +6,11 @@ namespace RS1_2024_25.API.Repositories.Interface
 {
     public interface IOrderRepository
     {
-        Task<IEnumerable<Order>> GetAllOrdersAsync(string tenantId);
-        Task<Order> GetOrderByIdAsync(int id, string tenantId);
+        Task<IEnumerable<Order>> GetAllOrdersAsync();
+        Task<Order> GetOrderByIdAsync(int id);
         Task<Order> CreateOrderAsync(Order order);
         Task UpdateOrderAsync(Order order);
-        Task<bool> DeleteOrderAsync(int id, string tenantId);
+        Task<bool> DeleteOrderAsync(int id);
     }
 
 }

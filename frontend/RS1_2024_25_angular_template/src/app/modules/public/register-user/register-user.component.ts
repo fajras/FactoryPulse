@@ -182,7 +182,7 @@ if(this.validateStepOneFields())
         locationID: this.locationId,
         position: this.registerForm.get('position')?.value
       };
-      this.userService.createUser(workerData).subscribe({
+      this.workerService.createWorker(workerData).subscribe({
         next: (response) => {
           console.log('Worker created:', response);
           this.router.navigateByUrl('/dashboard-worker');

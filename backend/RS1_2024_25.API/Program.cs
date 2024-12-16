@@ -11,8 +11,8 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Repositories;
-using RS1_2024_25.API.Middleware;
 using Microsoft.Extensions.Configuration;
+using RS1_2024_25.API.Data.Repositories;
 
 var config = new ConfigurationBuilder()
 .AddJsonFile("appsettings.json", false)
@@ -28,8 +28,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services.AddDbContext<AuthDbContext>(options =>
     options.UseSqlServer(config.GetConnectionString("db1")));
 
-builder.Services.AddDbContext<TenantDbContext>(options =>
-    options.UseSqlServer(config.GetConnectionString("db1")));
+
 
 
 builder.Services.AddControllers();
@@ -42,8 +41,10 @@ builder.Services.AddScoped<ISupplierRepository, SupplierRepository>();
 builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
 builder.Services.AddScoped<ICooperatorRepository, CooperatorRepository>();
 builder.Services.AddScoped<IWorkerRepository, WorkerRepository>();
-builder.Services.AddScoped<ICurrentTenantService, CurrentTenantService>();
 builder.Services.AddScoped<ITokenRepository, TokenRepository>();
+builder.Services.AddScoped<IFacilityRepository, FacilityRepository>();
+builder.Services.AddScoped<IMachineRepository, MachineRepository>();
+builder.Services.AddScoped<IMaterialRepository, MaterialRepository>();
 
 
 builder.Services.AddIdentityCore<IdentityUser>()
@@ -98,7 +99,6 @@ app.Use(async (context, next) =>
     context.Response.Headers.Add("Access-Control-Allow-Headers", "Content-Type, Authorization");
     await next();
 });
-app.UseMiddleware<TenantResolver>();
 // Configure the HTTP request pipeline.
 app.UseSwagger();
 app.UseSwaggerUI();

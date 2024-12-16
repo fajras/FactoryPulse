@@ -24,17 +24,17 @@ namespace RS1_2024_25.API.Repositories.Implementation
             return cooperator;
         }
 
-        public async Task<Cooperator> GetCooperatorByIdAsync(int id, string tenantId)
+        public async Task<Cooperator> GetCooperatorByIdAsync(int id)
         {
             return await dbContext.Cooperators
                 .Include(c => c.User)
-                .FirstOrDefaultAsync(c => c.CooperatorID == id && c.TenantID == tenantId);
+                .FirstOrDefaultAsync(c => c.UserID == id);
         }
 
-        public async Task<IEnumerable<Cooperator>> GetAllCooperatorsAsync(string tenantId)
+        public async Task<IEnumerable<Cooperator>> GetAllCooperatorsAsync()
         {
             return await dbContext.Cooperators
-                .Where(c => c.TenantID == tenantId)
+                
                 .Include(c => c.User)
                 .ToListAsync();
         }
@@ -45,9 +45,9 @@ namespace RS1_2024_25.API.Repositories.Implementation
             await dbContext.SaveChangesAsync();
         }
 
-        public async Task<bool> DeleteCooperatorAsync(int id, string tenantId)
+        public async Task<bool> DeleteCooperatorAsync(int id )
         {
-            var cooperator = await GetCooperatorByIdAsync(id, tenantId);
+            var cooperator = await GetCooperatorByIdAsync(id);
             if (cooperator == null)
             {
                 return false;

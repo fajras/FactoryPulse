@@ -17,17 +17,16 @@ namespace RS1_2024_25.API.Repositories.Implementation
             this.dbContext = dbContext;
         }
 
-        public async Task<IEnumerable<Order>> GetAllOrdersAsync(string tenantId)
+        public async Task<IEnumerable<Order>> GetAllOrdersAsync( )
         {
             return await dbContext.Orders
-                .Where(o => o.TenantID == tenantId)
                 .ToListAsync();
         }
 
-        public async Task<Order> GetOrderByIdAsync(int id, string tenantId)
+        public async Task<Order> GetOrderByIdAsync(int id )
         {
             return await dbContext.Orders
-                .Where(o => o.TenantID == tenantId && o.OrderID == id)
+                .Where(o =>  o.OrderID == id)
                 .FirstOrDefaultAsync();
         }
 
@@ -44,9 +43,9 @@ namespace RS1_2024_25.API.Repositories.Implementation
             await dbContext.SaveChangesAsync();
         }
 
-        public async Task<bool> DeleteOrderAsync(int id, string tenantId)
+        public async Task<bool> DeleteOrderAsync(int id)
         {
-            var order = await GetOrderByIdAsync(id, tenantId);
+            var order = await GetOrderByIdAsync(id);
             if (order == null)
                 return false;
 

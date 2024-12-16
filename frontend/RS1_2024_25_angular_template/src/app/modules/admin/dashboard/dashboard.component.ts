@@ -16,6 +16,7 @@ export class DashboardComponent implements OnInit {
 
   }
   currentStep=1;
+
   goBack() {
     if(this.currentStep == 1)
     {
@@ -36,4 +37,6 @@ export class DashboardComponent implements OnInit {
     this.authService.logout();
     this.router.navigateByUrl('/');
   }
+
+
 }

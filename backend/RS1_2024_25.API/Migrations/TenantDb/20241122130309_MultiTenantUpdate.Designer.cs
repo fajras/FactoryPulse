@@ -10,7 +10,6 @@ using RS1_2024_25.API.Data;
 
 namespace RS1_2024_25.API.Migrations.TenantDb
 {
-    [DbContext(typeof(TenantDbContext))]
     [Migration("20241122130309_MultiTenantUpdate")]
     partial class MultiTenantUpdate
     {

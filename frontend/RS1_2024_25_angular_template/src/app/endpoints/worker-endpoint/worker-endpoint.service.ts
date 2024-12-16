@@ -31,31 +31,30 @@ export interface CreateWorkerDto {
   providedIn: 'root',
 })
 export class WorkerService {
-  private readonly apiUrl = `${MyConfig.api_address}/api/supplier`;
+  private readonly apiUrl = `${MyConfig.api_address}/worker`;
 
   constructor(private http: HttpClient) {}
 
-  getAllWorkers(tenantId: string): Observable<Worker[]> {
-    return this.http.get<Worker[]>(`${this.apiUrl}?tenantId=${tenantId}`);
+  getAllWorkers(): Observable<Worker[]> {
+    return this.http.get<Worker[]>(`${this.apiUrl}`);
   }
 
-  getWorkerById(id: number, tenantId: string): Observable<Worker> {
-    return this.http.get<Worker>(`${this.apiUrl}/${id}?tenantId=${tenantId}`);
+  getWorkerById(id: number): Observable<Worker> {
+    return this.http.get<Worker>(`${this.apiUrl}/${id}`);
   }
 
-  createWorker(worker: CreateWorkerDto, tenantId: string): Observable<Worker> {
-    return this.http.post<Worker>(`${this.apiUrl}?tenantId=${tenantId}`, worker);
+  createWorker(worker: CreateWorkerDto): Observable<Worker> {
+    return this.http.post<Worker>(`${this.apiUrl}`, worker);
   }
 
   updateWorker(
     id: number,
     worker: CreateWorkerDto,
-    tenantId: string
   ): Observable<void> {
-    return this.http.put<void>(`${this.apiUrl}/${id}?tenantId=${tenantId}`, worker);
+    return this.http.put<void>(`${this.apiUrl}/${id}`, worker);
   }
 
-  deleteWorker(id: number, tenantId: string): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/${id}?tenantId=${tenantId}`);
+  deleteWorker(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 }

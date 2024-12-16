@@ -11,7 +11,6 @@ using RS1_2024_25.API.Data;
 
 namespace RS1_2024_25.API.Migrations.TenantDb
 {
-    [DbContext(typeof(TenantDbContext))]
     [Migration("20241115014809_migrationNew")]
     partial class migrationNew
     {
@@ -46,7 +45,7 @@ namespace RS1_2024_25.API.Migrations.TenantDb
 
                     b.HasKey("ID");
 
-                    b.ToTable("Tenants");
+                  
                 });
 #pragma warning restore 612, 618
         }
