@@ -3,7 +3,29 @@
     <img class="logo" src="/assets/img/loogooo-removebg-preview.png" alt="Logo">
     <app-side-nav></app-side-nav>
   </div>
+
+
   <div id="document-table">
+    <div class="search-bar">
+      <div class="search-container">
+        <input
+          #searchInput
+          type="text"
+          placeholder="Search by Cooperator Name..."
+          [(ngModel)]="searchQuery"
+          (input)="filterCooperators()"
+          class="search-input"
+        />
+        <ul class="suggestions" *ngIf="suggestedDocument.length > 0">
+          <li
+            *ngFor="let suggestion of suggestedDocument; let i = index"
+            [class.active]="i === selectedSuggestionIndex"
+            (click)="applySuggestion(suggestion)">
+            {{ suggestion }}
+          </li>
+        </ul>
+      </div>
+    </div>
     <table id="documents" class="table table-striped" [ngClass]="{ 'dark-mode': isDarkMode }">
       <thead>
       <tr>
@@ -24,7 +46,7 @@
       </tr>
       </thead>
       <tbody>
-      <tr *ngFor="let document of documents; let i = index">
+      <tr *ngFor="let document of filteredDocuments; let i = index">
         <td>{{i+1}}</td>
         <td> {{document.documentName}}</td>
         <td> {{document.documentType}}</td>
@@ -40,7 +62,7 @@
       </tr>
       </tbody>
     </table>
-    <div class="upload-section" *ngIf="dragActivated==true">
+    <div class="upload-section" [ngClass]="{ 'dark-mode': isDarkMode }" *ngIf="dragActivated==true">
       <div class="combo-container">
       <select id="comboBox" style="width: 200px;">
         <option value="" disabled selected>Select an option</option>
@@ -62,7 +84,7 @@
           </div>
           <div class="loader" *ngIf="isUploading==true"></div>
         </div>
-      <button class="exit-button" (click)="closeDropUpload()" >Exit</button>
+      <button class="exit-button" [ngClass]="{ 'dark-mode': isDarkMode }" (click)="closeDropUpload()">Exit</button>
     </div>
   </div>
 </div>

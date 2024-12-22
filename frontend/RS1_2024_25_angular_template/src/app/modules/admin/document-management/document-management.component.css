@@ -43,6 +43,24 @@
   border: 3px dashed #dc3545;
 }
 
+.upload-section.dark-mode
+{
+  display: flex;
+  position:fixed;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10%;
+  background-color: #444444;
+  color: #ffffff;
+  padding: 20px;
+  width: 50%;
+  flex-direction: column;
+  top:50%;
+  left:55%;
+  transform: translate(-50%,-40%);
+  border: 3px dashed black;
+}
+
 div#document-table
 {
   position:absolute;
@@ -357,6 +375,22 @@ table.dark-mode tr:hover {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
+
+.exit-button.dark-mode
+{
+  background: linear-gradient(145deg, #1D2123, #000000); /* Reverse gradient */
+  color: #ffffff !important;
+  display: inline-block;
+  padding: 10px 20px;
+  font-size: 18px;
+  font-weight: bold;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0px 5px 15px rgba(255, 65, 108, 0.3); /* Glow effect */
+}
+
 .exit-button {
   display: inline-block;
   padding: 10px 20px;
@@ -378,10 +412,22 @@ table.dark-mode tr:hover {
   box-shadow: 0px 8px 20px rgba(255, 65, 108, 0.5); /* Enhanced glow */
 }
 
+.exit-button.dark-mode:hover {
+  background: linear-gradient(145deg, #1D2123, #000000); /* Reverse gradient */
+  transform: scale(1.1); /* Slightly increase size */
+  box-shadow: 0px 8px 20px rgba(29, 33, 35, 0.5); /* Enhanced glow */
+}
+
 /* Active effect */
 .exit-button:active {
   transform: scale(0.95); /* Shrinks when clicked */
   box-shadow: 0px 3px 10px rgba(255, 65, 108, 0.2); /* Reduce glow */
+}
+
+.exit-button.dark-mode:active
+{
+  transform: scale(0.95); /* Shrinks when clicked */
+  box-shadow: 0px 8px 20px rgba(29, 33, 35, 0.5); /* Enhanced glow */
 }
 
 /* Add animation for button appearance */
@@ -398,4 +444,52 @@ table.dark-mode tr:hover {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+.search-bar {
+  margin-top: 100px;
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.search-container {
+  position: relative;
+  width: 300px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+.suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  z-index: 1000;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.suggestions li {
+  padding: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.suggestions li:hover {
+  background-color: #600808;
+  color: white;
 }

@@ -1,4 +1,4 @@
-import {Component, ElementRef, OnInit} from '@angular/core';
+import {Component, ElementRef, HostListener, OnInit} from '@angular/core';
 import { Router } from '@angular/router';
 import { DocumentService} from '../../../endpoints/document-endpoints/document.service';
 import { DocumentDto} from '../../../models/documentDto';
@@ -19,10 +19,14 @@ export class DocumentManagementComponent implements OnInit
   fileuploded:boolean = false;
   filesToUpload:any;
   isUploading:boolean = false;
+  searchQuery: string = '';
 
   //TABLE VARS
   isDarkMode: boolean = false;
   documents:any;
+  filteredDocuments: DocumentDto[] = [];
+  suggestedDocument: string[] = [];
+  selectedSuggestionIndex: number = -1;
 
   //DragAndDropVars
   dragActivated:boolean = false;
@@ -165,6 +169,7 @@ export class DocumentManagementComponent implements OnInit
         next: (response) =>
         {
           this.documents=response;
+          this.filteredDocuments=response;
         }
       }
     );
@@ -243,4 +248,34 @@ export class DocumentManagementComponent implements OnInit
     this.dragActivated = false;
   }
 
+  filterCooperators(): void {
+    const query = this.searchQuery.toLowerCase();
+    this.filteredDocuments = this.documents.filter((document:DocumentDto) =>
+      document.documentName.toLowerCase().includes(query)
+    );
+
+    this.suggestedDocument = this.filteredDocuments
+      .map((document) => document.documentName)
+      .slice(0, 5);
+    this.selectedSuggestionIndex = -1;
+  }
+
+  applySuggestion(suggestion: string): void {
+    this.searchQuery = suggestion;
+    this.filterCooperators();
+    this.suggestedDocument = [];
+    this.selectedSuggestionIndex = -1;
+  }
+
+  @HostListener('document:click', ['$event'])
+  onClickOutside(event: MouseEvent): void {
+    const target = event.target as HTMLElement;
+
+    if (
+      !target.closest('.search-container')
+    ) {
+      this.suggestedDocument = [];
+      this.selectedSuggestionIndex = -1;
+    }
+  }
 }
