@@ -1,36 +1,68 @@
-<div class="document-management-main">
+<div id="main-container" class="document-management-main">
   <div class="side-nav">
-    <img class="logo" src="/src/assets/img/loogooo-removebg-preview.png" alt="Logo">
+    <img class="logo" src="/assets/img/loogooo-removebg-preview.png" alt="Logo">
     <app-side-nav></app-side-nav>
   </div>
   <div id="document-table">
-    <table id="documents">
+    <table id="documents" class="table table-striped" [ngClass]="{ 'dark-mode': isDarkMode }">
       <thead>
       <tr>
-        <th>Document ID</th>
+        <th>#</th>
         <th>Document Name</th>
         <th>Document Type</th>
         <th>Upload Date</th>
         <th>Uploaded By</th>
         <th>Status</th>
         <th>CooperatorID</th>
+        <th></th>
+        <th>
+          <i
+            class="bi bi-lightbulb-fill toggle-theme" style="margin-left: 50px"
+            [ngClass]="{ 'dark-icon': isDarkMode, 'light-icon': !isDarkMode }"
+            (click)="themeService.toggleTheme()"></i>
+        </th>
       </tr>
       </thead>
       <tbody>
+      <tr *ngFor="let document of documents; let i = index">
+        <td>{{i+1}}</td>
+        <td> {{document.documentName}}</td>
+        <td> {{document.documentType}}</td>
+        <td> {{document.createdDate}}</td>
+        <td> {{document.userID}}</td>
+        <td> {{document.status ? 'Aktivan' : 'Neakitavn'}}</td>
+        <td> {{document.cooperatorID ? document.cooperatorID : '-'}}</td>
+        <td>
+        <button class="btn btn-edit" [ngClass]="{ 'dark-mode': isDarkMode }"> Edit </button>
+      </td>
+      <td> <button class="btn btn-delete ms-2" [ngClass]="{ 'dark-mode': isDarkMode }"> Delete </button>
+      </td>
+      </tr>
       </tbody>
     </table>
-    <div class="upload-section">
+    <div class="upload-section" *ngIf="dragActivated==true">
+      <div class="combo-container">
+      <select id="comboBox" style="width: 200px;">
+        <option value="" disabled selected>Select an option</option>
+        <option value="option1">Invoice</option>
+        <option value="option2">Report</option>
+        <option value="option3">Administration document</option>
+      </select>
+        </div>
       <div id="drop-area">
         <label for="fileInput" class="custom-buttton">Choose File</label>
-        <input type="file" #myInputRef id="fileInput" multiple hidden/>
+        <input type="file" id="fileInput" multiple/>
       </div>
         <div class="fileListAndUplaod">
           <div id="divFileList">
             <span id="fileList">File is not chosen</span>
           </div>
-          <div class="upload-button" *ngIf="fileuploded==true" (click)="uploadFile()"></div>
+          <div class="upload-btn" *ngIf="fileuploded==true" (click)="uploadFile()">
+
+          </div>
+          <div class="loader" *ngIf="isUploading==true"></div>
         </div>
-        <div id="preview-container"></div>
+      <button class="exit-button" (click)="closeDropUpload()" >Exit</button>
     </div>
   </div>
 </div>

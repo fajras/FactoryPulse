@@ -2,6 +2,8 @@ import {Component, ElementRef, OnInit} from '@angular/core';
 import { Router } from '@angular/router';
 import { DocumentService} from '../../../endpoints/document-endpoints/document.service';
 import { DocumentDto} from '../../../models/documentDto';
+import {ThemeService} from '../../../services/theme.service';
+import {delay} from 'rxjs';
 
 @Component({
   selector: 'app-document-management',
@@ -16,20 +18,32 @@ export class DocumentManagementComponent implements OnInit
   fileName:string ='';
   fileuploded:boolean = false;
   filesToUpload:any;
+  isUploading:boolean = false;
 
-   dropArea = document.getElementById('drop-area');
-  fileInput = document.getElementById('file-input');
+  //TABLE VARS
+  isDarkMode: boolean = false;
+  documents:any;
 
-  constructor(private router: Router, private documentService: DocumentService) {}
+  //DragAndDropVars
+  dragActivated:boolean = false;
+
+  constructor(private router: Router,
+              private documentService: DocumentService,
+              public themeService: ThemeService) {}
 
   ngOnInit()
   {
-    this.manualfileUpload();
+    this.themeService.darkMode$.subscribe((mode) => {
+      this.isDarkMode = mode;
+    });
     this.getDocuments();
+    this.setEventLis();
   }
 
   uploadFile() {
     if(this.filesToUpload.length > 0) {
+      this.isUploading=true;
+      this.fileuploded=false;
       this.filesToUpload.forEach((f: DocumentDto)  => {
         this.documentService.createDocument(f).subscribe({
           next: (response: DocumentDto) => {
@@ -37,7 +51,8 @@ export class DocumentManagementComponent implements OnInit
             this.fileContentResponse = response.content;
             const backToFIle = this.base64ToArrayBuffer(this.fileContentResponse);
             this.downloadWordProccesingFile(backToFIle, this.fileName);
-
+            this.isUploading=false;
+            window.location.reload();
           },
           error: (error: any) => {
             console.error('Error creating Document:', error);
@@ -145,31 +160,11 @@ export class DocumentManagementComponent implements OnInit
   }
   getDocuments() : void
   {
-    const table=document.querySelector('#documents tbody');
-    if(table == null)
-    {
-      console.log('Cannot find the table tag');
-      return;
-    }
-    table.innerHTML = '';
-    let documents:any;
     this.documentService.getDocuments().subscribe(
       {
         next: (response) =>
         {
-          documents=response;
-          documents.forEach((document : DocumentDto) =>
-          {
-            table.innerHTML += `<tr id="tablerow">` +
-              `<td id="cell">${document.id}</td>` +
-              `<td id="cell">${document.documentName}</td>` +
-              `<td id="cell">${document.documentType}</td>` +
-              `<td id="cell">${document.createdDate}</td>` +
-              `<td id="cell">${document.userID}</td>` +
-              `<td id="cell">${document.status ? 'Aktivan' : 'Neakitavn'}</td>` +
-              `<td id="cell">${document.cooperatorID ? document.cooperatorID : '-'}</td>` +
-              `</tr>`;
-          })
+          this.documents=response;
         }
       }
     );
@@ -185,12 +180,13 @@ export class DocumentManagementComponent implements OnInit
       let base64Content:string='';
 
       if (input.files?.length) {
+        this.isUploading=true;
+        this.fileuploded=false;
         Array.from(input.files).forEach((file) => {
           const li = document.createElement('li');
           li.id="list";
           li.textContent = file.name;
           fileList.appendChild(li);
-          this.fileuploded=true;
           ////////Logika punjenja niza za fajlove///////
           const fileName = file.name;
 
@@ -221,14 +217,30 @@ export class DocumentManagementComponent implements OnInit
       } else {
         fileList.innerHTML = '<li>Nije izabran fajl</li>';
       }
+      setTimeout(() => {
+        this.isUploading=false;
+        this.fileuploded=true;
+      }, 5000);
     });
   }
-file:any;
-  getFile(event:any)
-  {
-    this.file=event.target.files[0];
 
-    console.log(this.file);
+  ///DRAGANDDROP
+  setEventLis()
+  {
+    let mainDiv = document.getElementById('main-container');
+
+    if(mainDiv !=null) {
+      mainDiv.addEventListener('dragover', (event: Event) => {
+        event.preventDefault();
+        this.dragActivated = true;
+        this.manualfileUpload();
+      });
+    }
+  }
+
+  closeDropUpload()
+  {
+    this.dragActivated = false;
   }
 
 }

@@ -39,7 +39,6 @@ export class SideNavComponent {
         this.router.navigateByUrl('/admin-storage');
         break;
       case 10:
-//window.location.href = "http://localhost:4200/document-management";
         this.router.navigateByUrl('/document-management');
         break;
       case 11:

@@ -5,6 +5,7 @@ import { DashboardComponent } from './dashboard/dashboard.component';
 import { AdminErrorPageComponent } from './admin-error-page/admin-error-page.component';
 import {FacilityAddComponent} from './facility-add/facility-add.component';
 import {FacilityListComponent} from './facility/facility.component';
+import {DocumentManagementComponent} from './document-management/document-management.component';
 
 
 const routes: Routes = [
