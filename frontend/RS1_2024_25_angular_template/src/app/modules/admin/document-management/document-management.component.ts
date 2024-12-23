@@ -4,6 +4,8 @@ import { DocumentService} from '../../../endpoints/document-endpoints/document.s
 import { DocumentDto} from '../../../models/documentDto';
 import {ThemeService} from '../../../services/theme.service';
 import {delay} from 'rxjs';
+import {User} from '../../../models/user.model';
+import {AuthService} from '../../../services/auth-services/auth.service';
 
 @Component({
   selector: 'app-document-management',
@@ -12,6 +14,7 @@ import {delay} from 'rxjs';
 })
 export class DocumentManagementComponent implements OnInit
 {
+  //Varijable za manage filova --->
   fileData: File | null = null; // FILE KOJI SE SELEKTA ZA UPLOAD RAW
   fileContent: ArrayBuffer | null = null; // Pretvara fajl u ARRAY BUFFER (NIZ BYTES)
   fileContentResponse:string=''; // ZA POTREBE TEST-A
@@ -20,30 +23,47 @@ export class DocumentManagementComponent implements OnInit
   filesToUpload:any;
   isUploading:boolean = false;
   searchQuery: string = '';
+  documentToDownload: DocumentDto | null = null;
+  //<-------
 
-  //TABLE VARS
+  //LoginVar
+  user?: User;
+
+  //TABLE VARS / FILTERS ------>
   isDarkMode: boolean = false;
   documents:any;
   filteredDocuments: DocumentDto[] = [];
   suggestedDocument: string[] = [];
   selectedSuggestionIndex: number = -1;
+  //<--------
 
   //DragAndDropVars
   dragActivated:boolean = false;
 
   constructor(private router: Router,
               private documentService: DocumentService,
-              public themeService: ThemeService) {}
+              public themeService: ThemeService,
+              private authService: AuthService,) {}
 
   ngOnInit()
   {
+    //Handle darkMode
     this.themeService.darkMode$.subscribe((mode) => {
       this.isDarkMode = mode;
     });
     this.getDocuments();
     this.setEventLis();
+
+    //Handle user-a
+    this.authService.user().subscribe({
+      next: (response) => {
+        this.user = response;
+      },
+    });
+    this.user = this.authService.getuser();
   }
 
+  //Handlovanje upload filova
   uploadFile() {
     if(this.filesToUpload.length > 0) {
       this.isUploading=true;
@@ -78,6 +98,7 @@ export class DocumentManagementComponent implements OnInit
     return window.btoa(binary); // Base64 encode
   }
 
+  //Convertovanje base64 to binary array
   base64ToArrayBuffer(base64: string): ArrayBuffer {
     if (!base64) {
       throw new Error('Invalid Base64 string: Input is empty');
@@ -108,10 +129,9 @@ export class DocumentManagementComponent implements OnInit
     }
   }
 
-
+//skidanje fila
   downloadWordProccesingFile(content: ArrayBuffer, filename: string): void
-  { //TODO: Napraviti da radi za word, pdf i excel file
-    // Create a Blob with the Word file MIME type
+  {
     if (this.fileName.endsWith('.docx'))
     {
       const blob = new Blob([content], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
@@ -162,6 +182,8 @@ export class DocumentManagementComponent implements OnInit
     }
     // Use the download logic
   }
+
+  //Getovanje fajlova iz baze podataka
   getDocuments() : void
   {
     this.documentService.getDocuments().subscribe(
@@ -175,6 +197,7 @@ export class DocumentManagementComponent implements OnInit
     );
   }
 
+  //ManuelnoUplodovanjeFajlova
   manualfileUpload() {
     document.getElementById('fileInput')?.addEventListener('change', (event: Event) => {
       const input = event.target as HTMLInputElement;
@@ -277,5 +300,18 @@ export class DocumentManagementComponent implements OnInit
       this.suggestedDocument = [];
       this.selectedSuggestionIndex = -1;
     }
+  }
+
+  onLogout(): void {
+    this.authService.logout();
+    this.router.navigateByUrl('/');
+  }
+
+  DownloadSelectedFile(documentname: string): void
+  {
+    this.documentToDownload= this.documents.filter((document:DocumentDto) =>
+      document.documentName.toLowerCase().includes(documentname)).content;
+      if(this.documentToDownload !=null)
+        this.downloadWordProccesingFile(this.base64ToArrayBuffer(this.documentToDownload?.content),this.documentToDownload.documentName);
   }
 }

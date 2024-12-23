@@ -6,6 +6,14 @@
 
 
   <div id="document-table">
+
+    <!-- LOGOUT -->
+    <div class="user-actions">
+      <span class="user-email">{{ user?.email }}</span>
+      <button class="btn btn-primary logout-btn ms-3" (click)="onLogout()">Logout</button>
+    </div>
+
+    <!-- SEARCH BAR -->
     <div class="search-bar">
       <div class="search-container">
         <input
@@ -26,6 +34,8 @@
         </ul>
       </div>
     </div>
+
+    <!-- TABLE DOCUMENTS -->
     <table id="documents" class="table table-striped" [ngClass]="{ 'dark-mode': isDarkMode }">
       <thead>
       <tr>
@@ -37,6 +47,7 @@
         <th>Status</th>
         <th>CooperatorID</th>
         <th></th>
+        <th></th>
         <th>
           <i
             class="bi bi-lightbulb-fill toggle-theme" style="margin-left: 50px"
@@ -46,7 +57,7 @@
       </tr>
       </thead>
       <tbody>
-      <tr *ngFor="let document of filteredDocuments; let i = index">
+      <tr *ngFor="let document of filteredDocuments; let i = index" (onclick)="DownloadSelectedFile(document.documentName)">
         <td>{{i+1}}</td>
         <td> {{document.documentName}}</td>
         <td> {{document.documentType}}</td>
@@ -54,6 +65,9 @@
         <td> {{document.userID}}</td>
         <td> {{document.status ? 'Aktivan' : 'Neakitavn'}}</td>
         <td> {{document.cooperatorID ? document.cooperatorID : '-'}}</td>
+        <td>
+          <button class="btn btn-edit" [ngClass]="{ 'dark-mode': isDarkMode }" (click)="DownloadSelectedFile(document.documentName)"> Download</button>
+        </td>
         <td>
         <button class="btn btn-edit" [ngClass]="{ 'dark-mode': isDarkMode }"> Edit </button>
       </td>
