@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi.Validations;
 using RS1_2024_25.API.Data;
 using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Data.Models.DTO;
@@ -15,28 +16,40 @@ namespace FIT_Api_Example.Endpoints
     [ApiController]
     public class DocumentController(ApplicationDbContext _db) : ControllerBase
     {
-        [HttpGet]
-        public ActionResult<DocumentResponse[]> GetDocuments()
+        [HttpGet("{pageNumber}/{pageSize}")]
+        public async Task<ActionResult<DocumentResponse[]>> GetDocuments(int pageNumber=1,int pageSize=10)
         {
-            var documents = _db.Documents
-                            .Select(c => new DocumentResponse
-                            {
-                                ID=c.ID,
-                                DocumentType=c.DocumentType,
-                                Content=Convert.ToBase64String(c.Content),  
-                                CreatedDate=c.CreatedDate,
-                                CooperatorID=c.CooperatorID,
-                                Status=c.Status,
-                                DocumentName=c.DocumentName,
-                                UserID=c.UserID
-                            })
-                            .ToArray();
+            var query=_db.Documents.AsQueryable();
 
-            return documents;
+            var totalDocuments = await query.CountAsync();
+                
+            var documents = await query
+                .Skip((pageNumber-1)*pageSize)
+                .Take(pageSize)
+                .ToArrayAsync();
+            //var documents = _db.Documents
+            //                .Select(c => new DocumentResponse
+            //                {
+            //                    ID=c.ID,
+            //                    DocumentType=c.DocumentType,
+            //                    Content=Convert.ToBase64String(c.Content),  
+            //                    CreatedDate=c.CreatedDate,
+            //                    CooperatorID=c.CooperatorID,
+            //                    Status=c.Status,
+            //                    DocumentName=c.DocumentName,
+            //                    UserID=c.UserID
+            //                })
+            //                .ToArray();
+
+            return Ok(new {
+                documents,
+                totalDocuments
+                }
+                );
         }
 
         [HttpPost]
-        public ActionResult<DocumentResponse> PostDocument(DocumentRequest request)
+        public async Task<ActionResult<DocumentResponse>> PostDocument(DocumentRequest request)
         {
             var document = new Document
             {
@@ -49,7 +62,7 @@ namespace FIT_Api_Example.Endpoints
                 DocumentType = request.DocumentType
             };
 
-            _db.Documents.Add(document);
+            await _db.Documents.AddAsync(document);
             _db.SaveChanges();
 
             var response = new DocumentResponse
@@ -68,17 +81,17 @@ namespace FIT_Api_Example.Endpoints
         }
 
         [HttpGet("{id}")]
-        public ActionResult<string> GetDocumentById(int id)
+        public async Task<ActionResult<string>> GetDocumentById(int id)
         {
-            var document = _db.Documents.Find(id) ?? throw new KeyNotFoundException("Document not found");
+            var document = await _db.Documents.FindAsync(id) ?? throw new KeyNotFoundException("Document not found");
             return Ok(document);
         }
 
         //// PUT: api/City/5
         [HttpPut("{id}")]
-        public ActionResult<string> PutCity(int id ,DocumentRequest request)
+        public async Task<ActionResult<string>> PutCity(int id ,DocumentRequest request)
         {
-            var document = _db.Documents.Find(id) ?? throw new KeyNotFoundException("Document not found");
+            var document = await _db.Documents.FindAsync(id) ?? throw new KeyNotFoundException("Document not found");
 
             document.Status = request.Status;
             document.CooperatorID = request.CooperatorID;
@@ -93,9 +106,9 @@ namespace FIT_Api_Example.Endpoints
 
         // DELETE: api/City/5
         [HttpDelete("{id}")]
-        public ActionResult<string> DeleteDocument(int id)
+        public async Task<ActionResult<string>> DeleteDocument(int id)
         {
-            var document = _db.Documents.Find(id) ?? throw new KeyNotFoundException("Document not found");
+            var document = await _db.Documents.FindAsync(id) ?? throw new KeyNotFoundException("Document not found");
 
             _db.Documents.Remove(document);
             _db.SaveChanges();
