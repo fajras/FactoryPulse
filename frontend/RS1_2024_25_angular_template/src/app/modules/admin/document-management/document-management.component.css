@@ -306,6 +306,10 @@ table.dark-mode tr:hover {
   gap: 10px;
   font-family: Arial, sans-serif;
 }
+.combo-container option:hover
+{
+  box-shadow: 0 0 10px 100px #A10000 inset;
+}
 
 /* Style for the label */
 .combo-container label {
@@ -340,8 +344,8 @@ table.dark-mode tr:hover {
 /* Add focus effect */
 .combo-container select:focus {
   outline: none;
-  border: 2px solid #0078d7;
-  box-shadow: 0 0 5px rgba(0, 120, 215, 0.5);
+  border: 2px solid #A10000;
+  box-shadow: 0 0 5px rgba(161, 0, 0, 0.5);
 }
 
 /* Dropdown arrow customization (WebKit browsers only) */
@@ -350,12 +354,12 @@ table.dark-mode tr:hover {
 }
 
 .combo-container select::-webkit-scrollbar-thumb {
-  background: #0078d7;
+  background: #A10000;
   border-radius: 6px;
 }
 
 .combo-container select::-webkit-scrollbar-thumb:hover {
-  background: #005fa3;
+  background: #A10000;
 }
 .loader {
   border: 16px solid #f3f3f3; /* Light grey */

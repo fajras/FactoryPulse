@@ -15,14 +15,13 @@ import {AuthService} from '../../../services/auth-services/auth.service';
 export class DocumentManagementComponent implements OnInit
 {
   //Varijable za manage filova --->
-  fileData: File | null = null; // FILE KOJI SE SELEKTA ZA UPLOAD RAW
   fileContent: ArrayBuffer | null = null; // Pretvara fajl u ARRAY BUFFER (NIZ BYTES)
   fileContentResponse:string=''; // ZA POTREBE TEST-A
   fileName:string ='';
   fileuploded:boolean = false;
   filesToUpload:any;
   isUploading:boolean = false;
-  searchQuery: string = '';
+  searchQuery: string='';
   documentToDownload: DocumentDto | null = null;
   //<-------
 
@@ -36,6 +35,13 @@ export class DocumentManagementComponent implements OnInit
   suggestedDocument: string[] = [];
   selectedSuggestionIndex: number = -1;
   //<--------
+
+  //Paggin variabls
+  pageNumber: number=1;
+  pageSize: number=10;
+  totalPages: number=0;
+  totalItems: number=0;
+  pages :number[]=[];
 
   //DragAndDropVars
   dragActivated:boolean = false;
@@ -184,14 +190,20 @@ export class DocumentManagementComponent implements OnInit
   }
 
   //Getovanje fajlova iz baze podataka
-  getDocuments() : void
+  getDocuments(filter:string | null= "ALL") : void
   {
-    this.documentService.getDocuments().subscribe(
+    this.documentService.getDocuments(this.pageNumber,this.pageSize).subscribe(
       {
-        next: (response) =>
+        next: (response:any) =>
         {
-          this.documents=response;
-          this.filteredDocuments=response;
+          this.documents=response.documents;
+          this.filteredDocuments=this.documents;
+          this.totalItems=response.totalDocuments;
+          if(this.totalItems % 10 ==  0)
+            this.totalPages=this.totalItems/10;
+          else
+            this.totalPages=this.totalItems/10+1;
+          this.pages=Array.from({length: this.totalPages}, (_,i)=>i+1);
         }
       }
     );
@@ -229,7 +241,7 @@ export class DocumentManagementComponent implements OnInit
               id: 0,
               documentName: fileName,
               documentType: 'Invoice', // TODO:Napraviti dropdown meni za izbor tipa fajla
-              cooperatorID: 1, // TODO: Napraviti da automatski povlaci ukoliko je cooperator njegov id
+              cooperatorID: 0, // TODO: Napraviti da automatski povlaci ukoliko je cooperator njegov id
               userID: 1, //TODO: Napraviti da automatski povlaci id
               status: true,
               createdDate: date.toISOString(), // TODO: Napraviti Format datuma
@@ -271,10 +283,10 @@ export class DocumentManagementComponent implements OnInit
     this.dragActivated = false;
   }
 
-  filterCooperators(): void {
+  filterDocuments(): void {
     const query = this.searchQuery.toLowerCase();
-    this.filteredDocuments = this.documents.filter((document:DocumentDto) =>
-      document.documentName.toLowerCase().includes(query)
+    this.filteredDocuments = this.documents.filter((doc : DocumentDto) =>
+      doc.documentName.toLowerCase().includes(query)
     );
 
     this.suggestedDocument = this.filteredDocuments
@@ -285,7 +297,7 @@ export class DocumentManagementComponent implements OnInit
 
   applySuggestion(suggestion: string): void {
     this.searchQuery = suggestion;
-    this.filterCooperators();
+    this.filterDocuments();
     this.suggestedDocument = [];
     this.selectedSuggestionIndex = -1;
   }
@@ -313,5 +325,12 @@ export class DocumentManagementComponent implements OnInit
       document.documentName.toLowerCase().includes(documentname)).content;
       if(this.documentToDownload !=null)
         this.downloadWordProccesingFile(this.base64ToArrayBuffer(this.documentToDownload?.content),this.documentToDownload.documentName);
+  }
+
+  loadPage(event:Event)
+  {
+    console.log((event.target as HTMLSelectElement).value);
+    this.pageNumber= parseInt(((event.target as HTMLSelectElement).value),10);
+    this.getDocuments();
   }
 }

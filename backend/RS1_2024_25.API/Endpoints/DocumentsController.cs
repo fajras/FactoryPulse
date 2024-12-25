@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi.Validations;
 using RS1_2024_25.API.Data;
 using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Data.Models.DTO;
@@ -15,24 +16,36 @@ namespace FIT_Api_Example.Endpoints
     [ApiController]
     public class DocumentController(ApplicationDbContext _db) : ControllerBase
     {
-        [HttpGet]
-        public ActionResult<DocumentResponse[]> GetDocuments()
+        [HttpGet("{pageNumber}/{pageSize}")]
+        public ActionResult<DocumentResponse[]> GetDocuments(int pageNumber=1,int pageSize=10)
         {
-            var documents = _db.Documents
-                            .Select(c => new DocumentResponse
-                            {
-                                ID=c.ID,
-                                DocumentType=c.DocumentType,
-                                Content=Convert.ToBase64String(c.Content),  
-                                CreatedDate=c.CreatedDate,
-                                CooperatorID=c.CooperatorID,
-                                Status=c.Status,
-                                DocumentName=c.DocumentName,
-                                UserID=c.UserID
-                            })
-                            .ToArray();
+            var query=_db.Documents.AsQueryable();
 
-            return documents;
+            var totalDocuments = query.Count();
+                
+            var documents = query
+                .Skip((pageNumber-1)*pageSize)
+                .Take(pageSize)
+                .ToArray();
+            //var documents = _db.Documents
+            //                .Select(c => new DocumentResponse
+            //                {
+            //                    ID=c.ID,
+            //                    DocumentType=c.DocumentType,
+            //                    Content=Convert.ToBase64String(c.Content),  
+            //                    CreatedDate=c.CreatedDate,
+            //                    CooperatorID=c.CooperatorID,
+            //                    Status=c.Status,
+            //                    DocumentName=c.DocumentName,
+            //                    UserID=c.UserID
+            //                })
+            //                .ToArray();
+
+            return Ok(new {
+                documents,
+                totalDocuments
+                }
+                );
         }
 
         [HttpPost]
