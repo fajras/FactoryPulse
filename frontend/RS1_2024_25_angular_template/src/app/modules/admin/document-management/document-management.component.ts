@@ -17,12 +17,12 @@ export class DocumentManagementComponent implements OnInit
   //Varijable za manage filova --->
   fileContent: ArrayBuffer | null = null; // Pretvara fajl u ARRAY BUFFER (NIZ BYTES)
   fileContentResponse:string=''; // ZA POTREBE TEST-A
-  fileName:string ='';
   fileuploded:boolean = false;
   filesToUpload:any;
   isUploading:boolean = false;
   searchQuery: string='';
   documentToDownload: DocumentDto[] | null = null;
+  typeOfFile: string='';
   //<-------
 
   //LoginVar
@@ -79,8 +79,6 @@ export class DocumentManagementComponent implements OnInit
           next: (response: DocumentDto) => {
             console.log('Document created:', response);
             this.fileContentResponse = response.content;
-            const backToFIle = this.base64ToArrayBuffer(this.fileContentResponse);
-            this.downloadWordProccesingFile(backToFIle, this.fileName);
             this.isUploading=false;
             window.location.reload();
           },
@@ -138,7 +136,7 @@ export class DocumentManagementComponent implements OnInit
 //skidanje fila
   downloadWordProccesingFile(content: ArrayBuffer, filename: string): void
   {
-    if (this.fileName.endsWith('.docx'))
+    if (filename.endsWith('.docx'))
     {
       const blob = new Blob([content], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
       const url = URL.createObjectURL(blob);
@@ -150,7 +148,7 @@ export class DocumentManagementComponent implements OnInit
       document.body.removeChild(a);
       URL.revokeObjectURL(url); // Clean up
     }
-    if (this.fileName.endsWith('.pdf'))
+    if (filename.endsWith('.pdf'))
     {
       const blob = new Blob([content], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
       const url = URL.createObjectURL(blob);
@@ -162,7 +160,7 @@ export class DocumentManagementComponent implements OnInit
       document.body.removeChild(a);
       URL.revokeObjectURL(url); // Clean up
     }
-    if (this.fileName.endsWith('.xlsx'))
+    if (filename.endsWith('.xlsx'))
     {
       const blob = new Blob([content], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
       const url = URL.createObjectURL(blob);
@@ -174,7 +172,7 @@ export class DocumentManagementComponent implements OnInit
       document.body.removeChild(a);
       URL.revokeObjectURL(url); // Clean up
     }
-    if (this.fileName.endsWith('.jpg') || this.fileName.endsWith('.jpeg') || this.fileName.endsWith('.png'))
+    if (filename.endsWith('.jpg') || filename.endsWith('.jpeg') || filename.endsWith('.png'))
     {
       const blob = new Blob([content], {type: 'image/png'});
       const url = URL.createObjectURL(blob);
@@ -240,9 +238,8 @@ export class DocumentManagementComponent implements OnInit
             const fileForArray: DocumentDto = {
               id: 0,
               documentName: fileName,
-              documentType: 'Invoice', // TODO:Napraviti dropdown meni za izbor tipa fajla
-              cooperatorID: 0, // TODO: Napraviti da automatski povlaci ukoliko je cooperator njegov id
-              userID: 1, //TODO: Napraviti da automatski povlaci id
+              documentType: this.typeOfFile, // TODO:Napraviti dropdown meni za izbor tipa fajla
+              userID: this.user ? this.user.id : '0',
               status: true,
               createdDate: date.toISOString(), // TODO: Napraviti Format datuma
               content: base64Content // Send Base64 string to backend
@@ -321,11 +318,11 @@ export class DocumentManagementComponent implements OnInit
 
   DownloadSelectedFile(documentname: string): void
   {
-    let documentId= this.documents.filter((document:DocumentDto) =>
-      document.documentName.toLowerCase().includes(documentname)).id;
+    this.documentToDownload= this.documents.filter((document:DocumentDto) =>
+      document.documentName.toLowerCase().includes(documentname.toLowerCase()));
 
-      if(documentId != 0)
-        this.downloadWordProccesingFile(this.base64ToArrayBuffer(this.documents.filter(documentId==id)).id,this.documentToDownload[0].documentName);
+      if(this.documentToDownload !=null)
+        this.downloadWordProccesingFile(this.base64ToArrayBuffer(this.documentToDownload[0].content),this.documentToDownload[0].documentName);
   }
 
   loadPage(event:Event)
@@ -333,5 +330,36 @@ export class DocumentManagementComponent implements OnInit
     console.log((event.target as HTMLSelectElement).value);
     this.pageNumber= parseInt(((event.target as HTMLSelectElement).value),10);
     this.getDocuments();
+  }
+
+  OnFileType(event:Event)
+  {
+    this.typeOfFile = (event.target as HTMLSelectElement).value;
+    this.filesToUpload.forEach((file:DocumentDto) =>
+    {
+      file.documentType=this.typeOfFile;
+    })
+
+  }
+
+  DeleteDocument(documentname:string)
+  {
+    let document: DocumentDto[] = this.documentToDownload= this.documents.filter((document:DocumentDto) =>
+      document.documentName.toLowerCase().includes(documentname.toLowerCase()));
+
+    this.documentService.deleteDocument(document[0].id).subscribe(
+      {
+        next: (response: any) =>
+        {
+          console.log("Document Deleted:",response);
+          window.location.reload();
+        },
+        error: (err) =>
+        {
+          console.error(err);
+          window.location.reload();
+        }
+      }
+    )
   }
 }

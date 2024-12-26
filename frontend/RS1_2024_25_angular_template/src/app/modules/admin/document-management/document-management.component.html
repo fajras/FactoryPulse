@@ -45,7 +45,6 @@
         <th>Upload Date</th>
         <th>Uploaded By</th>
         <th>Status</th>
-        <th>CooperatorID</th>
         <th>Page:</th>
 
         <th>
@@ -71,25 +70,24 @@
         <td> {{document.createdDate}}</td>
         <td> {{document.userID}}</td>
         <td> {{document.status ? 'Aktivan' : 'Neakitavn'}}</td>
-        <td> {{document.cooperatorID ? document.cooperatorID : '-'}}</td>
         <td>
           <button class="btn btn-edit" [ngClass]="{ 'dark-mode': isDarkMode }" (click)="DownloadSelectedFile(document.documentName)"> Download</button>
         </td>
         <td>
         <button class="btn btn-edit" [ngClass]="{ 'dark-mode': isDarkMode }"> Edit </button>
       </td>
-      <td> <button class="btn btn-delete ms-2" [ngClass]="{ 'dark-mode': isDarkMode }"> Delete </button>
+      <td> <button class="btn btn-delete ms-2" [ngClass]="{ 'dark-mode': isDarkMode }" (click)="DeleteDocument(document.documentName)"> Delete </button>
       </td>
       </tr>
       </tbody>
     </table>
     <div class="upload-section" [ngClass]="{ 'dark-mode': isDarkMode }" *ngIf="dragActivated==true">
       <div class="combo-container">
-      <select id="comboBox" style="width: 200px;">
+      <select id="comboBox" style="width: 200px;" (change)="OnFileType($event)">
         <option value="" disabled selected>Select an option</option>
-        <option value="option1">Invoice</option>
-        <option value="option2">Report</option>
-        <option value="option3">Administration document</option>
+        <option value="Invoice">Invoice</option>
+        <option value="Report">Report</option>
+        <option value="Administration document">Administration document</option>
       </select>
         </div>
       <div id="drop-area">

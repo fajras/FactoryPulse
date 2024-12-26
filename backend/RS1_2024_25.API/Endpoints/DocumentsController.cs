@@ -55,7 +55,6 @@ namespace FIT_Api_Example.Endpoints
             {
                 Content = Convert.FromBase64String(request.Content.ToString()),
                 CreatedDate = request.CreatedDate,
-                CooperatorID = request.CooperatorID,
                 Status = request.Status,
                 DocumentName = request.DocumentName,
                 UserID = request.UserID,
@@ -72,7 +71,6 @@ namespace FIT_Api_Example.Endpoints
                CreatedDate=document.CreatedDate,
                DocumentType=document.DocumentType,
                Status=document.Status,
-               CooperatorID=document.CooperatorID,
                UserID=document.UserID,
                DocumentName=document.DocumentName
             };
@@ -94,7 +92,6 @@ namespace FIT_Api_Example.Endpoints
             var document = await _db.Documents.FindAsync(id) ?? throw new KeyNotFoundException("Document not found");
 
             document.Status = request.Status;
-            document.CooperatorID = request.CooperatorID;
             document.UserID = request.UserID;   
             document.DocumentName = request.DocumentName;
             document.DocumentType = request.DocumentType;

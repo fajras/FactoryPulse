@@ -5,7 +5,6 @@ export interface DocumentDto
   documentType: string,
   content: string,
   createdDate: string,
-  userID: number,
+  userID: string,
   status: boolean,
-  cooperatorID: number,
 }

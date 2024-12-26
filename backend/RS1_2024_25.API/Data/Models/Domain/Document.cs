@@ -14,9 +14,7 @@ namespace RS1_2024_25.API.Data.Models.Domain
         public DateTime CreatedDate { get; set; }
 
         [ForeignKey(nameof(User))]
-        public int? UserID { get; set; }
-        [ForeignKey(nameof(Cooperator))]// FK (UserID)
-        public int? CooperatorID { get; set; }
+        public string UserID { get; set; }
 
         public bool Status { get; set; } // Boolean
 

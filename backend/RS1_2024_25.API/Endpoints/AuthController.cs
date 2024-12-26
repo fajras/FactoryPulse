@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Azure.Identity;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using RS1_2024_25.API.Data.Models.DTO;
@@ -41,7 +42,9 @@ namespace CodePulse.API.Controllers
                     {
                         Email = request.Email,
                         Role = string.Join(",", roles),
-                        Token = jwtToken
+                        Token = jwtToken,
+                        ID = identityUser.Id,
+                        UserName = identityUser?.UserName 
                     };
                     return Ok(response);
                 }

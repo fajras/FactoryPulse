@@ -11,8 +11,7 @@ namespace RS1_2024_25.API.Data.Models.DTO
             public string DocumentType { get; set; }
             public string Content { get; set; }
             public DateTime CreatedDate { get; set; }
-            public int? UserID { get; set; }
-            public int? CooperatorID { get; set; }
+            public string UserID { get; set; }
             public bool Status { get; set; } // Boolean
         }
         public class DocumentResponse
@@ -22,8 +21,7 @@ namespace RS1_2024_25.API.Data.Models.DTO
             public string DocumentType { get; set; }
             public string Content { get; set; }
             public DateTime CreatedDate { get; set; }
-            public int? UserID { get; set; }
-            public int? CooperatorID { get; set; }
+            public string UserID { get; set; }
             public bool Status { get; set; } // Boolean
         }
     }

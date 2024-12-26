@@ -24,7 +24,6 @@ export class AuthService {
     return this.http.post<LoginResponse>(`${MyConfig.api_address}/api/auth/login`, {
       email: request.email,
       password: request.password,
-
     });
   }
 
@@ -33,6 +32,8 @@ export class AuthService {
 
     localStorage.setItem('user-email', user.email);
     localStorage.setItem('user-role', user.role);
+    localStorage.setItem('user-id',user.id);
+    localStorage.setItem('user-name', user.userName);
   }
 
   user(): Observable<User | undefined> {
@@ -48,11 +49,15 @@ export class AuthService {
   getuser(): User | undefined {
     const email = localStorage.getItem('user-email');
     const role = localStorage.getItem('user-role');
+    const id=localStorage.getItem('user-id');
+    const username=localStorage.getItem('user-name');
 
-    if (email && role) {
+    if (email && role && id && username) {
       const user: User = {
         email: email,
-        role: role
+        role: role,
+        id:id,
+        userName:username
       };
       return user;
     }

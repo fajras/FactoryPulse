@@ -60,6 +60,8 @@ export class LoginComponent {
       next: (response: LoginResponse) => {
         console.log('Login response:', response);
         console.log('Role received:', response.role);
+        console.log('Id:',response.id);
+        console.log('Username:',response.userName);
 
         // Set auth cookie
         this.cookieService.set(
@@ -75,7 +77,9 @@ export class LoginComponent {
         // Set user to local storage
         this.authService.setUser({
           email: response.email,
-          role: response.role
+          role: response.role,
+          id:response.id,
+          userName:response.userName
         });
 
         // Redirect to role-specific dashboard
