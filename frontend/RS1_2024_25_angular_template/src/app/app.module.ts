@@ -26,11 +26,12 @@ import {CustomerModule} from './modules/customer/customer.module';
 import {CooperatorModule} from './modules/cooperator/cooperator.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ToastrModule } from 'ngx-toastr';
+import {MatSnackBarModule} from '@angular/material/snack-bar';
+
 @NgModule({
   declarations: [
     AppComponent,
     LandingPageComponent,
-
   ],
   imports: [
     BrowserModule,
@@ -50,7 +51,7 @@ import { ToastrModule } from 'ngx-toastr';
       positionClass: 'toast-top-right',
       preventDuplicates: true,
     }),
-
+    MatSnackBarModule
   ],
   providers: [
     {

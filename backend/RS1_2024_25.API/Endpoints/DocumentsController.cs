@@ -60,6 +60,17 @@ namespace FIT_Api_Example.Endpoints
                 UserID = request.UserID,
                 DocumentType = request.DocumentType
             };
+            
+            var duplicated = await _db.Documents.Where(doc => doc.DocumentName==request.DocumentName).ToArrayAsync();
+            if(duplicated.Length > 0)
+            {
+                string errText="";
+                foreach (var doc in duplicated)
+                {
+                    errText += doc.DocumentName + "\n";
+                }
+                return BadRequest(errText);
+            }
 
             await _db.Documents.AddAsync(document);
             _db.SaveChanges();
@@ -87,7 +98,7 @@ namespace FIT_Api_Example.Endpoints
 
         //// PUT: api/City/5
         [HttpPut("{id}")]
-        public async Task<ActionResult<string>> PutCity(int id ,DocumentRequest request)
+        public async Task<ActionResult<string>> PutDocument(int id ,DocumentRequest request)
         {
             var document = await _db.Documents.FindAsync(id) ?? throw new KeyNotFoundException("Document not found");
 
@@ -98,7 +109,7 @@ namespace FIT_Api_Example.Endpoints
             document.Status = request.Status;
             _db.SaveChanges();
 
-            return Ok("Document updated successfully");
+            return Ok(document);
         }
 
         // DELETE: api/City/5
@@ -110,7 +121,7 @@ namespace FIT_Api_Example.Endpoints
             _db.Documents.Remove(document);
             _db.SaveChanges();
 
-            return Ok("Document deleted successfully");
+            return Ok(document);
         }
     }
 }

@@ -74,7 +74,7 @@
           <button class="btn btn-edit" [ngClass]="{ 'dark-mode': isDarkMode }" (click)="DownloadSelectedFile(document.documentName)"> Download</button>
         </td>
         <td>
-        <button class="btn btn-edit" [ngClass]="{ 'dark-mode': isDarkMode }"> Edit </button>
+        <button class="btn btn-edit" [ngClass]="{ 'dark-mode': isDarkMode }" (click)="editDocument(document.id)"> Edit </button>
       </td>
       <td> <button class="btn btn-delete ms-2" [ngClass]="{ 'dark-mode': isDarkMode }" (click)="DeleteDocument(document.documentName)"> Delete </button>
       </td>
@@ -90,7 +90,7 @@
         <option value="Administration document">Administration document</option>
       </select>
         </div>
-      <div id="drop-area">
+      <div id="drop-area" *ngIf="dragAndDropBox==true">
         <label for="fileInput" class="custom-buttton">Choose File</label>
         <input type="file" id="fileInput" multiple/>
       </div>

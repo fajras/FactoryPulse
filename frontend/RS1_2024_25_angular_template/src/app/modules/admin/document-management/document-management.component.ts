@@ -6,6 +6,8 @@ import {ThemeService} from '../../../services/theme.service';
 import {delay} from 'rxjs';
 import {User} from '../../../models/user.model';
 import {AuthService} from '../../../services/auth-services/auth.service';
+import {ToastrService} from 'ngx-toastr';
+import {MatSnackBar} from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-document-management',
@@ -45,11 +47,14 @@ export class DocumentManagementComponent implements OnInit
 
   //DragAndDropVars
   dragActivated:boolean = false;
+  dragAndDropBox:boolean=true;
 
   constructor(private router: Router,
               private documentService: DocumentService,
               public themeService: ThemeService,
-              private authService: AuthService,) {}
+              private authService: AuthService,
+              private toastr: ToastrService,
+              private snackBar: MatSnackBar) {}
 
   ngOnInit()
   {
@@ -72,21 +77,39 @@ export class DocumentManagementComponent implements OnInit
   //Handlovanje upload filova
   uploadFile() {
     if(this.filesToUpload.length > 0) {
-      this.isUploading=true;
-      this.fileuploded=false;
-      this.filesToUpload.forEach((f: DocumentDto)  => {
-        this.documentService.createDocument(f).subscribe({
-          next: (response: DocumentDto) => {
-            console.log('Document created:', response);
-            this.fileContentResponse = response.content;
-            this.isUploading=false;
-            window.location.reload();
-          },
-          error: (error: any) => {
-            console.error('Error creating Document:', error);
-          }
-        });
-      })
+      if(this.filesToUpload[0].documentType != '') {
+        this.isUploading = true;
+        this.fileuploded = false;
+        this.filesToUpload.forEach((f: DocumentDto) => {
+          this.documentService.createDocument(f).subscribe({
+            next: (response: DocumentDto) => {
+              console.log('Document created:', response);
+              this.fileContentResponse = response.content;
+              this.isUploading = false;
+              window.location.reload();
+            },
+            error: (error: any) => {
+              console.error('Error creating Document:', error);
+              this.snackBar.open("Duplicated document or corrupted!", 'Close', {
+                duration: 30000, // Snackbar će trajati 3 sekunde
+                verticalPosition: 'top', // Može biti 'top' ili 'bottom'
+                horizontalPosition: 'center', // Može biti 'start', 'center', 'end', ili 'left'/'right'
+                panelClass: ['mat-snack-bar-container'],
+              });
+              this.closeDropUpload();
+            }
+          });
+        })
+      }
+      else
+      {
+        this.snackBar.open("Choose a type of file!", 'Close', {
+          duration: 30000, // Snackbar će trajati 3 sekunde
+          verticalPosition: 'top', // Može biti 'top' ili 'bottom'
+          horizontalPosition: 'center', // Može biti 'start', 'center', 'end', ili 'left'/'right'
+          panelClass: ['mat-snack-bar-container'],
+        })
+      }
     }
     this.getDocuments();
   }
@@ -194,14 +217,19 @@ export class DocumentManagementComponent implements OnInit
       {
         next: (response:any) =>
         {
-          this.documents=response.documents;
-          this.filteredDocuments=this.documents;
+          this.documents = response.documents.sort((a:DocumentDto, b:DocumentDto) =>
+            a.documentName.localeCompare(b.documentName)
+          );
+          this.filteredDocuments = [...this.documents];
           this.totalItems=response.totalDocuments;
           if(this.totalItems % 10 ==  0)
             this.totalPages=this.totalItems/10;
           else
             this.totalPages=this.totalItems/10+1;
           this.pages=Array.from({length: this.totalPages}, (_,i)=>i+1);
+
+          this.suggestedDocument = [];
+          this.selectedSuggestionIndex = -1;
         }
       }
     );
@@ -220,34 +248,42 @@ export class DocumentManagementComponent implements OnInit
       if (input.files?.length) {
         this.isUploading=true;
         this.fileuploded=false;
+        this.dragAndDropBox=false;
         Array.from(input.files).forEach((file) => {
-          const li = document.createElement('li');
-          li.id="list";
-          li.textContent = file.name;
-          fileList.appendChild(li);
-          ////////Logika punjenja niza za fajlove///////
-          const fileName = file.name;
+          if(file.name.endsWith('.docx') || file.name.endsWith('.xlsx') || file.name.endsWith('.pdf') || file.name.endsWith('.jpg') || file.name.endsWith('.jpeg') || file.name.endsWith('.png')) {
+            const li = document.createElement('li');
+            li.id = "list";
+            li.textContent = file.name;
+            fileList.appendChild(li);
+            ////////Logika punjenja niza za fajlove///////
+            const fileName = file.name;
 
-          // File reader to read file as ArrayBuffer
-          const reader = new FileReader();
-          reader.onload = (e: any) => {
-            this.fileContent = e.target.result;
-            base64Content = this.arrayBufferToBase64(this.fileContent);
-            const date=new Date();
+            // File reader to read file as ArrayBuffer
+            const reader = new FileReader();
+            reader.onload = (e: any) => {
+              this.fileContent = e.target.result;
+              base64Content = this.arrayBufferToBase64(this.fileContent);
+              const date = new Date();
 
-            const fileForArray: DocumentDto = {
-              id: 0,
-              documentName: fileName,
-              documentType: this.typeOfFile, // TODO:Napraviti dropdown meni za izbor tipa fajla
-              userID: this.user ? this.user.id : '0',
-              status: true,
-              createdDate: date.toISOString(), // TODO: Napraviti Format datuma
-              content: base64Content // Send Base64 string to backend
+              const fileForArray: DocumentDto = {
+                id: 0,
+                documentName: fileName,
+                documentType: this.typeOfFile, // TODO:Napraviti dropdown meni za izbor tipa fajla
+                userID: this.user ? this.user.userName : '0',
+                status: true,
+                createdDate: date.toISOString(), // TODO: Napraviti Format datuma
+                content: base64Content // Send Base64 string to backend
+              };
+
+              filesArrayTemp.push(fileForArray);
             };
-
-            filesArrayTemp.push(fileForArray);
-          };
-          reader.readAsArrayBuffer(file); // Read the file as ArrayBuffer
+            reader.readAsArrayBuffer(file); // Read the file as ArrayBuffer
+          }
+          else
+          {
+            this.ValidationOfDocuments(file.name);
+            return;
+          }
           //////////////////////////////////////////////////////
         });
         this.filesToUpload=filesArrayTemp;
@@ -259,6 +295,7 @@ export class DocumentManagementComponent implements OnInit
         this.fileuploded=true;
       }, 5000);
     });
+  this.dragAndDropBox=true;
   }
 
   ///DRAGANDDROP
@@ -344,7 +381,7 @@ export class DocumentManagementComponent implements OnInit
 
   DeleteDocument(documentname:string)
   {
-    let document: DocumentDto[] = this.documentToDownload= this.documents.filter((document:DocumentDto) =>
+    let document: DocumentDto[] = this.documents.filter((document:DocumentDto) =>
       document.documentName.toLowerCase().includes(documentname.toLowerCase()));
 
     this.documentService.deleteDocument(document[0].id).subscribe(
@@ -352,14 +389,54 @@ export class DocumentManagementComponent implements OnInit
         next: (response: any) =>
         {
           console.log("Document Deleted:",response);
-          window.location.reload();
+          this.toastr.success('Document deleted successfully - ' + response.documentName,'SUCCESS');
+          this.getDocuments();
         },
         error: (err) =>
         {
           console.error(err);
-          window.location.reload();
+          this.toastr.error('Error while deleting a document - '+err,'ERROR')
         }
       }
     )
+  }
+
+  @HostListener('keydown', ['$event'])
+  handleKeydown(event: KeyboardEvent): void {
+    if (this.suggestedDocument.length > 0) {
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        this.selectedSuggestionIndex =
+          (this.selectedSuggestionIndex + 1) % this.suggestedDocument.length;
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        this.selectedSuggestionIndex =
+          (this.selectedSuggestionIndex - 1 + this.suggestedDocument.length) %
+          this.suggestedDocument.length;
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        if (this.selectedSuggestionIndex >= 0) {
+          this.applySuggestion(
+            this.suggestedDocument[this.selectedSuggestionIndex]
+          );
+        }
+      }
+    }
+  }
+
+  ValidationOfDocuments(documentName: string)
+  {
+    this.snackBar.open("Invalid file format: " + documentName,'Close',{
+      duration: 70000, // Snackbar će trajati 3 sekunde
+      verticalPosition: 'top', // Može biti 'top' ili 'bottom'
+      horizontalPosition: 'center', // Može biti 'start', 'center', 'end', ili 'left'/'right'
+      panelClass: ['mat-snack-bar-container'],
+    });
+    this.closeDropUpload();
+  }
+
+  editDocument(documentId: number): void {
+    console.log(documentId);
+    this.router.navigate(['/document-edit', documentId]);
   }
 }

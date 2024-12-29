@@ -1,3 +1,4 @@
+
 .side-nav {
   width: 13%;
   min-width: 230px;
@@ -17,6 +18,7 @@
 
 .document-management-main {
   display: flex;
+  position: relative;
   flex-direction: row;
   height: 100vh;
   background: url("/assets/img/bodyBack.jpg") center center no-repeat;
@@ -137,6 +139,7 @@ label#custom-button:hover {
   justify-content: center;
   flex-wrap: wrap;
   align-items: center;
+  margin-top:10px;
 }
 div#divFileList
 {
@@ -363,7 +366,7 @@ table.dark-mode tr:hover {
 }
 .loader {
   border: 16px solid #f3f3f3; /* Light grey */
-  border-top: 16px solid #3498db; /* Blue */
+  border-top: 16px solid #A10000; /* Blue */
   border-radius: 50%;
   width: 40px;
   height: 40px;
@@ -403,6 +406,7 @@ table.dark-mode tr:hover {
   cursor: pointer;
   transition: all 0.3s ease;
   box-shadow: 0px 5px 15px rgba(255, 65, 108, 0.3); /* Glow effect */
+  margin-top:5px;
 }
 
 /* Hover effect */
@@ -483,6 +487,11 @@ table.dark-mode tr:hover {
   box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
 }
 
+.suggestions li.active {
+  background-color: #600808;
+  color: white;
+}
+
 .suggestions li {
   padding: 10px;
   cursor: pointer;
@@ -526,4 +535,20 @@ table.dark-mode tr:hover {
 .logout-btn:hover {
   background-color: #820000;
   transform: scale(1.05);
+}
+
+::ng-deep .mat-snack-bar-container {
+  position: fixed !important;
+  color:white;
+  border-radius: 15px;
+  border: 2px solid white;
+  background: linear-gradient(145deg,#820000,#600808);
+
+  .mat-snack-bar-action {
+    color: white;
+  }
+  ::ng-deep .mat-flat-button:hover
+  {
+    background-color:black;
+  }
 }

@@ -8,3 +8,11 @@ export interface DocumentDto
   userID: string,
   status: boolean,
 }
+
+export class DocumentEditDto
+{
+  documentName: string = '';
+  documentType: string= '';
+  createdDate: string='';
+  status: boolean=false;
+}
