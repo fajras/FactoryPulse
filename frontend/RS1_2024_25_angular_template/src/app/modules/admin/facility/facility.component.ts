@@ -8,9 +8,10 @@ import {ToastrService} from 'ngx-toastr';
 import {ThemeService} from '../../../services/theme.service';
 
 @Component({
-  selector: 'app-facility',
-  templateUrl: './facility.component.html',
-  styleUrls: ['./facility.component.css'],
+    selector: 'app-facility',
+    templateUrl: './facility.component.html',
+    styleUrls: ['./facility.component.css'],
+    standalone: false
 })
 export class FacilityListComponent {
   facilities: Facility[] = [];

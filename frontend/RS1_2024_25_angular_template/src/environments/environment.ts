@@ -8,6 +8,7 @@ export const environment = {
     storageBucket: "factorypulse-edec8.firebasestorage.app",
     messagingSenderId: "793767055898",
     appId: "1:793767055898:web:53ac3962044964444837a3",
-    measurementId: "G-WR9TZWF9TJ"
+    measurementId: "G-WR9TZWF9TJ",
+    vapidKey: 'BG_kbZYFonQGr66FTpVHomMgQdyn8U2P5pPMOQQhvfmvFL4mdKCLR1-M4YbfPcFjqzq6SVH_pDzypyBsKYG49TU'
   }
 };

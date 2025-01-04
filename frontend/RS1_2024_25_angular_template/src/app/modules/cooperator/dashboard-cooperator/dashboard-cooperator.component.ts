@@ -5,9 +5,10 @@ import {Router} from '@angular/router';
 import {HttpClient} from '@angular/common/http';
 
 @Component({
-  selector: 'app-dashboard-cooperator',
-  templateUrl: './dashboard-cooperator.component.html',
-  styleUrl: './dashboard-cooperator.component.css'
+    selector: 'app-dashboard-cooperator',
+    templateUrl: './dashboard-cooperator.component.html',
+    styleUrl: './dashboard-cooperator.component.css',
+    standalone: false
 })
 export class DashboardCooperatorComponent implements OnInit {
   user?: User;

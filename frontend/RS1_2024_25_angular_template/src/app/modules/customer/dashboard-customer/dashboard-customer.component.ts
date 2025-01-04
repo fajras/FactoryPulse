@@ -5,9 +5,10 @@ import {Router} from '@angular/router';
 import {HttpClient} from '@angular/common/http';
 
 @Component({
-  selector: 'app-dashboard-customer',
-  templateUrl: './dashboard-customer.component.html',
-  styleUrl: './dashboard-customer.component.css'
+    selector: 'app-dashboard-customer',
+    templateUrl: './dashboard-customer.component.html',
+    styleUrl: './dashboard-customer.component.css',
+    standalone: false
 })
 export class DashboardCustomerComponent implements OnInit {
   user?: User;

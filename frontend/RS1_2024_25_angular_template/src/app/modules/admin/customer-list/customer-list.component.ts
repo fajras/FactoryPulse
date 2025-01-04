@@ -10,9 +10,10 @@ import {Customer} from './CustomerVM';
 import {ThemeService} from '../../../services/theme.service';
 
 @Component({
-  selector: 'app-customer-list',
-  templateUrl: './customer-list.component.html',
-  styleUrl: './customer-list.component.css'
+    selector: 'app-customer-list',
+    templateUrl: './customer-list.component.html',
+    styleUrl: './customer-list.component.css',
+    standalone: false
 })
 export class CustomerListComponent {
   user?: User;

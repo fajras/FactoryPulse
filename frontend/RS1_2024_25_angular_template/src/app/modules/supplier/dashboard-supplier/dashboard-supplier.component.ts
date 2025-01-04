@@ -5,9 +5,10 @@ import {Router} from '@angular/router';
 import {HttpClient} from '@angular/common/http';
 
 @Component({
-  selector: 'app-dashboard-supplier',
-  templateUrl: './dashboard-supplier.component.html',
-  styleUrl: './dashboard-supplier.component.css'
+    selector: 'app-dashboard-supplier',
+    templateUrl: './dashboard-supplier.component.html',
+    styleUrl: './dashboard-supplier.component.css',
+    standalone: false
 })
 export class DashboardSupplierComponent {
   user?: User;

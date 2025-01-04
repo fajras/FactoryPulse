@@ -7,9 +7,10 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { noWhitespaceValidator } from '../../public/register-user/register-user.component';
 
 @Component({
-  selector: 'app-document-edit',
-  templateUrl: './document-edit.component.html',
-  styleUrls: ['./document-edit.component.css']
+    selector: 'app-document-edit',
+    templateUrl: './document-edit.component.html',
+    styleUrls: ['./document-edit.component.css'],
+    standalone: false
 })
 export class DocumentEditComponent implements OnInit {
   documentForm!: FormGroup;

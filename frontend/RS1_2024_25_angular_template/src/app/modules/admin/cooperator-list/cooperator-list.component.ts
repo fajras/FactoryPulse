@@ -7,9 +7,10 @@ import {ToastrService} from 'ngx-toastr';
 import {Cooperator} from './CooperatorsVM';
 import {ThemeService} from '../../../services/theme.service';
 @Component({
-  selector: 'app-cooperator-list',
-  templateUrl: './cooperator-list.component.html',
-  styleUrl: './cooperator-list.component.css'
+    selector: 'app-cooperator-list',
+    templateUrl: './cooperator-list.component.html',
+    styleUrl: './cooperator-list.component.css',
+    standalone: false
 })
 export class CooperatorListComponent {
   user?: User;

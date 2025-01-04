@@ -8,10 +8,16 @@ import {AuthService} from '../../../services/auth-services/auth.service';
 import {ToastrService} from 'ngx-toastr';
 import {MatSnackBar} from '@angular/material/snack-bar';
 
+import admin from 'firebase-admin';
+
+
+import * as SA from '../../../../assets/SDK-admin.json';
+
 @Component({
-  selector: 'app-document-management',
-  templateUrl: './document-management.component.html',
-  styleUrls: ['./document-management.component.css']
+    selector: 'app-document-management',
+    templateUrl: './document-management.component.html',
+    styleUrls: ['./document-management.component.css'],
+    standalone: false
 })
 export class DocumentManagementComponent implements OnInit
 {
@@ -111,6 +117,7 @@ export class DocumentManagementComponent implements OnInit
       }
     }
     this.getDocuments();
+    
   }
 
   // Convert ArrayBuffer to Base64 string
