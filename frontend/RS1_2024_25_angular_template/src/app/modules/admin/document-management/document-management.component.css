@@ -91,8 +91,9 @@ label#custom-button:hover {
 #fileList {
   margin-left: 10px;
   font-style: italic;
-  color: gray;
+  color: black;
 }
+
 #fileInput
 {
   opacity: 0;
@@ -137,7 +138,6 @@ label#custom-button:hover {
   display:flex;
   flex-direction: row;
   justify-content: center;
-  flex-wrap: wrap;
   align-items: center;
   margin-top:10px;
 }
@@ -148,9 +148,10 @@ div#divFileList
   flex-direction: column;
   padding:0;
 }
-li#list
+div img
 {
-  margin:0px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
 }
 
 #drop-area.drag-over {

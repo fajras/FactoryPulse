@@ -72,21 +72,30 @@ namespace FIT_Api_Example.Endpoints
                 return BadRequest(errText);
             }
 
-            await _db.Documents.AddAsync(document);
-            _db.SaveChanges();
-
-            var response = new DocumentResponse
+            if (document.DocumentName.EndsWith(".pdf") || document.DocumentName.EndsWith(".docx")
+                || document.DocumentName.EndsWith(".jpg") || document.DocumentName.EndsWith(".jpeg")
+                || document.DocumentName.EndsWith(".png") || document.DocumentName.EndsWith(".xlsx"))
             {
-                ID=document.ID,
-               Content= Convert.ToBase64String(document.Content),
-               CreatedDate=document.CreatedDate,
-               DocumentType=document.DocumentType,
-               Status=document.Status,
-               UserID=document.UserID,
-               DocumentName=document.DocumentName
-            };
+                await _db.Documents.AddAsync(document);
+                _db.SaveChanges();
 
-            return Ok(response);
+                var response = new DocumentResponse
+                {
+                    ID = document.ID,
+                    Content = Convert.ToBase64String(document.Content),
+                    CreatedDate = document.CreatedDate,
+                    DocumentType = document.DocumentType,
+                    Status = document.Status,
+                    UserID = document.UserID,
+                    DocumentName = document.DocumentName
+                };
+
+                return Ok(response);
+            }
+            else
+            {
+                throw new ArgumentException("The file extension is not supported.");
+            }
         }
 
         [HttpGet("{id}")]
@@ -96,10 +105,14 @@ namespace FIT_Api_Example.Endpoints
             return Ok(document);
         }
 
-        //// PUT: api/City/5
+        
         [HttpPut("{id}")]
         public async Task<ActionResult<string>> PutDocument(int id ,DocumentRequest request)
         {
+            if(id==0) 
+            {
+                throw new ArgumentException("Invalid ID for Document");
+            }
             var document = await _db.Documents.FindAsync(id) ?? throw new KeyNotFoundException("Document not found");
 
             document.Status = request.Status;
@@ -112,10 +125,15 @@ namespace FIT_Api_Example.Endpoints
             return Ok(document);
         }
 
-        // DELETE: api/City/5
+  
         [HttpDelete("{id}")]
         public async Task<ActionResult<string>> DeleteDocument(int id)
         {
+            if (id == 0)
+            {
+                throw new ArgumentException("Invalid ID for Document");
+            }
+
             var document = await _db.Documents.FindAsync(id) ?? throw new KeyNotFoundException("Document not found");
 
             _db.Documents.Remove(document);

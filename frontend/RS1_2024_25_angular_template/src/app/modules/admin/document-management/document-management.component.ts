@@ -3,7 +3,6 @@ import { Router } from '@angular/router';
 import { DocumentService} from '../../../endpoints/document-endpoints/document.service';
 import { DocumentDto} from '../../../models/documentDto';
 import {ThemeService} from '../../../services/theme.service';
-import {delay} from 'rxjs';
 import {User} from '../../../models/user.model';
 import {AuthService} from '../../../services/auth-services/auth.service';
 import {ToastrService} from 'ngx-toastr';
@@ -244,17 +243,50 @@ export class DocumentManagementComponent implements OnInit
       fileList.innerHTML = '';
       this.fileContent=null;
       let base64Content:string='';
+      let idNumber: number=0;
 
       if (input.files?.length) {
         this.isUploading=true;
         this.fileuploded=false;
         this.dragAndDropBox=false;
         Array.from(input.files).forEach((file) => {
-          if(file.name.endsWith('.docx') || file.name.endsWith('.xlsx') || file.name.endsWith('.pdf') || file.name.endsWith('.jpg') || file.name.endsWith('.jpeg') || file.name.endsWith('.png')) {
-            const li = document.createElement('li');
-            li.id = "list";
+          if(file.name.endsWith('.docx') || file.name.endsWith('.xlsx')
+            || file.name.endsWith('.pdf') || file.name.endsWith('.jpg')
+            || file.name.endsWith('.jpeg') || file.name.endsWith('.png')) {
+            const div=document.createElement('div');
+            const img=document.createElement('img');
+
+            div.style.display='flex';
+            div.style.flexDirection='row';
+            div.style.alignItems='center';
+            div.style.width='auto';
+            div.id='LIST:'+idNumber.toString();
+            idNumber++;
+
+            img.src='../../../assets/img/Red_x.svg';
+            img.id='ximg';
+            img.onclick=(e:Event) => {
+              this.deleteDocumentFromList(div.id);
+            };
+            img.style.width='25px';
+            img.style.height='25px';
+            img.onmouseover=(e:Event) =>
+            {
+              img.style.transform='scale(1.2)';
+              img.style.cursor='pointer';
+              img.style.transition='background-color 0.3s ease, transform 0.2s ease';
+            }
+            img.onmouseout=(e:Event) =>
+            {
+              img.style.transform='scale(1)';
+            }
+
+            const li = document.createElement('p');
+            li.classList.add('list');
             li.textContent = file.name;
-            fileList.appendChild(li);
+            div.appendChild(img);
+            div.appendChild(li);
+            fileList.appendChild(div);
             ////////Logika punjenja niza za fajlove///////
             const fileName = file.name;
 
@@ -438,5 +470,29 @@ export class DocumentManagementComponent implements OnInit
   editDocument(documentId: number): void {
     console.log(documentId);
     this.router.navigate(['/document-edit', documentId]);
+  }
+
+  deleteDocumentFromList(divID:string)
+  {
+      let div=document.getElementById(divID);
+      let documentName:string | undefined = div?.getElementsByTagName('p')[0].innerHTML;
+      let documentToDelete:DocumentDto | null = null;
+      if(documentName != undefined)
+      {
+        this.filesToUpload.forEach((doc:any) =>
+        {
+          if(doc.documentName==documentName)
+          {
+            documentToDelete=doc;
+          }
+        })
+        if(documentToDelete != null) {
+          this.filesToUpload.pop(documentToDelete);
+          if(div!=null)
+            div.remove();
+          if(this.filesToUpload.length <= 0)
+            this.closeDropUpload();
+        }
+      }
   }
 }

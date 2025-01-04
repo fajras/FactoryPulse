@@ -1,4 +1,4 @@
-body, h1, h2, h3, label, button,input {
+body, h1, h2, h3, label, button,input,select {
   font-family: 'Poppins', sans-serif;
   letter-spacing: 1px;
   font-size: large !important;
@@ -52,6 +52,7 @@ input.form-control {
   color: white;
   width: 100%;
   box-sizing: border-box;
+  text-align:center;
 }
 select.form-control
 {
@@ -59,6 +60,7 @@ select.form-control
   width: 100%;
   box-sizing: border-box;
   text-align: center;
+  text-transform: uppercase;
 }
 .btn-secondary:hover {
   background-color: darkgray;

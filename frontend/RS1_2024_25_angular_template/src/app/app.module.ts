@@ -1,6 +1,8 @@
 import {NgModule} from '@angular/core';
 import {BrowserModule} from '@angular/platform-browser';
-
+import { AngularFireModule } from '@angular/fire/compat';
+import { AngularFireMessagingModule } from '@angular/fire/compat/messaging';
+import { environment } from '../environments/environment';
 import {AppRoutingModule} from './app-routing.module';
 import {AppComponent} from './app.component';
 import {HTTP_INTERCEPTORS} from '@angular/common/http';
@@ -51,7 +53,10 @@ import {MatSnackBarModule} from '@angular/material/snack-bar';
       positionClass: 'toast-top-right',
       preventDuplicates: true,
     }),
-    MatSnackBarModule
+    MatSnackBarModule,
+    BrowserModule,
+    AngularFireModule.initializeApp(environment.firebase),
+    AngularFireMessagingModule
   ],
   providers: [
     {
