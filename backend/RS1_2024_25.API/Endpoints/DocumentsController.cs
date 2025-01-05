@@ -4,6 +4,7 @@ using Microsoft.OpenApi.Validations;
 using RS1_2024_25.API.Data;
 using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Data.Models.DTO;
+using RS1_2024_25.API.Helper.FirebaseNotification;
 using System.Collections;
 using System.ComponentModel.DataAnnotations.Schema;
 using static RS1_2024_25.API.Data.Models.DTO.DocumentDto;
@@ -11,7 +12,6 @@ using static RS1_2024_25.API.Data.Models.DTO.DocumentDto;
 
 namespace FIT_Api_Example.Endpoints
 {
-
     [Route("api/[controller]")]
     [ApiController]
     public class DocumentController(ApplicationDbContext _db) : ControllerBase
@@ -89,7 +89,7 @@ namespace FIT_Api_Example.Endpoints
                     UserID = document.UserID,
                     DocumentName = document.DocumentName
                 };
-
+                await FirebaseNotificationSender.SendNotificationAsync("Document Created ->" + response.DocumentName, "User: " + response.UserID + " created new document on the system!\nDocument name: " + response.DocumentName + "\nDocument Type: " + response.DocumentType);
                 return Ok(response);
             }
             else

@@ -23,20 +23,45 @@ export class AppComponent implements OnInit {
     });
   }
   requestPermission() {
-
     const messaging = getMessaging();
 
-    getToken(messaging, { vapidKey: environment.firebase.vapidKey }).then((currentToken) => {
-      if (currentToken) {
-        console.log("Token")
-        console.log(currentToken);
-      } else {
-        console.log('No registration token available. Request permission to generate one.');
-      }
-    }).catch((err) => {
-      console.log('An error occurred while retrieving token. ', err);
-    });
+    getToken(messaging, { vapidKey: environment.firebase.vapidKey })
+      .then((currentToken) => {
+        if (currentToken) {
+          console.log("Token:", currentToken);
 
+          // Send the token to the backend for topic subscription
+          this.sendTokenToBackend(currentToken);
+        } else {
+          console.log('No registration token available. Request permission to generate one.');
+        }
+      })
+      .catch((err) => {
+        console.log('An error occurred while retrieving token.', err);
+      });
+  }
+
+  sendTokenToBackend(token: string) {
+    // Replace with your actual API endpoint for subscribing to a topic
+    const topicSubscriptionUrl = `http://localhost:7000/api/Notification/subscribe-to-topic`;
+
+    fetch(topicSubscriptionUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ token, topic: 'your-topic-name' }),
+    })
+      .then((response) => {
+        if (response.ok) {
+          console.log('Token successfully sent to backend for topic subscription.');
+        } else {
+          console.error('Failed to send token to backend:', response.statusText);
+        }
+      })
+      .catch((err) => {
+        console.error('Error sending token to backend:', err);
+      });
   }
   listen() {
     const messaging = getMessaging();
