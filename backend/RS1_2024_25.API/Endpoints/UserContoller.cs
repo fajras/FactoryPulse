@@ -16,10 +16,12 @@ namespace RS1_2024_25.API.Endpoints
         private readonly ISupplierRepository supplierRepository;
         private readonly ICustomerRepository customerRepository;
        private readonly PasswordHasher<User> passwordHasher = new PasswordHasher<User>();
+        private readonly UserManager<IdentityUser> userManager;
 
-        public UserController(IUserRepository userRepository)
+        public UserController(IUserRepository userRepository, UserManager<IdentityUser> userManager)
         {
             this.userRepository = userRepository;
+            this.userManager = userManager;
         }
 
         [HttpGet]
@@ -62,6 +64,20 @@ namespace RS1_2024_25.API.Endpoints
                 PasswordHash = passwordHasher.HashPassword(null, userCreateDto.Password) 
             };
 
+
+            var userr = new IdentityUser
+            {
+                UserName = $"{userCreateDto.FirstName}.{userCreateDto.LastName}",
+                Email = userCreateDto.Email?.Trim()
+            };
+            //create user 
+            var identityResult = await userManager.CreateAsync(userr, userCreateDto.Password);
+            if (identityResult.Succeeded)
+            {
+
+                identityResult = await userManager.AddToRoleAsync(userr, "Worker");
+
+            }
             var createdUser = await userRepository.CreateUserAsync(user);
 
             if (userCreateDto is CreateCooperatorDto cooperatorDto && userCreateDto.RoleID == 3) // Cooperator

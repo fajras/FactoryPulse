@@ -17,7 +17,7 @@ namespace RS1_2024_25.API.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.10")
+                .HasAnnotation("ProductVersion", "8.0.2")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -139,23 +139,27 @@ namespace RS1_2024_25.API.Migrations
                     b.ToTable("Customers");
                 });
 
-            modelBuilder.Entity("RS1_2024_25.API.Data.Models.Domain.Documents", b =>
+            modelBuilder.Entity("RS1_2024_25.API.Data.Models.Domain.Document", b =>
                 {
-                    b.Property<string>("DocumentID")
-                        .HasColumnType("nvarchar(450)");
-
                     b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    b.Property<string>("Content")
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<byte[]>("Content")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("varbinary(max)");
 
                     b.Property<int?>("CooperatorID")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("DocumentName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("DocumentType")
                         .IsRequired()
@@ -167,7 +171,7 @@ namespace RS1_2024_25.API.Migrations
                     b.Property<int?>("UserID")
                         .HasColumnType("int");
 
-                    b.HasKey("DocumentID", "ID");
+                    b.HasKey("ID");
 
                     b.ToTable("Documents");
                 });
@@ -316,9 +320,8 @@ namespace RS1_2024_25.API.Migrations
                     b.Property<DateTime>("OrderDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
 
                     b.Property<decimal>("TotalAmount")
                         .HasPrecision(18, 2)
@@ -455,7 +458,7 @@ namespace RS1_2024_25.API.Migrations
 
                     b.HasKey("RoleID");
 
-                    b.ToTable("Roles");
+                    b.ToTable("Role");
 
                     b.HasData(
                         new
@@ -597,6 +600,28 @@ namespace RS1_2024_25.API.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("RS1_2024_25.API.Data.Models.Domain.Worker", b =>
+                {
+                    b.Property<int>("WorkerID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("WorkerID"));
+
+                    b.Property<string>("Position")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("UserID")
+                        .HasColumnType("int");
+
+                    b.HasKey("WorkerID");
+
+                    b.HasIndex("UserID");
+
+                    b.ToTable("Workers");
+                });
+
             modelBuilder.Entity("RS1_2024_25.API.Data.Models.Auth.MyAuthenticationToken", b =>
                 {
                     b.HasOne("RS1_2024_25.API.Data.Models.Auth.MyAppUser", "MyAppUser")
@@ -641,16 +666,24 @@ namespace RS1_2024_25.API.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("RS1_2024_25.API.Data.Models.Domain.Worker", b =>
+                {
+                    b.HasOne("RS1_2024_25.API.Data.Models.Domain.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserID")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("RS1_2024_25.API.Data.Models.Domain.User", b =>
                 {
-                    b.Navigation("Cooperator")
-                        .IsRequired();
+                    b.Navigation("Cooperator");
 
-                    b.Navigation("Customer")
-                        .IsRequired();
+                    b.Navigation("Customer");
 
-                    b.Navigation("Supplier")
-                        .IsRequired();
+                    b.Navigation("Supplier");
                 });
 #pragma warning restore 612, 618
         }

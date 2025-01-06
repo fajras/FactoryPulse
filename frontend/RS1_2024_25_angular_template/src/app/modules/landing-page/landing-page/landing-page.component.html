@@ -1,0 +1,65 @@
+<div class="landing-container-first">
+  <div class="logo-container">
+    <img style="height:175px; width: auto"  src="/assets/img/loogooo-removebg-preview.png" alt="Logo" class="logo">
+  </div>
+  <div class="back">
+
+    <p class="tagline">Efficiency. Precision. Success.</p>
+    <div class="headline">Everything your factory needs – all in one place.</div>
+    <div class="subheadline">Ready to get started?</div>
+    <div class="button-container">
+      <button routerLink="/register" class="btn-lp">REGISTER</button>
+      <button routerLink="/login" class="btn-lp">LOGIN</button>
+    </div>
+  </div>
+</div>
+
+
+
+
+<div class="landing-container-2">
+  <div class="content-section-2">
+    <div class="text-section-2">
+      <h2 class="headline-2">Monitor and control your production processes.</h2>
+      <p class="description-2">Track performance on your PC, access data seamlessly, wherever you are.</p>
+    </div>
+    <div class="image-section-2">
+      <img src="/assets/img/device.jpg" alt="Devices" class="content-image-2">
+    </div>
+  </div>
+</div>
+
+
+
+<div class="landing-container-2">
+  <div class="content-section-2">
+    <div class="image-section-2">
+      <img src="/assets/img/device.jpg" alt="Devices" class="content-image-2">
+    </div>
+    <div class="text-section-2">
+      <h2 class="headline-2">Stay in control of your operations.</h2>
+      <p class="description-2">Get real-time insights and updates, ensuring your production stays efficient and hassle-free.
+      </p>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="landing-container-3">
+  <div class="content-section">
+    <h2>Frequently Asked Questions</h2>
+    <ul class="faq-list">
+      <li *ngFor="let faq of faqs">
+        <button class="faq-question" (click)="toggleFAQ(faq)">
+          {{ faq.question }} &#x25BC;
+        </button>
+        <div class="faq-answer" [class.open]="faq.open">
+          {{ faq.answer }}
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+

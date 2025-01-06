@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Data.Models.DTO;
 using RS1_2024_25.API.Repositories.Implementation;
@@ -9,14 +11,21 @@ using System.Threading.Tasks;
 namespace RS1_2024_25.API.Endpoints
 {
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("[controller]")]
     public class CustomerController : ControllerBase
     {
         private readonly ICustomerRepository customerRepository;
+        private readonly UserManager<IdentityUser> userManager;
+        private readonly IPasswordHasher<User> passwordHasher;
 
-        public CustomerController(ICustomerRepository customerRepository)
+        public CustomerController(
+            ICustomerRepository customerRepository,
+            UserManager<IdentityUser> userManager,
+            IPasswordHasher<User> passwordHasher)
         {
             this.customerRepository = customerRepository;
+            this.userManager = userManager;
+            this.passwordHasher = passwordHasher;
         }
 
         [HttpGet]
@@ -24,28 +33,24 @@ namespace RS1_2024_25.API.Endpoints
         {
             var customers = await customerRepository.GetAllCustomersAsync();
 
-            var customerDtos = customers.Select(customer => new CustomerDto
+            var customerDtos = customers.Select(customer => new GetAllCustomersDto
             {
-                CustomerID = customer.CustomerID,
-                UserID = customer.UserID,
+                Id = customer.UserID,
                 CompanyName = customer.CompanyName,
                 CustomerIdNumber = customer.CustomerIdNumber,
                 FirstName = customer.User?.FirstName,
                 LastName = customer.User?.LastName,
                 Email = customer.User?.Email,
-                PhoneNumber = customer.User?.PhoneNumber,
-                Status = customer.User?.Status ?? false,
-                LocationID = customer.User?.LocationID ?? 0
+                PhoneNumber = customer.User?.PhoneNumber
             }).ToList();
 
             return Ok(customerDtos);
         }
 
-
         [HttpGet("{id}")]
         public async Task<ActionResult<CustomerDto>> GetCustomerById(int id)
         {
-            var customer = await customerRepository.GetCustomerByIdAsync(id);
+            var customer = await customerRepository.GetCustomerByIdAsync(id );
             if (customer == null)
             {
                 return NotFound();
@@ -68,16 +73,33 @@ namespace RS1_2024_25.API.Endpoints
             return Ok(customerDto);
         }
 
-
         [HttpPost]
-        public async Task<ActionResult> CreateCustomer([FromBody] CreateCustomerDto customerDto)
+        public async Task<ActionResult> CreateCustomer([FromBody] CreateCustomerDto customerDto )
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            Console.WriteLine("Received Customer Data:");
-            Console.WriteLine($"FirstName: {customerDto.FirstName}, LastName: {customerDto.LastName}, Email: {customerDto.Email}");
+            // Kreiranje IdentityUser-a
+            var user = new IdentityUser
+            {
+                UserName = $"{customerDto.FirstName}.{customerDto.LastName}",
+                Email = customerDto.Email?.Trim()
+            };
 
+            var identityResult = await userManager.CreateAsync(user, customerDto.Password);
+            if (!identityResult.Succeeded)
+            {
+                return BadRequest(identityResult.Errors);
+            }
+
+            // Dodavanje korisnika u ulogu "Customer"
+            identityResult = await userManager.AddToRoleAsync(user, "Customer");
+            if (!identityResult.Succeeded)
+            {
+                return BadRequest(identityResult.Errors);
+            }
+
+            // Kreiranje Customer entiteta
             var customer = new Customer
             {
                 User = new User
@@ -85,14 +107,14 @@ namespace RS1_2024_25.API.Endpoints
                     FirstName = customerDto.FirstName,
                     LastName = customerDto.LastName,
                     Email = customerDto.Email,
-                    PasswordHash = customerDto.Password,
-                    RoleID = 4, // Pretpostavimo da je 4 ID za Customer
+                    PasswordHash = passwordHasher.HashPassword(null, customerDto.Password),
+                    RoleID = 4, // Customer RoleID
                     PhoneNumber = customerDto.PhoneNumber,
                     Status = true,
                     LocationID = customerDto.LocationID
                 },
                 CompanyName = customerDto.CompanyName,
-                CustomerIdNumber = customerDto.CustomerIdNumber
+                CustomerIdNumber = customerDto.CustomerIdNumber,
             };
 
             await customerRepository.CreateCustomerAsync(customer);
@@ -100,10 +122,8 @@ namespace RS1_2024_25.API.Endpoints
             return CreatedAtAction(nameof(GetCustomerById), new { id = customer.CustomerID }, customer);
         }
 
-
-
         [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateCustomer(int id, EditCustomerDto customerDto)
+        public async Task<IActionResult> UpdateCustomer(int id, EditCustomerDto customerDto )
         {
             var existingCustomer = await customerRepository.GetCustomerByIdAsync(id);
             if (existingCustomer == null)
@@ -114,11 +134,14 @@ namespace RS1_2024_25.API.Endpoints
             existingCustomer.CompanyName = customerDto.CompanyName;
             existingCustomer.CustomerIdNumber = customerDto.CustomerIdNumber;
 
-            existingCustomer.User.FirstName = customerDto.FirstName;
+            if (existingCustomer.User != null)
+            {
+                existingCustomer.User.FirstName = customerDto.FirstName;
             existingCustomer.User.LastName = customerDto.LastName;
             existingCustomer.User.Email = customerDto.Email;
             existingCustomer.User.PhoneNumber = customerDto.PhoneNumber;
-            existingCustomer.User.Status = customerDto.Status;
+
+            }
 
             await customerRepository.UpdateCustomerAsync(existingCustomer);
             return Ok(customerDto);
@@ -127,6 +150,13 @@ namespace RS1_2024_25.API.Endpoints
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteCustomer(int id)
         {
+            var customer = await customerRepository.GetCustomerByIdAsync(id);
+
+            if (customer == null)
+            {
+                return NotFound();
+            }
+
             await customerRepository.DeleteCustomerAsync(id);
             return NoContent();
         }

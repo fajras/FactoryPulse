@@ -1,7 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using RS1_2024_25.API.Data.Models;
+using Microsoft.Extensions.Logging;
 using RS1_2024_25.API.Data.Models.Auth;
 using RS1_2024_25.API.Data.Models.Domain;
+using RS1_2024_25.API.Services;
 
 namespace RS1_2024_25.API.Data;
 
@@ -25,6 +26,10 @@ public class ApplicationDbContext : DbContext
 
 
 
+    public DbSet<Worker> Workers { get; set; }
+
+
+
 
 
 
@@ -35,11 +40,11 @@ public class ApplicationDbContext : DbContext
 
 
 
+    public string CurrentTenantID;
 
     public ApplicationDbContext(
-        DbContextOptions options) : base(options)
+        DbContextOptions<ApplicationDbContext> options) : base(options)
     {
-
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -82,7 +87,7 @@ public class ApplicationDbContext : DbContext
             .Property(pod => pod.UnitPrice)
             .HasPrecision(18, 2);
 
-        modelBuilder.Entity<Document>().HasKey(d => new { d.DocumentID, d.ID });
+        modelBuilder.Entity<Document>().HasKey(d => new {d.ID });
         modelBuilder.Entity<OrderDetails>().HasKey(d => new { d.OrderDetailID, d.ProductID });
         modelBuilder.Entity<Product>().HasKey(d => new { d.MaterialID, d.ProductID });
         modelBuilder.Entity<PurchaseOrderDetails>().HasKey(d => new { d.OrderDetailID, d.ProductID });
@@ -103,4 +108,6 @@ public class ApplicationDbContext : DbContext
 
         // modelBuilder.Entity<KorisnickiNalog>().UseTpcMappingStrategy();
     }
+  
+
 }

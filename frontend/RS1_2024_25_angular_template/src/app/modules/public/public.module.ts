@@ -7,8 +7,9 @@ import {BlogComponent} from './blog/blog.component';
 import {ContactUsComponent} from './contact-us/contact-us.component';
 import {HomeComponent} from './home/home.component';
 import {PublicLayoutComponent} from './public-layout/public-layout.component';
-import {TravelsComponent} from './travels/travels.component';
 import {FormsModule} from '@angular/forms';
+import {DocumentManagementComponent} from '../admin/document-management/document-management.component';
+import {AdminModule} from "../admin/admin.module";
 
 @NgModule({
   declarations: [
@@ -17,13 +18,14 @@ import {FormsModule} from '@angular/forms';
     ContactUsComponent,
     HomeComponent,
     PublicLayoutComponent,
-    TravelsComponent
+    DocumentManagementComponent
   ],
-  imports: [
-    CommonModule,
-    PublicRoutingModule,
-    FormsModule
-  ],
+    imports: [
+        CommonModule,
+        PublicRoutingModule,
+        FormsModule,
+        AdminModule
+    ],
 
 })
 export class PublicModule {

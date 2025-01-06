@@ -8,7 +8,7 @@ import {CreateSupplierDto} from '../../models/CreateUserDto';
   providedIn: 'root'
 })
 export class SupplierService {
-  private baseUrl = `${MyConfig.api_address}/api/supplier`;
+  private baseUrl = `${MyConfig.api_address}/supplier`;
   constructor(private http: HttpClient) { }
 
   getSuppliers(): Observable<Supplier[]> {

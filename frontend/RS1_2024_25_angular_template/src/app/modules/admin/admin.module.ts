@@ -7,23 +7,61 @@ import {AdminLayoutComponent} from './admin-layout/admin-layout.component';
 import {AdminErrorPageComponent} from './admin-error-page/admin-error-page.component';
 import {FormsModule} from '@angular/forms';
 import {SharedModule} from '../shared/shared.module';
+import { HeaderComponent } from './dashboard/header/header.component';
+import { SideNavComponent } from './dashboard/side-nav/side-nav.component';
+import { MainComponent } from './dashboard/main/main.component';
+import { TopWigetsComponent } from './dashboard/top-wigets/top-wigets.component';
+import { CooperatorEditComponent } from './cooperator-edit/cooperator-edit.component';
+import { CooperatorListComponent } from './cooperator-list/cooperator-list.component';
+import { WorkerListComponent } from './worker-list/worker-list.component';
+import { WorkerEditComponent } from './worker-edit/worker-edit.component';
+import { CustomerEditComponent } from './customer-edit/customer-edit.component';
+import { CustomerListComponent } from './customer-list/customer-list.component';
+import {SupplierListComponent} from './supplier-list/supplier-list.component';
+import {SupplierEditComponent} from './supplier-edit/supplier-edit.component';
+import { FacilityListComponent } from './facility/facility.component';
+import { AdminTasksComponent } from './admin-tasks/admin-tasks.component';
+import { AdminOrdersComponent } from './admin-orders/admin-orders.component';
+import { AdminPurchasesComponent } from './admin-purchases/admin-purchases.component';
+import { AdminStorageComponent } from './admin-storage/admin-storage.component';
+import { FacilityAddComponent } from './facility-add/facility-add.component';
 
 
 @NgModule({
   declarations: [
     DashboardComponent,
-
     AdminLayoutComponent,
-
     AdminErrorPageComponent,
-
+    HeaderComponent,
+    SideNavComponent,
+    MainComponent,
+    TopWigetsComponent,
+    CooperatorEditComponent,
+    CooperatorListComponent,
+    WorkerListComponent,
+    WorkerEditComponent,
+    CustomerEditComponent,
+    CustomerListComponent,
+    SupplierListComponent,
+    SupplierEditComponent,
+    FacilityListComponent,
+    AdminTasksComponent,
+    AdminOrdersComponent,
+    AdminPurchasesComponent,
+    AdminStorageComponent,
+    FacilityAddComponent,
 
   ],
   imports: [
     CommonModule,
     AdminRoutingModule,
     FormsModule,
-    SharedModule // Omogućava pristup svemu što je eksportovano iz SharedModule
+    SharedModule
+  ],
+  exports: [
+    SideNavComponent,
+    MainComponent,
+    HeaderComponent
   ],
   providers: []
 })

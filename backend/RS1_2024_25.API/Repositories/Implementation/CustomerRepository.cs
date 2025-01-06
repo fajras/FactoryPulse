@@ -3,6 +3,7 @@ using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Repositories.Interface;
 using Microsoft.EntityFrameworkCore;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace RS1_2024_25.API.Repositories.Implementation
@@ -26,13 +27,14 @@ namespace RS1_2024_25.API.Repositories.Implementation
         public async Task<Customer> GetCustomerByIdAsync(int id)
         {
             return await dbContext.Customers
-        .Include(c => c.User) 
-        .FirstOrDefaultAsync(c => c.CustomerID == id);
+                .Include(c => c.User)
+                .FirstOrDefaultAsync(c => c.UserID == id);
         }
 
         public async Task<IEnumerable<Customer>> GetAllCustomersAsync()
         {
             return await dbContext.Customers
+               
                 .Include(c => c.User)
                 .ToListAsync();
         }
@@ -43,14 +45,20 @@ namespace RS1_2024_25.API.Repositories.Implementation
             await dbContext.SaveChangesAsync();
         }
 
-        public async Task DeleteCustomerAsync(int id)
+        public async Task<bool> DeleteCustomerAsync(int id )
         {
             var customer = await GetCustomerByIdAsync(id);
-            if (customer != null)
+            if (customer == null)
             {
-                dbContext.Customers.Remove(customer);
-                await dbContext.SaveChangesAsync();
+                return false;
             }
+
+            dbContext.Customers.Remove(customer);
+            await dbContext.SaveChangesAsync();
+            return true;
+
+
+          
         }
     }
 }

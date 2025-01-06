@@ -26,14 +26,15 @@ namespace RS1_2024_25.API.Repositories.Implementation
         public async Task<Supplier> GetSupplierByIdAsync(int id)
         {
             return await dbContext.Suppliers
+                .Where(s => s.UserID == id)
                 .Include(s => s.User) 
-                .FirstOrDefaultAsync(s => s.SupplierID == id);
+                .FirstOrDefaultAsync();
         }
 
         public async Task<IEnumerable<Supplier>> GetAllSuppliersAsync()
         {
             return await dbContext.Suppliers
-                .Include(c => c.User)
+                .Include(s => s.User) 
                 .ToListAsync();
         }
 

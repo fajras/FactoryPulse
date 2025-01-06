@@ -3,6 +3,7 @@ using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Repositories.Interface;
 using Microsoft.EntityFrameworkCore;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace RS1_2024_25.API.Repositories.Implementation
@@ -22,21 +23,21 @@ namespace RS1_2024_25.API.Repositories.Implementation
             await dbContext.SaveChangesAsync();
             return cooperator;
         }
-      
+
         public async Task<Cooperator> GetCooperatorByIdAsync(int id)
         {
             return await dbContext.Cooperators
-                .Include(c => c.User) 
-                .FirstOrDefaultAsync(c => c.CooperatorID == id);
+                .Include(c => c.User)
+                .FirstOrDefaultAsync(c => c.UserID == id);
         }
 
         public async Task<IEnumerable<Cooperator>> GetAllCooperatorsAsync()
         {
             return await dbContext.Cooperators
-                .Include(c => c.User) // Omogućava učitavanje povezanog User entiteta
+                
+                .Include(c => c.User)
                 .ToListAsync();
         }
-
 
         public async Task UpdateCooperatorAsync(Cooperator cooperator)
         {
@@ -44,16 +45,17 @@ namespace RS1_2024_25.API.Repositories.Implementation
             await dbContext.SaveChangesAsync();
         }
 
-        public async Task DeleteCooperatorAsync(int id)
+        public async Task<bool> DeleteCooperatorAsync(int id )
         {
             var cooperator = await GetCooperatorByIdAsync(id);
-            if (cooperator != null)
+            if (cooperator == null)
             {
-                dbContext.Cooperators.Remove(cooperator);
-                await dbContext.SaveChangesAsync();
+                return false;
             }
-        }
 
-        
+            dbContext.Cooperators.Remove(cooperator);
+            await dbContext.SaveChangesAsync();
+            return true;
+        }
     }
 }
