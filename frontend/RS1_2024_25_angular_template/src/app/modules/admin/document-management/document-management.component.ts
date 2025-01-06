@@ -7,11 +7,10 @@ import {User} from '../../../models/user.model';
 import {AuthService} from '../../../services/auth-services/auth.service';
 import {ToastrService} from 'ngx-toastr';
 import {MatSnackBar} from '@angular/material/snack-bar';
-
-import admin from 'firebase-admin';
-
-
-import * as SA from '../../../../assets/SDK-admin.json';
+import CryptoJS from 'crypto-js';
+import {HttpClient} from '@angular/common/http';
+import {AESDto} from '../../../models/AESDto';
+import {MyConfig} from '../../../my-config';
 
 @Component({
     selector: 'app-document-management',
@@ -30,6 +29,8 @@ export class DocumentManagementComponent implements OnInit
   searchQuery: string='';
   documentToDownload: DocumentDto[] | null = null;
   typeOfFile: string='';
+  Key: string='';
+  IV: string='';
   //<-------
 
   //LoginVar
@@ -37,7 +38,7 @@ export class DocumentManagementComponent implements OnInit
 
   //TABLE VARS / FILTERS ------>
   isDarkMode: boolean = false;
-  documents:any;
+  documents:DocumentDto[]=[];
   filteredDocuments: DocumentDto[] = [];
   suggestedDocument: string[] = [];
   selectedSuggestionIndex: number = -1;
@@ -59,7 +60,8 @@ export class DocumentManagementComponent implements OnInit
               public themeService: ThemeService,
               private authService: AuthService,
               private toastr: ToastrService,
-              private snackBar: MatSnackBar) {}
+              private snackBar: MatSnackBar,
+              private http: HttpClient) {}
 
   ngOnInit()
   {
@@ -91,7 +93,9 @@ export class DocumentManagementComponent implements OnInit
               console.log('Document created:', response);
               this.fileContentResponse = response.content;
               this.isUploading = false;
-              window.location.reload();
+             // window.location.reload();
+              this.getDocuments();
+              this.closeDropUpload();
             },
             error: (error: any) => {
               console.error('Error creating Document:', error);
@@ -116,8 +120,6 @@ export class DocumentManagementComponent implements OnInit
         })
       }
     }
-    this.getDocuments();
-    
   }
 
   // Convert ArrayBuffer to Base64 string
@@ -217,29 +219,35 @@ export class DocumentManagementComponent implements OnInit
   }
 
   //Getovanje fajlova iz baze podataka
-  getDocuments(filter:string | null= "ALL") : void
-  {
-    this.documentService.getDocuments(this.pageNumber,this.pageSize).subscribe(
+  getDocuments(filter: string | null = "ALL"): void {
+    this.documentService.getDocuments(this.pageNumber, this.pageSize).subscribe(
       {
-        next: (response:any) =>
-        {
-          this.documents = response.documents.sort((a:DocumentDto, b:DocumentDto) =>
-            a.documentName.localeCompare(b.documentName)
-          );
-          this.filteredDocuments = [...this.documents];
-          this.totalItems=response.totalDocuments;
-          if(this.totalItems % 10 ==  0)
-            this.totalPages=this.totalItems/10;
-          else
-            this.totalPages=this.totalItems/10+1;
-          this.pages=Array.from({length: this.totalPages}, (_,i)=>i+1);
+        next: (response: any) => {
+          // Safeguard: Ensure response.documents is an array
+          if (Array.isArray(response.documentArray)) {
+            this.documents = response.documentArray.sort((a: DocumentDto, b: DocumentDto) =>
+              a.documentName.localeCompare(b.documentName)
+            );
+            this.filteredDocuments = [...this.documents];
+          } else {
+            console.error('Invalid response format: documents array is missing');
+            this.documents = [];  // Set an empty array in case of error
+          }
+
+          this.totalItems = response.totalDocuments;
+          this.totalPages = Math.ceil(this.totalItems / 10);
+          this.pages = Array.from({ length: this.totalPages }, (_, i) => i + 1);
 
           this.suggestedDocument = [];
           this.selectedSuggestionIndex = -1;
+        },
+        error: (error: any) => {
+          console.error('Error fetching documents:', error);
         }
       }
     );
   }
+
 
   //ManuelnoUplodovanjeFajlova
   manualfileUpload() {
@@ -397,8 +405,21 @@ export class DocumentManagementComponent implements OnInit
     this.documentToDownload= this.documents.filter((document:DocumentDto) =>
       document.documentName.toLowerCase().includes(documentname.toLowerCase()));
 
-      if(this.documentToDownload !=null)
-        this.downloadWordProccesingFile(this.base64ToArrayBuffer(this.documentToDownload[0].content),this.documentToDownload[0].documentName);
+      if(this.documentToDownload !=null) {
+        this.http.get<AESDto>(`${MyConfig.api_address}/api/AES`).subscribe(
+        {
+          next: (response:AESDto)=> {
+            this.Key=response.key;
+            this.IV=response.iv;
+            if(this.documentToDownload !=null)
+              this.downloadWordProccesingFile(this.base64ToArrayBuffer(this.decryptContent(this.documentToDownload[0].content,this.Key,this.IV)), this.documentToDownload[0].documentName);
+          },
+          error: err =>
+          {
+            console.log("ERROR while getting AES credidentials: "+ err);
+          }
+        });
+      }
   }
 
   loadPage(event:Event)
@@ -501,5 +522,22 @@ export class DocumentManagementComponent implements OnInit
             this.closeDropUpload();
         }
       }
+  }
+
+  decryptContent(encryptedContent: string, encryptionKey: string, iv: string): string {
+    // Dekodovanje Base64 ključa i IV-a
+    const key = CryptoJS.enc.Utf8.parse(encryptionKey);
+    const ivBytes = CryptoJS.enc.Base64.parse(iv);
+
+    // AES dešifrovanje
+    const decrypted = CryptoJS.AES.decrypt(encryptedContent, key,
+      {
+      iv: ivBytes,
+      mode: CryptoJS.mode.CBC,
+      padding: CryptoJS.pad.Pkcs7,
+    });
+
+    // Konvertovanje dešifrovanih bajtova u string
+    return decrypted.toString(CryptoJS.enc.Base64);
   }
 }

@@ -4,9 +4,12 @@ using Microsoft.OpenApi.Validations;
 using RS1_2024_25.API.Data;
 using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Data.Models.DTO;
+using RS1_2024_25.API.Helper;
 using RS1_2024_25.API.Helper.FirebaseNotification;
 using System.Collections;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Reflection.Metadata;
+using System.Xml.Linq;
 using static RS1_2024_25.API.Data.Models.DTO.DocumentDto;
 
 
@@ -41,8 +44,23 @@ namespace FIT_Api_Example.Endpoints
             //                })
             //                .ToArray();
 
+            DocumentResponse[] documentArray = new DocumentResponse[documents.Length];
+           for(int i=0;i<documents.Length;i++)
+            {
+                documentArray[i] = new DocumentResponse
+                {
+                    ID = documents[i].ID,
+                    Content = DocumentEncryption.EncryptContent(documents[i].Content),
+                    CreatedDate = documents[i].CreatedDate,
+                    DocumentType = documents[i].DocumentType,
+                    Status = documents[i].Status,
+                    UserID = documents[i].UserID,
+                    DocumentName = documents[i].DocumentName
+                };
+            }
+
             return Ok(new {
-                documents,
+                documentArray,
                 totalDocuments
                 }
                 );
@@ -51,7 +69,7 @@ namespace FIT_Api_Example.Endpoints
         [HttpPost]
         public async Task<ActionResult<DocumentResponse>> PostDocument(DocumentRequest request)
         {
-            var document = new Document
+            var document = new RS1_2024_25.API.Data.Models.Domain.Document
             {
                 Content = Convert.FromBase64String(request.Content.ToString()),
                 CreatedDate = request.CreatedDate,
@@ -89,7 +107,9 @@ namespace FIT_Api_Example.Endpoints
                     UserID = document.UserID,
                     DocumentName = document.DocumentName
                 };
-                await FirebaseNotificationSender.SendNotificationAsync("Document Created ->" + response.DocumentName, "User: " + response.UserID + " created new document on the system!\nDocument name: " + response.DocumentName + "\nDocument Type: " + response.DocumentType);
+                string title = "New document has been uploaded ->" + response.DocumentName;
+                string body = "User: " + response.UserID + " created new document on the system!\nDocument name: " + response.DocumentName + "\nDocument Type: " + response.DocumentType;
+              await FirebaseNotificationSender.SendNotificationAsync(title, body);
                 return Ok(response);
             }
             else
@@ -102,7 +122,18 @@ namespace FIT_Api_Example.Endpoints
         public async Task<ActionResult<string>> GetDocumentById(int id)
         {
             var document = await _db.Documents.FindAsync(id) ?? throw new KeyNotFoundException("Document not found");
-            return Ok(document);
+
+            var response = new DocumentResponse
+            {
+                ID = document.ID,
+                Content = DocumentEncryption.EncryptContent(document.Content),
+                CreatedDate = document.CreatedDate,
+                DocumentType = document.DocumentType,
+                Status = document.Status,
+                UserID = document.UserID,
+                DocumentName = document.DocumentName
+            };
+            return Ok(response);
         }
 
         
