@@ -11,12 +11,7 @@ namespace RS1_2024_25.API.Helper
         public static readonly string EncryptionKey = "AminDaZnamStaRadim123456";
         public static byte[] IV= new byte[16];
 
-        private static byte[] ConvertToByteArray(string content)
-        {
-            return Encoding.UTF8.GetBytes(content);
-        }
-
-        public static string EncryptContent(byte[] content)
+        public static string EncryptContent(string content)
         {
             using (Aes aes = Aes.Create())
             {
@@ -27,11 +22,11 @@ namespace RS1_2024_25.API.Helper
                 using (MemoryStream memoryStream = new MemoryStream())
                 using (CryptoStream cryptoStream = new CryptoStream(memoryStream, aes.CreateEncryptor(), CryptoStreamMode.Write))
                 {
-                    byte[] byteArray = content;
+                    byte[] byteArray = Convert.FromBase64String(content.ToString());
                     cryptoStream.Write(byteArray,0, byteArray.Length);
                     cryptoStream.FlushFinalBlock();
 
-                    return Encoding.UTF8.GetString(memoryStream.ToArray());
+                    return Convert.ToBase64String(memoryStream.ToArray());
                 }
             }
         }

@@ -50,7 +50,7 @@ namespace FIT_Api_Example.Endpoints
                 documentArray[i] = new DocumentResponse
                 {
                     ID = documents[i].ID,
-                    Content = DocumentEncryption.EncryptContent(documents[i].Content),
+                    Content = DocumentEncryption.EncryptContent(Convert.ToBase64String(documents[i].Content)),
                     CreatedDate = documents[i].CreatedDate,
                     DocumentType = documents[i].DocumentType,
                     Status = documents[i].Status,
@@ -126,7 +126,7 @@ namespace FIT_Api_Example.Endpoints
             var response = new DocumentResponse
             {
                 ID = document.ID,
-                Content = DocumentEncryption.EncryptContent(document.Content),
+                Content = DocumentEncryption.EncryptContent(Convert.ToBase64String(document.Content)),
                 CreatedDate = document.CreatedDate,
                 DocumentType = document.DocumentType,
                 Status = document.Status,

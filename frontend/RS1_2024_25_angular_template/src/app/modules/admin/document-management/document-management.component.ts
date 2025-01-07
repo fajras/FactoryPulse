@@ -18,19 +18,18 @@ import {MyConfig} from '../../../my-config';
     styleUrls: ['./document-management.component.css'],
     standalone: false
 })
-export class DocumentManagementComponent implements OnInit
-{
+export class DocumentManagementComponent implements OnInit {
   //Varijable za manage filova --->
   fileContent: ArrayBuffer | null = null; // Pretvara fajl u ARRAY BUFFER (NIZ BYTES)
-  fileContentResponse:string=''; // ZA POTREBE TEST-A
-  fileuploded:boolean = false;
-  filesToUpload:any;
-  isUploading:boolean = false;
-  searchQuery: string='';
+  fileContentResponse: string = ''; // ZA POTREBE TEST-A
+  fileuploded: boolean = false;
+  filesToUpload: any;
+  isUploading: boolean = false;
+  searchQuery: string = '';
   documentToDownload: DocumentDto[] | null = null;
-  typeOfFile: string='';
-  Key: string='';
-  IV: string='';
+  typeOfFile: string = '';
+  Key: string = '';
+  IV: string = '';
   //<-------
 
   //LoginVar
@@ -38,22 +37,22 @@ export class DocumentManagementComponent implements OnInit
 
   //TABLE VARS / FILTERS ------>
   isDarkMode: boolean = false;
-  documents:DocumentDto[]=[];
+  documents: DocumentDto[] = [];
   filteredDocuments: DocumentDto[] = [];
   suggestedDocument: string[] = [];
   selectedSuggestionIndex: number = -1;
   //<--------
 
   //Paggin variabls
-  pageNumber: number=1;
-  pageSize: number=10;
-  totalPages: number=0;
-  totalItems: number=0;
-  pages :number[]=[];
+  pageNumber: number = 1;
+  pageSize: number = 10;
+  totalPages: number = 0;
+  totalItems: number = 0;
+  pages: number[] = [];
 
   //DragAndDropVars
-  dragActivated:boolean = false;
-  dragAndDropBox:boolean=true;
+  dragActivated: boolean = false;
+  dragAndDropBox: boolean = true;
 
   constructor(private router: Router,
               private documentService: DocumentService,
@@ -61,10 +60,10 @@ export class DocumentManagementComponent implements OnInit
               private authService: AuthService,
               private toastr: ToastrService,
               private snackBar: MatSnackBar,
-              private http: HttpClient) {}
+              private http: HttpClient) {
+  }
 
-  ngOnInit()
-  {
+  ngOnInit() {
     //Handle darkMode
     this.themeService.darkMode$.subscribe((mode) => {
       this.isDarkMode = mode;
@@ -83,8 +82,8 @@ export class DocumentManagementComponent implements OnInit
 
   //Handlovanje upload filova
   uploadFile() {
-    if(this.filesToUpload.length > 0) {
-      if(this.filesToUpload[0].documentType != '') {
+    if (this.filesToUpload.length > 0) {
+      if (this.filesToUpload[0].documentType != '') {
         this.isUploading = true;
         this.fileuploded = false;
         this.filesToUpload.forEach((f: DocumentDto) => {
@@ -93,7 +92,7 @@ export class DocumentManagementComponent implements OnInit
               console.log('Document created:', response);
               this.fileContentResponse = response.content;
               this.isUploading = false;
-             // window.location.reload();
+              // window.location.reload();
               this.getDocuments();
               this.closeDropUpload();
             },
@@ -109,9 +108,7 @@ export class DocumentManagementComponent implements OnInit
             }
           });
         })
-      }
-      else
-      {
+      } else {
         this.snackBar.open("Choose a type of file!", 'Close', {
           duration: 30000, // Snackbar će trajati 3 sekunde
           verticalPosition: 'top', // Može biti 'top' ili 'bottom'
@@ -165,11 +162,9 @@ export class DocumentManagementComponent implements OnInit
   }
 
 //skidanje fila
-  downloadWordProccesingFile(content: ArrayBuffer, filename: string): void
-  {
-    if (filename.endsWith('.docx'))
-    {
-      const blob = new Blob([content], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+  downloadWordProccesingFile(content: ArrayBuffer, filename: string): void {
+    if (filename.endsWith('.docx')) {
+      const blob = new Blob([content], {type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -179,9 +174,8 @@ export class DocumentManagementComponent implements OnInit
       document.body.removeChild(a);
       URL.revokeObjectURL(url); // Clean up
     }
-    if (filename.endsWith('.pdf'))
-    {
-      const blob = new Blob([content], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+    if (filename.endsWith('.pdf')) {
+      const blob = new Blob([content], {type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -191,9 +185,8 @@ export class DocumentManagementComponent implements OnInit
       document.body.removeChild(a);
       URL.revokeObjectURL(url); // Clean up
     }
-    if (filename.endsWith('.xlsx'))
-    {
-      const blob = new Blob([content], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+    if (filename.endsWith('.xlsx')) {
+      const blob = new Blob([content], {type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -203,8 +196,7 @@ export class DocumentManagementComponent implements OnInit
       document.body.removeChild(a);
       URL.revokeObjectURL(url); // Clean up
     }
-    if (filename.endsWith('.jpg') || filename.endsWith('.jpeg') || filename.endsWith('.png'))
-    {
+    if (filename.endsWith('.jpg') || filename.endsWith('.jpeg') || filename.endsWith('.png')) {
       const blob = new Blob([content], {type: 'image/png'});
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -236,7 +228,7 @@ export class DocumentManagementComponent implements OnInit
 
           this.totalItems = response.totalDocuments;
           this.totalPages = Math.ceil(this.totalItems / 10);
-          this.pages = Array.from({ length: this.totalPages }, (_, i) => i + 1);
+          this.pages = Array.from({length: this.totalPages}, (_, i) => i + 1);
 
           this.suggestedDocument = [];
           this.selectedSuggestionIndex = -1;
@@ -254,46 +246,44 @@ export class DocumentManagementComponent implements OnInit
     document.getElementById('fileInput')?.addEventListener('change', (event: Event) => {
       const input = event.target as HTMLInputElement;
       const fileList = document.getElementById('fileList')!;
-      let filesArrayTemp:Array<DocumentDto>=new Array<DocumentDto>();
+      let filesArrayTemp: Array<DocumentDto> = new Array<DocumentDto>();
       fileList.innerHTML = '';
-      this.fileContent=null;
-      let base64Content:string='';
-      let idNumber: number=0;
+      this.fileContent = null;
+      let base64Content: string = '';
+      let idNumber: number = 0;
 
       if (input.files?.length) {
-        this.isUploading=true;
-        this.fileuploded=false;
-        this.dragAndDropBox=false;
+        this.isUploading = true;
+        this.fileuploded = false;
+        this.dragAndDropBox = false;
         Array.from(input.files).forEach((file) => {
-          if(file.name.endsWith('.docx') || file.name.endsWith('.xlsx')
+          if (file.name.endsWith('.docx') || file.name.endsWith('.xlsx')
             || file.name.endsWith('.pdf') || file.name.endsWith('.jpg')
             || file.name.endsWith('.jpeg') || file.name.endsWith('.png')) {
-            const div=document.createElement('div');
-            const img=document.createElement('img');
+            const div = document.createElement('div');
+            const img = document.createElement('img');
 
-            div.style.display='flex';
-            div.style.flexDirection='row';
-            div.style.alignItems='center';
-            div.style.width='auto';
-            div.id='LIST:'+idNumber.toString();
+            div.style.display = 'flex';
+            div.style.flexDirection = 'row';
+            div.style.alignItems = 'center';
+            div.style.width = 'auto';
+            div.id = 'LIST:' + idNumber.toString();
             idNumber++;
 
-            img.src='../../../assets/img/Red_x.svg';
-            img.id='ximg';
-            img.onclick=(e:Event) => {
+            img.src = '../../../assets/img/Red_x.svg';
+            img.id = 'ximg';
+            img.onclick = (e: Event) => {
               this.deleteDocumentFromList(div.id);
             };
-            img.style.width='25px';
-            img.style.height='25px';
-            img.onmouseover=(e:Event) =>
-            {
-              img.style.transform='scale(1.2)';
-              img.style.cursor='pointer';
-              img.style.transition='background-color 0.3s ease, transform 0.2s ease';
+            img.style.width = '25px';
+            img.style.height = '25px';
+            img.onmouseover = (e: Event) => {
+              img.style.transform = 'scale(1.2)';
+              img.style.cursor = 'pointer';
+              img.style.transition = 'background-color 0.3s ease, transform 0.2s ease';
             }
-            img.onmouseout=(e:Event) =>
-            {
-              img.style.transform='scale(1)';
+            img.onmouseout = (e: Event) => {
+              img.style.transform = 'scale(1)';
             }
 
             const li = document.createElement('p');
@@ -325,32 +315,29 @@ export class DocumentManagementComponent implements OnInit
               filesArrayTemp.push(fileForArray);
             };
             reader.readAsArrayBuffer(file); // Read the file as ArrayBuffer
-          }
-          else
-          {
+          } else {
             this.ValidationOfDocuments(file.name);
             return;
           }
           //////////////////////////////////////////////////////
         });
-        this.filesToUpload=filesArrayTemp;
+        this.filesToUpload = filesArrayTemp;
       } else {
         fileList.innerHTML = '<li>Nije izabran fajl</li>';
       }
       setTimeout(() => {
-        this.isUploading=false;
-        this.fileuploded=true;
+        this.isUploading = false;
+        this.fileuploded = true;
       }, 5000);
     });
-  this.dragAndDropBox=true;
+    this.dragAndDropBox = true;
   }
 
   ///DRAGANDDROP
-  setEventLis()
-  {
+  setEventLis() {
     let mainDiv = document.getElementById('main-container');
 
-    if(mainDiv !=null) {
+    if (mainDiv != null) {
       mainDiv.addEventListener('dragover', (event: Event) => {
         event.preventDefault();
         this.dragActivated = true;
@@ -359,14 +346,13 @@ export class DocumentManagementComponent implements OnInit
     }
   }
 
-  closeDropUpload()
-  {
+  closeDropUpload() {
     this.dragActivated = false;
   }
 
   filterDocuments(): void {
     const query = this.searchQuery.toLowerCase();
-    this.filteredDocuments = this.documents.filter((doc : DocumentDto) =>
+    this.filteredDocuments = this.documents.filter((doc: DocumentDto) =>
       doc.documentName.toLowerCase().includes(query)
     );
 
@@ -400,62 +386,58 @@ export class DocumentManagementComponent implements OnInit
     this.router.navigateByUrl('/');
   }
 
-  DownloadSelectedFile(documentname: string): void
-  {
-    this.documentToDownload= this.documents.filter((document:DocumentDto) =>
+  DownloadSelectedFile(documentname: string): void {
+    let base64Text: string="";
+    this.documentToDownload = this.documents.filter((document: DocumentDto) =>
       document.documentName.toLowerCase().includes(documentname.toLowerCase()));
 
-      if(this.documentToDownload !=null) {
-        this.http.get<AESDto>(`${MyConfig.api_address}/api/AES`).subscribe(
+    if (this.documentToDownload != null) {
+      this.http.get<AESDto>(`${MyConfig.api_address}/api/AES`).subscribe(
         {
-          next: (response:AESDto)=> {
-            this.Key=response.key;
-            this.IV=response.iv;
-            if(this.documentToDownload !=null)
-              this.downloadWordProccesingFile(this.base64ToArrayBuffer(this.decryptContent(this.documentToDownload[0].content,this.Key,this.IV)), this.documentToDownload[0].documentName);
+          next: (response: AESDto) => {
+            this.Key = response.key;
+            this.IV = response.iv;
+            if (this.documentToDownload != null) {
+              base64Text = this.decryptContent(this.documentToDownload[0].content, this.Key, this.IV);
+
+              this.downloadWordProccesingFile(this.base64ToArrayBuffer(base64Text), this.documentToDownload[0].documentName);
+            }
           },
-          error: err =>
-          {
-            console.log("ERROR while getting AES credidentials: "+ err);
+          error: err => {
+            console.log("ERROR while getting AES credidentials: " + err);
           }
         });
-      }
+    }
   }
 
-  loadPage(event:Event)
-  {
+  loadPage(event: Event) {
     console.log((event.target as HTMLSelectElement).value);
-    this.pageNumber= parseInt(((event.target as HTMLSelectElement).value),10);
+    this.pageNumber = parseInt(((event.target as HTMLSelectElement).value), 10);
     this.getDocuments();
   }
 
-  OnFileType(event:Event)
-  {
+  OnFileType(event: Event) {
     this.typeOfFile = (event.target as HTMLSelectElement).value;
-    this.filesToUpload.forEach((file:DocumentDto) =>
-    {
-      file.documentType=this.typeOfFile;
+    this.filesToUpload.forEach((file: DocumentDto) => {
+      file.documentType = this.typeOfFile;
     })
 
   }
 
-  DeleteDocument(documentname:string)
-  {
-    let document: DocumentDto[] = this.documents.filter((document:DocumentDto) =>
+  DeleteDocument(documentname: string) {
+    let document: DocumentDto[] = this.documents.filter((document: DocumentDto) =>
       document.documentName.toLowerCase().includes(documentname.toLowerCase()));
 
     this.documentService.deleteDocument(document[0].id).subscribe(
       {
-        next: (response: any) =>
-        {
-          console.log("Document Deleted:",response);
-          this.toastr.success('Document deleted successfully - ' + response.documentName,'SUCCESS');
+        next: (response: any) => {
+          console.log("Document Deleted:", response);
+          this.toastr.success('Document deleted successfully - ' + response.documentName, 'SUCCESS');
           this.getDocuments();
         },
-        error: (err) =>
-        {
+        error: (err) => {
           console.error(err);
-          this.toastr.error('Error while deleting a document - '+err,'ERROR')
+          this.toastr.error('Error while deleting a document - ' + err, 'ERROR')
         }
       }
     )
@@ -484,9 +466,8 @@ export class DocumentManagementComponent implements OnInit
     }
   }
 
-  ValidationOfDocuments(documentName: string)
-  {
-    this.snackBar.open("Invalid file format: " + documentName,'Close',{
+  ValidationOfDocuments(documentName: string) {
+    this.snackBar.open("Invalid file format: " + documentName, 'Close', {
       duration: 70000, // Snackbar će trajati 3 sekunde
       verticalPosition: 'top', // Može biti 'top' ili 'bottom'
       horizontalPosition: 'center', // Može biti 'start', 'center', 'end', ili 'left'/'right'
@@ -500,44 +481,37 @@ export class DocumentManagementComponent implements OnInit
     this.router.navigate(['/document-edit', documentId]);
   }
 
-  deleteDocumentFromList(divID:string)
-  {
-      let div=document.getElementById(divID);
-      let documentName:string | undefined = div?.getElementsByTagName('p')[0].innerHTML;
-      let documentToDelete:DocumentDto | null = null;
-      if(documentName != undefined)
-      {
-        this.filesToUpload.forEach((doc:any) =>
-        {
-          if(doc.documentName==documentName)
-          {
-            documentToDelete=doc;
-          }
-        })
-        if(documentToDelete != null) {
-          this.filesToUpload.pop(documentToDelete);
-          if(div!=null)
-            div.remove();
-          if(this.filesToUpload.length <= 0)
-            this.closeDropUpload();
+  deleteDocumentFromList(divID: string) {
+    let div = document.getElementById(divID);
+    let documentName: string | undefined = div?.getElementsByTagName('p')[0].innerHTML;
+    let documentToDelete: DocumentDto | null = null;
+    if (documentName != undefined) {
+      this.filesToUpload.forEach((doc: any) => {
+        if (doc.documentName == documentName) {
+          documentToDelete = doc;
         }
+      })
+      if (documentToDelete != null) {
+        this.filesToUpload.pop(documentToDelete);
+        if (div != null)
+          div.remove();
+        if (this.filesToUpload.length <= 0)
+          this.closeDropUpload();
       }
+    }
   }
 
-  decryptContent(encryptedContent: string, encryptionKey: string, iv: string): string {
-    // Dekodovanje Base64 ključa i IV-a
-    const key = CryptoJS.enc.Utf8.parse(encryptionKey);
-    const ivBytes = CryptoJS.enc.Base64.parse(iv);
+  decryptContent(encryptedContent: string, encryptionKey2: string, iv2: string): string {
+  const encryptionKey: string = encryptionKey2;
+  const iv = CryptoJS.enc.Base64.parse(iv2); // 16 bytes of zeros in hex
+      const key = CryptoJS.enc.Utf8.parse(encryptionKey);
 
-    // AES dešifrovanje
-    const decrypted = CryptoJS.AES.decrypt(encryptedContent, key,
-      {
-      iv: ivBytes,
-      mode: CryptoJS.mode.CBC,
-      padding: CryptoJS.pad.Pkcs7,
-    });
+      const bytes = CryptoJS.AES.decrypt(encryptedContent, key, {
+        iv: iv,
+        mode: CryptoJS.mode.CBC,
+        padding: CryptoJS.pad.Pkcs7,
+      });
 
-    // Konvertovanje dešifrovanih bajtova u string
-    return decrypted.toString(CryptoJS.enc.Base64);
+      return bytes.toString(CryptoJS.enc.Base64);
   }
 }
