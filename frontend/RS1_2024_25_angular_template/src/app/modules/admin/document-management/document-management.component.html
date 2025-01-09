@@ -67,7 +67,7 @@
         <td>{{i+1}}</td>
         <td> {{document.documentName}}</td>
         <td> {{document.documentType}}</td>
-        <td> {{document.createdDate}}</td>
+        <td> {{document.createdDate | date:'dd-MM-yyyy HH:mm'}}</td>
         <td> {{document.userID}}</td>
         <td> {{document.status ? 'Aktivan' : 'Neakitavn'}}</td>
         <td>

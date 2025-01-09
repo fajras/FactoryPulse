@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Azure.Core;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Validations;
 using RS1_2024_25.API.Data;
@@ -19,13 +20,16 @@ namespace FIT_Api_Example.Endpoints
     [ApiController]
     public class DocumentController(ApplicationDbContext _db) : ControllerBase
     {
-        [HttpGet("{pageNumber}/{pageSize}")]
-        public async Task<ActionResult<DocumentResponse[]>> GetDocuments(int pageNumber=1,int pageSize=10)
+        [HttpGet("{pageNumber}/{pageSize}/{role}")]
+        public async Task<ActionResult<DocumentResponse[]>> GetDocuments(int pageNumber=1,int pageSize=10, string role="")
         {
+            if (String.IsNullOrEmpty(role))
+                throw new ArgumentException("Role not set!");
+           
             var query=_db.Documents.AsQueryable();
 
-            var totalDocuments = await query.CountAsync();
-                
+            var totalDocuments = await query.Where(doc => doc.Role == role).CountAsync();
+
             var documents = await query
                 .Skip((pageNumber-1)*pageSize)
                 .Take(pageSize)
@@ -55,7 +59,9 @@ namespace FIT_Api_Example.Endpoints
                     DocumentType = documents[i].DocumentType,
                     Status = documents[i].Status,
                     UserID = documents[i].UserID,
-                    DocumentName = documents[i].DocumentName
+                    DocumentName = documents[i].DocumentName,
+                    Role = documents[i].Role,
+                    UserName = documents[i].UserName,
                 };
             }
 
@@ -76,7 +82,9 @@ namespace FIT_Api_Example.Endpoints
                 Status = request.Status,
                 DocumentName = request.DocumentName,
                 UserID = request.UserID,
-                DocumentType = request.DocumentType
+                UserName = request.UserName,
+                DocumentType = request.DocumentType,
+                Role = request.Role
             };
             
             var duplicated = await _db.Documents.Where(doc => doc.DocumentName==request.DocumentName).ToArrayAsync();
@@ -105,10 +113,12 @@ namespace FIT_Api_Example.Endpoints
                     DocumentType = document.DocumentType,
                     Status = document.Status,
                     UserID = document.UserID,
-                    DocumentName = document.DocumentName
+                    UserName = document.UserName,
+                    DocumentName = document.DocumentName,
+                    Role=document.Role
                 };
                 string title = "New document has been uploaded ->" + response.DocumentName;
-                string body = "User: " + response.UserID + " created new document on the system!\nDocument name: " + response.DocumentName + "\nDocument Type: " + response.DocumentType;
+                string body = "User: " + response.UserName + " created new document on the system!\nDocument name: " + response.DocumentName + "\nDocument Type: " + response.DocumentType;
               await FirebaseNotificationSender.SendNotificationAsync(title, body);
                 return Ok(response);
             }
@@ -131,7 +141,9 @@ namespace FIT_Api_Example.Endpoints
                 DocumentType = document.DocumentType,
                 Status = document.Status,
                 UserID = document.UserID,
-                DocumentName = document.DocumentName
+                DocumentName = document.DocumentName,
+                Role = document.Role,
+                UserName = document.UserName,
             };
             return Ok(response);
         }
@@ -151,6 +163,8 @@ namespace FIT_Api_Example.Endpoints
             document.DocumentName = request.DocumentName;
             document.DocumentType = request.DocumentType;
             document.Status = request.Status;
+            document.UserName=request.UserName;
+            document.Role = request.Role;
             _db.SaveChanges();
 
             return Ok(document);

@@ -17,8 +17,7 @@ namespace RS1_2024_25.API.Data.Models.Domain
         public string UserID { get; set; }
 
         public bool Status { get; set; } // Boolean
-
-
-
+        public string Role { get; set; }
+        public string UserName { get; set; }
     }
 }

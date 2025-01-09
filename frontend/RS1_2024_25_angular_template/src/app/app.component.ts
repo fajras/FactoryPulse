@@ -3,6 +3,9 @@ import {ThemeService} from './services/theme.service';
 import { environment } from "../environments/environment";
 import { getMessaging, getToken, onMessage } from "firebase/messaging";
 import {ToastrService} from 'ngx-toastr';
+import {UserService} from './endpoints/user-endpoints/user.service';
+import {AuthService} from './services/auth-services/auth.service';
+import {User} from  './models/user.model';
 
 @Component({
     selector: 'app-root',
@@ -13,15 +16,25 @@ import {ToastrService} from 'ngx-toastr';
 export class AppComponent implements OnInit {
   title = 'FactoryPulse';
   isDarkMode = false;
+  user? : User;
   message:any = null;
   constructor(public themeService: ThemeService,
-              private toastr: ToastrService)
+              private toastr: ToastrService,
+              private authService: AuthService)
   {}
   ngOnInit(): void {
     this.themeService.darkMode$.subscribe((mode) => {
       this.isDarkMode = mode;
       this.requestPermission();
       this.listen();
+
+      this.authService.user().subscribe({
+        next: (response) => {
+          this.user = response;
+        },
+      });
+      this.user = this.authService.getuser();
+
     });
   }
 
@@ -68,11 +81,14 @@ export class AppComponent implements OnInit {
   }
 
   listen() {
-    const messaging = getMessaging();
-    onMessage(messaging, (payload) => {
-      console.log('Message received. ', payload);
-      this.message=payload;
-      this.toastr.success(payload.notification?.body, 'New Document has been uploaded!');
-    });
+    if (this.user?.role == 'Admin' || this.user?.role == 'Cooperator' || this.user?.role =='Supplier')
+    {
+      const messaging = getMessaging();
+      onMessage(messaging, (payload) => {
+        console.log('Message received. ', payload);
+        this.message=payload;
+        this.toastr.success(payload.notification?.body, 'New Document has been uploaded!');
+      });
+    }
   }
 }

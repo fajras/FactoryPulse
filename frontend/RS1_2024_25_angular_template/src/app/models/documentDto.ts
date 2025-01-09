@@ -7,6 +7,8 @@ export interface DocumentDto
   createdDate: string,
   userID: string,
   status: boolean,
+  role:string,
+  userName: string,
 }
 
 export class DocumentEditDto

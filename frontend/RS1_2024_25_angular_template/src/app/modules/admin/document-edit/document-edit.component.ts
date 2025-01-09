@@ -105,7 +105,9 @@ export class DocumentEditComponent implements OnInit {
           status: this.document.status,
           content: this.selectedDocument.content,
           userID: this.selectedDocument.userID,
-          createdDate: date.toISOString()
+          createdDate: date.toISOString(),
+          role: this.selectedDocument.role,
+          userName: this.selectedDocument.userName
         };
 
       this.documentService.updateDocument(id, newDocument).subscribe({

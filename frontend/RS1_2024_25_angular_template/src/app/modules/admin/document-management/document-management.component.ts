@@ -34,6 +34,7 @@ export class DocumentManagementComponent implements OnInit {
 
   //LoginVar
   user?: User;
+  UserRole: string="";
 
   //TABLE VARS / FILTERS ------>
   isDarkMode: boolean = false;
@@ -68,7 +69,6 @@ export class DocumentManagementComponent implements OnInit {
     this.themeService.darkMode$.subscribe((mode) => {
       this.isDarkMode = mode;
     });
-    this.getDocuments();
     this.setEventLis();
 
     //Handle user-a
@@ -78,6 +78,8 @@ export class DocumentManagementComponent implements OnInit {
       },
     });
     this.user = this.authService.getuser();
+    this.UserRole=this.user ? this.user?.role.slice(0,this.user?.role.indexOf(',')) : '';
+    this.getDocuments();
   }
 
   //Handlovanje upload filova
@@ -212,7 +214,7 @@ export class DocumentManagementComponent implements OnInit {
 
   //Getovanje fajlova iz baze podataka
   getDocuments(filter: string | null = "ALL"): void {
-    this.documentService.getDocuments(this.pageNumber, this.pageSize).subscribe(
+    this.documentService.getDocuments(this.pageNumber, this.pageSize,this.UserRole).subscribe(
       {
         next: (response: any) => {
           // Safeguard: Ensure response.documents is an array
@@ -305,11 +307,13 @@ export class DocumentManagementComponent implements OnInit {
               const fileForArray: DocumentDto = {
                 id: 0,
                 documentName: fileName,
-                documentType: this.typeOfFile, // TODO:Napraviti dropdown meni za izbor tipa fajla
-                userID: this.user ? this.user.userName : '0',
+                documentType: this.typeOfFile,
+                userID: this.user ? this.user.id : '0',
                 status: true,
-                createdDate: date.toISOString(), // TODO: Napraviti Format datuma
-                content: base64Content // Send Base64 string to backend
+                createdDate: date.toISOString(),
+                content: base64Content, // Send Base64 string to backend
+                userName: this.user ? this.user.userName : 'undefined',
+                role: this.UserRole//this.user ? this.user.role : 'undefined'
               };
 
               filesArrayTemp.push(fileForArray);

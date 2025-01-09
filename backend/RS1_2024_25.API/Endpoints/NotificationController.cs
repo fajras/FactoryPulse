@@ -22,6 +22,7 @@ namespace RS1_2024_25.API.Endpoints
                 // Subscribe the token to the topic
                 var response = await FirebaseMessaging.DefaultInstance.SubscribeToTopicAsync(new List<string> { request.Token }, request.Topic);
                 FirebaseNotificationSender.token = request.Token;
+                FirebaseNotificationSender.topic=request.Topic;
                 return Ok(new
                 {
                     Message = $"Successfully subscribed token to topic {request.Topic} {request.Token}",

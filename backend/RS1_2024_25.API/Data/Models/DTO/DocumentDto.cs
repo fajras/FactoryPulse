@@ -13,6 +13,8 @@ namespace RS1_2024_25.API.Data.Models.DTO
             public DateTime CreatedDate { get; set; }
             public string UserID { get; set; }
             public bool Status { get; set; } // Boolean
+            public string Role { get; set; }
+            public string UserName { get; set; }
         }
         public class DocumentResponse
         {
@@ -23,6 +25,8 @@ namespace RS1_2024_25.API.Data.Models.DTO
             public DateTime CreatedDate { get; set; }
             public string UserID { get; set; }
             public bool Status { get; set; } // Boolean
+            public string Role { get; set; }
+            public string UserName { get; set; }
         }
     }
 }

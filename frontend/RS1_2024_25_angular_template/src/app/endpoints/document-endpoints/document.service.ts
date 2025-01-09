@@ -13,8 +13,8 @@ export class DocumentService {
 
   constructor(private http: HttpClient) { }
 
-  getDocuments(pageNumber:number,pageSize:number): Observable<DocumentDto[]> {
-    return this.http.get<DocumentDto[]>(`${this.baseUrl}/${pageNumber}/${pageSize}`);
+  getDocuments(pageNumber:number,pageSize:number,role:string): Observable<DocumentDto[]> {
+    return this.http.get<DocumentDto[]>(`${this.baseUrl}/${pageNumber}/${pageSize}/${role}`);
   }
 
   getDocument(id: number): Observable<DocumentDto> {

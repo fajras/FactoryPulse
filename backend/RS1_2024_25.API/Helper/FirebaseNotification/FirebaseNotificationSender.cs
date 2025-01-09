@@ -9,13 +9,14 @@ namespace RS1_2024_25.API.Helper.FirebaseNotification
     class FirebaseNotificationSender
     {
         public static string token {get; set;}
+        public static string topic {get; set;}
         public static async Task SendNotificationAsync(string title, string body)
         {
             FirebaseAppInitializer.InitializeFirebaseApp();
 
             var message = new Message()
             {
-                Token = token,
+                Topic = topic,
                 Notification = new Notification
                 {
                     Title = title,

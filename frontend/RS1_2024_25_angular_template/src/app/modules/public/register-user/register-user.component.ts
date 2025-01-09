@@ -8,7 +8,7 @@ import { CreateUserDto } from '../../../models/CreateUserDto';
 import { CreateCustomerDto } from '../../../models/CreateUserDto';
 import { CreateCooperatorDto } from '../../../models/CreateUserDto';
 import { CreateSupplierDto } from '../../../models/CreateUserDto';
- import {LocationService} from '../../../endpoints/location-endpoints/location.service';
+import {LocationService} from '../../../endpoints/location-endpoints/location.service';
 import { HttpClient } from '@angular/common/http';
 import {Router} from '@angular/router';
 import {LocationDto} from '../../../models/LocationDto';
@@ -21,10 +21,9 @@ export function noWhitespaceValidator(control: AbstractControl): ValidationError
 }
 
 @Component({
-    selector: 'app-register-user',
-    templateUrl: './register-user.component.html',
-    styleUrls: ['./register-user.component.css'],
-    standalone: false
+  selector: 'app-register-user',
+  templateUrl: './register-user.component.html',
+  styleUrls: ['./register-user.component.css']
 })
 export class RegisterUserComponent implements OnInit {
   registerForm!: FormGroup;
@@ -138,9 +137,9 @@ export class RegisterUserComponent implements OnInit {
     console.log('Registracija..')
     this.submitted = true;
 
-if(this.validateStepOneFields())
-{
-  console.log('Validan unos lokacije..')
+    if(this.validateStepOneFields())
+    {
+      console.log('Validan unos lokacije..')
 
       const locationData: LocationDto = {
         locationID: 0,
@@ -165,7 +164,7 @@ if(this.validateStepOneFields())
         }
       });
 
-  }}
+    }}
 
   private createUser(): void {
     const role = this.registerForm.get('role')?.value;
@@ -183,7 +182,7 @@ if(this.validateStepOneFields())
         locationID: this.locationId,
         position: this.registerForm.get('position')?.value
       };
-      this.workerService.createWorker(workerData).subscribe({
+      this.userService.createUser(workerData).subscribe({
         next: (response) => {
           console.log('Worker created:', response);
           this.router.navigateByUrl('/dashboard-worker');
