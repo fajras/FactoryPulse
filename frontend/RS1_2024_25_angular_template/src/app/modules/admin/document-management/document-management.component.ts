@@ -94,29 +94,32 @@ export class DocumentManagementComponent implements OnInit {
               console.log('Document created:', response);
               this.fileContentResponse = response.content;
               this.isUploading = false;
-              // window.location.reload();
+              this.toastr.success('Document uploded!', 'SUCCESS');
+              this.playNotificationAudio();
               this.getDocuments();
               this.closeDropUpload();
             },
             error: (error: any) => {
               console.error('Error creating Document:', error);
               this.snackBar.open("Duplicated document or corrupted!", 'Close', {
-                duration: 30000, // Snackbar će trajati 3 sekunde
+                duration: 3000, // Snackbar će trajati 3 sekunde
                 verticalPosition: 'top', // Može biti 'top' ili 'bottom'
-                horizontalPosition: 'center', // Može biti 'start', 'center', 'end', ili 'left'/'right'
+                horizontalPosition: 'left', // Može biti 'start', 'center', 'end', ili 'left'/'right'
                 panelClass: ['mat-snack-bar-container'],
               });
+              this.playErrorAudio();
               this.closeDropUpload();
             }
           });
         })
       } else {
         this.snackBar.open("Choose a type of file!", 'Close', {
-          duration: 30000, // Snackbar će trajati 3 sekunde
+          duration: 3000, // Snackbar će trajati 3 sekunde
           verticalPosition: 'top', // Može biti 'top' ili 'bottom'
-          horizontalPosition: 'center', // Može biti 'start', 'center', 'end', ili 'left'/'right'
+          horizontalPosition: 'left', // Može biti 'start', 'center', 'end', ili 'left'/'right'
           panelClass: ['mat-snack-bar-container'],
-        })
+        });
+        this.playErrorAudio();
       }
     }
   }
@@ -386,11 +389,13 @@ export class DocumentManagementComponent implements OnInit {
   }
 
   onLogout(): void {
+    this.playClickAudio();
     this.authService.logout();
     this.router.navigateByUrl('/');
   }
 
   DownloadSelectedFile(documentname: string): void {
+    this.playClickAudio();
     let base64Text: string="";
     this.documentToDownload = this.documents.filter((document: DocumentDto) =>
       document.documentName.toLowerCase().includes(documentname.toLowerCase()));
@@ -429,6 +434,7 @@ export class DocumentManagementComponent implements OnInit {
   }
 
   DeleteDocument(documentname: string) {
+    this.playClickAudio();
     let document: DocumentDto[] = this.documents.filter((document: DocumentDto) =>
       document.documentName.toLowerCase().includes(documentname.toLowerCase()));
 
@@ -437,11 +443,13 @@ export class DocumentManagementComponent implements OnInit {
         next: (response: any) => {
           console.log("Document Deleted:", response);
           this.toastr.success('Document deleted successfully - ' + response.documentName, 'SUCCESS');
+          this.playNotificationAudio();
           this.getDocuments();
         },
         error: (err) => {
           console.error(err);
           this.toastr.error('Error while deleting a document - ' + err, 'ERROR')
+          this.playErrorAudio()
         }
       }
     )
@@ -474,14 +482,16 @@ export class DocumentManagementComponent implements OnInit {
     this.snackBar.open("Invalid file format: " + documentName, 'Close', {
       duration: 70000, // Snackbar će trajati 3 sekunde
       verticalPosition: 'top', // Može biti 'top' ili 'bottom'
-      horizontalPosition: 'center', // Može biti 'start', 'center', 'end', ili 'left'/'right'
+      horizontalPosition: 'left', // Može biti 'start', 'center', 'end', ili 'left'/'right'
       panelClass: ['mat-snack-bar-container'],
     });
+    this.playNotificationAudio();
     this.closeDropUpload();
   }
 
   editDocument(documentId: number): void {
     console.log(documentId);
+    this.playClickAudio();
     this.router.navigate(['/document-edit', documentId]);
   }
 
@@ -517,5 +527,21 @@ export class DocumentManagementComponent implements OnInit {
       });
 
       return bytes.toString(CryptoJS.enc.Base64);
+  }
+
+  playNotificationAudio()
+  {
+    const audio= new Audio('../../../assets/Audio/notification.mp3');
+    audio.play();
+  }
+  playErrorAudio()
+  {
+    const audio=new Audio('../../../assets/Audio/error.mp3');
+    audio.play();
+  }
+  playClickAudio()
+  {
+    const audio=new Audio('../../../assets/Audio/click.mp3');
+    audio.play();
   }
 }

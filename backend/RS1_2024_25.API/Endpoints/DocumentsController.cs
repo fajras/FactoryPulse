@@ -98,9 +98,8 @@ namespace FIT_Api_Example.Endpoints
                 return BadRequest(errText);
             }
 
-            if (document.DocumentName.EndsWith(".pdf") || document.DocumentName.EndsWith(".docx")
-                || document.DocumentName.EndsWith(".jpg") || document.DocumentName.EndsWith(".jpeg")
-                || document.DocumentName.EndsWith(".png") || document.DocumentName.EndsWith(".xlsx"))
+             var validExtensions = new[] { ".pdf", ".docx", ".jpg", ".jpeg", ".png", ".xlsx" };
+            if (validExtensions.Any(ext => document.DocumentName.EndsWith(ext, StringComparison.OrdinalIgnoreCase)))
             {
                 await _db.Documents.AddAsync(document);
                 _db.SaveChanges();

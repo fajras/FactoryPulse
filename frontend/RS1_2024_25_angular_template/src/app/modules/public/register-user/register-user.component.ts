@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import { CooperatorService } from '../../../endpoints/cooperator-endpoints/cooperator.service';
 import { SupplierService } from '../../../endpoints/supplier-endpoints/supplier.service';
 import { CustomerService } from '../../../endpoints/customer-endpoints/customer.service';
@@ -14,6 +14,7 @@ import {Router} from '@angular/router';
 import {LocationDto} from '../../../models/LocationDto';
 import {CreateWorkerDto, WorkerService} from '../../../endpoints/worker-endpoint/worker-endpoint.service';
 import { AbstractControl, ValidationErrors } from '@angular/forms';
+import {NgClass, NgForOf, NgIf} from '@angular/common';
 
 export function noWhitespaceValidator(control: AbstractControl): ValidationErrors | null {
   const isValid = control.value && control.value.trim().length >= 2;
@@ -23,6 +24,12 @@ export function noWhitespaceValidator(control: AbstractControl): ValidationError
 @Component({
   selector: 'app-register-user',
   templateUrl: './register-user.component.html',
+  imports: [
+    NgClass,
+    NgForOf,
+    NgIf,
+    ReactiveFormsModule
+  ],
   styleUrls: ['./register-user.component.css']
 })
 export class RegisterUserComponent implements OnInit {
@@ -182,7 +189,7 @@ export class RegisterUserComponent implements OnInit {
         locationID: this.locationId,
         position: this.registerForm.get('position')?.value
       };
-      this.userService.createUser(workerData).subscribe({
+      this.workerService.createWorker(workerData).subscribe({
         next: (response) => {
           console.log('Worker created:', response);
           this.router.navigateByUrl('/dashboard-worker');
