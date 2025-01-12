@@ -33,6 +33,9 @@ import {SupplierOrdersComponent} from './modules/supplier/supplier-orders/suppli
 import {SupplierOffersComponent} from './modules/supplier/supplier-offers/supplier-offers.component';
 import {FacilityAddComponent} from './modules/admin/facility-add/facility-add.component';
 import {DocumentEditComponent} from './modules/admin/document-edit/document-edit.component';
+import {
+  CooperatorDocumentManagementComponent
+} from './modules/cooperator/cooperator-document-management/cooperator-document-management.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/landing-page', pathMatch: 'full' }, // Default ruta
@@ -67,6 +70,7 @@ const routes: Routes = [
   { path: 'dashboard-cooperator', component: DashboardCooperatorComponent },
   { path: 'cooperator-available-orders', component: CooperatorAvailableOrdersComponent },
   { path: 'cooperator-my-orders', component: CooperatorMyOrdersComponent },
+  {path: 'cooperator-document-management',component: CooperatorDocumentManagementComponent },
 
 // CUSTOMER
   { path: 'dashboard-customer', component: DashboardCustomerComponent },

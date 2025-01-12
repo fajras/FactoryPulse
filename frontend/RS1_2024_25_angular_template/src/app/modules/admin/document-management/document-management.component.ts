@@ -78,7 +78,7 @@ export class DocumentManagementComponent implements OnInit {
       },
     });
     this.user = this.authService.getuser();
-    this.UserRole=this.user ? this.user?.role.slice(0,this.user?.role.indexOf(',')) : '';
+      this.UserRole = this.user ? this.user?.role : '';
     this.getDocuments();
   }
 

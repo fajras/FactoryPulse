@@ -25,15 +25,31 @@ namespace FIT_Api_Example.Endpoints
         {
             if (String.IsNullOrEmpty(role))
                 throw new ArgumentException("Role not set!");
-           
+
+            int totalDocuments = 0;
+            RS1_2024_25.API.Data.Models.Domain.Document[] documents = { };
+
             var query=_db.Documents.AsQueryable();
 
-            var totalDocuments = await query.Where(doc => doc.Role == role).CountAsync();
+            if (role != "Admin")
+            {
+                 totalDocuments = await query.Where(doc => doc.Role == role).CountAsync();
 
-            var documents = await query
-                .Skip((pageNumber-1)*pageSize)
-                .Take(pageSize)
-                .ToArrayAsync();
+                 documents = await query
+                    .Where(doc => doc.Role == role)
+                    .Skip((pageNumber - 1) * pageSize)
+                    .Take(pageSize)
+                    .ToArrayAsync();
+            }
+            else
+            {
+                 totalDocuments = await query.CountAsync();
+
+                 documents = await query
+                    .Skip((pageNumber - 1) * pageSize)
+                    .Take(pageSize)
+                    .ToArrayAsync();
+            }
             //var documents = _db.Documents
             //                .Select(c => new DocumentResponse
             //                {

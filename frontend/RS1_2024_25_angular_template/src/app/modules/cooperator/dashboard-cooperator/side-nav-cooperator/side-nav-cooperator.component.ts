@@ -22,7 +22,7 @@ export class SideNavCooperatorComponent {
         this.router.navigateByUrl('/cooperator-my-orders');
         break;
       case 4:
-        this.router.navigateByUrl('/');
+        this.router.navigateByUrl('/cooperator-document-management');
         break;
 
       default:
@@ -44,7 +44,7 @@ export class SideNavCooperatorComponent {
           this.router.navigate(['/cooperator-my-orders']);
           break;
         case '4':
-          this.router.navigate(['/']);
+          this.router.navigate(['/cooperator-document-management']);
           break;
 
       }
