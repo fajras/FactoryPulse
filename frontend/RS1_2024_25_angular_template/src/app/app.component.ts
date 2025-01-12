@@ -61,23 +61,65 @@ export class AppComponent implements OnInit {
     // Replace with your actual API endpoint for subscribing to a topic
     const topicSubscriptionUrl = `http://localhost:7000/api/Notification/subscribe-to-topic`;
 
-    fetch(topicSubscriptionUrl, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ token, topic: 'FactoryPulse' }),
-    })
-      .then((response) => {
-        if (response.ok) {
-          console.log('Token successfully sent to backend for topic subscription.' + token);
-        } else {
-          console.error('Failed to send token to backend:', response.statusText);
-        }
+    if (this.user?.role === 'Admin') {
+      fetch(topicSubscriptionUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({token, topic: 'FactoryPulse'}),
       })
-      .catch((err) => {
-        console.error('Error sending token to backend:', err);
-      });
+        .then((response) => {
+          if (response.ok) {
+            console.log('Token successfully sent to backend for topic subscription.' + token);
+          } else {
+            console.error('Failed to send token to backend:', response.statusText);
+          }
+        })
+        .catch((err) => {
+          console.error('Error sending token to backend:', err);
+        });
+    }
+    else if (this.user?.role === 'Cooperator')
+    {
+      fetch(topicSubscriptionUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({token, topic: 'Cooperator'}),
+      })
+        .then((response) => {
+          if (response.ok) {
+            console.log('Token successfully sent to backend for topic subscription.' + token);
+          } else {
+            console.error('Failed to send token to backend:', response.statusText);
+          }
+        })
+        .catch((err) => {
+          console.error('Error sending token to backend:', err);
+        });
+    }
+    else if(this.user?.role === 'Supplier')
+    {
+      fetch(topicSubscriptionUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({token, topic: 'Supplier'}),
+      })
+        .then((response) => {
+          if (response.ok) {
+            console.log('Token successfully sent to backend for topic subscription.' + token);
+          } else {
+            console.error('Failed to send token to backend:', response.statusText);
+          }
+        })
+        .catch((err) => {
+          console.error('Error sending token to backend:', err);
+        });
+    }
   }
 
   listen() {

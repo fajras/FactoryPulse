@@ -1,4 +1,5 @@
-﻿using Azure.Core;
+﻿using Azure;
+using Azure.Core;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Validations;
@@ -134,7 +135,15 @@ namespace FIT_Api_Example.Endpoints
                 };
                 string title = "New document has been uploaded ->" + response.DocumentName;
                 string body = "User: " + response.UserName + " created new document on the system!\nDocument name: " + response.DocumentName + "\nDocument Type: " + response.DocumentType;
+               
+                FirebaseNotificationSender.topic = response.Role;
               await FirebaseNotificationSender.SendNotificationAsync(title, body);
+
+                if (response.Role != "Admin")
+                {
+                    FirebaseNotificationSender.topic = "Admin";
+                    await FirebaseNotificationSender.SendNotificationAsync(title, body);
+                }
                 return Ok(response);
             }
             else
@@ -181,6 +190,17 @@ namespace FIT_Api_Example.Endpoints
             document.UserName=request.UserName;
             document.Role = request.Role;
             _db.SaveChanges();
+
+            string title = "New document has been uploaded ->" + document.DocumentName;
+            string body = "User: " + document.UserName + " created new document on the system!\nDocument name: " + document.DocumentName + "\nDocument Type: " + document.DocumentType;
+            FirebaseNotificationSender.topic = document.Role;
+            await FirebaseNotificationSender.SendNotificationAsync(title, body);
+
+            if (document.Role != "Admin")
+            {
+                FirebaseNotificationSender.topic = "Admin";
+                await FirebaseNotificationSender.SendNotificationAsync(title, body);
+            }
 
             return Ok(document);
         }
