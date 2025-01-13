@@ -8,13 +8,17 @@ import {MainCustomerComponent} from '../customer/dashboard-customer/main-custome
 import {DashboardSupplierComponent} from './dashboard-supplier/dashboard-supplier.component';
 import {SideNavSupplierComponent} from './dashboard-supplier/side-nav-supplier/side-nav-supplier.component';
 import {MainSupplierComponent} from './dashboard-supplier/main-supplier/main-supplier.component';
+import { SupplierOrdersComponent } from './supplier-orders/supplier-orders.component';
+import { SupplierOffersComponent } from './supplier-offers/supplier-offers.component';
 
 
 @NgModule({
   declarations: [
     DashboardSupplierComponent,
     SideNavSupplierComponent,
-    MainSupplierComponent
+    MainSupplierComponent,
+    SupplierOrdersComponent,
+    SupplierOffersComponent
   ],
   imports: [
     CommonModule,

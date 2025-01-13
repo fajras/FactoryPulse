@@ -1,6 +1,6 @@
 import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
-
+import {MatSnackBarModule} from '@angular/material/snack-bar';
 import {AdminRoutingModule} from './admin-routing.module';
 import {DashboardComponent} from './dashboard/dashboard.component';
 import {AdminLayoutComponent} from './admin-layout/admin-layout.component';
@@ -11,6 +11,21 @@ import { HeaderComponent } from './dashboard/header/header.component';
 import { SideNavComponent } from './dashboard/side-nav/side-nav.component';
 import { MainComponent } from './dashboard/main/main.component';
 import { TopWigetsComponent } from './dashboard/top-wigets/top-wigets.component';
+import { CooperatorEditComponent } from './cooperator-edit/cooperator-edit.component';
+import { CooperatorListComponent } from './cooperator-list/cooperator-list.component';
+import { WorkerListComponent } from './worker-list/worker-list.component';
+import { WorkerEditComponent } from './worker-edit/worker-edit.component';
+import { CustomerEditComponent } from './customer-edit/customer-edit.component';
+import { CustomerListComponent } from './customer-list/customer-list.component';
+import {SupplierListComponent} from './supplier-list/supplier-list.component';
+import {SupplierEditComponent} from './supplier-edit/supplier-edit.component';
+import { FacilityListComponent } from './facility/facility.component';
+import { AdminTasksComponent } from './admin-tasks/admin-tasks.component';
+import { AdminOrdersComponent } from './admin-orders/admin-orders.component';
+import { AdminPurchasesComponent } from './admin-purchases/admin-purchases.component';
+import { AdminStorageComponent } from './admin-storage/admin-storage.component';
+import { FacilityAddComponent } from './facility-add/facility-add.component';
+import {DocumentEditComponent} from './document-edit/document-edit.component';
 
 
 @NgModule({
@@ -22,18 +37,33 @@ import { TopWigetsComponent } from './dashboard/top-wigets/top-wigets.component'
     SideNavComponent,
     MainComponent,
     TopWigetsComponent,
-
-
+    CooperatorEditComponent,
+    CooperatorListComponent,
+    WorkerListComponent,
+    WorkerEditComponent,
+    CustomerEditComponent,
+    CustomerListComponent,
+    SupplierListComponent,
+    SupplierEditComponent,
+    FacilityListComponent,
+    AdminTasksComponent,
+    AdminOrdersComponent,
+    AdminPurchasesComponent,
+    AdminStorageComponent,
+    FacilityAddComponent,
+    DocumentEditComponent
   ],
   imports: [
     CommonModule,
     AdminRoutingModule,
     FormsModule,
-    SharedModule
+    SharedModule,
+    MatSnackBarModule
   ],
   exports: [
     SideNavComponent,
-    MainComponent
+    MainComponent,
+    HeaderComponent
   ],
   providers: []
 })

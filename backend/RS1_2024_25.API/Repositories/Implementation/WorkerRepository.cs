@@ -14,18 +14,18 @@ namespace RS1_2024_25.API.Repositories.Implementation
             this.dbContext = dbContext;
         }
 
-        public async Task<IEnumerable<Worker>> GetAllWorkersAsync(string tenantId)
+        public async Task<IEnumerable<Worker>> GetAllWorkersAsync( )
         {
             return await dbContext.Workers
-                .Where(w => w.TenantID == tenantId)
+                
                 .Include(w => w.User)
                 .ToListAsync();
         }
 
-        public async Task<Worker> GetWorkerByIdAsync(int id, string tenantId)
+        public async Task<Worker> GetWorkerByIdAsync(int id )
         {
             return await dbContext.Workers
-                .Where(w => w.TenantID == tenantId && w.WorkerID == id)
+                .Where(w =>  w.UserID == id)
                 .Include(w => w.User)
                 .FirstOrDefaultAsync();
         }
@@ -40,7 +40,7 @@ namespace RS1_2024_25.API.Repositories.Implementation
         public async Task<Worker> UpdateWorkerAsync(Worker worker)
         {
             var existingWorker = await dbContext.Workers
-                .Where(w => w.TenantID == worker.TenantID && w.WorkerID == worker.WorkerID)
+                .Where(w =>  w.WorkerID == worker.WorkerID)
                 .FirstOrDefaultAsync();
 
             if (existingWorker == null)
@@ -62,20 +62,16 @@ namespace RS1_2024_25.API.Repositories.Implementation
             return existingWorker;
         }
 
-        public async Task<bool> DeleteWorkerAsync(int id, string tenantId)
+        public async Task DeleteWorkerAsync(int id)
         {
-            var worker = await dbContext.Workers
-                .Where(w => w.TenantID == tenantId && w.WorkerID == id)
-                .FirstOrDefaultAsync();
+           
 
-            if (worker == null)
+            var worker = await GetWorkerByIdAsync(id);
+            if (worker != null)
             {
-                return false;
+                dbContext.Workers.Remove(worker);
+                await dbContext.SaveChangesAsync();
             }
-
-            dbContext.Workers.Remove(worker);
-            await dbContext.SaveChangesAsync();
-            return true;
         }
     }
 }

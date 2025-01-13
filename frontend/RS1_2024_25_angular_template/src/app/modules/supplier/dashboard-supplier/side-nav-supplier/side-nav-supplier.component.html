@@ -1,18 +1,15 @@
 <div class="nav-items">
-  <!-- Dashboard: Overview of orders and offers -->
-  <div class="nav-item">
+  <div class="nav-item" [class.active]="isActive('/dashboard-supplier')" (click)="goToPage(1)">
     <i class="bi bi-speedometer2"></i>
     <span>Dashboard</span>
   </div>
 
-  <!-- Orders: View received orders -->
-  <div class="nav-item">
+  <div class="nav-item" [class.active]="isActive('/supplier-orders')" (click)="goToPage(2)">
     <i class="bi bi-box-seam"></i>
     <span>Orders</span>
   </div>
 
-  <!-- Offers: Manage and create offers for received orders -->
-  <div class="nav-item">
+  <div class="nav-item" [class.active]="isActive('/supplier-offers')" (click)="goToPage(3)">
     <i class="bi bi-file-earmark-text"></i>
     <span>Offers</span>
   </div>
