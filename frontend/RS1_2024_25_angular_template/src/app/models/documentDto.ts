@@ -5,7 +5,16 @@ export interface DocumentDto
   documentType: string,
   content: string,
   createdDate: string,
-  userID: number,
+  userID: string,
   status: boolean,
-  cooperatorID: number,
+  role:string,
+  userName: string,
+}
+
+export class DocumentEditDto
+{
+  documentName: string = '';
+  documentType: string= '';
+  createdDate: string='';
+  status: boolean=false;
 }

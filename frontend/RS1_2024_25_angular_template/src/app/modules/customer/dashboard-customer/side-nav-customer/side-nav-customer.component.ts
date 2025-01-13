@@ -2,9 +2,10 @@ import {Component, HostListener} from '@angular/core';
 import {Router} from '@angular/router';
 
 @Component({
-  selector: 'app-side-nav-customer',
-  templateUrl: './side-nav-customer.component.html',
-  styleUrl: './side-nav-customer.component.css'
+    selector: 'app-side-nav-customer',
+    templateUrl: './side-nav-customer.component.html',
+    styleUrl: './side-nav-customer.component.css',
+    standalone: false
 })
 export class SideNavCustomerComponent {
 

@@ -6,9 +6,10 @@ import {ToastrService} from 'ngx-toastr';
 import {EditCooperatorVM} from '../cooperator-list/CooperatorsVM';
 
 @Component({
-  selector: 'app-cooperator-edit',
-  templateUrl: './cooperator-edit.component.html',
-  styleUrl: './cooperator-edit.component.css'
+    selector: 'app-cooperator-edit',
+    templateUrl: './cooperator-edit.component.html',
+    styleUrl: './cooperator-edit.component.css',
+    standalone: false
 })
 export class CooperatorEditComponent {
   cooperator: EditCooperatorVM = new EditCooperatorVM();

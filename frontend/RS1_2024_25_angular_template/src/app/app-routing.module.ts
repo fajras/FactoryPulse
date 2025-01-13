@@ -32,6 +32,10 @@ import {WorkerTasksComponent} from './modules/worker/worker-tasks/worker-tasks.c
 import {SupplierOrdersComponent} from './modules/supplier/supplier-orders/supplier-orders.component';
 import {SupplierOffersComponent} from './modules/supplier/supplier-offers/supplier-offers.component';
 import {FacilityAddComponent} from './modules/admin/facility-add/facility-add.component';
+import {DocumentEditComponent} from './modules/admin/document-edit/document-edit.component';
+import {
+  CooperatorDocumentManagementComponent
+} from './modules/cooperator/cooperator-document-management/cooperator-document-management.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/landing-page', pathMatch: 'full' }, // Default ruta
@@ -58,6 +62,7 @@ const routes: Routes = [
   { path: 'document-management', component: DocumentManagementComponent },
   { path: 'facility', component: FacilityListComponent },
   { path: 'facility-add', component: FacilityAddComponent },
+  {path: 'document-edit/:id', component:DocumentEditComponent},
 
 
 
@@ -65,6 +70,7 @@ const routes: Routes = [
   { path: 'dashboard-cooperator', component: DashboardCooperatorComponent },
   { path: 'cooperator-available-orders', component: CooperatorAvailableOrdersComponent },
   { path: 'cooperator-my-orders', component: CooperatorMyOrdersComponent },
+  {path: 'cooperator-document-management',component: CooperatorDocumentManagementComponent },
 
 // CUSTOMER
   { path: 'dashboard-customer', component: DashboardCustomerComponent },
@@ -80,6 +86,7 @@ const routes: Routes = [
   { path: 'dashboard-supplier', component: DashboardSupplierComponent },
   { path: 'supplier-orders', component: SupplierOrdersComponent },
   { path: 'supplier-offers', component: SupplierOffersComponent },
+  {path: 'document-management', component: DocumentManagementComponent},
 
 
   // Lazy loading za admin module

@@ -5,9 +5,10 @@ import {Router} from '@angular/router';
 import {HttpClient} from '@angular/common/http';
 
 @Component({
-  selector: 'app-dashboard-worker',
-  templateUrl: './dashboard-worker.component.html',
-  styleUrl: './dashboard-worker.component.css'
+    selector: 'app-dashboard-worker',
+    templateUrl: './dashboard-worker.component.html',
+    styleUrl: './dashboard-worker.component.css',
+    standalone: false
 })
 export class DashboardWorkerComponent implements OnInit {
   user?: User;

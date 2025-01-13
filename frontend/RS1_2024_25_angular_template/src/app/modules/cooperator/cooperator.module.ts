@@ -7,6 +7,9 @@ import {SideNavCooperatorComponent} from './dashboard-cooperator/side-nav-cooper
 import {MainCooperatorComponent} from './dashboard-cooperator/main-cooperator/main-cooperator.component';
 import { CooperatorAvailableOrdersComponent } from './cooperator-available-orders/cooperator-available-orders.component';
 import { CooperatorMyOrdersComponent } from './cooperator-my-orders/cooperator-my-orders.component';
+import { CooperatorDocumentManagementComponent } from './cooperator-document-management/cooperator-document-management.component';
+import {AdminModule} from '../admin/admin.module';
+import {FormsModule} from '@angular/forms';
 
 
 @NgModule({
@@ -15,11 +18,14 @@ import { CooperatorMyOrdersComponent } from './cooperator-my-orders/cooperator-m
     SideNavCooperatorComponent,
     MainCooperatorComponent,
     CooperatorAvailableOrdersComponent,
-    CooperatorMyOrdersComponent
+    CooperatorMyOrdersComponent,
+    CooperatorDocumentManagementComponent
   ],
   imports: [
     CommonModule,
     CooperatorRoutingModule,
+    AdminModule,
+    FormsModule,
 
   ]
 })

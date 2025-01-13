@@ -8,9 +8,10 @@ import {ToastrService} from 'ngx-toastr';
 import {ThemeService} from '../../../services/theme.service';
 
 @Component({
-  selector: 'app-supplier-list',
-  templateUrl: './supplier-list.component.html',
-  styleUrls: ['./supplier-list.component.css'],
+    selector: 'app-supplier-list',
+    templateUrl: './supplier-list.component.html',
+    styleUrls: ['./supplier-list.component.css'],
+    standalone: false
 })
 export class SupplierListComponent {
   user?: User;

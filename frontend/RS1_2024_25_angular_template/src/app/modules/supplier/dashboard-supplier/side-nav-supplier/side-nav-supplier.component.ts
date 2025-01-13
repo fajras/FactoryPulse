@@ -2,9 +2,10 @@ import {Component, HostListener} from '@angular/core';
 import {Router} from '@angular/router';
 
 @Component({
-  selector: 'app-side-nav-supplier',
-  templateUrl: './side-nav-supplier.component.html',
-  styleUrl: './side-nav-supplier.component.css'
+    selector: 'app-side-nav-supplier',
+    templateUrl: './side-nav-supplier.component.html',
+    styleUrl: './side-nav-supplier.component.css',
+    standalone: false
 })
 export class SideNavSupplierComponent {
   constructor(private router: Router) {}

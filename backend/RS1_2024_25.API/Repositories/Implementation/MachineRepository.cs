@@ -1,7 +1,7 @@
-﻿using RS1_2024_25.API.Data;
+﻿using Microsoft.EntityFrameworkCore;
+using RS1_2024_25.API.Data;
 using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Repositories.Interface;
-using System.Data.Entity;
 
 namespace RS1_2024_25.API.Repositories.Implementation
 {

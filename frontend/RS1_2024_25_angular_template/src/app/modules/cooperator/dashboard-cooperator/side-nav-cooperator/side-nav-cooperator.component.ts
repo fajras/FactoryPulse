@@ -2,9 +2,10 @@ import {Component, HostListener} from '@angular/core';
 import {Router} from '@angular/router';
 
 @Component({
-  selector: 'app-side-nav-cooperator',
-  templateUrl: './side-nav-cooperator.component.html',
-  styleUrl: './side-nav-cooperator.component.css'
+    selector: 'app-side-nav-cooperator',
+    templateUrl: './side-nav-cooperator.component.html',
+    styleUrl: './side-nav-cooperator.component.css',
+    standalone: false
 })
 export class SideNavCooperatorComponent {
   constructor(private router: Router) {}
@@ -21,7 +22,7 @@ export class SideNavCooperatorComponent {
         this.router.navigateByUrl('/cooperator-my-orders');
         break;
       case 4:
-        this.router.navigateByUrl('/');
+        this.router.navigateByUrl('/cooperator-document-management');
         break;
 
       default:
@@ -43,7 +44,7 @@ export class SideNavCooperatorComponent {
           this.router.navigate(['/cooperator-my-orders']);
           break;
         case '4':
-          this.router.navigate(['/']);
+          this.router.navigate(['/cooperator-document-management']);
           break;
 
       }

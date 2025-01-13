@@ -14,6 +14,7 @@ export class ThemeService {
   }
 
   toggleTheme(): void {
+    this.playClickAudio();
     const currentMode = this.darkModeSubject.value;
     const newMode = !currentMode;
     this.darkModeSubject.next(newMode);
@@ -22,5 +23,11 @@ export class ThemeService {
 
   isDarkMode(): boolean {
     return this.darkModeSubject.value;
+  }
+
+  playClickAudio()
+  {
+    const audio=new Audio('../assets/Audio/click.mp3');
+    audio.play();
   }
 }
