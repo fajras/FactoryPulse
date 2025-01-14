@@ -51,19 +51,6 @@ namespace FIT_Api_Example.Endpoints
                     .Take(pageSize)
                     .ToArrayAsync();
             }
-            //var documents = _db.Documents
-            //                .Select(c => new DocumentResponse
-            //                {
-            //                    ID=c.ID,
-            //                    DocumentType=c.DocumentType,
-            //                    Content=Convert.ToBase64String(c.Content),  
-            //                    CreatedDate=c.CreatedDate,
-            //                    CooperatorID=c.CooperatorID,
-            //                    Status=c.Status,
-            //                    DocumentName=c.DocumentName,
-            //                    UserID=c.UserID
-            //                })
-            //                .ToArray();
 
             DocumentResponse[] documentArray = new DocumentResponse[documents.Length];
            for(int i=0;i<documents.Length;i++)

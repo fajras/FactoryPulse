@@ -26,7 +26,7 @@ import { AdminPurchasesComponent } from './admin-purchases/admin-purchases.compo
 import { AdminStorageComponent } from './admin-storage/admin-storage.component';
 import { FacilityAddComponent } from './facility-add/facility-add.component';
 import {DocumentEditComponent} from './document-edit/document-edit.component';
-
+import { AdminProductAddComponent } from './admin-product-add/admin-product-add.component';
 
 @NgModule({
   declarations: [
@@ -51,7 +51,8 @@ import {DocumentEditComponent} from './document-edit/document-edit.component';
     AdminPurchasesComponent,
     AdminStorageComponent,
     FacilityAddComponent,
-    DocumentEditComponent
+    DocumentEditComponent,
+    AdminProductAddComponent
   ],
   imports: [
     CommonModule,
