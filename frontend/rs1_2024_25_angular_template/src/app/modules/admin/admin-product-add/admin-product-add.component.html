@@ -1,0 +1,88 @@
+<div class="registration-container">
+  <div class="registration-form">
+    <button type="button" (click)="goBack()" class="btn-back">
+      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-tools" viewBox="0 0 16 16">
+        <path
+          d="M1 0 0 1l2.2 3.081a1 1 0 0 0 .815.419h.07a1 1 0 1 1 .708.293l2.675 2.675-2.617 2.654A3.003 3.003 0 0 0 0 13a3 3 0 1 0 5.878-.851l2.654-2.617.968.968-.305.914a1 1 0 0 0 .242 1.023l3.27 3.27a.997.997 0 0 0 1.414 0l1.586-1.586a.997.997 0 0 0 0-1.414l-3.27-3.27a1 1 0 0 0-1.023-.242L10.5 9.5l-.96-.96 2.68-2.643A3.005 3.005 0 0 0 16 3q0-.405-.102-.777l-2.14 2.141L12 4l-.364-1.757L13.777.102a3 3 0 0 0-3.675 3.68L7.462 6.46 4.793 3.793a1 1 0 0 1-.293-.707v-.071a1 1 0 0 0-.419-.814zm9.646 10.646a.5.5 0 0 1 .708 0l2.914 2.915a.5.5 0 0 1-.707.707l-2.915-2.914a.5.5 0 0 1 0-.708M3 11l.471.242.529.026.287.445.445.287.026.529L5 13l-.242.471-.026.529-.445.287-.287.445-.529.026L3 15l-.471-.242L2 14.732l-.287-.445L1.268 14l-.026-.529L1 13l.242-.471.026-.529.445-.287.287-.445.529-.026z" />
+      </svg>
+    </button>
+    <h2>ADD PRODUCT </h2>
+    <form [formGroup]="productForm" (ngSubmit)="addProduct()">
+      <div class="form-group">
+        <label for="materialID">Material ID</label>
+        <input id="materialID" name="materialID" class="form-control" required
+               [ngClass]="{ 'is-invalid': productForm.get('materialID')?.invalid && productForm.get('materialID')?.touched }"
+               formControlName="materialID"/>
+        <div *ngIf="productForm.get('materialID')?.invalid && productForm.get('materialID')?.touched" class="error-message">
+          Material ID is required.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="productName">Product Name</label>
+        <input id="productName" name="productName" class="form-control" required
+               formControlName="productName"/>
+        <div *ngIf="productForm.get('productName')?.invalid && productForm.get('productName')?.touched" class="error-message">
+          Product Name is required.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="productDescription">Product Description</label>
+        <input id="productDescription" name="productDescription" class="form-control" required
+               formControlName="productDescription"/>
+        <div *ngIf="productForm.get('productDescription')?.invalid && productForm.get('productDescription')?.touched" class="error-message">
+          Product Description is required.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="productImages">Product Images</label>
+        <input id="productImages" name="productImages" class="form-control" required
+               formControlName="productImages"/>
+        <div *ngIf="productForm.get('productImages')?.invalid && productForm.get('productImages')?.touched" class="error-message">
+          Product Images is required.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="unitPrice">Unit price</label>
+        <input id="unitPrice" name="unitPrice" class="form-control" required
+               formControlName="unitPrice"/>
+        <div *ngIf="productForm.get('unitPrice')?.invalid && productForm.get('unitPrice')?.touched" class="error-message">
+            Unit Prices is required.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="process">Process</label>
+        <input id="process" name="process" class="form-control" required
+               formControlName="process"/>
+        <div *ngIf="productForm.get('process')?.invalid && productForm.get('process')?.touched" class="error-message">
+          Process is required.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="category">Category</label>
+        <input id="category" name="category" class="form-control" required
+               formControlName="category"/>
+        <div *ngIf="productForm.get('category')?.invalid && productForm.get('category')?.touched" class="error-message">
+          Category is required.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="machineID">Machine ID</label>
+        <input id="machineID" name="machineID" class="form-control" required
+               formControlName="machineID"/>
+        <div *ngIf="productForm.get('machineID')?.invalid && productForm.get('machineID')?.touched" class="error-message">
+          Machine ID is required.
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary full-width" [disabled]="productForm.invalid">Add Product</button>
+    </form>
+  </div>
+</div>
+
