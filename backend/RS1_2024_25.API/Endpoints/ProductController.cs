@@ -32,7 +32,8 @@ namespace FIT_Api_Example.Endpoints
                 Process = request.Process,
                 Category = request.Category,
                 MaterialID = request.MaterialID,
-                MachineID = request.MachineID
+                MachineID = request.MachineID,
+                ArrayIndex=request.ArrayIndex,
             };
 
             _db.Products.Add(product);

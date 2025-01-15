@@ -11,8 +11,18 @@
       <div class="form-group">
         <label for="materialID">Material ID</label>
         <input id="materialID" name="materialID" class="form-control" required
+               [ngModel]="product?.materialID"
                [ngClass]="{ 'is-invalid': productForm.get('materialID')?.invalid && productForm.get('materialID')?.touched }"
                formControlName="materialID"/>
+
+        <select id="materialID" name="materialID" class="form-control" required
+                formControlName="materialID"
+                (change)="test($event)">
+          <option *ngFor="let facility of facilites" [value]="facility.facilityID">
+            {{facility.facilityName}}
+          </option>
+        </select>
+
         <div *ngIf="productForm.get('materialID')?.invalid && productForm.get('materialID')?.touched" class="error-message">
           Material ID is required.
         </div>
@@ -21,7 +31,8 @@
       <div class="form-group">
         <label for="productName">Product Name</label>
         <input id="productName" name="productName" class="form-control" required
-               formControlName="productName"/>
+               formControlName="productName"
+        [ngModel]="product?.productName"/>
         <div *ngIf="productForm.get('productName')?.invalid && productForm.get('productName')?.touched" class="error-message">
           Product Name is required.
         </div>
@@ -30,7 +41,8 @@
       <div class="form-group">
         <label for="productDescription">Product Description</label>
         <input id="productDescription" name="productDescription" class="form-control" required
-               formControlName="productDescription"/>
+               formControlName="productDescription"
+        [ngModel]="product?.productDescription"/>
         <div *ngIf="productForm.get('productDescription')?.invalid && productForm.get('productDescription')?.touched" class="error-message">
           Product Description is required.
         </div>
@@ -38,8 +50,9 @@
 
       <div class="form-group">
         <label for="productImages">Product Images</label>
-        <input id="productImages" name="productImages" class="form-control" required
-               formControlName="productImages"/>
+        <input type="file" id="productImages" name="productImages" class="form-control" required
+               formControlName="productImages"
+        [ngModel]="product?.productImages"/>
         <div *ngIf="productForm.get('productImages')?.invalid && productForm.get('productImages')?.touched" class="error-message">
           Product Images is required.
         </div>
@@ -47,8 +60,9 @@
 
       <div class="form-group">
         <label for="unitPrice">Unit price</label>
-        <input id="unitPrice" name="unitPrice" class="form-control" required
-               formControlName="unitPrice"/>
+        <input type="number" id="unitPrice" name="unitPrice" class="form-control" required
+               formControlName="unitPrice"
+        [ngModel]="product?.unitPrice"/>
         <div *ngIf="productForm.get('unitPrice')?.invalid && productForm.get('unitPrice')?.touched" class="error-message">
             Unit Prices is required.
         </div>
@@ -57,7 +71,8 @@
       <div class="form-group">
         <label for="process">Process</label>
         <input id="process" name="process" class="form-control" required
-               formControlName="process"/>
+               formControlName="process"
+        [ngModel]="product?.process"/>
         <div *ngIf="productForm.get('process')?.invalid && productForm.get('process')?.touched" class="error-message">
           Process is required.
         </div>
@@ -66,16 +81,33 @@
       <div class="form-group">
         <label for="category">Category</label>
         <input id="category" name="category" class="form-control" required
-               formControlName="category"/>
+               formControlName="category"
+        />
         <div *ngIf="productForm.get('category')?.invalid && productForm.get('category')?.touched" class="error-message">
           Category is required.
         </div>
-      </div>
 
-      <div class="form-group">
+      </div>
+      <div>
+        <label for="facilityID">Facility ID</label>
+        <select id="facilityID" name="facilityID" class="form-control" required
+        formControlName="facilityID"
+                (change)="test($event)">
+          <option *ngFor="let facility of facilites" [value]="facility.facilityID">
+            {{facility.facilityName}}
+          </option>
+        </select>
+      </div>
+      <div *ngIf="facilityChosen" class="form-group">
         <label for="machineID">Machine ID</label>
-        <input id="machineID" name="machineID" class="form-control" required
-               formControlName="machineID"/>
+        <select id="machineID" name="machineID" class="form-control" required
+                formControlName="machineID"
+                [ngModel]="product?.machineID">
+          <option *ngFor="let machine of machines" [value]="machine.machineName">
+            {{machine.machineName}}
+          </option>
+        </select>
+
         <div *ngIf="productForm.get('machineID')?.invalid && productForm.get('machineID')?.touched" class="error-message">
           Machine ID is required.
         </div>
