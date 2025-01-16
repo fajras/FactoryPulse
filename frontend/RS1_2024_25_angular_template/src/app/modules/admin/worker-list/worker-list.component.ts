@@ -9,9 +9,10 @@ import {Worker} from './WorkerVM';
 import {ThemeService} from '../../../services/theme.service';
 
 @Component({
-  selector: 'app-worker-list',
-  templateUrl: './worker-list.component.html',
-  styleUrl: './worker-list.component.css'
+    selector: 'app-worker-list',
+    templateUrl: './worker-list.component.html',
+    styleUrl: './worker-list.component.css',
+    standalone: false
 })
 export class WorkerListComponent {
   user?: User;

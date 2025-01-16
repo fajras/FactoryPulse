@@ -5,9 +5,10 @@ import { EditSupplierVM } from '../supplier-list/SupplierVM';
 import {ToastrService} from 'ngx-toastr';
 
 @Component({
-  selector: 'app-supplier-edit',
-  templateUrl: './supplier-edit.component.html',
-  styleUrls: ['./supplier-edit.component.css'],
+    selector: 'app-supplier-edit',
+    templateUrl: './supplier-edit.component.html',
+    styleUrls: ['./supplier-edit.component.css'],
+    standalone: false
 })
 export class SupplierEditComponent {
   supplier: EditSupplierVM = new EditSupplierVM();

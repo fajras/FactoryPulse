@@ -6,9 +6,10 @@ import {User} from '../../../models/user.model';
 import {AuthService} from '../../../services/auth-services/auth.service';
 
 @Component({
-  selector: 'app-create-order',
-  templateUrl: './create-order.component.html',
-  styleUrl: './create-order.component.css'
+    selector: 'app-create-order',
+    templateUrl: './create-order.component.html',
+    styleUrl: './create-order.component.css',
+    standalone: false
 })
 export class CreateOrderComponent {
   order = {

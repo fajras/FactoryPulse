@@ -1,9 +1,10 @@
 import {Component, HostListener} from '@angular/core';
 import { Router } from '@angular/router';
 @Component({
-  selector: 'app-side-nav',
-  templateUrl: './side-nav.component.html',
-  styleUrls: ['./side-nav.component.css']
+    selector: 'app-side-nav',
+    templateUrl: './side-nav.component.html',
+    styleUrls: ['./side-nav.component.css'],
+    standalone: false
 })
 export class SideNavComponent {
 
@@ -39,7 +40,6 @@ export class SideNavComponent {
         this.router.navigateByUrl('/admin-storage');
         break;
       case 10:
-//window.location.href = "http://localhost:4200/document-management";
         this.router.navigateByUrl('/document-management');
         break;
       case 11:

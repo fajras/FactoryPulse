@@ -13,14 +13,14 @@ import { ReactiveFormsModule } from '@angular/forms';
   declarations: [
     LoginComponent,
     RegisterComponent,
-    LogoutComponent,
-    RegisterUserComponent
+    LogoutComponent
   ],
   imports: [
     CommonModule,
     AuthRoutingModule,
     FormsModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    RegisterUserComponent
   ],
   exports:
     [RegisterUserComponent,LoginComponent]

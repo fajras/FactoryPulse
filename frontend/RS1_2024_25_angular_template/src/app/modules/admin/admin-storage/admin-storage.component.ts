@@ -8,9 +8,10 @@ import {Router} from '@angular/router';
 import {ThemeService} from '../../../services/theme.service';
 
 @Component({
-  selector: 'app-admin-storage',
-  templateUrl: './admin-storage.component.html',
-  styleUrl: './admin-storage.component.css'
+    selector: 'app-admin-storage',
+    templateUrl: './admin-storage.component.html',
+    styleUrl: './admin-storage.component.css',
+    standalone: false
 })
 export class AdminStorageComponent  implements OnInit {
   materials: Material[] = [];

@@ -4,9 +4,10 @@ import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { FormsModule } from '@angular/forms';
 @Component({
-  selector: 'app-add-facility',
-  templateUrl: './facility-add.component.html',
-  styleUrls: ['./facility-add.component.css'],
+    selector: 'app-add-facility',
+    templateUrl: './facility-add.component.html',
+    styleUrls: ['./facility-add.component.css'],
+    standalone: false
 })
 export class FacilityAddComponent {
   facility = {

@@ -6,9 +6,10 @@ import {ToastrService} from 'ngx-toastr';
 import {EditCustomerVM} from '../customer-list/CustomerVM';
 
 @Component({
-  selector: 'app-customer-edit',
-  templateUrl: './customer-edit.component.html',
-  styleUrl: './customer-edit.component.css'
+    selector: 'app-customer-edit',
+    templateUrl: './customer-edit.component.html',
+    styleUrl: './customer-edit.component.css',
+    standalone: false
 })
 export class CustomerEditComponent {
   customer: EditCustomerVM = new EditCustomerVM();
