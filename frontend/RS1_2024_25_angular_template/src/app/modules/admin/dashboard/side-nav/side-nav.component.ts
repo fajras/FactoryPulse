@@ -45,6 +45,9 @@ export class SideNavComponent {
       case 11:
         this.router.navigateByUrl('/facility');
         break;
+      case 12:
+        this.router.navigateByUrl('/admin-products');
+        break;
       default:
         console.error(`Invalid page number: ${pageNumber}`);
         break;
@@ -86,6 +89,9 @@ export class SideNavComponent {
           break;
         case "'":
           this.router.navigate(['/facility']);
+          break;
+        case "+":
+          this.router.navigate(['/admin-products']);
           break;
         default:
           break;

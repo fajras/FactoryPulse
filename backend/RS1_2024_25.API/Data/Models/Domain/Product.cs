@@ -12,11 +12,11 @@ namespace RS1_2024_25.API.Data.Models.Domain
 
         public string ProductName { get; set; }
         public string ProductDescription { get; set; }
-        public List<string> ProductImages { get; set; } // List<string> to store multiple image URLs
+        public string ProductImages { get; set; } 
         public decimal UnitPrice { get; set; }
         public string Process { get; set; }
         public string Category { get; set; }
-
+        public int ArrayIndex { get; set; }
         [ForeignKey(nameof(Machine))]
         public int MachineID { get; set; }
 

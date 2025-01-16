@@ -125,6 +125,6 @@ export class DocumentEditComponent implements OnInit {
     }
 
   goBack(): void {
-    this.router.navigate(['/document-management']);
+    this.router.navigate(['/product-management']);
   }
 }

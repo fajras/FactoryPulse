@@ -36,6 +36,8 @@ import {DocumentEditComponent} from './modules/admin/document-edit/document-edit
 import {
   CooperatorDocumentManagementComponent
 } from './modules/cooperator/cooperator-document-management/cooperator-document-management.component';
+import {AdminProductAddComponent} from './modules/admin/admin-product-add/admin-product-add.component';
+import {AdminProductsComponent} from './modules/admin/admin-products/admin-products.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/landing-page', pathMatch: 'full' }, // Default ruta
@@ -62,7 +64,10 @@ const routes: Routes = [
   { path: 'document-management', component: DocumentManagementComponent },
   { path: 'facility', component: FacilityListComponent },
   { path: 'facility-add', component: FacilityAddComponent },
-  {path: 'document-edit/:id', component:DocumentEditComponent},
+  { path: 'document-edit/:id', component:DocumentEditComponent},
+  { path: 'admin-product-add', component: AdminProductAddComponent },
+  { path: 'admin-products',component: AdminProductsComponent },
+
 
 
 

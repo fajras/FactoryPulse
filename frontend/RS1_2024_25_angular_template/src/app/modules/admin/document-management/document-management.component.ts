@@ -11,6 +11,7 @@ import CryptoJS from 'crypto-js';
 import {HttpClient} from '@angular/common/http';
 import {AESDto} from '../../../models/AESDto';
 import {MyConfig} from '../../../my-config';
+import {MatStepper} from '@angular/material/stepper';
 
 @Component({
     selector: 'app-document-management',
@@ -485,7 +486,7 @@ export class DocumentManagementComponent implements OnInit {
       horizontalPosition: 'left', // Može biti 'start', 'center', 'end', ili 'left'/'right'
       panelClass: ['mat-snack-bar-container'],
     });
-    this.playNotificationAudio();
+    this.playErrorAudio();
     this.closeDropUpload();
   }
 

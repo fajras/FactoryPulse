@@ -204,10 +204,7 @@ export class AdminStorageComponent  implements OnInit {
       },
     });
   }
-
-
 }
-
 interface Material {
   materialID: number;
   materialName: string;
@@ -216,4 +213,7 @@ interface Material {
   reorderLevel:number;
   status: boolean;
 }
+
+
+
 

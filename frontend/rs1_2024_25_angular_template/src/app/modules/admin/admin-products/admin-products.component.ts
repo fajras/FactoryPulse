@@ -1,0 +1,179 @@
+import {Component, HostListener} from '@angular/core';
+import {Facility, Location, Machine} from '../facility/facilityVM';
+import {User} from '../../../models/user.model';
+import {AuthService} from '../../../services/auth-services/auth.service';
+import {Router} from '@angular/router';
+import {HttpClient} from '@angular/common/http';
+import {ToastrService} from 'ngx-toastr';
+import {ThemeService} from '../../../services/theme.service';
+import {Product} from '../../../models/productDto';
+
+@Component({
+  selector: 'app-admin-products',
+  standalone: false,
+
+  templateUrl: './admin-products.component.html',
+  styleUrl: './admin-products.component.css'
+})
+export class AdminProductsComponent {
+  products: Product[] = [];
+  filterProducts: Product[] = [];
+  suggestedProducts: string[] = [];
+  locations: Location[] = [];
+  selectedSuggestionIndex: number = -1;
+  isDarkMode: boolean = false;
+
+  private productApi = 'http://localhost:7000/api/Product';
+  private locationApi = 'http://localhost:7000/api/location';
+  private machineApi = 'http://localhost:7000/machines';
+  private facilityApi ='http://localhost:7000/Facilities';
+  private materialApi = 'http://localhost:7000/Material';
+
+  searchQuery: string = '';
+  user?: User;
+  currentStep = 1;
+
+  constructor(
+    private authService: AuthService,
+    private router: Router,
+    private http: HttpClient,
+    private toastr: ToastrService,
+    public  themeService: ThemeService
+  ) {}
+  ngOnInit(): void {
+    this.themeService.darkMode$.subscribe((mode) => {
+      this.isDarkMode = mode;
+    });
+
+    this.loadProducts();
+    this.authService.user().subscribe({
+      next: (response) => {
+        this.user = response;
+      },
+    });
+    this.user = this.authService.getuser();
+  }
+
+
+  onLogout(): void {
+    this.authService.logout();
+    this.router.navigateByUrl('/');
+  }
+
+  goBack(): void {
+    if (this.currentStep === 1) {
+      this.router.navigate(['/landing-page']);
+    }
+  }
+
+  loadProducts(): void {
+    this.http.get<Product[]>(this.productApi).subscribe({
+      next: (data) => {
+        this.products = data.sort((a:Product, b:Product) =>
+          a.productName.localeCompare(b.productName)
+        );
+        this.filterProducts = [...this.products];
+        this.selectedSuggestionIndex = -1;
+      },
+      error: (err) => {
+        console.error('Failed to load products:', err);
+      },
+    });
+
+  }
+  toggleTheme(): void {
+    this.isDarkMode = !this.isDarkMode;
+  }
+
+
+
+  filProducts(): void {
+    const query = this.searchQuery.toLowerCase();
+    this.filterProducts = this.products.filter((product) =>
+      product.productName.toLowerCase().includes(query)
+    );
+
+    this.suggestedProducts = this.filterProducts
+      .map((product) => product.productName)
+      .slice(0, 5);
+    this.selectedSuggestionIndex = -1;
+  }
+
+  applySuggestion(suggestion: string): void {
+    this.searchQuery = suggestion;
+    this.filProducts();
+    this.suggestedProducts = [];
+    this.selectedSuggestionIndex = -1;
+  }
+
+  @HostListener('document:click', ['$event'])
+  onClickOutside(event: MouseEvent): void {
+    const target = event.target as HTMLElement;
+
+    if (
+      !target.closest('.search-container')
+    ) {
+      this.suggestedProducts = [];
+      this.selectedSuggestionIndex = -1;
+    }
+  }
+
+
+  deleteProduct(productID: number): void {
+    console.log(productID)
+    this.http.delete(`${this.productApi}/${productID}`).subscribe({
+      next: () => {
+        this.products = this.products.filter(s => s.productID !== productID);
+        this.filterProducts = this.filterProducts.filter(s => s.productID !== productID);
+
+        this.toastr.success('Product deleted successfully.', 'Success');
+      },
+      error: (err) => {
+        console.error('Failed to delete product:', err);
+        this.toastr.error('Failed to delete product.', 'Error');
+      },
+    });
+  }
+
+
+  updateProduct(product: Product): void {
+    console.log('Sending update request:', product);
+    this.http.put(`${this.productApi}/${product.productID}`, product).subscribe({
+      next: (response) => {
+        console.log('Update response:', response);
+        this.toastr.success('Product updated successfully!', 'Success');
+      },
+      error: (err) => {
+        console.error('Failed to update product:', err);
+        this.toastr.error('Failed to update product.', 'Error');
+      },
+    });
+  }
+
+  addNewFacility(): void {
+    this.router.navigate(['/admin-product-add']);
+  }
+
+  @HostListener('keydown', ['$event'])
+  handleKeydown(event: KeyboardEvent): void {
+    if (this.suggestedProducts.length > 0) {
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        this.selectedSuggestionIndex =
+          (this.selectedSuggestionIndex + 1) % this.suggestedProducts.length;
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        this.selectedSuggestionIndex =
+          (this.selectedSuggestionIndex - 1 + this.suggestedProducts.length) %
+          this.suggestedProducts.length;
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        if (this.selectedSuggestionIndex >= 0) {
+          this.applySuggestion(
+            this.suggestedProducts[this.selectedSuggestionIndex]
+          );
+        }
+      }
+    }
+  }
+}

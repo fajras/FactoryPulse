@@ -38,16 +38,16 @@
     <i class="bi bi-box"></i>
     <span>Storage</span>
   </div>
-  <div class="nav-item" [class.active]="isActive('/document-management')" >
+  <div class="nav-item" [class.active]="isActive('/document-management')"  (click)="goToPage(10)">
     <i class="bi bi-file-earmark-text"></i>
-    <span (click)="goToPage(10)" >Documents</span>
+    <span>Documents</span>
   </div>
-
   <div class="nav-item" [class.active]="isActive('/facility')" (click)="goToPage(11)">
     <i class="bi bi-building"></i>
     <span>Facility</span>
   </div>
-
-
-
+  <div class="nav-item" [class.active]="isActive('/admin-products')"  (click)="goToPage(12)">
+    <i class="bi bi-file-earmark-text"></i>
+    <span>Product</span>
+  </div>
 </div>
