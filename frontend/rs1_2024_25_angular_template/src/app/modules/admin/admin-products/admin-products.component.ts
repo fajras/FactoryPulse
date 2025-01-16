@@ -119,9 +119,9 @@ export class AdminProductsComponent {
   }
 
 
-  deleteProduct(productID: number): void {
+  deleteProduct(productID: number,materialID:number): void {
     console.log(productID)
-    this.http.delete(`${this.productApi}/${productID}`).subscribe({
+    this.http.delete(`${this.productApi}/${productID}/${materialID}`).subscribe({
       next: () => {
         this.products = this.products.filter(s => s.productID !== productID);
         this.filterProducts = this.filterProducts.filter(s => s.productID !== productID);
@@ -138,7 +138,7 @@ export class AdminProductsComponent {
 
   updateProduct(product: Product): void {
     console.log('Sending update request:', product);
-    this.http.put(`${this.productApi}/${product.productID}`, product).subscribe({
+    this.http.put(`${this.productApi}/${product.productID}/${product.materialID}`, product).subscribe({
       next: (response) => {
         console.log('Update response:', response);
         this.toastr.success('Product updated successfully!', 'Success');
