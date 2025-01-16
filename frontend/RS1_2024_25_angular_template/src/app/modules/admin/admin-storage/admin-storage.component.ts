@@ -6,7 +6,6 @@ import {User} from '../../../models/user.model';
 import {AuthService} from '../../../services/auth-services/auth.service';
 import {Router} from '@angular/router';
 import {ThemeService} from '../../../services/theme.service';
-import {Material}
 
 @Component({
     selector: 'app-admin-storage',
@@ -205,9 +204,16 @@ export class AdminStorageComponent  implements OnInit {
       },
     });
   }
-
-
 }
+interface Material {
+  materialID: number;
+  materialName: string;
+  unitOfMeasure: string;
+  quantityAvailable: number;
+  reorderLevel:number;
+  status: boolean;
+}
+
 
 
 

@@ -9,4 +9,5 @@ export interface Product
   process:string,
   category: string,
   machineID: number,
+  ArrayIndex: number,
 }

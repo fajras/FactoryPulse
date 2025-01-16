@@ -21,9 +21,10 @@ export class AdminProductAddComponent implements OnInit {
   productForm!: FormGroup;
   machines?:Machine[]=[];
   facilites?:Facility[]=[];
+  materials?:Material[]=[];
   facilityChosen:boolean=false;
 
-  private apiUrl = 'http://localhost:7000/api/Product';
+  private productApi = 'http://localhost:7000/api/Product';
   private locationApi = 'http://localhost:7000/api/location';
   private machineApi = 'http://localhost:7000/machines';
   private facilityApi ='http://localhost:7000/Facilities';
@@ -41,15 +42,15 @@ export class AdminProductAddComponent implements OnInit {
 
   ngOnInit(): void {
     this.productForm = this.fb.group({
-      materialID: ['', [Validators.required, noWhitespaceValidator]],
+      materialID: ['', [Validators.required]],
       productName: ['', [Validators.required, noWhitespaceValidator]],
       productDescription: ['', [Validators.required, noWhitespaceValidator]],
       productImages: ['', [Validators.required, noWhitespaceValidator]],
       unitPrice: ['', [Validators.required]],
       process: ['', [Validators.required, noWhitespaceValidator]],
       category: ['', [Validators.required, noWhitespaceValidator]],
-      machineID: ['', [Validators.required, noWhitespaceValidator]],
-      facilityID: ['', [Validators.required, noWhitespaceValidator]],
+      machineID: ['', [Validators.required]],
+      facilityID: ['', [Validators.required]],
     });
 
     console.log(this.productForm.get('facilityID')?.value);
@@ -73,31 +74,51 @@ export class AdminProductAddComponent implements OnInit {
       }
     });
 
-    this.http.get<Material>.get(this.materialApi).subscribe({})
-
+    this.http.get<Material[]>(this.materialApi).subscribe({
+      next: (data) => {
+        // Check if `data` is a single object and convert it to an array
+        if (!Array.isArray(data)) {
+          this.materials = [data]; // Wrap the object in an array
+        } else {
+          this.materials = data; // It's already an array
+        }
+        console.log(this.materials);
+      },
+      error: (error: any): void => {
+        console.log(error);
+      }
+    });
   }
 
 
   addProduct(): void {
-    console.log(this.productForm.value);
-    this.product= this.productForm.value;
+    this.product= {
+      ArrayIndex: 0,
+      ...this.productForm.value
+    };
     console.log(this.product);
+    this.http.post<Product>(this.productApi,this.product).subscribe({
+    next: (data): void => {
+      console.log(data);
+    },
+    error: (error: any): void => {
+      console.log(error);
+    }
+    })
   }
 
   goBack(): void {
     //this.router.navigate(['/facility']);
   }
-  test(event: Event): void
+  getData(): void
   {
     console.log(this.productForm.get('facilityID')?.value);
     console.log('triggered');
     this.http.get<Facility[]>(this.facilityApi).subscribe({
       next: (data) => {
         this.facilites=data;
-        console.log(this.facilites);
       },
       error: (error) => {
-        console.log(error);
       }
     })
 
@@ -108,14 +129,25 @@ export class AdminProductAddComponent implements OnInit {
         // Check if `data` is a single object and convert it to an array
         if (!Array.isArray(data)) {
           this.machines = [data]; // Wrap the object in an array
+          for(let i=0;i<this.machines.length;i++)
+            console.log(this.machines[i]);
         } else {
           this.machines = data; // It's already an array
         }
-        console.log(this.machines);
       },
       error: (error: any): void => {
-        console.log(error);
       }
     });
   }
 }
+
+export interface Material {
+  materialID: number;
+  materialName: string;
+  unitOfMeasure: string;
+  quantityAvailable: number;
+  reorderLevel:number;
+  status: boolean;
+}
+
+

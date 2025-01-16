@@ -8,23 +8,19 @@
     </button>
     <h2>ADD PRODUCT </h2>
     <form [formGroup]="productForm" (ngSubmit)="addProduct()">
-      <div class="form-group">
-        <label for="materialID">Material ID</label>
-        <input id="materialID" name="materialID" class="form-control" required
-               [ngModel]="product?.materialID"
-               [ngClass]="{ 'is-invalid': productForm.get('materialID')?.invalid && productForm.get('materialID')?.touched }"
-               formControlName="materialID"/>
 
-        <select id="materialID" name="materialID" class="form-control" required
+      <div class="form-group">
+        <label for="materialName">Material Name</label>
+        <select id="materialName" name="materialName" class="form-control" required
                 formControlName="materialID"
-                (change)="test($event)">
-          <option *ngFor="let facility of facilites" [value]="facility.facilityID">
-            {{facility.facilityName}}
+                (change)="getData()">
+          <option *ngFor="let material of materials" [value]="material.materialID">
+            {{material.materialName}}
           </option>
         </select>
 
-        <div *ngIf="productForm.get('materialID')?.invalid && productForm.get('materialID')?.touched" class="error-message">
-          Material ID is required.
+        <div *ngIf="productForm.get('materialName')?.invalid && productForm.get('materialName')?.touched" class="error-message">
+          Material is required.
         </div>
       </div>
 
@@ -88,11 +84,11 @@
         </div>
 
       </div>
-      <div>
-        <label for="facilityID">Facility ID</label>
-        <select id="facilityID" name="facilityID" class="form-control" required
+      <div class="form-group">
+        <label for="facilityName">Facility ID </label>
+        <select id="facilityName" name="facilityName" class="form-control" required
         formControlName="facilityID"
-                (change)="test($event)">
+                (change)="getData()">
           <option *ngFor="let facility of facilites" [value]="facility.facilityID">
             {{facility.facilityName}}
           </option>
@@ -101,9 +97,8 @@
       <div *ngIf="facilityChosen" class="form-group">
         <label for="machineID">Machine ID</label>
         <select id="machineID" name="machineID" class="form-control" required
-                formControlName="machineID"
-                [ngModel]="product?.machineID">
-          <option *ngFor="let machine of machines" [value]="machine.machineName">
+                formControlName="machineID">
+          <option *ngFor="let machine of machines" [value]="machine.machineID">
             {{machine.machineName}}
           </option>
         </select>
@@ -113,7 +108,16 @@
         </div>
       </div>
 
-      <button type="submit" class="btn-primary full-width" [disabled]="productForm.invalid">Add Product</button>
+      <div class="form-actions">
+
+        <button type="submit" class="btn-primary full-width" [disabled]="productForm.invalid">
+          ADD PRODUCT
+        </button>
+        <div *ngIf="productForm.invalid" class="error-message">
+          Form is invalid. Please fill out all required fields.
+        </div>
+        <button type="button" class="btn-secondary full-width" (click)="goBack()">Close</button>
+      </div>
     </form>
   </div>
 </div>
