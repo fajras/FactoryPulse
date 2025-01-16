@@ -58,7 +58,6 @@
           <th>PROCESS</th>
           <th>CATEGORY</th>
           <th>MACHINE NAME</th>
-          <th></th>
           <th>
             <i
               class="bi bi-plus-circle-fill add-icon"
@@ -74,7 +73,7 @@
         </thead>
         <tbody>
         <ng-container *ngFor="let product of filterProducts; let i = index">
-          <!-- Facility Row -->
+          <!-- Product Row -->
           <tr>
             <td>{{ i + 1 }}</td>
             <td>
@@ -137,10 +136,9 @@
               <button
                 class="btn btn-delete ms-2"
                 [ngClass]="{ 'dark-mode': isDarkMode }"
-                (click)="deleteProduct(product.productID)">
+                (click)="deleteProduct(product.productID,product.materialID)">
                 Delete
               </button>
-            </td>
           </tr>
         </ng-container>
         </tbody>
