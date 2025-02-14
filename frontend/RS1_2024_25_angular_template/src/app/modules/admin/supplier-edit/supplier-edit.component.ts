@@ -1,8 +1,7 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { HttpClient } from '@angular/common/http';
-import { EditSupplierVM } from '../supplier-list/SupplierVM';
 import {ToastrService} from 'ngx-toastr';
+import {SupplierService} from '../../../endpoints/supplier-endpoints/supplier.service';
 
 @Component({
     selector: 'app-supplier-edit',
@@ -11,15 +10,14 @@ import {ToastrService} from 'ngx-toastr';
     standalone: false
 })
 export class SupplierEditComponent {
-  supplier: EditSupplierVM = new EditSupplierVM();
-
-  private apiUrl = 'http://localhost:7000/api/supplier';
+  supplier: any;
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private http: HttpClient,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    private supplierService:SupplierService
+
   ) {}
 
   ngOnInit(): void {
@@ -28,14 +26,14 @@ export class SupplierEditComponent {
   }
 
   loadSupplierData(id: number): void {
-    this.http.get<EditSupplierVM>(`${this.apiUrl}/${id}`).subscribe({
+    this.supplierService.getSupplierById(id).subscribe({
       next: (data) => {
         console.log('Supplier data loaded:', data);
         this.supplier = data;
       },
       error: (err) => {
         console.error('Failed to load supplier data:', err);
-        this.toastr.error('Failed to load supplier data.', 'Error'); // Error notification
+        this.toastr.error('Failed to load supplier data.', 'Error');
         this.router.navigate(['/supplier-list']);
       },
     });
@@ -44,14 +42,14 @@ export class SupplierEditComponent {
 
   saveChanges(): void {
     const id = this.route.snapshot.params['id'];
-    this.http.put(`${this.apiUrl}/${id}`, this.supplier).subscribe({
+    this.supplierService.updateSupplier(id, this.supplier).subscribe({
       next: () => {
-        this.toastr.success('Changes saved successfully!', 'Success'); // Success notification
-        setTimeout(() => this.router.navigate(['/supplier-list']), 1500); // Redirect after 1.5 seconds
+        this.toastr.success('Changes saved successfully!', 'Success');
+        setTimeout(() => this.router.navigate(['/supplier-list']), 1500);
       },
       error: (err) => {
         console.error('Failed to save changes:', err);
-        this.toastr.error('Failed to save changes.', 'Error'); // Error notification
+        this.toastr.error('Failed to save changes.', 'Error');
       },
     });
   }

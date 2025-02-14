@@ -15,7 +15,7 @@ export class SupplierService {
     return this.http.get<Supplier[]>(`${this.baseUrl}`);
   }
 
-  getSupplier(id: number): Observable<Supplier> {
+  getSupplierById(id: number): Observable<Supplier> {
     return this.http.get<Supplier>(`${this.baseUrl}/${id}`);
   }
 

@@ -98,14 +98,7 @@ const routes: Routes = [
       import('./modules/admin/admin.module').then((m) => m.AdminModule),
   },
 
-  // Lazy loading za pojedinačne admin submodule
-  {
-    path: 'admin/users',
-    loadChildren: () =>
-      import('./modules/admin/user-management/user-management.module').then(
-        (m) => m.UserManagementModule
-      ),
-  },
+
 
 
   // Public module lazy loading

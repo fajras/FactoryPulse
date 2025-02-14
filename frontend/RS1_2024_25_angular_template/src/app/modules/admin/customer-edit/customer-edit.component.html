@@ -6,8 +6,8 @@
       </svg>
     </button>
     <h2>EDIT CUSTOMER</h2>
-    <form #editForm="ngForm" (ngSubmit)="saveChanges()">
-      <div class="form-group" *ngIf="customer">
+    <form #editForm="ngForm" (ngSubmit)="saveChanges()" *ngIf="customer">
+      <div class="form-group" >
         <label for="companyName">Company Name</label>
         <input
           id="companyName"

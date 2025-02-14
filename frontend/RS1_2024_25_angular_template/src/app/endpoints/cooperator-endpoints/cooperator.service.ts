@@ -16,7 +16,7 @@ export class CooperatorService {
     return this.http.get<Cooperator[]>(`${this.baseUrl}`);
   }
 
-  getCooperator(id: number): Observable<Cooperator> {
+  getCooperatorById(id: number): Observable<Cooperator> {
     return this.http.get<Cooperator>(`${this.baseUrl}/${id}`);
   }
 

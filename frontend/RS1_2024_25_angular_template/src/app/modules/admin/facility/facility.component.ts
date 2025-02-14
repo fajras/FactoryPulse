@@ -15,7 +15,7 @@ import {ThemeService} from '../../../services/theme.service';
 })
 export class FacilityListComponent {
   facilities: Facility[] = [];
-  filterFaciliTY: Facility[] = [];
+  filterFacility: Facility[] = [];
   suggestedFacilities: string[] = [];
   locations: Location[] = [];
   selectedSuggestionIndex: number = -1;
@@ -78,7 +78,7 @@ export class FacilityListComponent {
         this.facilities = data.sort((a, b) =>
           a.facilityName.localeCompare(b.facilityName)
         );
-        this.filterFaciliTY = [...this.facilities];
+        this.filterFacility = [...this.facilities];
         this.selectedSuggestionIndex = -1;
       },
       error: (err) => {
@@ -98,11 +98,11 @@ export class FacilityListComponent {
 
   filterFacilities(): void {
     const query = this.searchQuery.toLowerCase();
-    this.filterFaciliTY = this.facilities.filter((facility) =>
+    this.filterFacility = this.facilities.filter((facility) =>
       facility.facilityName.toLowerCase().includes(query)
     );
 
-    this.suggestedFacilities = this.filterFaciliTY
+    this.suggestedFacilities = this.filterFacility
       .map((facility) => facility.facilityName)
       .slice(0, 5);
     this.selectedSuggestionIndex = -1;
@@ -133,7 +133,7 @@ export class FacilityListComponent {
     this.http.delete(`${this.apiUrl}/${facilityID}`).subscribe({
       next: () => {
         this.facilities = this.facilities.filter(s => s.facilityID !== facilityID);
-        this.filterFaciliTY = this.filterFaciliTY.filter(s => s.facilityID !== facilityID);
+        this.filterFacility = this.filterFacility.filter(s => s.facilityID !== facilityID);
 
         this.toastr.success('Facility deleted successfully.', 'Success');
       },

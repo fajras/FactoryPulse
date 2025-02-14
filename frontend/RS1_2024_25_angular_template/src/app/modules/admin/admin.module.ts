@@ -3,7 +3,6 @@ import {CommonModule} from '@angular/common';
 import {MatSnackBarModule} from '@angular/material/snack-bar';
 import {AdminRoutingModule} from './admin-routing.module';
 import {DashboardComponent} from './dashboard/dashboard.component';
-import {AdminLayoutComponent} from './admin-layout/admin-layout.component';
 import {AdminErrorPageComponent} from './admin-error-page/admin-error-page.component';
 import {FormsModule} from '@angular/forms';
 import {SharedModule} from '../shared/shared.module';
@@ -26,12 +25,12 @@ import { AdminPurchasesComponent } from './admin-purchases/admin-purchases.compo
 import { AdminStorageComponent } from './admin-storage/admin-storage.component';
 import { FacilityAddComponent } from './facility-add/facility-add.component';
 import {DocumentEditComponent} from './document-edit/document-edit.component';
+import { AdminLayoutComponent } from './admin-layout/admin-layout.component';
 
 
 @NgModule({
   declarations: [
     DashboardComponent,
-    AdminLayoutComponent,
     AdminErrorPageComponent,
     HeaderComponent,
     SideNavComponent,
@@ -51,7 +50,8 @@ import {DocumentEditComponent} from './document-edit/document-edit.component';
     AdminPurchasesComponent,
     AdminStorageComponent,
     FacilityAddComponent,
-    DocumentEditComponent
+    DocumentEditComponent,
+    AdminLayoutComponent
   ],
   imports: [
     CommonModule,

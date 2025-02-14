@@ -36,7 +36,8 @@ namespace RS1_2024_25.API.Endpoints
 
             var workerDtos = workers.Select(worker => new GetAllWorkersDto
             {
-                Id = worker.UserID,
+                WorkerID = worker.WorkerID,
+                UserID=worker.UserID,
                 FirstName = worker.User?.FirstName,
                 LastName = worker.User?.LastName,
                 Email = worker.User?.Email,

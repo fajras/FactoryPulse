@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 namespace RS1_2024_25.API.Endpoints
 {
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("[controller]")]
     public class SupplierController : ControllerBase
     {
         private readonly ISupplierRepository supplierRepository;
@@ -150,10 +150,13 @@ namespace RS1_2024_25.API.Endpoints
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            // Postavi TenantID na 'supplier' direktno
+            Console.WriteLine("Primljen zahtjev za kreiranje suppliera: ");
+
+            Console.WriteLine($"Ime: {supplierDto.FirstName}, Prezime: {supplierDto.LastName}, Email: {supplierDto.Email}");
+
+
             string tenantId = "supplier";
 
-            // Step 1: Create User (for identity and password hashing)
             var user = new IdentityUser
             {
                 UserName = $"{supplierDto.FirstName}.{supplierDto.LastName}",
@@ -163,17 +166,23 @@ namespace RS1_2024_25.API.Endpoints
 
             if (!identityResult.Succeeded)
             {
+                Console.WriteLine("Neuspešno kreiranje Identity User-a:");
+                foreach (var error in identityResult.Errors)
+                {
+                    Console.WriteLine($"Error: {error.Description}");
+                }
+
                 return BadRequest(identityResult.Errors);
             }
+            Console.WriteLine($"User {user.UserName} uspešno kreiran sa ID: {user.Id}");
 
-            // Step 2: Assign Role
             identityResult = await userManager.AddToRoleAsync(user, "Supplier");
             if (!identityResult.Succeeded)
             {
+                Console.WriteLine("Neuspešno dodavanje uloge Supplier!");
                 return BadRequest(identityResult.Errors);
             }
-
-            // Step 3: Save Supplier data including User as a navigation property
+            Console.WriteLine($"User {user.UserName} uspešno dodeljena uloga Supplier.");
             var supplier = new Supplier
             {
                 User = new User
@@ -190,14 +199,17 @@ namespace RS1_2024_25.API.Endpoints
                 SupplierName = supplierDto.SupplierName,
                 SupplierIdNumber = supplierDto.SupplierIdNumber,
             };
-
+            Console.WriteLine("Čuvanje Supplier-a u bazi...");
             await supplierRepository.CreateSupplierAsync(supplier);
+            Console.WriteLine("Supplier uspešno sačuvan!");
 
-            return CreatedAtAction(nameof(GetSupplierById), new { id = supplier.SupplierID }, supplier);
+            //return CreatedAtAction(nameof(GetSupplierById), new { id = supplier.SupplierID }, supplier);
+            return Ok(new { message = "Supplier successfully created", supplier });
+
         }
 
 
-       
+
 
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteSupplier(int id)

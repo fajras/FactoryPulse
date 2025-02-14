@@ -2,10 +2,10 @@ import { Component, HostListener } from '@angular/core';
 import { User } from '../../../models/user.model';
 import { AuthService } from '../../../services/auth-services/auth.service';
 import { Router } from '@angular/router';
-import { HttpClient } from '@angular/common/http';
-import { Supplier } from './SupplierVM';
 import {ToastrService} from 'ngx-toastr';
 import {ThemeService} from '../../../services/theme.service';
+import {SupplierService} from '../../../endpoints/supplier-endpoints/supplier.service';
+import {Supplier} from '../../../models/supplier.model';
 
 @Component({
     selector: 'app-supplier-list',
@@ -22,14 +22,13 @@ export class SupplierListComponent {
   currentStep = 1;
   selectedSuggestionIndex: number = -1;
 
-  private apiUrl = 'http://localhost:7000/api/supplier';
 
   constructor(
     private authService: AuthService,
     private router: Router,
-    private http: HttpClient,
     private toastr: ToastrService,
-    public themeService:ThemeService
+    public themeService:ThemeService,
+    private supplierService:SupplierService
   ) {}
   isDarkMode: boolean = false;
   ngOnInit(): void {
@@ -57,7 +56,7 @@ export class SupplierListComponent {
   }
 
   loadSuppliers(): void {
-    this.http.get<Supplier[]>(this.apiUrl).subscribe({
+    this.supplierService.getSuppliers().subscribe({
       next: (data) => {
         this.suppliers = data.sort((a, b) =>
           a.supplierName.localeCompare(b.supplierName)
@@ -70,6 +69,7 @@ export class SupplierListComponent {
       },
     });
   }
+
   toggleTheme(): void {
     this.isDarkMode = !this.isDarkMode;
   }
@@ -110,7 +110,7 @@ export class SupplierListComponent {
 
 
   deleteSupplier(supplierId: number): void {
-      this.http.delete(`${this.apiUrl}/${supplierId}`).subscribe({
+    this.supplierService.deleteSupplier(supplierId).subscribe({
         next: () => {
           this.suppliers = this.suppliers.filter(s => s.id !== supplierId);
           this.filteredSuppliers = this.filteredSuppliers.filter(s => s.id !== supplierId);

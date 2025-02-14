@@ -1,6 +1,5 @@
-import { User } from './user.model';
-
 export interface Supplier {
+  id:number;
   supplierName: string;
   supplierIdNumber: string;
   userID: number;
