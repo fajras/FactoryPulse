@@ -2,10 +2,10 @@ import { Component, HostListener } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { AuthService } from '../../../services/auth-services/auth.service';
-import { Facility,Machine, Location } from './facilityVM';
 import { User } from '../../../models/user.model';
 import {ToastrService} from 'ngx-toastr';
 import {ThemeService} from '../../../services/theme.service';
+import {Facility, FacilityEndpointService, Machine,Location} from '../../../endpoints/facility-endpoint/facility-endpoint.service';
 
 @Component({
     selector: 'app-facility',
@@ -20,9 +20,7 @@ export class FacilityListComponent {
   locations: Location[] = [];
   selectedSuggestionIndex: number = -1;
   isDarkMode: boolean = false;
-  private apiUrl = 'http://localhost:7000/facilities';
   private locationApi = 'http://localhost:7000/api/location';
-  private machineApi = 'http://localhost:7000/machines';
   searchQuery: string = '';
   user?: User;
   currentStep = 1;
@@ -34,7 +32,8 @@ export class FacilityListComponent {
     private router: Router,
     private http: HttpClient,
     private toastr: ToastrService,
-    public  themeService: ThemeService
+    public  themeService: ThemeService,
+    private facilityService: FacilityEndpointService,
   ) {}
   ngOnInit(): void {
     this.themeService.darkMode$.subscribe((mode) => {
@@ -73,7 +72,7 @@ export class FacilityListComponent {
   }
 
   loadFacilities(): void {
-    this.http.get<Facility[]>(this.apiUrl).subscribe({
+    this.facilityService.getFacilities().subscribe({
       next: (data) => {
         this.facilities = data.sort((a, b) =>
           a.facilityName.localeCompare(b.facilityName)
@@ -130,7 +129,7 @@ export class FacilityListComponent {
 
   deleteFacility(facilityID: number): void {
     console.log(facilityID)
-    this.http.delete(`${this.apiUrl}/${facilityID}`).subscribe({
+    this.facilityService.deleteFacility(facilityID).subscribe({
       next: () => {
         this.facilities = this.facilities.filter(s => s.facilityID !== facilityID);
         this.filterFacility = this.filterFacility.filter(s => s.facilityID !== facilityID);
@@ -147,7 +146,7 @@ export class FacilityListComponent {
 
   updateFacility(facility: Facility): void {
     console.log('Sending update request:', facility);
-    this.http.put(`${this.apiUrl}/${facility.facilityID}`, facility).subscribe({
+    this.facilityService.updateFacility(facility.facilityID, facility).subscribe({
       next: (response) => {
         console.log('Update response:', response);
         this.toastr.success('Facility updated successfully!', 'Success');
@@ -165,7 +164,7 @@ export class FacilityListComponent {
     console.log('Fetching machines for facility:', facility);
     if (!facility.showMachines) {
       // If machines are not loaded yet, fetch them
-      this.http.get<Machine[]>(`${this.machineApi}/facility/${facility.facilityID}`).subscribe({
+      this.facilityService.getMachinesByFacility(facility.facilityID).subscribe({
         next: (data) => {
           facility.machines = data;
           facility.showMachines = true;
@@ -198,7 +197,7 @@ export class FacilityListComponent {
       facilityID: facility.facilityID,
     };
 
-    this.http.post<Machine>(`${this.machineApi}`, payload).subscribe({
+    this.facilityService.addMachine(payload).subscribe({
       next: (response: Machine) => {
         this.toastr.success('Machine added successfully!', 'Success');
 
@@ -219,7 +218,7 @@ export class FacilityListComponent {
   deleteMachine(machineID: number | undefined, facility: Facility): void {
     if (!machineID) return;
 
-    this.http.delete(`${this.machineApi}/${machineID}`).subscribe({
+    this.facilityService.deleteMachine(machineID).subscribe({
       next: () => {
         facility.machines = facility.machines?.filter(machine => machine.machineID !== machineID);
         this.toastr.success('Machine deleted successfully.', 'Success');

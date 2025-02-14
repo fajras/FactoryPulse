@@ -13,7 +13,6 @@ import { TopWigetsComponent } from './dashboard/top-wigets/top-wigets.component'
 import { CooperatorEditComponent } from './cooperator-edit/cooperator-edit.component';
 import { CooperatorListComponent } from './cooperator-list/cooperator-list.component';
 import { WorkerListComponent } from './worker-list/worker-list.component';
-import { WorkerEditComponent } from './worker-edit/worker-edit.component';
 import { CustomerEditComponent } from './customer-edit/customer-edit.component';
 import { CustomerListComponent } from './customer-list/customer-list.component';
 import {SupplierListComponent} from './supplier-list/supplier-list.component';
@@ -39,7 +38,6 @@ import { AdminLayoutComponent } from './admin-layout/admin-layout.component';
     CooperatorEditComponent,
     CooperatorListComponent,
     WorkerListComponent,
-    WorkerEditComponent,
     CustomerEditComponent,
     CustomerListComponent,
     SupplierListComponent,

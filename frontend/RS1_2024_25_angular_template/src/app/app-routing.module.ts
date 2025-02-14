@@ -18,7 +18,6 @@ import {CooperatorEditComponent} from './modules/admin/cooperator-edit/cooperato
 import {CustomerEditComponent} from './modules/admin/customer-edit/customer-edit.component';
 import {CustomerListComponent} from './modules/admin/customer-list/customer-list.component';
 import {WorkerListComponent} from './modules/admin/worker-list/worker-list.component';
-import {WorkerEditComponent} from './modules/admin/worker-edit/worker-edit.component';
 import {CreateOrderComponent} from './modules/customer/create-order/create-order.component';
 import {CustomerOrderListComponent} from './modules/customer/customer-order-list/customer-order-list.component';
 import {FacilityListComponent} from './modules/admin/facility/facility.component';
@@ -48,7 +47,6 @@ const routes: Routes = [
 // ADMIN
   { path: 'dashboard', component: DashboardComponent },
   { path: 'worker-list', component: WorkerListComponent },
-  { path: 'worker-edit/:id', component: WorkerEditComponent },
   { path: 'admin-tasks', component: AdminTasksComponent },
   { path: 'cooperator-list', component: CooperatorListComponent },
   { path: 'cooperator-edit/:id', component: CooperatorEditComponent },
