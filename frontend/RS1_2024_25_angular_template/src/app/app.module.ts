@@ -28,6 +28,7 @@ import { ToastrModule } from 'ngx-toastr';
 import {MatSnackBarModule} from '@angular/material/snack-bar';
 import { environment } from "../environments/environment";
 import { initializeApp } from "firebase/app";
+import {AuthInterceptor} from './interceptors/auth.interceptor';
 initializeApp(environment.firebase);
 
 @NgModule({
@@ -59,8 +60,8 @@ initializeApp(environment.firebase);
   providers: [
     {
       provide: HTTP_INTERCEPTORS,
-      useClass: MyAuthInterceptor,
-      multi: true
+      useClass: AuthInterceptor,
+      multi:true
     },
     MyAuthService
   ],

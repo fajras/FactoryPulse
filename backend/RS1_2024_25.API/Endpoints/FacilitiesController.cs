@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Data.Models.DTO;
 using RS1_2024_25.API.Data.Repositories;
@@ -21,6 +22,8 @@ namespace RS1_2024_25.API.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = "Admin")]
+
         public async Task<ActionResult<IEnumerable<FacilityDto>>> GetAll()
         {
             var facilities = await _repository.GetAllAsync();
@@ -36,6 +39,8 @@ namespace RS1_2024_25.API.Controllers
         }
 
         [HttpGet("{id}")]
+        [Authorize(Roles = "Admin")]
+
         public async Task<ActionResult<FacilityDto>> GetById(int id)
         {
             var facility = await _repository.GetByIdAsync(id);
@@ -52,6 +57,8 @@ namespace RS1_2024_25.API.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin")]
+
         public async Task<ActionResult<Facility>> Create(CreateFacilityDto dto)
         {
             var facility = new Facility
@@ -67,6 +74,8 @@ namespace RS1_2024_25.API.Controllers
         }
 
         [HttpPut("{id}")]
+        [Authorize(Roles = "Admin")]
+
         public async Task<ActionResult<Facility>> Update(int id, EditFacilityDto dto)
         {
             var existing = await _repository.GetByIdAsync(id);
@@ -81,6 +90,8 @@ namespace RS1_2024_25.API.Controllers
         }
 
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Admin")]
+
         public async Task<ActionResult> Delete(int id)
         {
             var deleted = await _repository.DeleteAsync(id);

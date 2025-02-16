@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Data.Models.DTO;
@@ -31,6 +32,8 @@ namespace RS1_2024_25.API.Endpoints
 
 
         [HttpGet]
+        [Authorize(Roles = "Admin")]
+
         public async Task<ActionResult<IEnumerable<SupplierDto>>> GetAllSuppliers()
         {
             try
@@ -70,6 +73,8 @@ namespace RS1_2024_25.API.Endpoints
 
 
         [HttpGet("{id}")]
+        [Authorize(Roles = "Admin")]
+
         public async Task<ActionResult<SupplierDto>> GetSupplierById(int id)
         {
             try
@@ -89,7 +94,7 @@ namespace RS1_2024_25.API.Endpoints
                     UserID = supplier.UserID,
                     SupplierName = supplier.SupplierName,
                     SupplierIdNumber = supplier.SupplierIdNumber,
-                    FirstName = supplier.User?.FirstName ?? string.Empty, // Fallback to empty string if null
+                    FirstName = supplier.User?.FirstName ?? string.Empty, 
                     LastName = supplier.User?.LastName ?? string.Empty,
                     Email = supplier.User?.Email ?? string.Empty,
                     PhoneNumber = supplier.User?.PhoneNumber ?? string.Empty,
@@ -101,16 +106,18 @@ namespace RS1_2024_25.API.Endpoints
             }
             catch (Exception ex)
             {
-                // Log the error for debugging purposes
+                
                 Console.WriteLine($"Error in GetSupplierById: {ex.Message}");
 
-                // Return an appropriate error response
+              
                 return StatusCode(500, new { message = "An error occurred while fetching the supplier details." });
             }
         }
 
 
         [HttpPut("{id}")]
+        [Authorize(Roles = "Admin")]
+
         public async Task<IActionResult> UpdateSupplier(int id, [FromBody] EditSupplierDto supplierDto)
         {
             try
@@ -121,11 +128,10 @@ namespace RS1_2024_25.API.Endpoints
                     return NotFound();
                 }
 
-                // Update supplier fields
+                
                 existingSupplier.SupplierName = supplierDto.SupplierName;
                 existingSupplier.SupplierIdNumber = supplierDto.SupplierIdNumber;
 
-                // Update associated user fields
                 if (existingSupplier.User != null)
                 {
                     existingSupplier.User.FirstName = supplierDto.FirstName;
@@ -145,14 +151,14 @@ namespace RS1_2024_25.API.Endpoints
         }
 
         [HttpPost]
+
         public async Task<ActionResult> CreateSupplier([FromBody] CreateSupplierDto supplierDto)
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            Console.WriteLine("Primljen zahtjev za kreiranje suppliera: ");
 
-            Console.WriteLine($"Ime: {supplierDto.FirstName}, Prezime: {supplierDto.LastName}, Email: {supplierDto.Email}");
+            Console.WriteLine($"First name: {supplierDto.FirstName}, Last name: {supplierDto.LastName}, Email: {supplierDto.Email}");
 
 
             string tenantId = "supplier";
@@ -166,23 +172,19 @@ namespace RS1_2024_25.API.Endpoints
 
             if (!identityResult.Succeeded)
             {
-                Console.WriteLine("Neuspešno kreiranje Identity User-a:");
-                foreach (var error in identityResult.Errors)
-                {
-                    Console.WriteLine($"Error: {error.Description}");
-                }
+               
 
                 return BadRequest(identityResult.Errors);
             }
-            Console.WriteLine($"User {user.UserName} uspešno kreiran sa ID: {user.Id}");
+     
 
             identityResult = await userManager.AddToRoleAsync(user, "Supplier");
             if (!identityResult.Succeeded)
             {
-                Console.WriteLine("Neuspešno dodavanje uloge Supplier!");
+            
                 return BadRequest(identityResult.Errors);
             }
-            Console.WriteLine($"User {user.UserName} uspešno dodeljena uloga Supplier.");
+            
             var supplier = new Supplier
             {
                 User = new User
@@ -199,11 +201,10 @@ namespace RS1_2024_25.API.Endpoints
                 SupplierName = supplierDto.SupplierName,
                 SupplierIdNumber = supplierDto.SupplierIdNumber,
             };
-            Console.WriteLine("Čuvanje Supplier-a u bazi...");
+           
             await supplierRepository.CreateSupplierAsync(supplier);
-            Console.WriteLine("Supplier uspešno sačuvan!");
+           
 
-            //return CreatedAtAction(nameof(GetSupplierById), new { id = supplier.SupplierID }, supplier);
             return Ok(new { message = "Supplier successfully created", supplier });
 
         }
@@ -212,6 +213,8 @@ namespace RS1_2024_25.API.Endpoints
 
 
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Admin")]
+
         public async Task<IActionResult> DeleteSupplier(int id)
         {
             

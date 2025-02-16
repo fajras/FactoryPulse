@@ -26,11 +26,11 @@ export class WorkerService {
   constructor(private http: HttpClient) {}
 
   getAllWorkers(): Observable<Worker[]> {
-    return this.http.get<Worker[]>(`${this.apiUrl}`);
+    return this.http.get<Worker[]>(`${this.apiUrl}?AddAuth=true`);
   }
 
   getWorkerById(id: number): Observable<Worker> {
-    return this.http.get<Worker>(`${this.apiUrl}/${id}`);
+    return this.http.get<Worker>(`${this.apiUrl}/${id}?AddAuth=true`);
   }
 
   createWorker(worker: CreateWorkerDto): Observable<Worker> {
@@ -39,10 +39,10 @@ export class WorkerService {
   }
 
   updateWorker(id: number, worker: Worker,): Observable<void> {
-    return this.http.put<void>(`${this.apiUrl}/${id}`, worker);
+    return this.http.put<void>(`${this.apiUrl}/${id}?AddAuth=true`, worker);
   }
 
   deleteWorker(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+    return this.http.delete<void>(`${this.apiUrl}/${id}?AddAuth=true`);
   }
 }

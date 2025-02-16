@@ -46,32 +46,32 @@ export class FacilityEndpointService {
   constructor(private http: HttpClient) { }
 
   addFacility(facility: FacilityCreate): Observable<Facility> {
-    return this.http.post<Facility>(this.baseUrl, facility);
+    return this.http.post<Facility>(`${this.baseUrl}?AddAuth=true`, facility);
   }
 
   getFacilities(): Observable<Facility[]> {
-    return this.http.get<Facility[]>(this.baseUrl);
+    return this.http.get<Facility[]>(`${this.baseUrl}?AddAuth=true`);
   }
 
   updateFacility(id: number, facility: Facility): Observable<Facility> {
-    return this.http.put<Facility>(`${this.baseUrl}/${id}`, facility);
+    return this.http.put<Facility>(`${this.baseUrl}/${id}?AddAuth=true`, facility);
   }
 
   deleteFacility(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/${id}`);
+    return this.http.delete<void>(`${this.baseUrl}/${id}?AddAuth=true`);
   }
 
 
   getMachinesByFacility(facilityID: number): Observable<Machine[]> {
-    return this.http.get<Machine[]>(`${this.machineUrl}/facility/${facilityID}`);
+    return this.http.get<Machine[]>(`${this.machineUrl}/facility/${facilityID}?AddAuth=true`);
   }
 
   addMachine(machine: MachineCreate): Observable<Machine> {
-    return this.http.post<Machine>(this.machineUrl, machine);
+    return this.http.post<Machine>(`${this.machineUrl}?AddAuth=true`, machine);
   }
 
   deleteMachine(machineID: number): Observable<void> {
-    return this.http.delete<void>(`${this.machineUrl}/${machineID}`);
+    return this.http.delete<void>(`${this.machineUrl}/${machineID}?AddAuth=true`);
   }
 
 }

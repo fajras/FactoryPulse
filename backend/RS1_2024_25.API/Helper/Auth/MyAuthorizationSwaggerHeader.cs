@@ -7,11 +7,19 @@ namespace RS1_2024_25.API.Helper.Auth
     {
         public void Apply(OpenApiOperation operation, OperationFilterContext context)
         {
+            if (operation.Parameters == null)
+                operation.Parameters = new List<OpenApiParameter>();
+
             operation.Parameters.Add(new OpenApiParameter
             {
-                Name = "my-auth-token",
+                Name = "Authorization",
                 In = ParameterLocation.Header,
-                Description = "upisati token preuzet iz autentikacijacontrollera"
+                Description = "Unesite JWT token u formatu: Bearer {token}",
+                Required = false,
+                Schema = new OpenApiSchema
+                {
+                    Type = "string"
+                }
             });
         }
     }

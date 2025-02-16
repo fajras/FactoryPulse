@@ -45,22 +45,7 @@ const routes: Routes = [
 
 
 // ADMIN
-  { path: 'dashboard', component: DashboardComponent },
-  { path: 'worker-list', component: WorkerListComponent },
-  { path: 'admin-tasks', component: AdminTasksComponent },
-  { path: 'cooperator-list', component: CooperatorListComponent },
-  { path: 'cooperator-edit/:id', component: CooperatorEditComponent },
-  { path: 'customer-list', component: CustomerListComponent },
-  { path: 'customer-edit/:id', component: CustomerEditComponent },
-  { path: 'admin-orders', component: AdminOrdersComponent },
-  { path: 'supplier-list', component: SupplierListComponent },
-  { path: 'supplier-edit/:id', component: SupplierEditComponent },
-  { path: 'admin-purchases', component: AdminPurchasesComponent },
-  { path: 'admin-storage', component: AdminStorageComponent },
-  { path: 'document-management', component: DocumentManagementComponent },
-  { path: 'facility', component: FacilityListComponent },
-  { path: 'facility-add', component: FacilityAddComponent },
-  {path: 'document-edit/:id', component:DocumentEditComponent},
+
 
 
 
@@ -91,7 +76,7 @@ const routes: Routes = [
   {
     path: 'admin',
     canActivate: [AuthGuard],
-    data: { isAdmin: true },
+    data: { roles: ['Admin'] },
     loadChildren: () =>
       import('./modules/admin/admin.module').then((m) => m.AdminModule),
   },

@@ -12,11 +12,11 @@ export class SupplierService {
   constructor(private http: HttpClient) { }
 
   getSuppliers(): Observable<Supplier[]> {
-    return this.http.get<Supplier[]>(`${this.baseUrl}`);
+    return this.http.get<Supplier[]>(`${this.baseUrl}?AddAuth=true`);
   }
 
   getSupplierById(id: number): Observable<Supplier> {
-    return this.http.get<Supplier>(`${this.baseUrl}/${id}`);
+    return this.http.get<Supplier>(`${this.baseUrl}/${id}?AddAuth=true`);
   }
 
   createSupplier(data: CreateSupplierDto): Observable<Supplier> {
@@ -24,10 +24,10 @@ export class SupplierService {
   }
 
   updateSupplier(id: number, data: Supplier): Observable<Supplier> {
-    return this.http.put<Supplier>(`${this.baseUrl}/${id}`, data);
+    return this.http.put<Supplier>(`${this.baseUrl}/${id}?AddAuth=true`, data);
   }
 
   deleteSupplier(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/${id}`);
+    return this.http.delete<void>(`${this.baseUrl}/${id}?AddAuth=true`);
   }
 }

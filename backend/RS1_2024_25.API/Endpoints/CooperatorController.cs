@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Data.Models.DTO;
@@ -25,6 +26,7 @@ namespace RS1_2024_25.API.Endpoints
         }
 
         [HttpGet]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult<IEnumerable<CooperatorDto>>> GetAllCooperators( )
         {
             var cooperators = await cooperatorRepository.GetAllCooperatorsAsync();
@@ -86,6 +88,7 @@ namespace RS1_2024_25.API.Endpoints
         }
 
         [HttpGet("{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult<CooperatorDto>> GetCooperatorById(int id)
         {
             var cooperator = await cooperatorRepository.GetCooperatorByIdAsync(id);
@@ -112,6 +115,7 @@ namespace RS1_2024_25.API.Endpoints
         }
 
         [HttpPut("{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> UpdateCooperator(int id, EditCooperatorDto cooperatorDto)
         {
             var existingCooperator = await cooperatorRepository.GetCooperatorByIdAsync(id);
@@ -137,6 +141,8 @@ namespace RS1_2024_25.API.Endpoints
         }
 
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Admin")]
+
         public async Task<IActionResult> DeleteCooperator(int id)
         {
             var cooperator  = await cooperatorRepository.GetCooperatorByIdAsync(id);
