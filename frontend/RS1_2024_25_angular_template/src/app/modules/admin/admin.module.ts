@@ -28,6 +28,7 @@ import { FacilityAddComponent } from './facility-add/facility-add.component';
 import {DocumentEditComponent} from './document-edit/document-edit.component';
 import { AdminProductAddComponent } from './admin-product-add/admin-product-add.component';
 import { AdminProductsComponent } from './admin-products/admin-products.component';
+import {MatButton} from "@angular/material/button";
 
 @NgModule({
   declarations: [
@@ -56,13 +57,14 @@ import { AdminProductsComponent } from './admin-products/admin-products.componen
     AdminProductAddComponent,
     AdminProductsComponent
   ],
-  imports: [
-    CommonModule,
-    AdminRoutingModule,
-    FormsModule,
-    SharedModule,
-    MatSnackBarModule
-  ],
+    imports: [
+        CommonModule,
+        AdminRoutingModule,
+        FormsModule,
+        SharedModule,
+        MatSnackBarModule,
+        MatButton
+    ],
   exports: [
     SideNavComponent,
     MainComponent,

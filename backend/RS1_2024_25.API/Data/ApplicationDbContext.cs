@@ -89,7 +89,7 @@ public class ApplicationDbContext : DbContext
 
         modelBuilder.Entity<Document>().HasKey(d => new {d.ID });
         modelBuilder.Entity<OrderDetails>().HasKey(d => new { d.OrderDetailID, d.ProductID });
-        modelBuilder.Entity<Product>().HasKey(d => new { d.MaterialID, d.ProductID });
+        modelBuilder.Entity<Product>().HasKey(d => new { d.ProductID, d.MachineID,d.ArrayIndex });
         modelBuilder.Entity<PurchaseOrderDetails>().HasKey(d => new { d.OrderDetailID, d.ProductID });
 
         modelBuilder.Entity<Role>().HasData(

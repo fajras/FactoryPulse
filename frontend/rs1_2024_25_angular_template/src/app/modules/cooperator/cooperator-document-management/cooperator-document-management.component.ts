@@ -217,7 +217,7 @@ export class CooperatorDocumentManagementComponent implements OnInit {
   }
 
   //Getovanje fajlova iz baze podataka
-  getDocuments(filter: string | null = "ALL"): void {
+  getDocuments(): void {
     this.documentService.getDocuments(this.pageNumber, this.pageSize,this.UserRole).subscribe(
       {
         next: (response: any) => {

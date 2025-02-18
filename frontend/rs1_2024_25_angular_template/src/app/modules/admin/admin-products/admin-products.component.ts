@@ -7,6 +7,7 @@ import {HttpClient} from '@angular/common/http';
 import {ToastrService} from 'ngx-toastr';
 import {ThemeService} from '../../../services/theme.service';
 import {Product} from '../../../models/productDto';
+import {debounceTime} from 'rxjs';
 
 @Component({
   selector: 'app-admin-products',
@@ -77,7 +78,7 @@ export class AdminProductsComponent {
       },
       error: (err) => {
         console.error('Failed to load products:', err);
-      },
+      }
     });
 
   }
@@ -138,7 +139,11 @@ export class AdminProductsComponent {
 
   updateProduct(product: Product): void {
     console.log('Sending update request:', product);
-    this.http.put(`${this.productApi}/${product.productID}/${product.materialID}`, product).subscribe({
+    this.http.put(`${this.productApi}/${product.productID}/${product.materialID}`, product)
+      .pipe(
+        debounceTime(300),
+      )
+      .subscribe({
       next: (response) => {
         console.log('Update response:', response);
         this.toastr.success('Product updated successfully!', 'Success');

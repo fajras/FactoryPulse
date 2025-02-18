@@ -63,7 +63,7 @@
       </tr>
       </thead>
       <tbody>
-      <tr *ngFor="let document of filteredDocuments; let i = index" (onclick)="DownloadSelectedFile(document.documentName)">
+      <tr *ngFor="let document of filteredDocuments; let i = index" (click)="DownloadSelectedFile(document.documentName)">
         <td>{{i+1}}</td>
         <td> {{document.documentName}}</td>
         <td> {{document.documentType}}</td>

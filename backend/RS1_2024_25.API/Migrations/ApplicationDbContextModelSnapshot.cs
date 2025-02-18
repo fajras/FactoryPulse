@@ -363,10 +363,10 @@ namespace RS1_2024_25.API.Migrations
 
             modelBuilder.Entity("RS1_2024_25.API.Data.Models.Domain.Product", b =>
                 {
-                    b.Property<int>("MaterialID")
+                    b.Property<int>("ProductID")
                         .HasColumnType("int");
 
-                    b.Property<int>("ProductID")
+                    b.Property<int>("MachineID")
                         .HasColumnType("int");
 
                     b.Property<int>("ArrayIndex")
@@ -376,7 +376,10 @@ namespace RS1_2024_25.API.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("MachineID")
+                    b.Property<int>("FacilityID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MaterialID")
                         .HasColumnType("int");
 
                     b.Property<string>("Process")
@@ -399,7 +402,7 @@ namespace RS1_2024_25.API.Migrations
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
-                    b.HasKey("MaterialID", "ProductID");
+                    b.HasKey("ProductID", "MachineID", "ArrayIndex");
 
                     b.ToTable("Products");
                 });

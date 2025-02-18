@@ -23,6 +23,7 @@ export class AdminProductAddComponent implements OnInit {
   facilites?:Facility[]=[];
   materials?:Material[]=[];
   facilityChosen:boolean=false;
+  testFileVar: string='';
 
   private productApi = 'http://localhost:7000/api/Product';
   private locationApi = 'http://localhost:7000/api/location';
@@ -94,7 +95,16 @@ export class AdminProductAddComponent implements OnInit {
   addProduct(): void {
     this.product= {
       ArrayIndex: 0,
-      ...this.productForm.value
+      materialID: this.productForm.get('materialID')?.value,
+      productName: this.productForm.get('productName')?.value,
+      productDescription: this.productForm.get('productDescription')?.value,
+      productImages: this.testFileVar,
+      unitPrice: this.productForm.get('unitPrice')?.value,
+      process: this.productForm.get('process')?.value,
+      category: this.productForm.get('category')?.value,
+      machineID: this.productForm.get('machineID')?.value,
+      //facilityID: this.productForm.get('facilityID')?.value, TODO: Dodati facility u bazu
+      productID: 0
     };
     console.log(this.product);
     this.http.post<Product>(this.productApi,this.product).subscribe({
@@ -108,7 +118,7 @@ export class AdminProductAddComponent implements OnInit {
   }
 
   goBack(): void {
-    //this.router.navigate(['/facility']);
+    this.router.navigate(['/admin-products']);
   }
   getData(): void
   {
@@ -138,6 +148,24 @@ export class AdminProductAddComponent implements OnInit {
       error: (error: any): void => {
       }
     });
+  }
+
+  async ConvertToBase64(event : Event)
+  {
+    const input=event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0)
+    {
+      const file=input.files[0];
+      console.log(file.arrayBuffer());
+      let Base64Array = '';
+      let byteArray = new Uint8Array(await file.arrayBuffer());
+      for( let i:number=0; i<byteArray.byteLength; i++)
+      {
+        Base64Array+= String.fromCharCode(byteArray[i]);
+      }
+      console.log(window.btoa(Base64Array));
+      this.testFileVar = window.btoa(Base64Array);
+    }
   }
 }
 

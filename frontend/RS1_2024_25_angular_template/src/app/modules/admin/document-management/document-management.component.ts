@@ -12,6 +12,7 @@ import {HttpClient} from '@angular/common/http';
 import {AESDto} from '../../../models/AESDto';
 import {MyConfig} from '../../../my-config';
 import {MatStepper} from '@angular/material/stepper';
+import {finalize, tap} from 'rxjs/operators';
 
 @Component({
     selector: 'app-document-management',
@@ -217,8 +218,13 @@ export class DocumentManagementComponent implements OnInit {
   }
 
   //Getovanje fajlova iz baze podataka
-  getDocuments(filter: string | null = "ALL"): void {
-    this.documentService.getDocuments(this.pageNumber, this.pageSize,this.UserRole).subscribe(
+  getDocuments(): void {
+    this.documentService.getDocuments(this.pageNumber, this.pageSize,this.UserRole)
+      .pipe(
+        tap(response => console.log('Documents fetched:',response)),
+        finalize(() => console.log('getDocuments() execution complete'))
+      )
+      .subscribe(
       {
         next: (response: any) => {
           // Safeguard: Ensure response.documents is an array

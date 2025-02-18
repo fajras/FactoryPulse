@@ -19,6 +19,8 @@ namespace RS1_2024_25.API.Data.Models.Domain
         public int ArrayIndex { get; set; }
         [ForeignKey(nameof(Machine))]
         public int MachineID { get; set; }
+        [ForeignKey(nameof(Facility))]
+        public int FacilityID { get; set; }
 
     }
 }

@@ -75,11 +75,14 @@ namespace FIT_Api_Example.Endpoints
             product.Category = request.Category;
             product.MachineID = request.MachineID;
             product.ArrayIndex = request.ArrayIndex;
+            product.ProductName = request.ProductName;
 
             _db.Products.Update(product);
             await _db.SaveChangesAsync();
             return Ok();
         }
+
+
         [HttpDelete("{ProductID}/{MaterialID}")]
         public async Task<ActionResult<string>> DeleteDocument(int ProductID,int MaterialID)
         {
