@@ -5,7 +5,7 @@ import { AuthService } from '../../../services/auth-services/auth.service';
 import { Facility,Machine, Location } from './facilityVM';
 import { User } from '../../../models/user.model';
 import {ToastrService} from 'ngx-toastr';
-import {ThemeService} from '../../../services/theme.service';
+import {ThemeService} from '../../../services/Theme-service/theme.service';
 
 @Component({
     selector: 'app-facility',

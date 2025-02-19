@@ -5,7 +5,7 @@ import {Location} from '../facility/facilityVM';
 import {User} from '../../../models/user.model';
 import {AuthService} from '../../../services/auth-services/auth.service';
 import {Router} from '@angular/router';
-import {ThemeService} from '../../../services/theme.service';
+import {ThemeService} from '../../../services/Theme-service/theme.service';
 
 @Component({
     selector: 'app-admin-storage',

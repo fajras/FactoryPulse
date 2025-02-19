@@ -102,7 +102,9 @@
                 [(ngModel)]="product.productImages"
                 class="form-control-worker"
                 [ngClass]="{ 'dark-mode': isDarkMode }"
-                (blur)="updateProduct(product)" />
+                (blur)="updateProduct(product)"
+                type="image"
+                alt="test"/>
             </td>
             <td>
               <input

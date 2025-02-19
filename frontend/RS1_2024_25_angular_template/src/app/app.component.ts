@@ -1,5 +1,5 @@
 import {Component, OnInit} from '@angular/core';
-import {ThemeService} from './services/theme.service';
+import {ThemeService} from './services/Theme-service/theme.service';
 import { environment } from "../environments/environment";
 import { getMessaging, getToken, onMessage } from "firebase/messaging";
 import {ToastrService} from 'ngx-toastr';

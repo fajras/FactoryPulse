@@ -5,7 +5,7 @@ import {Router} from '@angular/router';
 import {HttpClient} from '@angular/common/http';
 import {ToastrService} from 'ngx-toastr';
 import {Cooperator} from './CooperatorsVM';
-import {ThemeService} from '../../../services/theme.service';
+import {ThemeService} from '../../../services/Theme-service/theme.service';
 @Component({
     selector: 'app-cooperator-list',
     templateUrl: './cooperator-list.component.html',

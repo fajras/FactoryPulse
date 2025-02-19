@@ -103,7 +103,7 @@ export class AdminProductAddComponent implements OnInit {
       process: this.productForm.get('process')?.value,
       category: this.productForm.get('category')?.value,
       machineID: this.productForm.get('machineID')?.value,
-      //facilityID: this.productForm.get('facilityID')?.value, TODO: Dodati facility u bazu
+      facilityID: this.productForm.get('facilityID')?.value,
       productID: 0
     };
     console.log(this.product);

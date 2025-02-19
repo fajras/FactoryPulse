@@ -2,12 +2,12 @@ import {Component, HostListener} from '@angular/core';
 import {Facility, Location, Machine} from '../facility/facilityVM';
 import {User} from '../../../models/user.model';
 import {AuthService} from '../../../services/auth-services/auth.service';
-import {Router} from '@angular/router';
 import {HttpClient} from '@angular/common/http';
 import {ToastrService} from 'ngx-toastr';
-import {ThemeService} from '../../../services/theme.service';
+import {ThemeService} from '../../../services/Theme-service/theme.service';
 import {Product} from '../../../models/productDto';
 import {debounceTime} from 'rxjs';
+import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-admin-products',
@@ -181,4 +181,7 @@ export class AdminProductsComponent {
       }
     }
   }
+
+
+
 }

@@ -10,5 +10,5 @@ export interface Product
   category: string,
   machineID: number,
   ArrayIndex: number,
- // facilityID: number, TODO: Dodati Facility u bazu
+  facilityID: number,
 }

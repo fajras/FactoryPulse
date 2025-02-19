@@ -24,6 +24,7 @@ namespace FIT_Api_Example.Endpoints
         [HttpPost]
         public async Task<ActionResult<ProductResponse>> PostProduct(ProductRequest request)
         {
+            
             var product = new Product
             {
                 ProductName = request.ProductName,
