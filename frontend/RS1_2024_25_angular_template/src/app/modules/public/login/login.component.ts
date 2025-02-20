@@ -7,7 +7,7 @@ import { LoginResponse } from '../../../models/login-response';
 
 // Role-specific routes mapping
 const RoleRoutes: { [key: string]: string } = {
-  admin: '/dashboard',
+  admin: 'admin/dashboard',
   worker: '/dashboard-worker',
   cooperator: '/dashboard-cooperator',
   supplier: '/dashboard-supplier',

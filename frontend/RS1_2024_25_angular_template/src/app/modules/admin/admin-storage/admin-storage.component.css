@@ -393,7 +393,7 @@ table.dark-mode tr:hover {
   color: white;
   font-weight: bold;
   text-transform: uppercase;
-  position: relative; /* Allows child elements like the icon to be positioned relative to this */
+  position: relative;
 }
 
 .machine-table tr:hover {
@@ -597,23 +597,23 @@ table.dark-mode .machine-table td {
 
 
 .critical {
-  background-color: #600808; /* Light red */
-  color: white; /* Dark red */
+  background-color: #600808;
+  color: white;
 }
 
 .low {
-  background-color: #f6c257; /* Light orange */
-  color: #fdfdfd; /* Dark orange */
+  background-color: #f6c257;
+  color: #fdfdfd;
 }
 
 .warning {
-  background-color: #fff2b3; /* Light yellow */
-  color: #e1ad01; /* Dark yellow */
+  background-color: #fff2b3;
+  color: #e1ad01;
 }
 
 .normal {
-  background-color: #ccffcc; /* Light green */
-  color: #009900; /* Dark green */
+  background-color: #ccffcc;
+  color: #009900;
 }
 .add-material-form {
   background-color: #f9f9f9;

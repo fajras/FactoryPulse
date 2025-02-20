@@ -1,6 +1,5 @@
-import { User } from './user.model';
-
 export interface Cooperator {
+  id:number;
   cooperatorName: string;
   cooperatorIdNumber: string;
   userID: number;
@@ -13,3 +12,12 @@ export interface Cooperator {
   status: boolean;
   locationID: number;
 }
+// export interface Cooperator {
+//   id:number;
+//   cooperatorName: string;
+//   cooperatorIdNumber: number;
+//   firstName: string;
+//   lastName: string;
+//   email: string;
+//   phoneNumber: string;
+// }

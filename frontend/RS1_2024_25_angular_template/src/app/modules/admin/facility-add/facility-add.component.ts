@@ -2,7 +2,8 @@ import { Component } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
-import { FormsModule } from '@angular/forms';
+import {FacilityEndpointService} from '../../../endpoints/facility-endpoint/facility-endpoint.service';
+import {LocationService} from '../../../endpoints/location-endpoints/location.service';
 @Component({
     selector: 'app-add-facility',
     templateUrl: './facility-add.component.html',
@@ -25,14 +26,13 @@ export class FacilityAddComponent {
     address: '',
   };
 
-
-  private apiUrl = 'http://localhost:7000/facilities';
   private locationApi = 'http://localhost:7000/api/location';
 
   constructor(
     private http: HttpClient,
     private router: Router,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    private facilityService: FacilityEndpointService,
   ) {}
 
   ngOnInit(): void {
@@ -40,16 +40,13 @@ export class FacilityAddComponent {
 
 
   addFacilityAndLocation(): void {
-    // First, add the location
     this.http.post<{ locationID: number }>(this.locationApi, this.location).subscribe({
       next: (response) => {
         this.toastr.success('Location added successfully!', 'Success');
 
-        // Assign the new location ID to the facility
         this.facility.locationID = response.locationID;
 
-        // Then, add the facility
-        this.http.post(this.apiUrl, this.facility).subscribe({
+        this.facilityService.addFacility(this.facility).subscribe({
           next: () => {
             this.toastr.success('Facility added successfully!', 'Success');
             setTimeout(() => this.router.navigate(['/facility']), 1500);

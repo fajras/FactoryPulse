@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using RS1_2024_25.API.Data;
@@ -28,15 +29,18 @@ namespace RS1_2024_25.API.Endpoints
             this.passwordHasher = passwordHasher;
         }
 
-        // GET: api/Worker
+        
         [HttpGet]
+        [Authorize(Roles = "Admin")]
+
         public async Task<ActionResult<IEnumerable<WorkerDto>>> GetAllWorkers( )
         {
             var workers = await workerRepository.GetAllWorkersAsync();
 
             var workerDtos = workers.Select(worker => new GetAllWorkersDto
             {
-                Id = worker.UserID,
+                WorkerID = worker.WorkerID,
+                UserID=worker.UserID,
                 FirstName = worker.User?.FirstName,
                 LastName = worker.User?.LastName,
                 Email = worker.User?.Email,
@@ -47,8 +51,10 @@ namespace RS1_2024_25.API.Endpoints
             return Ok(workerDtos);
         }
 
-        // GET: api/Worker/5
         [HttpGet("{id}")]
+        [Authorize(Roles = "Admin")]
+
+
         public async Task<ActionResult<Worker>> GetWorkerById(int id )
         {
             var worker = await workerRepository.GetWorkerByIdAsync(id);
@@ -74,13 +80,12 @@ namespace RS1_2024_25.API.Endpoints
             return Ok(workerDto);
         }
 
-        // POST: api/Worker
+    
         [HttpPost]
+
         public async Task<ActionResult<Worker>> CreateWorker([FromBody] CreateWorkerDto workerDto)
         {
            
-
-            // Step 1: Create User in Identity
             var user = new IdentityUser
             {
                 UserName = $"{workerDto.FirstName}.{workerDto.LastName}",
@@ -93,14 +98,13 @@ namespace RS1_2024_25.API.Endpoints
                 return BadRequest(identityResult.Errors);
             }
 
-            // Step 2: Assign Worker Role
+          
             identityResult = await userManager.AddToRoleAsync(user, "Worker");
             if (!identityResult.Succeeded)
             {
                 return BadRequest(identityResult.Errors);
             }
 
-            // Step 3: Create Worker in Database
             var worker = new Worker
             {
                 User = new User
@@ -123,8 +127,10 @@ namespace RS1_2024_25.API.Endpoints
             return CreatedAtAction(nameof(GetWorkerById), new { id = worker.WorkerID }, worker);
         }
 
-        // PUT: api/Worker/5
+      
         [HttpPut("{id}")]
+        [Authorize(Roles = "Admin")]
+
         public async Task<IActionResult> UpdateWorker(int id, EditWorkerDto workerDto )
         {
             var existingWorker = await workerRepository.GetWorkerByIdAsync(id);
@@ -148,8 +154,9 @@ namespace RS1_2024_25.API.Endpoints
             return Ok(workerDto);
         }
 
-        // DELETE: api/Worker/5
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Admin")]
+
         public async Task<IActionResult> DeleteWorker(int id)
         {
             

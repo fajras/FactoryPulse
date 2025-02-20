@@ -1,9 +1,9 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Data.Models.DTO;
 using RS1_2024_25.API.Repositories.Interface;
-////potrebno dodati odobrenja da se kreiraju od strane admina  i za ostale korisnike na svemu osim kreiranju [Authorize(Roles = "Admin")]
 
 namespace RS1_2024_25.API.Endpoints
 {
@@ -25,6 +25,7 @@ namespace RS1_2024_25.API.Endpoints
         }
 
         [HttpGet]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> GetAllUsers()
         {
             var users = await userRepository.GetAllUsersAsync();
@@ -114,9 +115,6 @@ namespace RS1_2024_25.API.Endpoints
             }
 
 
-
-
-
             var userResponseDto = UserDto.ToDTO(createdUser);
             return CreatedAtAction(nameof(GetUserById), new { id = userResponseDto.UserID }, userResponseDto);
         }
@@ -139,7 +137,6 @@ namespace RS1_2024_25.API.Endpoints
             existingUser.Status = userDto.Status;
             existingUser.LocationID = userDto.LocationID;
 
-           
 
             await userRepository.UpdateUserAsync(existingUser);
             return Ok(userDto);

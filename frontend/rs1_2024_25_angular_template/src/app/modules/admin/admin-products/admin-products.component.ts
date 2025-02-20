@@ -1,5 +1,4 @@
 import {Component, HostListener} from '@angular/core';
-import {Facility, Location, Machine} from '../facility/facilityVM';
 import {User} from '../../../models/user.model';
 import {AuthService} from '../../../services/auth-services/auth.service';
 import {HttpClient} from '@angular/common/http';
@@ -181,7 +180,4 @@ export class AdminProductsComponent {
       }
     }
   }
-
-
-
 }

@@ -6,7 +6,8 @@ import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {noWhitespaceValidator} from '../../public/register-user/register-user.component';
 import {ProductService} from '../../../endpoints/product-endpoints/product.service';
 import {Product} from '../../../models/productDto';
-import {Facility, Machine} from '../facility/facilityVM';
+import {Facility, Machine} from '../../../endpoints/facility-endpoint/facility-endpoint.service';
+
 
 
 @Component({
