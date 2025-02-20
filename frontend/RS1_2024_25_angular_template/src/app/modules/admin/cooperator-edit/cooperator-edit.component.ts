@@ -34,7 +34,7 @@ export class CooperatorEditComponent {
       error: (err) => {
         console.error('Failed to load cooperator data:', err);
         this.toastr.error('Failed to load cooperator data.', 'Error');
-        this.router.navigate(['/cooperator-list']);
+        this.router.navigate(['admin/cooperator-list']);
       },
     });
   }
@@ -45,7 +45,7 @@ export class CooperatorEditComponent {
     this.cooperatorService.updateCooperator(id, this.cooperator).subscribe({
       next: () => {
         this.toastr.success('Changes saved successfully!', 'Success');
-        setTimeout(() => this.router.navigate(['/cooperator-list']), 1500);
+        setTimeout(() => this.router.navigate(['admin/cooperator-list']), 1500);
       },
       error: (err) => {
         console.error('Failed to save changes:', err);
@@ -55,6 +55,11 @@ export class CooperatorEditComponent {
   }
 
   goBack(): void {
-    this.router.navigate(['/cooperator-list']);
+    this.router.navigate(['admin/dashboard']);
+  }
+
+  goBackOnce() {
+    this.router.navigate(['admin/cooperator-list']);
+
   }
 }

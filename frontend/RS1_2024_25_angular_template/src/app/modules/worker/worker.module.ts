@@ -9,6 +9,7 @@ import {DashboardWorkerComponent} from './dashboard-worker/dashboard-worker.comp
 import {SideNavWorkerComponent} from './dashboard-worker/side-nav-worker/side-nav-worker.component';
 import {MainWorkerComponent} from './dashboard-worker/main-worker/main-worker.component';
 import { WorkerTasksComponent } from './worker-tasks/worker-tasks.component';
+import {TranslatePipe} from '@ngx-translate/core';
 
 
 @NgModule({
@@ -21,7 +22,8 @@ import { WorkerTasksComponent } from './worker-tasks/worker-tasks.component';
   ],
   imports: [
     CommonModule,
-    WorkerRoutingModule
+    WorkerRoutingModule,
+    TranslatePipe
   ]
 })
 export class WorkerModule { }

@@ -3,6 +3,7 @@ import {User} from '../../../models/user.model';
 import {AuthService} from '../../../services/auth-services/auth.service';
 import {Router} from '@angular/router';
 import {HttpClient} from '@angular/common/http';
+import {LanguageService} from '../../../services/language.service';
 
 @Component({
     selector: 'app-dashboard',

@@ -25,6 +25,7 @@ import { AdminStorageComponent } from './admin-storage/admin-storage.component';
 import { FacilityAddComponent } from './facility-add/facility-add.component';
 import {DocumentEditComponent} from './document-edit/document-edit.component';
 import { AdminLayoutComponent } from './admin-layout/admin-layout.component';
+import {TranslateModule} from '@ngx-translate/core';
 
 
 @NgModule({
@@ -56,7 +57,8 @@ import { AdminLayoutComponent } from './admin-layout/admin-layout.component';
     AdminRoutingModule,
     FormsModule,
     SharedModule,
-    MatSnackBarModule
+    MatSnackBarModule,
+    TranslateModule
   ],
   exports: [
     SideNavComponent,

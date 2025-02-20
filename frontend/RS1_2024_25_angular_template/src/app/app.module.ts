@@ -2,7 +2,7 @@ import {NgModule} from '@angular/core';
 import {BrowserModule} from '@angular/platform-browser';
 import {AppRoutingModule} from './app-routing.module';
 import {AppComponent} from './app.component';
-import {HTTP_INTERCEPTORS} from '@angular/common/http';
+import {HTTP_INTERCEPTORS, HttpClient} from '@angular/common/http';
 import {MyAuthInterceptor} from './services/auth-services/my-auth-interceptor.service';
 import {MyAuthService} from './services/auth-services/my-auth.service';
 import {SharedModule} from './modules/shared/shared.module';
@@ -29,7 +29,14 @@ import {MatSnackBarModule} from '@angular/material/snack-bar';
 import { environment } from "../environments/environment";
 import { initializeApp } from "firebase/app";
 import {AuthInterceptor} from './interceptors/auth.interceptor';
+import {TranslateLoader, TranslateModule} from '@ngx-translate/core';
+import {TranslateHttpLoader} from '@ngx-translate/http-loader';
+import {LanguageService} from './services/language.service';
 initializeApp(environment.firebase);
+
+export function HttpLoaderFactory(http: HttpClient) {
+  return new TranslateHttpLoader(http, './assets/i18/', '.json');
+}
 
 @NgModule({
   declarations: [
@@ -54,10 +61,17 @@ initializeApp(environment.firebase);
       positionClass: 'toast-top-right',
       preventDuplicates: true,
     }),
+    TranslateModule.forRoot({ // ✅ OVO je važno!
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient]
+      }
+    }),
     MatSnackBarModule,
     BrowserModule,
   ],
-  providers: [
+  providers: [LanguageService,
     {
       provide: HTTP_INTERCEPTORS,
       useClass: AuthInterceptor,

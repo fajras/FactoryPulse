@@ -5,6 +5,7 @@ import {User} from '../../../models/user.model';
 import {AuthService} from '../../../services/auth-services/auth.service';
 import {Router} from '@angular/router';
 import {ThemeService} from '../../../services/theme.service';
+import {StorageEndpointService} from '../../../endpoints/storage-endpoints/storage-endpoint.service';
 
 export interface Material {
   materialID: number;
@@ -40,7 +41,8 @@ export class AdminStorageComponent  implements OnInit {
               private toastr: ToastrService,
               private authService: AuthService,
               private router: Router,
-              public themeService: ThemeService) {}
+              public themeService: ThemeService,
+              private storeageService: StorageEndpointService) {}
 
   ngOnInit(): void {
     this.themeService.darkMode$.subscribe((mode) => {
@@ -69,7 +71,7 @@ export class AdminStorageComponent  implements OnInit {
 
 
   loadMaterials(): void {
-    this.http.get<Material[]>(this.apiUrl).subscribe({
+    this.storeageService.getMaterials().subscribe({
       next: (data) => {
         this.materials = data;
         this.filteredMaterials = [...this.materials];
@@ -89,7 +91,7 @@ export class AdminStorageComponent  implements OnInit {
 
   goBack(): void {
     if (this.currentStep === 1) {
-      this.router.navigate(['/landing-page']);
+      this.router.navigate(['admin/dashboard']);
     }
   }
 
@@ -142,12 +144,7 @@ export class AdminStorageComponent  implements OnInit {
   }
 
   updateQuantity(material: Material): void {
-    const url = `${this.apiUrl}/${material.materialID}/quantity`;
-    const payload = { quantityAvailable: material.quantityAvailable };
-
-    console.log('Updating Quantity:', { url, payload });
-
-    this.http.put(url, payload).subscribe({
+    this.storeageService.updateMaterialQuantity(material.materialID, material.quantityAvailable).subscribe({
       next: () => {
         this.toastr.success('Quantity updated successfully!', 'Success');
       },
@@ -159,12 +156,10 @@ export class AdminStorageComponent  implements OnInit {
   }
 
   deleteMaterial(materialID: number): void {
-    this.http.delete(`${this.apiUrl}/${materialID}`).subscribe({
+    this.storeageService.deleteMaterial(materialID).subscribe({
       next: () => {
         this.materials = this.materials.filter((m) => m.materialID !== materialID);
-        this.filteredMaterials = this.filteredMaterials.filter(
-          (m) => m.materialID !== materialID
-        );
+        this.filteredMaterials = this.filteredMaterials.filter((m) => m.materialID !== materialID);
         this.toastr.success('Material deleted successfully!', 'Success');
       },
       error: (err) => {
@@ -195,13 +190,13 @@ export class AdminStorageComponent  implements OnInit {
   };
 
   addMaterial(): void {
-    this.http.post<Material>(this.apiUrl, this.newMaterial).subscribe({
+    this.storeageService.createMaterial(this.newMaterial).subscribe({
       next: (data) => {
         this.materials.push(data);
         this.filteredMaterials.push(data);
         this.toastr.success('Material added successfully!', 'Success');
         this.showAddMaterialForm = false;
-        this.newMaterial = { materialID: 0, materialName: '', unitOfMeasure: '', quantityAvailable: 0, reorderLevel:0, status: false };
+        this.newMaterial = { materialID: 0, materialName: '', unitOfMeasure: '', quantityAvailable: 0, reorderLevel: 0, status: false };
       },
       error: (err) => {
         console.error('Failed to add material:', err);

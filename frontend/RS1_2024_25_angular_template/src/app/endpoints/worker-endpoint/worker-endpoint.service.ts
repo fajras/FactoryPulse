@@ -14,6 +14,7 @@ export interface Worker {
   status: boolean;
   locationID: number;
   position: string;
+  invalid?: boolean;
 }
 
 
@@ -34,7 +35,6 @@ export class WorkerService {
   }
 
   createWorker(worker: CreateWorkerDto): Observable<Worker> {
-      console.log("Šaljem podatke na server:", worker);
     return this.http.post<Worker>(`${this.apiUrl}`, worker);
   }
 
@@ -43,6 +43,8 @@ export class WorkerService {
   }
 
   deleteWorker(id: number): Observable<void> {
+    console.log("Brisem worker s id: ", id);
+
     return this.http.delete<void>(`${this.apiUrl}/${id}?AddAuth=true`);
   }
 }

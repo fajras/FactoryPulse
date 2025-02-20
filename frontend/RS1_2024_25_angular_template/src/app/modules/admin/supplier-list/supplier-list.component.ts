@@ -51,7 +51,7 @@ export class SupplierListComponent {
 
   goBack(): void {
     if (this.currentStep === 1) {
-      this.router.navigate(['/landing-page']);
+      this.router.navigate(['admin/dashboard']);
     }
   }
 
@@ -74,7 +74,7 @@ export class SupplierListComponent {
     this.isDarkMode = !this.isDarkMode;
   }
   editSupplier(supplierId: number): void {
-    this.router.navigate(['/supplier-edit', supplierId]);
+    this.router.navigate(['admin/supplier-edit', supplierId]);
   }
 
   filterSuppliers(): void {

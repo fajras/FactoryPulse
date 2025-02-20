@@ -40,7 +40,8 @@
 
             "styles": [
               "src/styles.css",
-              "src/app/modules/public/register-user/register-user.component.css"
+              "src/app/modules/public/register-user/register-user.component.css",
+              "node_modules/bootstrap-icons/font/bootstrap-icons.css"
             ],
             "scripts": []
           },

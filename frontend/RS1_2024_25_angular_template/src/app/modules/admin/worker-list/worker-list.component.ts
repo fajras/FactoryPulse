@@ -124,10 +124,22 @@ export class WorkerListComponent {
 
 
   updateWorker(worker: Worker): void {
-    console.log(worker.userID)
+    if (
+      !worker.firstName?.trim() ||
+      !worker.lastName?.trim() ||
+      !worker.email?.trim() ||
+      !worker.phoneNumber?.trim() ||
+      !worker.position?.trim()
+    ) {
+      this.toastr.error('All fields must be filled out before updating!', 'Validation Error');
+      worker.invalid = true;
+      return;
+    }
+
     this.workerService.updateWorker(worker.userID, worker).subscribe({
       next: () => {
         this.toastr.success('Worker updated successfully!', 'Success');
+        worker.invalid = false;
       },
       error: (err) => {
         console.error('Failed to update worker:', err);
@@ -135,6 +147,7 @@ export class WorkerListComponent {
       },
     });
   }
+
 
   @HostListener('keydown', ['$event'])
   handleKeydown(event: KeyboardEvent): void {

@@ -49,7 +49,7 @@ export class FacilityAddComponent {
         this.facilityService.addFacility(this.facility).subscribe({
           next: () => {
             this.toastr.success('Facility added successfully!', 'Success');
-            setTimeout(() => this.router.navigate(['/facility']), 1500);
+            setTimeout(() => this.router.navigate(['admin/facility']), 1500);
           },
           error: (err) => {
             console.error('Failed to add facility:', err);
@@ -65,6 +65,10 @@ export class FacilityAddComponent {
   }
 
   goBack(): void {
-    this.router.navigate(['/facility']);
+    this.router.navigate(['admin/dashboard']);
+  }
+  goBackOnce(): void {
+    this.router.navigate(['admin/facility']);
+
   }
 }

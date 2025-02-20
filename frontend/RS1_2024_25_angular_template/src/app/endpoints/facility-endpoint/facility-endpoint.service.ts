@@ -34,6 +34,7 @@ export interface Facility {
   machines?: Machine[];
   showMachines?: boolean;
   showAddMachineForm?: boolean;
+  invalid?: boolean;
 }
 
 

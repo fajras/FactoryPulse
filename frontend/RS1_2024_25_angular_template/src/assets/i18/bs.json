@@ -1,0 +1,160 @@
+{
+  "WORKER": {
+  "TASKS": "Zadaci",
+  "DASHBOARD": "Kontrolna ploča"
+  },
+  "LOGOUT": "Odjava",
+  "Admin": {
+    "Dashboard": "Kontrolna ploča",
+    "Workers": "Radnici",
+    "Tasks": "Zadaci",
+    "Cooperators": "Kooperanti",
+    "Customers": "Kupci",
+    "Orders": "Narudžbe",
+    "Suppliers": "Dobavljači",
+    "Purchases": "Kupovine",
+    "Storage": "Skladište",
+    "Documents": "Dokumenti",
+    "Facility": "Postrojenje"
+  },
+  "Common": {
+    "Logout": "Odjava",
+    "Delete": "Obriši",
+    "Cancel": "Otkaži"
+  },
+  "Search": {
+    "Placeholder": "Pretraži po nazivu objekta..."
+  },
+  "Table": {
+    "MaterialName": "Naziv materijala",
+    "UnitOfMeasure": "Jedinica mjere",
+    "QuantityAvailable": "Dostupna količina"
+  },
+  "Form": {
+    "AddMaterial": "Dodaj novi materijal",
+    "MaterialName": "Naziv materijala",
+    "UnitOfMeasure": "Jedinica mjere",
+    "QuantityAvailable": "Dostupna količina",
+    "ReorderLevel": "Nivo naručivanja",
+    "AddButton": "Dodaj materijal"
+  },
+  "CooperatorEdit": {
+    "EditCooperator": "Uredi kooperanta",
+    "Name": "Naziv kooperanta",
+    "NameRequired": "Naziv kooperanta je obavezan.",
+    "IDNumber": "Identifikacioni broj",
+    "IDNumberRequired": "Identifikacioni broj je obavezan.",
+    "FirstName": "Ime",
+    "FirstNameRequired": "Ime je obavezno.",
+    "LastName": "Prezime",
+    "LastNameRequired": "Prezime je obavezno.",
+    "Email": "Email",
+    "EmailRequired": "Važeći email je obavezan.",
+    "PhoneNumber": "Broj telefona",
+    "PhoneNumberRequired": "Broj telefona je obavezan.",
+    "SaveChanges": "Sačuvaj promjene",
+    "Close": "Zatvori"
+  },
+  "CooperatorList": {
+    "Logout": "Odjava",
+    "SearchPlaceholder": "Pretraži po nazivu kooperanta...",
+    "CooperatorName": "Naziv kooperanta",
+    "IDNumber": "Identifikacioni broj",
+    "FirstName": "Ime",
+    "LastName": "Prezime",
+    "Email": "Email",
+    "PhoneNumber": "Broj telefona",
+    "Edit": "Uredi",
+    "Delete": "Obriši"
+  },
+  "CustomerList": {
+    "Logout": "Odjava",
+    "SearchPlaceholder": "Pretraži po nazivu kompanije...",
+    "CompanyName": "Naziv kompanije",
+    "IDNumber": "Identifikacioni broj",
+    "FirstName": "Ime",
+    "LastName": "Prezime",
+    "Email": "Email",
+    "PhoneNumber": "Broj telefona",
+    "Edit": "Uredi",
+    "Delete": "Obriši"
+  },
+  "CustomerEdit": {
+    "EditCustomer": "Uredi kupca",
+    "CompanyName": "Naziv kompanije",
+    "CompanyNameRequired": "Naziv kompanije je obavezan.",
+    "IDNumber": "Identifikacioni broj",
+    "IDNumberRequired": "Identifikacioni broj je obavezan.",
+    "FirstName": "Ime",
+    "FirstNameRequired": "Ime je obavezno.",
+    "LastName": "Prezime",
+    "LastNameRequired": "Prezime je obavezno.",
+    "Email": "Email",
+    "EmailRequired": "Važeći email je obavezan.",
+    "PhoneNumber": "Broj telefona",
+    "PhoneNumberRequired": "Broj telefona je obavezan.",
+    "SaveChanges": "Sačuvaj promjene",
+    "Close": "Zatvori"
+  },
+  "Facility": {
+    "Logout": "Odjava",
+    "SearchPlaceholder": "Pretraži po nazivu objekta...",
+    "FacilityName": "Naziv objekta",
+    "NumberOfWorkers": "Broj radnika",
+    "NumberOfOperations": "Broj operacija",
+    "Location": "Lokacija",
+    "Delete": "Obriši"
+  },
+  "FacilityAdd": {
+    "AddFacility": "Dodaj objekat",
+    "FacilityName": "Naziv objekta",
+    "NumberOfWorkers": "Broj radnika",
+    "NumberOfOperations": "Broj operacija",
+    "Country": "Država",
+    "City": "Grad",
+    "PostalCode": "Poštanski broj",
+    "StateOrProvince": "Država/Regija",
+    "Address": "Adresa",
+    "AddButton": "Dodaj objekat"
+  },
+  "SupplierList": {
+    "Logout": "Odjava",
+    "SearchPlaceholder": "Pretraži po nazivu dobavljača...",
+    "SupplierName": "Naziv dobavljača",
+    "IDNumber": "Identifikacioni broj",
+    "FirstName": "Ime",
+    "LastName": "Prezime",
+    "Email": "Email",
+    "PhoneNumber": "Broj telefona",
+    "Edit": "Uredi",
+    "Delete": "Obriši"
+  },
+  "SupplierEdit": {
+    "EditSupplier": "Uredi dobavljača",
+    "SupplierName": "Naziv dobavljača",
+    "SupplierNameRequired": "Naziv dobavljača je obavezan.",
+    "IDNumber": "Identifikacioni broj",
+    "IDNumberRequired": "Identifikacioni broj je obavezan.",
+    "FirstName": "Ime",
+    "FirstNameRequired": "Ime je obavezno.",
+    "LastName": "Prezime",
+    "LastNameRequired": "Prezime je obavezno.",
+    "Email": "Email",
+    "EmailRequired": "Važeći email je obavezan.",
+    "PhoneNumber": "Broj telefona",
+    "PhoneNumberRequired": "Broj telefona je obavezan.",
+    "SaveChanges": "Sačuvaj promjene",
+    "Close": "Zatvori"
+  },
+  "WorkerList": {
+    "Logout": "Odjava",
+    "SearchPlaceholder": "Pretraži po imenu...",
+    "FirstName": "Ime",
+    "LastName": "Prezime",
+    "Position": "Pozicija",
+    "Email": "Email",
+    "PhoneNumber": "Broj telefona",
+    "Delete": "Obriši"
+  }
+
+}

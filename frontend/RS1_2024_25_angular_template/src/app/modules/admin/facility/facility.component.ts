@@ -67,7 +67,7 @@ export class FacilityListComponent {
 
   goBack(): void {
     if (this.currentStep === 1) {
-      this.router.navigate(['/landing-page']);
+      this.router.navigate(['admin/dashboard']);
     }
   }
 
@@ -145,10 +145,19 @@ export class FacilityListComponent {
 
 
   updateFacility(facility: Facility): void {
-    console.log('Sending update request:', facility);
+    if (
+      !facility.facilityName?.trim() ||
+      facility.numberOfWorkers == null ||
+      facility.numberOfOperations == null
+    ) {
+      facility.invalid = true;
+      this.toastr.error('All fields are required before updating!', 'Validation Error');
+      return;
+    }
+
+    facility.invalid = false;
     this.facilityService.updateFacility(facility.facilityID, facility).subscribe({
-      next: (response) => {
-        console.log('Update response:', response);
+      next: () => {
         this.toastr.success('Facility updated successfully!', 'Success');
       },
       error: (err) => {
@@ -157,6 +166,7 @@ export class FacilityListComponent {
       },
     });
   }
+
 
 
   toggleMachinesDropdown(index: number): void {
@@ -179,7 +189,7 @@ export class FacilityListComponent {
   }
 
   addNewFacility(): void {
-    this.router.navigate(['/facility-add']);
+    this.router.navigate(['admin/facility-add']);
   }
 
 

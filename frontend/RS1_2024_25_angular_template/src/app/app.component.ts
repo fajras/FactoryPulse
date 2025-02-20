@@ -6,6 +6,7 @@ import {ToastrService} from 'ngx-toastr';
 import {UserService} from './endpoints/user-endpoints/user.service';
 import {AuthService} from './services/auth-services/auth.service';
 import {User} from  './models/user.model';
+import {TranslateService} from '@ngx-translate/core';
 
 @Component({
     selector: 'app-root',
@@ -21,7 +22,11 @@ export class AppComponent implements OnInit {
   constructor(public themeService: ThemeService,
               private toastr: ToastrService,
               private authService: AuthService)
-  {}
+  {
+  }
+
+
+
   ngOnInit(): void {
     this.themeService.darkMode$.subscribe((mode) => {
       this.isDarkMode = mode;
@@ -133,4 +138,7 @@ export class AppComponent implements OnInit {
       });
     }
   }
+
+
+
 }

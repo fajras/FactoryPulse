@@ -53,11 +53,11 @@ namespace RS1_2024_25.API.Endpoints
 
         [HttpGet("{id}")]
         [Authorize(Roles = "Admin")]
-
-
-        public async Task<ActionResult<Worker>> GetWorkerById(int id )
+        public async Task<ActionResult<Worker>> GetWorkerById(int id)
         {
-            var worker = await workerRepository.GetWorkerByIdAsync(id);
+            var worker = await dbContext.Workers
+        .Include(w => w.User) 
+        .FirstOrDefaultAsync(w => w.WorkerID == id);
 
             if (worker == null)
             {
@@ -159,8 +159,10 @@ namespace RS1_2024_25.API.Endpoints
 
         public async Task<IActionResult> DeleteWorker(int id)
         {
-            
-            var worker = await workerRepository.GetWorkerByIdAsync(id);
+
+            var worker = await dbContext.Workers
+        .Include(w => w.User)
+        .FirstOrDefaultAsync(w => w.WorkerID == id);
 
             if (worker == null)
             {

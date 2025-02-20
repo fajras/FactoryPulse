@@ -8,10 +8,10 @@ import { LoginResponse } from '../../../models/login-response';
 // Role-specific routes mapping
 const RoleRoutes: { [key: string]: string } = {
   admin: 'admin/dashboard',
-  worker: '/dashboard-worker',
-  cooperator: '/dashboard-cooperator',
-  supplier: '/dashboard-supplier',
-  customer: '/dashboard-customer',
+  worker: 'worker/dashboard-worker',
+  cooperator: 'cooperator/dashboard-cooperator',
+  supplier: 'supplier/dashboard-supplier',
+  customer: 'customer/dashboard-customer',
 };
 
 @Component({
@@ -110,7 +110,7 @@ export class LoginComponent {
     // Split roles in case of multiple roles
     const rolesArray = role.split(',').map(r => r.trim().toLowerCase());
 
-    // Check if admin role exists
+    // // Check if admin role exists
     if (rolesArray.includes('admin')) {
       this.router.navigateByUrl(RoleRoutes['admin']);
       return;

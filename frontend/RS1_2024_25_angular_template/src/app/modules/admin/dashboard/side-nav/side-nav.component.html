@@ -2,52 +2,68 @@
 
   <div class="nav-item" [class.active]="isActive('admin/dashboard')" (click)="goToPage(1)">
     <i class="bi bi-speedometer2"></i>
-    <span>Dashboard</span>
+    <span>{{ 'Admin.Dashboard' | translate }}</span>
   </div>
 
   <div class="nav-item" [class.active]="isActive('admin/worker-list')" (click)="goToPage(2)">
     <i class="bi bi-person"></i>
-    <span>Workers</span>
+    <span>{{ 'Admin.Workers' | translate }}</span>
   </div>
 
   <div class="nav-item" [class.active]="isActive('admin/admin-tasks')" (click)="goToPage(3)">
     <i class="bi bi-list-task"></i>
-    <span>Tasks</span>
+    <span>{{ 'Admin.Tasks' | translate }}</span>
   </div>
+
   <div class="nav-item" [class.active]="isActive('admin/cooperator-list')" (click)="goToPage(4)">
     <i class="bi bi-people"></i>
-    <span>Cooperators</span>
+    <span>{{ 'Admin.Cooperators' | translate }}</span>
   </div>
+
   <div class="nav-item" [class.active]="isActive('admin/customer-list')" (click)="goToPage(5)">
     <i class="bi bi-person-badge"></i>
-    <span>Customers</span>
+    <span>{{ 'Admin.Customers' | translate }}</span>
   </div>
+
   <div class="nav-item" [class.active]="isActive('admin/admin-orders')" (click)="goToPage(6)">
     <i class="bi bi-box-seam"></i>
-    <span>Orders</span>
+    <span>{{ 'Admin.Orders' | translate }}</span>
   </div>
+
   <div class="nav-item" [class.active]="isActive('admin/supplier-list')" (click)="goToPage(7)">
     <i class="bi bi-truck"></i>
-    <span>Suppliers</span>
+    <span>{{ 'Admin.Suppliers' | translate }}</span>
   </div>
+
   <div class="nav-item" [class.active]="isActive('admin/admin-purchases')" (click)="goToPage(8)">
     <i class="bi bi-cart"></i>
-    <span>Purchases</span>
+    <span>{{ 'Admin.Purchases' | translate }}</span>
   </div>
+
   <div class="nav-item" [class.active]="isActive('admin/admin-storage')" (click)="goToPage(9)">
     <i class="bi bi-box"></i>
-    <span>Storage</span>
+    <span>{{ 'Admin.Storage' | translate }}</span>
   </div>
-  <div class="nav-item" [class.active]="isActive('admin/document-management')" >
+
+  <div class="nav-item" [class.active]="isActive('admin/document-management')">
     <i class="bi bi-file-earmark-text"></i>
-    <span (click)="goToPage(10)" >Documents</span>
+    <span (click)="goToPage(10)">{{ 'Admin.Documents' | translate }}</span>
   </div>
 
   <div class="nav-item" [class.active]="isActive('admin/facility')" (click)="goToPage(11)">
     <i class="bi bi-building"></i>
-    <span>Facility</span>
+    <span>{{ 'Admin.Facility' | translate }}</span>
   </div>
+</div>
 
-
-
+<div class="language-switcher">
+  <button class="lang-btn" (click)="changeLanguage('en')">
+    <img src="assets/img/GB_flag.png" alt="English">
+  </button>
+  <button class="lang-btn" (click)="changeLanguage('bs')">
+    <img src="assets/img/bh_flag.png" alt="Bosanski">
+  </button>
+  <button class="lang-btn" (click)="changeLanguage('de')">
+    <img src="assets/img/de_flag.png" alt="Deutsch">
+  </button>
 </div>
