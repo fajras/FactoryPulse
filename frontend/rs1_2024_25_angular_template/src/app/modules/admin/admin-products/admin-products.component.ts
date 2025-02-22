@@ -8,6 +8,7 @@ import {Product} from '../../../models/productDto';
 import {debounceTime} from 'rxjs';
 import {Router} from '@angular/router';
 
+
 @Component({
   selector: 'app-admin-products',
   standalone: false,

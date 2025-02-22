@@ -23,7 +23,7 @@ public class ApplicationDbContext : DbContext
     public DbSet<Facility> Facilities { get; set; }
     public DbSet<Location> Locations { get; set; }
     public DbSet<Document> Documents { get; set; }
-
+    public DbSet<ProductImage> ProductImages { get; set; }
 
 
     public DbSet<Worker> Workers { get; set; }
@@ -89,8 +89,8 @@ public class ApplicationDbContext : DbContext
 
         modelBuilder.Entity<Document>().HasKey(d => new {d.ID });
         modelBuilder.Entity<OrderDetails>().HasKey(d => new { d.OrderDetailID, d.ProductID });
-        modelBuilder.Entity<Product>().HasKey(d => new { d.ProductID, d.MachineID,d.ArrayIndex });
         modelBuilder.Entity<PurchaseOrderDetails>().HasKey(d => new { d.OrderDetailID, d.ProductID });
+        modelBuilder.Entity<ProductImage>().HasKey(d => new { d.ProductID, d.Image });
 
         modelBuilder.Entity<Role>().HasData(
        new Role { RoleID = 1, RoleName = "Admin" },

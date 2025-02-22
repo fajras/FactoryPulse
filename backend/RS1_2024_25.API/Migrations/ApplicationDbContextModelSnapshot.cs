@@ -364,19 +364,19 @@ namespace RS1_2024_25.API.Migrations
             modelBuilder.Entity("RS1_2024_25.API.Data.Models.Domain.Product", b =>
                 {
                     b.Property<int>("ProductID")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    b.Property<int>("MachineID")
-                        .HasColumnType("int");
-
-                    b.Property<int>("ArrayIndex")
-                        .HasColumnType("int");
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ProductID"));
 
                     b.Property<string>("Category")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("FacilityID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MachineID")
                         .HasColumnType("int");
 
                     b.Property<int>("MaterialID")
@@ -390,10 +390,6 @@ namespace RS1_2024_25.API.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("ProductImages")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<string>("ProductName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -402,9 +398,22 @@ namespace RS1_2024_25.API.Migrations
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
-                    b.HasKey("ProductID", "MachineID", "ArrayIndex");
+                    b.HasKey("ProductID");
 
                     b.ToTable("Products");
+                });
+
+            modelBuilder.Entity("RS1_2024_25.API.Data.Models.Domain.ProductImage", b =>
+                {
+                    b.Property<int>("ProductID")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Image")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("ProductID", "Image");
+
+                    b.ToTable("ProductImage");
                 });
 
             modelBuilder.Entity("RS1_2024_25.API.Data.Models.Domain.PurchaseOrder", b =>
@@ -667,6 +676,17 @@ namespace RS1_2024_25.API.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("RS1_2024_25.API.Data.Models.Domain.ProductImage", b =>
+                {
+                    b.HasOne("RS1_2024_25.API.Data.Models.Domain.Product", "Product")
+                        .WithMany("ProductImages")
+                        .HasForeignKey("ProductID")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+                });
+
             modelBuilder.Entity("RS1_2024_25.API.Data.Models.Domain.Supplier", b =>
                 {
                     b.HasOne("RS1_2024_25.API.Data.Models.Domain.User", "User")
@@ -687,6 +707,11 @@ namespace RS1_2024_25.API.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("RS1_2024_25.API.Data.Models.Domain.Product", b =>
+                {
+                    b.Navigation("ProductImages");
                 });
 
             modelBuilder.Entity("RS1_2024_25.API.Data.Models.Domain.User", b =>

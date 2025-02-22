@@ -13,8 +13,17 @@ export class ProductService {
   constructor(private http: HttpClient) { }
 
 
-  createDocument(data: Product): Observable<Product> {
+  createProduct(data: Product): Observable<Product> {
     return this.http.post<Product>(`${this.baseUrl}`, data);
+  }
+  deleteProduct(productID:number):Observable<Product> {
+    return this.http.delete<Product>(`${this.baseUrl}/${productID}`);
+  }
+  getProducts():Observable<Product[]> {
+    return this.http.get<Product[]>(`${this.baseUrl}`);
+  }
+  updateProduct(productID:number, data: Product):Observable<Product> {
+    return this.http.put<Product>(`${this.baseUrl}/${productID}`, data);
   }
 
 }
