@@ -4,11 +4,10 @@ export interface Product
   materialID: number,
   productName: string,
   productDescription: string,
-  productImages: string,
+  productImages: string[],
   unitPrice: number,
   process:string,
   category: string,
   machineID: number,
-  ArrayIndex: number,
   facilityID: number,
 }

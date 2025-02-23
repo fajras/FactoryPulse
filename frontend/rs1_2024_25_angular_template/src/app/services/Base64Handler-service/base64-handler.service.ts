@@ -7,6 +7,32 @@ export class Base64HandlerService {
 
   constructor() { }
 
+  async ConvertArrayToBase64(event : Event)
+  {
+    let filesBase64: string[] = [];
+    const input=event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0)
+    {
+      const files=input.files;
+
+      let Base64Array = '';
+
+      for (let i=0; i<files.length; i++)
+      {
+        let byteArray = new Uint8Array(await files[i].arrayBuffer());
+        for( let i:number=0; i<byteArray.byteLength; i++)
+        {
+          Base64Array+= String.fromCharCode(byteArray[i]);
+        }
+        const base64String=btoa(Base64Array);
+        filesBase64.push(base64String);
+      }
+      console.log(filesBase64);
+      return filesBase64;
+    }
+    return [];
+  }
+
   Base64ToBlob(base64: string, event: Event) {
     try {
       let buffer=this.Base64ToArrayBuffer(base64);

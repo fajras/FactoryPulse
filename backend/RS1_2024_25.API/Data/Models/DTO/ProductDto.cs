@@ -13,7 +13,7 @@
             public string Category { get; set; }
             public int MaterialID { get; set; }
             public int MachineID { get; set; }
-            public int ArrayIndex { get; set; }
+            public int FacilityID { get; set; }
         }
 
         public class ProductResponse
@@ -27,7 +27,7 @@
             public string Category { get; set; }
             public int MaterialID { get; set; }
             public int MachineID { get; set; }
-            public int ArrayIndex { get; set; }
+            public int FacilityID { get; set; }
         }
     }
 }

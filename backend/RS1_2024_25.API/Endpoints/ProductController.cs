@@ -10,6 +10,7 @@ using RS1_2024_25.API.Helper.FirebaseNotification;
 using System.Collections;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Reflection.Metadata;
+using System.Runtime.InteropServices;
 using System.Xml.Linq;
 using static RS1_2024_25.API.Data.Models.DTO.DocumentDto;
 using static RS1_2024_25.API.Data.Models.DTO.MachineDto;
@@ -25,9 +26,19 @@ namespace FIT_Api_Example.Endpoints
         [HttpPost]
         public async Task<ActionResult<ProductResponse>> PostProduct(ProductRequest request)
         {
-            
+            Product? lastProduct;
+            var numberOfRecords = await _db.Products.CountAsync();
+            if (numberOfRecords == 0)
+                lastProduct = null;
+            else
+                lastProduct = await _db.Products.LastOrDefaultAsync();
+            int productid = 0;
+
+            if (lastProduct == null)
+                productid++;
             var product = new Product()
             {
+                ProductID = productid,
                 ProductName = request.ProductName,
                 ProductDescription = request.ProductDescription,
                 UnitPrice = request.UnitPrice,
@@ -35,20 +46,23 @@ namespace FIT_Api_Example.Endpoints
                 Category = request.Category,
                 MaterialID = request.MaterialID,
                 MachineID = request.MachineID,
+                FacilityID = request.FacilityID
             };
+
+            _db.Products.Add(product);
             ProductImage productImage;
+
             foreach (var image in request.ProductImages)
             {
                 productImage = new ProductImage()
                 {
 
                     ProductID = product.ProductID,
-                    Image = image,
+                    Image = Convert.FromBase64String(image.ToString()),
                 };
 
                 _db.ProductImages.Add(productImage);
             }
-            _db.Products.Add(product);
             await _db.SaveChangesAsync();
            return Ok();
         }
@@ -64,7 +78,7 @@ namespace FIT_Api_Example.Endpoints
                 ProductDescription = p.ProductDescription,
                 UnitPrice = p.UnitPrice,
                 Process = p.Process,
-                ProductImages = p.ProductImages.Select(i => i.Image).ToArray(),
+                ProductImages = p.ProductImages.Select(i => Convert.ToBase64String(i.Image)).ToArray(),
                 Category = p.Category,
                 MaterialID = p.MaterialID,
                 MachineID = p.MachineID,
@@ -101,7 +115,7 @@ namespace FIT_Api_Example.Endpoints
                     productImage[i] = new ProductImage()
                     {
                         ProductID = product.ProductID,
-                        Image = request.ProductImages[i],
+                        Image = Convert.FromBase64String(request.ProductImages[i].ToString()),
                     };
                     _db.ProductImages.Add(productImage[i]);
                 }

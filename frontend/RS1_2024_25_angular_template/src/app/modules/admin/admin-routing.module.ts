@@ -20,6 +20,7 @@ import {AdminPurchasesComponent} from './admin-purchases/admin-purchases.compone
 import {AdminStorageComponent} from './admin-storage/admin-storage.component';
 import {DocumentEditComponent} from './document-edit/document-edit.component';
 import {AdminProductsComponent} from './admin-products/admin-products.component';
+import {AdminProductAddComponent} from './admin-product-add/admin-product-add.component';
 
 
 const routes: Routes = [
@@ -41,8 +42,8 @@ const routes: Routes = [
   { path: 'facility-add', component: FacilityAddComponent, canActivate: [authGuard] },
   {path: 'document-edit/:id', component:DocumentEditComponent, canActivate: [authGuard]},
   { path: 'admin-tasks', component: AdminTasksComponent , canActivate: [authGuard]},
-  {path: 'admin-products', component: AdminProductsComponent},
-
+  {path: 'admin-products', component: AdminProductsComponent,canActivate: [authGuard]},
+  {path: 'admin-products-add', component: AdminProductAddComponent , canActivate: [authGuard]},
 ];
 
 @NgModule({

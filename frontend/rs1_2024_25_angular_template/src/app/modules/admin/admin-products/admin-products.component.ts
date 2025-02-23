@@ -7,6 +7,7 @@ import {ThemeService} from '../../../services/Theme-service/theme.service';
 import {Product} from '../../../models/productDto';
 import {debounceTime} from 'rxjs';
 import {Router} from '@angular/router';
+import {AudioService} from '../../../services/Audio-service/audio-service.service';
 
 
 @Component({
@@ -39,7 +40,8 @@ export class AdminProductsComponent {
     private router: Router,
     private http: HttpClient,
     private toastr: ToastrService,
-    public  themeService: ThemeService
+    public  themeService: ThemeService,
+    private audioService: AudioService,
   ) {}
   ngOnInit(): void {
     this.themeService.darkMode$.subscribe((mode) => {
@@ -57,12 +59,14 @@ export class AdminProductsComponent {
 
 
   onLogout(): void {
+    this.audioService.playClickAudio();
     this.authService.logout();
     this.router.navigateByUrl('/');
   }
 
   goBack(): void {
     if (this.currentStep === 1) {
+      this.audioService.playClickAudio();
       this.router.navigate(['/landing-page']);
     }
   }
@@ -88,7 +92,7 @@ export class AdminProductsComponent {
 
 
 
-  filProducts(): void {
+  fillProducts(): void {
     const query = this.searchQuery.toLowerCase();
     this.filterProducts = this.products.filter((product) =>
       product.productName.toLowerCase().includes(query)
@@ -102,7 +106,7 @@ export class AdminProductsComponent {
 
   applySuggestion(suggestion: string): void {
     this.searchQuery = suggestion;
-    this.filProducts();
+    this.fillProducts();
     this.suggestedProducts = [];
     this.selectedSuggestionIndex = -1;
   }
@@ -121,16 +125,16 @@ export class AdminProductsComponent {
 
 
   deleteProduct(productID: number,materialID:number): void {
-    console.log(productID)
+    this.audioService.playClickAudio();
     this.http.delete(`${this.productApi}/${productID}/${materialID}`).subscribe({
       next: () => {
         this.products = this.products.filter(s => s.productID !== productID);
         this.filterProducts = this.filterProducts.filter(s => s.productID !== productID);
-
+        this.audioService.playNotificationAudio();
         this.toastr.success('Product deleted successfully.', 'Success');
       },
       error: (err) => {
-        console.error('Failed to delete product:', err);
+        this.audioService.playNotificationAudio();
         this.toastr.error('Failed to delete product.', 'Error');
       },
     });
@@ -146,17 +150,19 @@ export class AdminProductsComponent {
       .subscribe({
       next: (response) => {
         console.log('Update response:', response);
+        this.audioService.playNotificationAudio();
         this.toastr.success('Product updated successfully!', 'Success');
       },
       error: (err) => {
-        console.error('Failed to update product:', err);
+        this.audioService.playNotificationAudio();
         this.toastr.error('Failed to update product.', 'Error');
       },
     });
   }
 
-  addNewFacility(): void {
-    this.router.navigate(['/admin-product-add']);
+  addNewProduct(): void {
+    this.audioService.playClickAudio();
+    this.router.navigate(['admin/admin-products-add']);
   }
 
   @HostListener('keydown', ['$event'])

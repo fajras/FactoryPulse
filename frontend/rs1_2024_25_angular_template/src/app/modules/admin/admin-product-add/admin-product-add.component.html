@@ -44,7 +44,7 @@
 
       <div class="form-group">
         <label for="productImages">Product Images</label>
-        <input (input)="ConvertToBase64($event)" type="file" id="productImages" name="productImages" class="form-control" required
+        <input (input)="ConvertImagesForUpload($event)" [multiple]="true" type="file" id="productImages" name="productImages" class="form-control" required
                formControlName="productImages" />
         <div *ngIf="productForm.get('productImages')?.invalid && productForm.get('productImages')?.touched" class="error-message">
           Product Images is required.
@@ -89,7 +89,7 @@
           </option>
         </select>
       </div>
-      <div *ngIf="facilityChosen" class="form-group">
+      <div class="form-group">
         <label for="machineID">Machine ID</label>
         <select id="machineID" name="machineID" class="form-control" required
                 formControlName="machineID">

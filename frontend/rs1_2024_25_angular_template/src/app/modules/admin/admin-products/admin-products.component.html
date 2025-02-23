@@ -30,7 +30,7 @@
             type="text"
             placeholder="Search by Facility Name..."
             [(ngModel)]="searchQuery"
-            (input)="filProducts()"
+            (input)="fillProducts()"
             class="search-input"
           />
           <ul class="suggestions" *ngIf="suggestedProducts.length > 0">
@@ -53,7 +53,6 @@
           <th>PRODUCT NAME</th>
           <th>MATERIAL NAME</th>
           <th>PRODUCT DESCRIPTION</th>
-          <th>PRODUCT IMAGES</th>
           <th>UNIT PRICE</th>
           <th>PROCESS</th>
           <th>CATEGORY</th>
@@ -63,7 +62,7 @@
               class="bi bi-plus-circle-fill add-icon"
               style="margin-left: 50px; cursor: pointer"
               [ngClass]="{ 'dark-icon': isDarkMode, 'light-icon': !isDarkMode }"
-              (click)="addNewFacility()">
+              (click)="addNewProduct()">
             </i>
             <i
               class="bi bi-lightbulb-fill toggle-theme" style="margin-left: 50px"
@@ -96,15 +95,6 @@
                 class="form-control-worker"
                 [ngClass]="{ 'dark-mode': isDarkMode }"
                 (blur)="updateProduct(product)" />
-            </td>
-            <td>
-              <input
-                [(ngModel)]="product.productImages"
-                class="form-control-worker"
-                [ngClass]="{ 'dark-mode': isDarkMode }"
-                (blur)="updateProduct(product)"
-                type="image"
-                alt="test"/>
             </td>
             <td>
               <input
