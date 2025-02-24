@@ -27,7 +27,6 @@ export class AdminProductAddComponent implements OnInit {
   materials?: Material[] = [];
   productImages: string[] = [];
 
-  private locationApi = 'http://localhost:7000/api/location';
   private machineApi = 'http://localhost:7000/machines';
   private facilityApi = 'http://localhost:7000/Facilities';
   private materialApi = 'http://localhost:7000/Material';
@@ -110,20 +109,6 @@ export class AdminProductAddComponent implements OnInit {
       },
       error: (error) => {
       }
-    })
-
-    if(this.productForm.get('facilityID')?.value != '')
-      this.http.get<Machine[]>(this.machineApi + `/${this.productForm.get('facilityID')?.value}?AddAuth=true'`).subscribe({
-      next: (data) => {
-        // Check if `data` is a single object and convert it to an array
-        if (!Array.isArray(data)) {
-          this.machines = [data]; // Wrap the object in an array
-        } else {
-          this.machines = data; // It's already an array
-        }
-      },
-      error: (error: any): void => {
-      }
     });
 
     this.http.get<Material[]>(this.materialApi + '?AddAuth=true').subscribe({
@@ -138,8 +123,25 @@ export class AdminProductAddComponent implements OnInit {
       error: (error: any): void => {
       }
     });
+    this.loadMachines();
   }
 
+  loadMachines()
+  {
+    if(this.productForm.get('facilityID')?.value != '')
+      this.http.get<Machine[]>(this.machineApi + `/${this.productForm.get('facilityID')?.value}?AddAuth=true'`).subscribe({
+        next: (data) => {
+          // Check if `data` is a single object and convert it to an array
+          if (!Array.isArray(data)) {
+            this.machines = [data]; // Wrap the object in an array
+          } else {
+            this.machines = data; // It's already an array
+          }
+        },
+        error: (error: any): void => {
+        }
+      });
+  }
 }
 
 

@@ -15,7 +15,11 @@ import {AudioService} from '../../../services/Audio-service/audio-service.servic
   standalone: false,
 
   templateUrl: './admin-products.component.html',
-  styleUrl: './admin-products.component.css'
+  styleUrl: './admin-products.component.css',
+
+  animations: []
+
+
 })
 export class AdminProductsComponent {
   products: Product[] = [];
