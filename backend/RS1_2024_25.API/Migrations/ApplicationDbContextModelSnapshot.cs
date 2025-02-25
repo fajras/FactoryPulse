@@ -373,9 +373,6 @@ namespace RS1_2024_25.API.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("FacilityID")
-                        .HasColumnType("int");
-
                     b.Property<int>("MachineID")
                         .HasColumnType("int");
 

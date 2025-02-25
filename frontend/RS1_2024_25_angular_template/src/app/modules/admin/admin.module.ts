@@ -27,6 +27,18 @@ import {DocumentEditComponent} from './document-edit/document-edit.component';
 import { AdminLayoutComponent } from './admin-layout/admin-layout.component';
 import {AdminProductsComponent} from './admin-products/admin-products.component';
 import {AdminProductAddComponent} from './admin-product-add/admin-product-add.component';
+import {
+  CarouselCaptionComponent,
+  CarouselComponent,
+  CarouselControlComponent,
+  CarouselIndicatorsComponent,
+  CarouselInnerComponent,
+  CarouselItemComponent,
+  ThemeDirective
+} from '@coreui/angular';
+import { NgFor } from '@angular/common';
+import { Component} from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @NgModule({
   declarations: [
@@ -54,13 +66,22 @@ import {AdminProductAddComponent} from './admin-product-add/admin-product-add.co
     AdminProductsComponent,
     AdminProductAddComponent
   ],
-    imports: [
-        CommonModule,
-        AdminRoutingModule,
-        FormsModule,
-        SharedModule,
-        MatSnackBarModule,
-    ],
+  imports: [
+    CommonModule,
+    AdminRoutingModule,
+    FormsModule,
+    SharedModule,
+    MatSnackBarModule,
+    ThemeDirective,
+    CarouselComponent,
+    CarouselIndicatorsComponent,
+    CarouselInnerComponent,
+    NgFor,
+    CarouselItemComponent,
+    CarouselControlComponent,
+    RouterLink,
+    CarouselCaptionComponent
+  ],
   exports: [
     SideNavComponent,
     MainComponent,

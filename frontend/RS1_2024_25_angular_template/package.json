@@ -25,6 +25,7 @@
     "@coreui/angular": "^5.3.16",
     "@coreui/coreui": "^5.2.0",
     "@coreui/icons": "^3.0.1",
+    "@coreui/icons-angular": "^5.3.16",
     "@popperjs/core": "^2.11.8",
     "bootstrap": "^5.3.3",
     "crypto-js": "^4.2.0",

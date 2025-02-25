@@ -2,6 +2,7 @@ export interface Product
 {
   productID: number,
   materialID: number,
+  materialName: string | null,
   productName: string,
   productDescription: string,
   productImages: string[],
@@ -9,5 +10,5 @@ export interface Product
   process:string,
   category: string,
   machineID: number,
-  facilityID: number,
+  machineName: string | null,
 }

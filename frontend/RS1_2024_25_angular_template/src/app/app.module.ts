@@ -29,6 +29,19 @@ import {MatSnackBarModule} from '@angular/material/snack-bar';
 import { environment } from "../environments/environment";
 import { initializeApp } from "firebase/app";
 import {AuthInterceptor} from './interceptors/auth.interceptor';
+import {CarouselModule} from '@coreui/angular';
+import { NgFor } from '@angular/common';
+import { Component, OnInit } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import {
+  CarouselCaptionComponent,
+  CarouselComponent,
+  CarouselControlComponent,
+  CarouselIndicatorsComponent,
+  CarouselInnerComponent,
+  CarouselItemComponent,
+  ThemeDirective
+} from '@coreui/angular';
 initializeApp(environment.firebase);
 
 @NgModule({

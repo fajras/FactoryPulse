@@ -71,8 +71,9 @@ export class AdminProductAddComponent implements OnInit {
       process: this.productForm.get('process')?.value,
       category: this.productForm.get('category')?.value,
       machineID: this.productForm.get('machineID')?.value,
-      facilityID: this.productForm.get('facilityID')?.value,
-      productID: 0
+      productID: 0,
+      machineName: null,
+      materialName: null,
     };
     console.log(this.product);
 

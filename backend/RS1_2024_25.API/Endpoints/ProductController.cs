@@ -46,7 +46,6 @@ namespace FIT_Api_Example.Endpoints
                 Category = request.Category,
                 MaterialID = request.MaterialID,
                 MachineID = request.MachineID,
-                FacilityID = request.FacilityID
             };
 
             _db.Products.Add(product);
@@ -71,7 +70,7 @@ namespace FIT_Api_Example.Endpoints
         [HttpGet]
         public async Task<ActionResult<ProductResponse>> GetAll()
         {
-            var products = await _db.Products.Include(p=>p.ProductImages).Select(p=> new ProductResponse
+            var products = await _db.Products.Include(p => p.ProductImages).Select(p => new ProductResponse
             {
                 ProductID = p.ProductID,
                 ProductName = p.ProductName,
@@ -82,6 +81,8 @@ namespace FIT_Api_Example.Endpoints
                 Category = p.Category,
                 MaterialID = p.MaterialID,
                 MachineID = p.MachineID,
+                MachineName = p.Machine.MachineName,
+                MaterialName = p.Material.MaterialName,
             }).ToArrayAsync();
             return Ok(products);
         }

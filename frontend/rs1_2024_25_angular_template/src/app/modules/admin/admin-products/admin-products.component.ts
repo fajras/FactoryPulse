@@ -8,7 +8,7 @@ import {Product} from '../../../models/productDto';
 import {debounceTime} from 'rxjs';
 import {Router} from '@angular/router';
 import {AudioService} from '../../../services/Audio-service/audio-service.service';
-
+import {ProductService} from '../../../endpoints/product-endpoints/product.service';
 
 @Component({
   selector: 'app-admin-products',
@@ -16,7 +16,6 @@ import {AudioService} from '../../../services/Audio-service/audio-service.servic
 
   templateUrl: './admin-products.component.html',
   styleUrl: './admin-products.component.css',
-
   animations: []
 
 
@@ -25,15 +24,11 @@ export class AdminProductsComponent {
   products: Product[] = [];
   filterProducts: Product[] = [];
   suggestedProducts: string[] = [];
-  locations: Location[] = [];
+  //productImages TODO: Array of product images
   selectedSuggestionIndex: number = -1;
   isDarkMode: boolean = false;
+  slides: any[] = new Array(3).fill({ id: -1, src: '', title: '', subtitle: '' });
 
-  private productApi = 'http://localhost:7000/api/Product';
-  private locationApi = 'http://localhost:7000/api/location';
-  private machineApi = 'http://localhost:7000/machines';
-  private facilityApi ='http://localhost:7000/Facilities';
-  private materialApi = 'http://localhost:7000/Material';
 
   searchQuery: string = '';
   user?: User;
@@ -46,8 +41,26 @@ export class AdminProductsComponent {
     private toastr: ToastrService,
     public  themeService: ThemeService,
     private audioService: AudioService,
+    private productService: ProductService,
   ) {}
   ngOnInit(): void {
+
+    this.slides[0] = {
+      id:0,
+      src:'../../../assets/img/bodyBack.png',
+      title: "aaaaaaaaaaaa"
+    };
+    this.slides[1] = {
+      id:1,
+      src: '../../../assets/img/upload-image.png',
+      title: "bbbbbbbbbbbbb"
+    };
+    this.slides[2] = {
+      id:3,
+      src: '../../../assets/img/bodyBack2.png',
+      title: "cccccccccccc"
+    };
+
     this.themeService.darkMode$.subscribe((mode) => {
       this.isDarkMode = mode;
     });
@@ -76,7 +89,7 @@ export class AdminProductsComponent {
   }
 
   loadProducts(): void {
-    this.http.get<Product[]>(this.productApi).subscribe({
+   this.productService.getProducts().subscribe({
       next: (data) => {
         this.products = data.sort((a:Product, b:Product) =>
           a.productName.localeCompare(b.productName)
@@ -128,9 +141,9 @@ export class AdminProductsComponent {
   }
 
 
-  deleteProduct(productID: number,materialID:number): void {
+  deleteProduct(productID: number): void {
     this.audioService.playClickAudio();
-    this.http.delete(`${this.productApi}/${productID}/${materialID}`).subscribe({
+    this.productService.deleteProduct(productID).subscribe({
       next: () => {
         this.products = this.products.filter(s => s.productID !== productID);
         this.filterProducts = this.filterProducts.filter(s => s.productID !== productID);
@@ -146,8 +159,7 @@ export class AdminProductsComponent {
 
 
   updateProduct(product: Product): void {
-    console.log('Sending update request:', product);
-    this.http.put(`${this.productApi}/${product.productID}/${product.materialID}`, product)
+    this.productService.updateProduct(product.productID, product)
       .pipe(
         debounceTime(300),
       )
