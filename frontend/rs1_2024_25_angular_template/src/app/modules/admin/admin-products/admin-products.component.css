@@ -584,22 +584,5 @@ table.dark-mode .machine-table td {
   color: white;
 }
 
-.slideshow{
-  margin-left: 13%;
-  width:200px;
-  height:200px;
-}
-c-carousel {
-  display: block;
-  max-width: 100%;
-  overflow: hidden;
-}
 
-c-carousel-inner {
-  height: 400px; /* Adjust as needed */
-}
 
-c-carousel-item img {
-  width: 100%;
-  height: auto;
-}

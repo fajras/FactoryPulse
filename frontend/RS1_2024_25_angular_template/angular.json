@@ -40,7 +40,7 @@
 
             "styles": [
               "src/styles.css",
-              "src/app/modules/public/register-user/register-user.component.css"
+              "src/app/modules/public/register-user/register-user.component.css",
             ],
             "scripts": []
           },
@@ -98,7 +98,6 @@
               }
             ],
             "styles": [
-              "node_modules/bootstrap/dist/css/bootstrap.min.css",
               "src/styles.css"
             ],
             "scripts": []

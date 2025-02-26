@@ -1,7 +1,6 @@
 import {Component, HostListener} from '@angular/core';
 import {User} from '../../../models/user.model';
 import {AuthService} from '../../../services/auth-services/auth.service';
-import {HttpClient} from '@angular/common/http';
 import {ToastrService} from 'ngx-toastr';
 import {ThemeService} from '../../../services/Theme-service/theme.service';
 import {Product} from '../../../models/productDto';
@@ -9,6 +8,8 @@ import {debounceTime} from 'rxjs';
 import {Router} from '@angular/router';
 import {AudioService} from '../../../services/Audio-service/audio-service.service';
 import {ProductService} from '../../../endpoints/product-endpoints/product.service';
+import {Base64HandlerService} from '../../../services/Base64Handler-service/base64-handler.service';
+
 
 @Component({
   selector: 'app-admin-products',
@@ -37,7 +38,7 @@ export class AdminProductsComponent {
   constructor(
     private authService: AuthService,
     private router: Router,
-    private http: HttpClient,
+    public base64Handler: Base64HandlerService,
     private toastr: ToastrService,
     public  themeService: ThemeService,
     private audioService: AudioService,
@@ -47,17 +48,17 @@ export class AdminProductsComponent {
 
     this.slides[0] = {
       id:0,
-      src:'../../../assets/img/bodyBack.png',
+      src:this.base64Handler.Base64ToBlobURL(this.products[0].productImages[0]),
       title: "aaaaaaaaaaaa"
     };
     this.slides[1] = {
       id:1,
-      src: '../../../assets/img/upload-image.png',
+      src: this.base64Handler.Base64ToBlobURL(this.products[0].productImages[0]),
       title: "bbbbbbbbbbbbb"
     };
     this.slides[2] = {
       id:3,
-      src: '../../../assets/img/bodyBack2.png',
+      src: this.base64Handler.Base64ToBlobURL(this.products[0].productImages[1]),
       title: "cccccccccccc"
     };
 

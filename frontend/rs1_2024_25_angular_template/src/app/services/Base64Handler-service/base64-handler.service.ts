@@ -33,7 +33,7 @@ export class Base64HandlerService {
     return [];
   }
 
-  Base64ToBlob(base64: string, event: Event) {
+  Base64ToBlobInputElement(base64: string, event: Event) {
     try {
       let buffer=this.Base64ToArrayBuffer(base64);
       const input = event.target as HTMLInputElement;
@@ -42,6 +42,20 @@ export class Base64HandlerService {
       const objectURL = URL.createObjectURL(blob);
 
       input.src = objectURL; // Set the image source
+
+    } catch (err) {
+      throw new Error('Invalid Base64 string: Decoding failed');
+    }
+  }
+
+  Base64ToBlobURL(base64: string) {
+    try {
+      let buffer=this.Base64ToArrayBuffer(base64);
+
+      const blob = this.ArrayBufferToImage(buffer);
+      const objectURL = URL.createObjectURL(blob);
+
+     return objectURL; // Set the image source
 
     } catch (err) {
       throw new Error('Invalid Base64 string: Decoding failed');
