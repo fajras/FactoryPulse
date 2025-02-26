@@ -1,7 +1,6 @@
-import {Component, HostListener} from '@angular/core';
+import {Component, HostListener, OnInit} from '@angular/core';
 import {User} from '../../../models/user.model';
 import {AuthService} from '../../../services/auth-services/auth.service';
-import {HttpClient} from '@angular/common/http';
 import {ToastrService} from 'ngx-toastr';
 import {ThemeService} from '../../../services/Theme-service/theme.service';
 import {Product} from '../../../models/productDto';
@@ -9,6 +8,9 @@ import {debounceTime} from 'rxjs';
 import {Router} from '@angular/router';
 import {AudioService} from '../../../services/Audio-service/audio-service.service';
 import {ProductService} from '../../../endpoints/product-endpoints/product.service';
+import {Base64HandlerService} from '../../../services/Base64Handler-service/base64-handler.service';
+import {OwlOptions} from 'ngx-owl-carousel-o';
+
 
 @Component({
   selector: 'app-admin-products',
@@ -20,14 +22,14 @@ import {ProductService} from '../../../endpoints/product-endpoints/product.servi
 
 
 })
-export class AdminProductsComponent {
+export class AdminProductsComponent implements OnInit {
   products: Product[] = [];
   filterProducts: Product[] = [];
   suggestedProducts: string[] = [];
-  //productImages TODO: Array of product images
+  productImages:string = '';
   selectedSuggestionIndex: number = -1;
   isDarkMode: boolean = false;
-  slides: any[] = new Array(3).fill({ id: -1, src: '', title: '', subtitle: '' });
+  test: string = 'test';
 
 
   searchQuery: string = '';
@@ -37,29 +39,14 @@ export class AdminProductsComponent {
   constructor(
     private authService: AuthService,
     private router: Router,
-    private http: HttpClient,
+    public base64Handler: Base64HandlerService,
     private toastr: ToastrService,
     public  themeService: ThemeService,
     private audioService: AudioService,
     private productService: ProductService,
   ) {}
-  ngOnInit(): void {
 
-    this.slides[0] = {
-      id:0,
-      src:'../../../assets/img/bodyBack.png',
-      title: "aaaaaaaaaaaa"
-    };
-    this.slides[1] = {
-      id:1,
-      src: '../../../assets/img/upload-image.png',
-      title: "bbbbbbbbbbbbb"
-    };
-    this.slides[2] = {
-      id:3,
-      src: '../../../assets/img/bodyBack2.png',
-      title: "cccccccccccc"
-    };
+  ngOnInit(): void {
 
     this.themeService.darkMode$.subscribe((mode) => {
       this.isDarkMode = mode;
@@ -94,6 +81,7 @@ export class AdminProductsComponent {
         this.products = data.sort((a:Product, b:Product) =>
           a.productName.localeCompare(b.productName)
         );
+        this.productImages='data:image/png;base64,'+this.products[0].productImages[0];
         this.filterProducts = [...this.products];
         this.selectedSuggestionIndex = -1;
       },
@@ -202,5 +190,30 @@ export class AdminProductsComponent {
         }
       }
     }
+  }
+
+  customOptions: OwlOptions = {
+    loop: true,
+    mouseDrag: false,
+    touchDrag: false,
+    pullDrag: false,
+    dots: false,
+    navSpeed: 700,
+    navText: ['', ''],
+    responsive: {
+      0: {
+        items: 1
+      },
+      400: {
+        items: 2
+      },
+      740: {
+        items: 3
+      },
+      940: {
+        items: 4
+      }
+    },
+    nav: true
   }
 }

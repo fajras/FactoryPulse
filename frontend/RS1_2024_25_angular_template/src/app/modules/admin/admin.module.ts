@@ -1,5 +1,5 @@
 import {NgModule} from '@angular/core';
-import {CommonModule} from '@angular/common';
+import {CommonModule, NgOptimizedImage} from '@angular/common';
 import {MatSnackBarModule} from '@angular/material/snack-bar';
 import {AdminRoutingModule} from './admin-routing.module';
 import {DashboardComponent} from './dashboard/dashboard.component';
@@ -39,6 +39,10 @@ import {
 import { NgFor } from '@angular/common';
 import { Component} from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { CarouselModule } from 'ngx-owl-carousel-o';
+import {
+  CarouselHolderComponent,
+} from './carousel-holder-component/carousel-holder-component.component';
 
 @NgModule({
   declarations: [
@@ -64,7 +68,8 @@ import { RouterLink } from '@angular/router';
     DocumentEditComponent,
     AdminLayoutComponent,
     AdminProductsComponent,
-    AdminProductAddComponent
+    AdminProductAddComponent,
+    CarouselHolderComponent ,
   ],
   imports: [
     CommonModule,
@@ -80,7 +85,9 @@ import { RouterLink } from '@angular/router';
     CarouselItemComponent,
     CarouselControlComponent,
     RouterLink,
-    CarouselCaptionComponent
+    CarouselCaptionComponent,
+    NgOptimizedImage,
+    CarouselModule
   ],
   exports: [
     SideNavComponent,

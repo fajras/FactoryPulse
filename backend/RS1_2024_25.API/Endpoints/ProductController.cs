@@ -31,11 +31,14 @@ namespace FIT_Api_Example.Endpoints
             if (numberOfRecords == 0)
                 lastProduct = null;
             else
-                lastProduct = await _db.Products.LastOrDefaultAsync();
+                lastProduct = await _db.Products.OrderByDescending(p => p.ProductID)
+                    .FirstOrDefaultAsync(); 
             int productid = 0;
 
             if (lastProduct == null)
                 productid++;
+            else
+                productid= lastProduct.ProductID+1;
             var product = new Product()
             {
                 ProductID = productid,
