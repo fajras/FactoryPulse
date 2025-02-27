@@ -4,7 +4,7 @@ import {AuthService} from '../../../services/auth-services/auth.service';
 import {ToastrService} from 'ngx-toastr';
 import {ThemeService} from '../../../services/Theme-service/theme.service';
 import {Product} from '../../../models/productDto';
-import {debounceTime} from 'rxjs';
+import {debounceTime, distinctUntilChanged} from 'rxjs';
 import {Router} from '@angular/router';
 import {AudioService} from '../../../services/Audio-service/audio-service.service';
 import {ProductService} from '../../../endpoints/product-endpoints/product.service';
@@ -40,10 +40,20 @@ export class AdminProductsComponent implements OnInit {
   isDarkMode: boolean = false;
   test: string = 'test';
   productClicked: boolean = false;
-
   searchQuery: string = '';
   user?: User;
   currentStep = 1;
+  productClickedObj: Product = {productID: 0 ,
+    productDescription: '',
+    productName: '',
+    productImages: [],
+    machineName:'',
+    materialName:'',
+    machineID:0,
+    category:'',
+    process:'',
+    materialID:0,
+    unitPrice:0};
 
   constructor(
     private authService: AuthService,
@@ -57,7 +67,6 @@ export class AdminProductsComponent implements OnInit {
   }
 
   ngOnInit(): void {
-
     this.themeService.darkMode$.subscribe((mode) => {
       this.isDarkMode = mode;
     });
@@ -69,7 +78,7 @@ export class AdminProductsComponent implements OnInit {
       },
     });
     this.user = this.authService.getuser();
-    this.toggleTheme();
+
   }
 
 
@@ -102,10 +111,10 @@ export class AdminProductsComponent implements OnInit {
 
   }
 
-  toggleTheme(): void {
-    this.isDarkMode = !this.isDarkMode;
-  }
+  grabObject(product: Product): void
+  {
 
+  }
 
   fillProducts(): void {
     const query = this.searchQuery.toLowerCase();
@@ -160,6 +169,7 @@ export class AdminProductsComponent implements OnInit {
     this.productService.updateProduct(product.productID, product)
       .pipe(
         debounceTime(300),
+        distinctUntilChanged((prev, curr) => JSON.stringify(prev) === JSON.stringify(curr))
       )
       .subscribe({
         next: (response) => {
@@ -204,9 +214,12 @@ export class AdminProductsComponent implements OnInit {
 
   loadImages(ProductID: number): void {
     this.productClicked=true;
+    console.log("Product Clicked: ", ProductID);
+    console.log("Product lenght",this.products.length);
     this.productImages = [];
     let product = this.products.filter(p => p.productID == ProductID)[0];
-    let images = product.productImages;
+    this.productClickedObj =product;
+      let images = product.productImages;
     for (let i = 0; i < images.length; i++) {
       const image: ProductImages = {
         src: 'data:image/png;base64,' + images[i],
@@ -217,12 +230,13 @@ export class AdminProductsComponent implements OnInit {
       this.productImages.push(image);
     }
   }
-  customOptions: any = {
+  customOptions: OwlOptions
+    = {
     loop: true,
     mouseDrag: true,
     touchDrag: true,
     pullDrag: true,
-    dots: true,
+    dots: false,
     navSpeed: 700,
     navText: ['Next', 'Previous'],
     responsive: {
@@ -230,13 +244,13 @@ export class AdminProductsComponent implements OnInit {
         items: 1
       },
       400: {
-        items: 1
+        items: this.loadItems(400)
       },
       740: {
-        items: 1
+        items: this.loadItems(740)
       },
       940: {
-        items: 1
+        items: this.loadItems(940)
       }
     },
     nav: true

@@ -52,7 +52,6 @@
           <th>#</th>
           <th>PRODUCT NAME</th>
           <th>MATERIAL NAME</th>
-          <th>PRODUCT DESCRIPTION</th>
           <th>UNIT PRICE</th>
           <th>PROCESS</th>
           <th>CATEGORY</th>
@@ -80,49 +79,48 @@
                 [(ngModel)]="product.productName"
                 class="form-control-worker"
                 [ngClass]="{ 'dark-mode': isDarkMode }"
-                (blur)="updateProduct(product)" />
+                (change)="updateProduct(product)"
+                (click)="grabObject(product)"/>
             </td>
             <td>
               <input
                 [(ngModel)]="product.materialName"
                 class="form-control-worker"
                 [ngClass]="{ 'dark-mode': isDarkMode }"
-                (blur)="updateProduct(product)" />
-            </td>
-            <td>
-              <input
-                [(ngModel)]="product.productDescription"
-                class="form-control-worker"
-                [ngClass]="{ 'dark-mode': isDarkMode }"
-                (blur)="updateProduct(product)" />
+                (change)="updateProduct(product)"
+                (click)="grabObject(product)"/>
             </td>
             <td>
               <input
                 [(ngModel)]="product.unitPrice"
                 class="form-control-worker"
                 [ngClass]="{ 'dark-mode': isDarkMode }"
-                (blur)="updateProduct(product)" />
+                (change)="updateProduct(product)"
+                (click)="grabObject(product)"/>
             </td>
             <td>
               <input
                 [(ngModel)]="product.process"
                 class="form-control-worker"
                 [ngClass]="{ 'dark-mode': isDarkMode }"
-                (blur)="updateProduct(product)" />
+                (change)="updateProduct(product)"
+                (click)="grabObject(product)"/>
             </td>
             <td>
               <input
                 [(ngModel)]="product.category"
                 class="form-control-worker"
                 [ngClass]="{ 'dark-mode': isDarkMode }"
-                (blur)="updateProduct(product)" />
+                (change)="updateProduct(product)"
+                (click)="grabObject(product)"/>
             </td>
             <td>
               <input
                 [(ngModel)]="product.machineName"
                 class="form-control-worker"
                 [ngClass]="{ 'dark-mode': isDarkMode }"
-                (blur)="updateProduct(product)" />
+                (change)="updateProduct(product)"
+                (click)="grabObject(product)"/>
             </td>
             <td>
               <button
@@ -136,13 +134,25 @@
         </ng-container>
         </tbody>
       </table>
-      <div class="product-details">
-        <div *ngIf="productClicked" class="slideshow" @fadeInOut>
+      <div class="product-details" *ngIf="productClicked" @fadeInOut>
+        <div class="slideshow">
          <owl-carousel-o [options]="customOptions">
             <ng-template *ngFor="let image of productImages" carouselSlide >
              <img src="{{image.src}}" alt="{{image.alt}}" style="max-width: 100%; height: 200px" />
             </ng-template>
           </owl-carousel-o>
+        </div>
+        <div class="product-description-container">
+            <div class="product-description-header">
+              <h2>
+                PRODUCT DESCRIPTION
+              </h2>
+            </div>
+            <input
+              [(ngModel)]="productClickedObj.productDescription"
+              class="form-control-product-description"
+              [ngClass]="{ 'dark-mode': isDarkMode }"
+              (blur)="updateProduct(productClickedObj)" />
         </div>
       </div>
     </main>
