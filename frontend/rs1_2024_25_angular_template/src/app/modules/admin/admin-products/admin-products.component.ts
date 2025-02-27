@@ -10,6 +10,7 @@ import {AudioService} from '../../../services/Audio-service/audio-service.servic
 import {ProductService} from '../../../endpoints/product-endpoints/product.service';
 import {Base64HandlerService} from '../../../services/Base64Handler-service/base64-handler.service';
 import {OwlOptions} from 'ngx-owl-carousel-o';
+import {animate, state, style, transition, trigger} from '@angular/animations';
 
 
 @Component({
@@ -18,19 +19,27 @@ import {OwlOptions} from 'ngx-owl-carousel-o';
 
   templateUrl: './admin-products.component.html',
   styleUrl: './admin-products.component.css',
-  animations: []
-
-
+  animations: [
+    trigger('fadeInOut', [
+      state('void', style({ opacity: 0 })), // Initial state
+      transition(':enter', [
+        animate('500ms ease-in', style({ opacity: 1 })) // Fade in
+      ]),
+      transition(':leave', [
+        animate('500ms ease-out', style({ opacity: 0 })) // Fade out
+      ])
+    ])
+  ]
 })
 export class AdminProductsComponent implements OnInit {
   products: Product[] = [];
   filterProducts: Product[] = [];
   suggestedProducts: string[] = [];
-  productImages:string = '';
+  productImages: ProductImages[] = [];
   selectedSuggestionIndex: number = -1;
   isDarkMode: boolean = false;
   test: string = 'test';
-
+  productClicked: boolean = false;
 
   searchQuery: string = '';
   user?: User;
@@ -41,10 +50,11 @@ export class AdminProductsComponent implements OnInit {
     private router: Router,
     public base64Handler: Base64HandlerService,
     private toastr: ToastrService,
-    public  themeService: ThemeService,
+    public themeService: ThemeService,
     private audioService: AudioService,
     private productService: ProductService,
-  ) {}
+  ) {
+  }
 
   ngOnInit(): void {
 
@@ -59,6 +69,7 @@ export class AdminProductsComponent implements OnInit {
       },
     });
     this.user = this.authService.getuser();
+    this.toggleTheme();
   }
 
 
@@ -76,12 +87,11 @@ export class AdminProductsComponent implements OnInit {
   }
 
   loadProducts(): void {
-   this.productService.getProducts().subscribe({
+    this.productService.getProducts().subscribe({
       next: (data) => {
-        this.products = data.sort((a:Product, b:Product) =>
+        this.products = data.sort((a: Product, b: Product) =>
           a.productName.localeCompare(b.productName)
         );
-        this.productImages='data:image/png;base64,'+this.products[0].productImages[0];
         this.filterProducts = [...this.products];
         this.selectedSuggestionIndex = -1;
       },
@@ -91,10 +101,10 @@ export class AdminProductsComponent implements OnInit {
     });
 
   }
+
   toggleTheme(): void {
     this.isDarkMode = !this.isDarkMode;
   }
-
 
 
   fillProducts(): void {
@@ -152,16 +162,16 @@ export class AdminProductsComponent implements OnInit {
         debounceTime(300),
       )
       .subscribe({
-      next: (response) => {
-        console.log('Update response:', response);
-        this.audioService.playNotificationAudio();
-        this.toastr.success('Product updated successfully!', 'Success');
-      },
-      error: (err) => {
-        this.audioService.playNotificationAudio();
-        this.toastr.error('Failed to update product.', 'Error');
-      },
-    });
+        next: (response) => {
+          console.log('Update response:', response);
+          this.audioService.playNotificationAudio();
+          this.toastr.success('Product updated successfully!', 'Success');
+        },
+        error: (err) => {
+          this.audioService.playNotificationAudio();
+          this.toastr.error('Failed to update product.', 'Error');
+        },
+      });
   }
 
   addNewProduct(): void {
@@ -192,28 +202,72 @@ export class AdminProductsComponent implements OnInit {
     }
   }
 
-  customOptions: OwlOptions = {
+  loadImages(ProductID: number): void {
+    this.productClicked=true;
+    this.productImages = [];
+    let product = this.products.filter(p => p.productID == ProductID)[0];
+    let images = product.productImages;
+    for (let i = 0; i < images.length; i++) {
+      const image: ProductImages = {
+        src: 'data:image/png;base64,' + images[i],
+        title: product.productName,
+        alt: product.productDescription,
+        id: String(i+1),
+      }
+      this.productImages.push(image);
+    }
+  }
+  customOptions: any = {
     loop: true,
-    mouseDrag: false,
-    touchDrag: false,
-    pullDrag: false,
-    dots: false,
+    mouseDrag: true,
+    touchDrag: true,
+    pullDrag: true,
+    dots: true,
     navSpeed: 700,
-    navText: ['', ''],
+    navText: ['Next', 'Previous'],
     responsive: {
       0: {
         items: 1
       },
       400: {
-        items: 2
+        items: 1
       },
       740: {
-        items: 3
+        items: 1
       },
       940: {
-        items: 4
+        items: 1
       }
     },
     nav: true
   }
+
+  loadItems(pixels:number) : number
+  {
+    if (this.productImages.length > 1)
+    {
+      if(pixels==400)
+      {
+        return 2;
+      }
+      if(pixels==740)
+      {
+        if(this.productImages.length >=3)
+          return 3;
+      }
+      if(pixels==940)
+      {
+        if(this.productImages.length >=4)
+          return this.productImages.length;
+      }
+    }
+    return 1;
+  }
+}
+export interface ProductImages
+{
+  src: string;
+  id:string;
+  alt: string;
+  title:string;
 }

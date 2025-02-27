@@ -73,7 +73,7 @@
         <tbody>
         <ng-container *ngFor="let product of filterProducts; let i = index">
           <!-- Product Row -->
-          <tr>
+          <tr (click)="loadImages(product.productID)">
             <td>{{ i + 1 }}</td>
             <td>
               <input
@@ -136,18 +136,16 @@
         </ng-container>
         </tbody>
       </table>
+      <div class="product-details">
+        <div *ngIf="productClicked" class="slideshow" @fadeInOut>
+         <owl-carousel-o [options]="customOptions">
+            <ng-template *ngFor="let image of productImages" carouselSlide >
+             <img src="{{image.src}}" alt="{{image.alt}}" style="max-width: 100%; height: 200px" />
+            </ng-template>
+          </owl-carousel-o>
+        </div>
+      </div>
     </main>
-    <div>Some tags before</div>
-    <owl-carousel-o [options]="customOptions">
-
-      <ng-container *ngFor="let slide of slidesStore">
-        <ng-template carouselSlide [id]="slide.id">
-          <img [src]="slide.src" [alt]="slide.alt" [title]="slide.title">
-        </ng-template>
-      </ng-container>
-
-    </owl-carousel-o>
-    <div>Some tags after</div>
   </div>
 </div>
 

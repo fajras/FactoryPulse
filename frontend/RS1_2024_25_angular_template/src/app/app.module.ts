@@ -3,20 +3,11 @@ import {BrowserModule} from '@angular/platform-browser';
 import {AppRoutingModule} from './app-routing.module';
 import {AppComponent} from './app.component';
 import {HTTP_INTERCEPTORS} from '@angular/common/http';
-import {MyAuthInterceptor} from './services/auth-services/my-auth-interceptor.service';
 import {MyAuthService} from './services/auth-services/my-auth.service';
 import {SharedModule} from './modules/shared/shared.module';
 import { HttpClientModule } from '@angular/common/http';
 import { AuthModule} from './modules/auth/auth.module';
 import { LandingPageComponent } from './modules/landing-page/landing-page/landing-page.component';
-import {RegisterUserComponent} from './modules/public/register-user/register-user.component';
-import {LoginComponent} from './modules/public/login/login.component';
-import { DashboardComponent } from './modules/admin/dashboard/dashboard.component';
-import { DashboardCustomerComponent } from './modules/customer/dashboard-customer/dashboard-customer.component';
-import { SideNavComponent } from './modules/admin/dashboard/side-nav/side-nav.component';
-import { MainComponent } from './modules/admin/dashboard/main/main.component';
-import { DashboardCooperatorComponent } from './modules/cooperator/dashboard-cooperator/dashboard-cooperator.component';
-import { DashboardWorkerComponent } from './modules/worker/dashboard-worker/dashboard-worker.component';
 import {AdminModule} from './modules/admin/admin.module';
 import {RouterModule} from '@angular/router';
 import {WorkerModule} from './modules/worker/worker.module';
@@ -29,19 +20,9 @@ import {MatSnackBarModule} from '@angular/material/snack-bar';
 import { environment } from "../environments/environment";
 import { initializeApp } from "firebase/app";
 import {AuthInterceptor} from './interceptors/auth.interceptor';
-import {CarouselModule} from '@coreui/angular';
-import { NgFor } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import {
-  CarouselCaptionComponent,
-  CarouselComponent,
-  CarouselControlComponent,
-  CarouselIndicatorsComponent,
-  CarouselInnerComponent,
-  CarouselItemComponent,
-  ThemeDirective
-} from '@coreui/angular';
+import {CarouselModule} from 'ngx-owl-carousel-o';
+
+
 initializeApp(environment.firebase);
 
 @NgModule({
@@ -69,6 +50,7 @@ initializeApp(environment.firebase);
     }),
     MatSnackBarModule,
     BrowserModule,
+    CarouselModule
   ],
   providers: [
     {

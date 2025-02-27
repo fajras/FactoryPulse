@@ -27,22 +27,13 @@ import {DocumentEditComponent} from './document-edit/document-edit.component';
 import { AdminLayoutComponent } from './admin-layout/admin-layout.component';
 import {AdminProductsComponent} from './admin-products/admin-products.component';
 import {AdminProductAddComponent} from './admin-product-add/admin-product-add.component';
-import {
-  CarouselCaptionComponent,
-  CarouselComponent,
-  CarouselControlComponent,
-  CarouselIndicatorsComponent,
-  CarouselInnerComponent,
-  CarouselItemComponent,
-  ThemeDirective
-} from '@coreui/angular';
 import { NgFor } from '@angular/common';
 import { Component} from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CarouselModule } from 'ngx-owl-carousel-o';
 import {
   CarouselHolderComponent,
 } from './carousel-holder-component/carousel-holder-component.component';
+import {CarouselModule} from 'ngx-owl-carousel-o';
 
 @NgModule({
   declarations: [
@@ -77,15 +68,8 @@ import {
     FormsModule,
     SharedModule,
     MatSnackBarModule,
-    ThemeDirective,
-    CarouselComponent,
-    CarouselIndicatorsComponent,
-    CarouselInnerComponent,
     NgFor,
-    CarouselItemComponent,
-    CarouselControlComponent,
     RouterLink,
-    CarouselCaptionComponent,
     NgOptimizedImage,
     CarouselModule
   ],

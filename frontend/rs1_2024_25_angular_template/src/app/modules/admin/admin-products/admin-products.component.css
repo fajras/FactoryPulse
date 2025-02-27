@@ -92,6 +92,7 @@ h2 {
   flex: 1;
   position: relative;
   display: flex;
+  align-items: center;
   flex-direction: column;
   background-color: rgba(0, 0, 0, 0.6);
 }
@@ -135,6 +136,8 @@ h2 {
   flex: 1;
   padding: 30px;
   overflow-y: auto;
+  width: 100%;
+  height: 100%;
 }
 
 .btn-back {
@@ -583,6 +586,43 @@ table.dark-mode .machine-table td {
   background-color: #600808;
   color: white;
 }
+.slideshow
+{
+  flex:1;
+  max-width: 700px;
+  max-height:500px;
+  margin-right: 10px;
+  margin-left: 10px;
+  margin-bottom: 10px;
+  border-radius: 15px;
+  border: 7px solid #600808;
+  background-color: #f8caca;
+}
 
+::ng-deep .owl-carousel .owl-nav div.owl-prev,
+::ng-deep .owl-carousel .owl-nav div.owl-next {
+  background: #600808/* Change the navigation button background color */
+}
+
+::ng-deep .owl-carousel .owl-nav div.owl-prev:hover,
+::ng-deep .owl-carousel .owl-nav div.owl-next:hover{
+  background-color: #A10000;
+  color: #ffffff;
+  transform: scale(1.05);
+  cursor: pointer;
+}
+
+::ng-deep div.owl-dots.ng-star-inserted div.owl-dot.active.ng-star-inserted span {
+  background:#600808; /* Change dot background color */
+}
+::ng-deep div.owl-dots.ng-star-inserted div.owl-dot.ng-star-inserted span {
+  background:white; /* Change dot background color */
+}
+.product-details
+{
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
 
 
