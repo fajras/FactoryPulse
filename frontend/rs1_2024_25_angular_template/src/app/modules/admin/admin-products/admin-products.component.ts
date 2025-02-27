@@ -48,6 +48,22 @@ export class AdminProductsComponent implements OnInit {
 
   ngOnInit(): void {
 
+    this.slides[0] = {
+      id:0,
+      src:'../../../assets/img/bodyBack.png',
+      title: "aaaaaaaaaaaa"
+    };
+    this.slides[1] = {
+      id:1,
+      src: '../../../assets/img/upload-image.png',
+      title: "bbbbbbbbbbbbb"
+    };
+    this.slides[2] = {
+      id:3,
+      src: '../../../assets/img/bodyBack2.png',
+      title: "cccccccccccc"
+    };
+
     this.themeService.darkMode$.subscribe((mode) => {
       this.isDarkMode = mode;
     });
