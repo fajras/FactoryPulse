@@ -56,7 +56,25 @@ export class AdminProductsComponent implements OnInit {
   ) {
   }
 
+<<<<<<<<< Temporary merge branch 1
+    this.slides[0] = {
+      id:0,
+      src:this.base64Handler.Base64ToBlobURL(this.products[0].productImages[0]),
+      title: "aaaaaaaaaaaa"
+    };
+    this.slides[1] = {
+      id:1,
+      src: this.base64Handler.Base64ToBlobURL(this.products[0].productImages[0]),
+      title: "bbbbbbbbbbbbb"
+    };
+    this.slides[2] = {
+      id:3,
+      src: this.base64Handler.Base64ToBlobURL(this.products[0].productImages[1]),
+      title: "cccccccccccc"
+    };
+=========
   ngOnInit(): void {
+>>>>>>>>> Temporary merge branch 2
 
     this.themeService.darkMode$.subscribe((mode) => {
       this.isDarkMode = mode;
