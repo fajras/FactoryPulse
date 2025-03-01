@@ -34,6 +34,8 @@ import {
   CarouselHolderComponent,
 } from './carousel-holder-component/carousel-holder-component.component';
 import {CarouselModule} from 'ngx-owl-carousel-o';
+import {TranslateModule} from '@ngx-translate/core';
+
 
 @NgModule({
   declarations: [
@@ -67,6 +69,8 @@ import {CarouselModule} from 'ngx-owl-carousel-o';
     AdminRoutingModule,
     FormsModule,
     SharedModule,
+    MatSnackBarModule,
+    TranslateModule,
     MatSnackBarModule,
     NgFor,
     RouterLink,

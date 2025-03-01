@@ -1,15 +1,15 @@
 <div class="nav-items">
-  <div class="nav-item" [class.active]="isActive('/dashboard-supplier')" (click)="goToPage(1)">
+  <div class="nav-item" [class.active]="isActive('supplier/dashboard-supplier')" (click)="goToPage(1)">
     <i class="bi bi-speedometer2"></i>
     <span>Dashboard</span>
   </div>
 
-  <div class="nav-item" [class.active]="isActive('/supplier-orders')" (click)="goToPage(2)">
+  <div class="nav-item" [class.active]="isActive('supplier/supplier-orders')" (click)="goToPage(2)">
     <i class="bi bi-box-seam"></i>
     <span>Orders</span>
   </div>
 
-  <div class="nav-item" [class.active]="isActive('/supplier-offers')" (click)="goToPage(3)">
+  <div class="nav-item" [class.active]="isActive('supplier/supplier-offers')" (click)="goToPage(3)">
     <i class="bi bi-file-earmark-text"></i>
     <span>Offers</span>
   </div>

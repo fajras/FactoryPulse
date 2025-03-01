@@ -50,12 +50,12 @@ export class CustomerListComponent {
 
   onLogout(): void {
     this.authService.logout();
-    this.router.navigateByUrl('/');
+    this.router.navigateByUrl('');
   }
 
   goBack(): void {
     if (this.currentStep === 1) {
-      this.router.navigate(['/landing-page']);
+      this.router.navigate(['admin/dashboard']);
     }
   }
 
@@ -77,7 +77,7 @@ export class CustomerListComponent {
     this.isDarkMode = !this.isDarkMode;
   }
   editCustomer(customerId: number): void {
-    this.router.navigate(['/customer-edit', customerId]);
+    this.router.navigate(['admin/customer-edit', customerId]);
   }
 
   filterCustomer(): void {

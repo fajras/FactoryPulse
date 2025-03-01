@@ -1,0 +1,162 @@
+{
+  "WORKER": {
+    "TASKS": "Aufgaben",
+    "DASHBOARD": "Übersicht"
+  },
+  "LOGOUT": "Abmelden",
+  "Admin": {
+    "Dashboard": "Armaturenbrett",
+    "Workers": "Arbeiter",
+    "Tasks": "Aufgaben",
+    "Cooperators": "Partner",
+    "Customers": "Kunden",
+    "Orders": "Bestellungen",
+    "Suppliers": "Lieferanten",
+    "Purchases": "Einkäufe",
+    "Storage": "Lager",
+    "Documents": "Dokumente",
+    "Facility": "Einrichtung"
+  },
+  "Common": {
+    "Logout": "Abmelden",
+    "Delete": "Löschen",
+    "Cancel": "Abbrechen"
+  },
+  "Search": {
+    "Placeholder": "Nach Einrichtungsnamen suchen..."
+  },
+  "Table": {
+    "MaterialName": "Material Name",
+    "UnitOfMeasure": "Maßeinheit",
+    "QuantityAvailable": "Verfügbare Menge"
+  },
+  "Form": {
+    "AddMaterial": "Neues Material hinzufügen",
+    "MaterialName": "Materialname",
+    "UnitOfMeasure": "Maßeinheit",
+    "QuantityAvailable": "Verfügbare Menge",
+    "ReorderLevel": "Bestellniveau",
+    "AddButton": "Material hinzufügen"
+  },
+
+  "CooperatorEdit": {
+  "EditCooperator": "Kooperationspartner bearbeiten",
+  "Name": "Name des Kooperationspartners",
+  "NameRequired": "Name des Kooperationspartners ist erforderlich.",
+  "IDNumber": "ID",
+  "IDNumberRequired": "Identifikationsnummer ist erforderlich.",
+  "FirstName": "Vorname",
+  "FirstNameRequired": "Vorname ist erforderlich.",
+  "LastName": "Nachname",
+  "LastNameRequired": "Nachname ist erforderlich.",
+  "Email": "E-Mail",
+  "EmailRequired": "Eine gültige E-Mail-Adresse ist erforderlich.",
+  "PhoneNumber": "Telefonnummer",
+  "PhoneNumberRequired": "Telefonnummer ist erforderlich.",
+  "SaveChanges": "Änderungen speichern",
+  "Close": "Schließen"
+},
+  "CooperatorList": {
+    "SearchPlaceholder": "Nach Kooperationspartner suchen...",
+    "CooperatorName": "Name des Kooperationspartners",
+    "IDNumber": "ID Nummer",
+    "FirstName": "Vorname",
+    "LastName": "Nachname",
+    "Email": "E-Mail",
+    "PhoneNumber": "Telefonnummer",
+    "Edit": "Bearbeiten",
+    "Delete": "Löschen",
+    "Logout": "Abmelden"
+  },
+  "CustomerList": {
+    "Logout": "Abmelden",
+    "SearchPlaceholder": "Nach Firmennamen suchen...",
+    "CompanyName": "Firmenname",
+    "IDNumber": "Identifikationsnummer",
+    "FirstName": "Vorname",
+    "LastName": "Nachname",
+    "Email": "E-Mail",
+    "PhoneNumber": "Telefonnummer",
+    "Edit": "Bearbeiten",
+    "Delete": "Löschen"
+  },
+  "CustomerEdit": {
+    "EditCustomer": "Kunden bearbeiten",
+    "CompanyName": "Firmenname",
+    "CompanyNameRequired": "Der Firmenname ist erforderlich.",
+    "IDNumber": "Identifikationsnummer",
+    "IDNumberRequired": "Die Identifikationsnummer ist erforderlich.",
+    "FirstName": "Vorname",
+    "FirstNameRequired": "Vorname ist erforderlich.",
+    "LastName": "Nachname",
+    "LastNameRequired": "Nachname ist erforderlich.",
+    "Email": "E-Mail",
+    "EmailRequired": "Eine gültige E-Mail-Adresse ist erforderlich.",
+    "PhoneNumber": "Telefonnummer",
+    "PhoneNumberRequired": "Telefonnummer ist erforderlich.",
+    "SaveChanges": "Änderungen speichern",
+    "Close": "Schließen"
+  },
+  "Facility": {
+    "Logout": "Abmelden",
+    "SearchPlaceholder": "Nach Einrichtungsnamen suchen...",
+    "FacilityName": "Einrichtungsname",
+    "NumberOfWorkers": "Anzahl der Arbeiter",
+    "NumberOfOperations": "Anzahl der Operationen",
+    "Location": "Standort",
+    "Delete": "Löschen"
+  },
+  "FacilityAdd": {
+    "AddFacility": "Einrichtung hinzufügen",
+    "FacilityName": "Einrichtungsname",
+    "NumberOfWorkers": "Anzahl der Arbeiter",
+    "NumberOfOperations": "Anzahl der Operationen",
+    "Country": "Land",
+    "City": "Stadt",
+    "PostalCode": "Postleitzahl",
+    "StateOrProvince": "Bundesland/Region",
+    "Address": "Adresse",
+    "AddButton": "Einrichtung hinzufügen"
+  },
+  "SupplierList": {
+    "Logout": "Abmelden",
+    "SearchPlaceholder": "Nach Lieferantenname suchen...",
+    "SupplierName": "Lieferantenname",
+    "IDNumber": "Identifikationsnummer",
+    "FirstName": "Vorname",
+    "LastName": "Nachname",
+    "Email": "E-Mail",
+    "PhoneNumber": "Telefonnummer",
+    "Edit": "Bearbeiten",
+    "Delete": "Löschen"
+  },
+  "SupplierEdit": {
+    "EditSupplier": "Lieferanten bearbeiten",
+    "SupplierName": "Lieferantenname",
+    "SupplierNameRequired": "Der Lieferantenname ist erforderlich.",
+    "IDNumber": "ID nummer",
+    "IDNumberRequired": "Die Identifikationsnummer ist erforderlich.",
+    "FirstName": "Vorname",
+    "FirstNameRequired": "Vorname ist erforderlich.",
+    "LastName": "Nachname",
+    "LastNameRequired": "Nachname ist erforderlich.",
+    "Email": "E-Mail",
+    "EmailRequired": "Eine gültige E-Mail-Adresse ist erforderlich.",
+    "PhoneNumber": "Telefonnummer",
+    "PhoneNumberRequired": "Telefonnummer ist erforderlich.",
+    "SaveChanges": "Änderungen speichern",
+    "Close": "Schließen"
+  },
+  "WorkerList": {
+    "Logout": "Abmelden",
+    "SearchPlaceholder": "Nach Vorname suchen...",
+    "FirstName": "Vorname",
+    "LastName": "Nachname",
+    "Position": "Position",
+    "Email": "E-Mail",
+    "PhoneNumber": "Telefonnummer",
+    "Delete": "Löschen"
+  }
+
+}
+

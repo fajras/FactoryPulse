@@ -13,16 +13,16 @@ export class SideNavCooperatorComponent {
   goToPage(pageNumber: number): void {
     switch (pageNumber) {
       case 1:
-        this.router.navigateByUrl('/dashboard-cooperator');
+        this.router.navigateByUrl('cooperator/dashboard-cooperator');
         break;
       case 2:
-        this.router.navigateByUrl('/cooperator-available-orders');
+        this.router.navigateByUrl('cooperator/cooperator-available-orders');
         break;
       case 3:
-        this.router.navigateByUrl('/cooperator-my-orders');
+        this.router.navigateByUrl('cooperator/cooperator-my-orders');
         break;
       case 4:
-        this.router.navigateByUrl('/cooperator-document-management');
+        this.router.navigateByUrl('cooperator/cooperator-document-management');
         break;
 
       default:
@@ -35,16 +35,16 @@ export class SideNavCooperatorComponent {
     if (event.ctrlKey) {
       switch (event.key) {
         case '1':
-          this.router.navigate(['/dashboard-cooperator']);
+          this.router.navigate(['cooperator/dashboard-cooperator']);
           break;
         case '2':
-          this.router.navigate(['/cooperator-available-orders']);
+          this.router.navigate(['cooperator/cooperator-available-orders']);
           break;
         case '3':
-          this.router.navigate(['/cooperator-my-orders']);
+          this.router.navigate(['cooperator/cooperator-my-orders']);
           break;
         case '4':
-          this.router.navigate(['/cooperator-document-management']);
+          this.router.navigate(['cooperator/cooperator-document-management']);
           break;
 
       }

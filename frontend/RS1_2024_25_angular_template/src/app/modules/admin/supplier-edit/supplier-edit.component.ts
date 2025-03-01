@@ -34,7 +34,7 @@ export class SupplierEditComponent {
       error: (err) => {
         console.error('Failed to load supplier data:', err);
         this.toastr.error('Failed to load supplier data.', 'Error');
-        this.router.navigate(['/supplier-list']);
+        this.router.navigate(['admin/supplier-list']);
       },
     });
   }
@@ -45,7 +45,7 @@ export class SupplierEditComponent {
     this.supplierService.updateSupplier(id, this.supplier).subscribe({
       next: () => {
         this.toastr.success('Changes saved successfully!', 'Success');
-        setTimeout(() => this.router.navigate(['/supplier-list']), 1500);
+        setTimeout(() => this.router.navigate(['admin/supplier-list']), 1500);
       },
       error: (err) => {
         console.error('Failed to save changes:', err);
@@ -55,6 +55,11 @@ export class SupplierEditComponent {
   }
 
   goBack(): void {
-    this.router.navigate(['/supplier-list']);
+    this.router.navigate(['admin/dashboard']);
+  }
+
+  goBackOnce() {
+    this.router.navigate(['admin/supplier-list']);
+
   }
 }

@@ -171,7 +171,8 @@ export class RegisterUserComponent implements OnInit {
       this.workerService.createWorker(workerData).subscribe({
         next: (response) => {
           console.log('Worker created:', response);
-          this.router.navigateByUrl('/dashboard-worker');
+          this.router.navigateByUrl('/login');
+
         },
         error: (error) => {
           console.error('Error creating Worker:', error);
@@ -193,7 +194,8 @@ export class RegisterUserComponent implements OnInit {
       this.supplierService.createSupplier(supplierData).subscribe({
         next: (response) => {
           console.log('Supplier created:', response);
-          this.router.navigateByUrl('/dashboard-supplier');
+          this.router.navigateByUrl('/login');
+
         },
         error: (error) => {
           console.error('Error creating Supplier:', error);
@@ -215,7 +217,8 @@ export class RegisterUserComponent implements OnInit {
       this.customerService.createCustomer(customerData).subscribe({
         next: (response) => {
           console.log('Customer created:', response);
-          this.router.navigateByUrl('/dashboard-customer');
+          this.router.navigateByUrl('/login');
+
         },
         error: (error) => {
           console.error('Error creating Customer:', error);
@@ -237,7 +240,7 @@ export class RegisterUserComponent implements OnInit {
       this.cooperatorService.createCooperator(cooperatorData).subscribe({
         next: (response) => {
           console.log('Cooperator created:', response);
-          this.router.navigateByUrl('/dashboard-cooperator');
+          this.router.navigateByUrl('/login');
         },
         error: (error) => {
           console.error('Error creating Cooperator:', error);

@@ -37,7 +37,7 @@ export class CustomerEditComponent {
       error: (err) => {
         console.error('Failed to load Customer data:', err);
         this.toastr.error('Failed to load Customer data.', 'Error'); // Error notification
-        this.router.navigate(['/customer-list']);
+        this.router.navigate(['admin/customer-list']);
       },
     });
   }
@@ -48,7 +48,7 @@ export class CustomerEditComponent {
     this.customerService.updateCustomer(id, this.customer).subscribe({
       next: () => {
         this.toastr.success('Changes saved successfully!', 'Success'); // Success notification
-        setTimeout(() => this.router.navigate(['/customer-list']), 1500); // Redirect after 1.5 seconds
+        setTimeout(() => this.router.navigate(['admin/customer-list']), 1500); // Redirect after 1.5 seconds
       },
       error: (err) => {
         console.error('Failed to save changes:', err);
@@ -58,6 +58,11 @@ export class CustomerEditComponent {
   }
 
   goBack(): void {
-    this.router.navigate(['/customer-list']);
+    this.router.navigate(['admin/dashboard']);
+  }
+
+  goBackOnce() {
+    this.router.navigate(['admin/customer-list']);
+
   }
 }

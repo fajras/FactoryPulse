@@ -53,12 +53,12 @@ export class CooperatorListComponent {
   }
   onLogout(): void {
     this.authService.logout();
-    this.router.navigateByUrl('/');
+    this.router.navigateByUrl('/landing-page');
   }
 
   goBack(): void {
     if (this.currentStep === 1) {
-      this.router.navigate(['/landing-page']);
+      this.router.navigate(['admin/dashboard']);
     }
   }
 
@@ -80,7 +80,7 @@ export class CooperatorListComponent {
 
   editCooperator(cooperatorId: number): void {
     console.log(cooperatorId);
-    this.router.navigate(['/cooperator-edit', cooperatorId]);
+    this.router.navigate(['admin/cooperator-edit', cooperatorId]);
   }
 
   filterCooperators(): void {

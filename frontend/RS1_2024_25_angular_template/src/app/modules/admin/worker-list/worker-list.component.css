@@ -339,3 +339,9 @@ table.dark-mode tr:hover {
   background-color: #600808;
   color: white;
 }
+
+
+.invalid-input {
+  border: 2px solid red !important;
+  background-color: #ffe5e5;
+}
