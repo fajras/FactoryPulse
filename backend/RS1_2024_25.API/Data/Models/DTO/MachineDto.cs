@@ -14,6 +14,8 @@
             public int MachineID { get; set; }
             public string MachineName { get; set; }
             public string MachineType { get; set; }
+            public bool Status { get; set; }
+            public int FacilityID { get; set; }
         }
     }
 }

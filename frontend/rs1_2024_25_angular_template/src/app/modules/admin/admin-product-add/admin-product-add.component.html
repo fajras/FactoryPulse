@@ -12,8 +12,7 @@
       <div class="form-group">
         <label for="materialName">Material Name</label>
         <select id="materialName" name="materialName" class="form-control" required
-                formControlName="materialID"
-                (change)="getData()">
+                formControlName="materialID">
           <option *ngFor="let material of materials" [value]="material.materialID">
             {{material.materialName}}
           </option>
@@ -27,8 +26,7 @@
       <div class="form-group">
         <label for="productName">Product Name</label>
         <input id="productName" name="productName" class="form-control" required
-               formControlName="productName"
-        [ngModel]="product?.productName"/>
+               formControlName="productName" />
         <div *ngIf="productForm.get('productName')?.invalid && productForm.get('productName')?.touched" class="error-message">
           Product Name is required.
         </div>
@@ -37,8 +35,7 @@
       <div class="form-group">
         <label for="productDescription">Product Description</label>
         <input id="productDescription" name="productDescription" class="form-control" required
-               formControlName="productDescription"
-        [ngModel]="product?.productDescription"/>
+               formControlName="productDescription" />
         <div *ngIf="productForm.get('productDescription')?.invalid && productForm.get('productDescription')?.touched" class="error-message">
           Product Description is required.
         </div>
@@ -46,9 +43,8 @@
 
       <div class="form-group">
         <label for="productImages">Product Images</label>
-        <input type="file" id="productImages" name="productImages" class="form-control" required
-               formControlName="productImages"
-        [ngModel]="product?.productImages"/>
+        <input (input)="ConvertImagesForUpload($event)" [multiple]="true" type="file" id="productImages" name="productImages" class="form-control" required
+               formControlName="productImages" />
         <div *ngIf="productForm.get('productImages')?.invalid && productForm.get('productImages')?.touched" class="error-message">
           Product Images is required.
         </div>
@@ -57,8 +53,7 @@
       <div class="form-group">
         <label for="unitPrice">Unit price</label>
         <input type="number" id="unitPrice" name="unitPrice" class="form-control" required
-               formControlName="unitPrice"
-        [ngModel]="product?.unitPrice"/>
+               formControlName="unitPrice" />
         <div *ngIf="productForm.get('unitPrice')?.invalid && productForm.get('unitPrice')?.touched" class="error-message">
             Unit Prices is required.
         </div>
@@ -67,8 +62,7 @@
       <div class="form-group">
         <label for="process">Process</label>
         <input id="process" name="process" class="form-control" required
-               formControlName="process"
-        [ngModel]="product?.process"/>
+               formControlName="process" />
         <div *ngIf="productForm.get('process')?.invalid && productForm.get('process')?.touched" class="error-message">
           Process is required.
         </div>
@@ -88,13 +82,13 @@
         <label for="facilityName">Facility ID </label>
         <select id="facilityName" name="facilityName" class="form-control" required
         formControlName="facilityID"
-                (change)="getData()">
+                (change)="loadMachines()">
           <option *ngFor="let facility of facilites" [value]="facility.facilityID">
             {{facility.facilityName}}
           </option>
         </select>
       </div>
-      <div *ngIf="facilityChosen" class="form-group">
+      <div *ngIf="!(productForm.get('facilityID')?.invalid)" class="form-group">
         <label for="machineID">Machine ID</label>
         <select id="machineID" name="machineID" class="form-control" required
                 formControlName="machineID">
@@ -109,14 +103,13 @@
       </div>
 
       <div class="form-actions">
-
         <button type="submit" class="btn-primary full-width" [disabled]="productForm.invalid">
           ADD PRODUCT
         </button>
-        <div *ngIf="productForm.invalid" class="error-message">
-          Form is invalid. Please fill out all required fields.
-        </div>
         <button type="button" class="btn-secondary full-width" (click)="goBack()">Close</button>
+      </div>
+      <div *ngIf="productForm.invalid" class="error-message">
+        Form is invalid. Please fill out all required fields.
       </div>
     </form>
   </div>

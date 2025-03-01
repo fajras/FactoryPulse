@@ -6,8 +6,8 @@
       </svg>
     </button>
     <h2>EDIT COOPERATOR</h2>
-    <form #editForm="ngForm" (ngSubmit)="saveChanges()">
-      <div class="form-group" *ngIf="cooperator">
+    <form #editForm="ngForm" (ngSubmit)="saveChanges()"  *ngIf="cooperator">
+      <div class="form-group">
         <label for="cooperatorName">Cooperator Name</label>
         <input
           id="cooperatorName"

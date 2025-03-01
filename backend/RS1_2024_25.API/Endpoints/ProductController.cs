@@ -1,5 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Conventions;
 using Microsoft.OpenApi.Validations;
 using RS1_2024_25.API.Data;
 using RS1_2024_25.API.Data.Models.Domain;
@@ -9,6 +11,7 @@ using RS1_2024_25.API.Helper.FirebaseNotification;
 using System.Collections;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Reflection.Metadata;
+using System.Runtime.InteropServices;
 using System.Xml.Linq;
 using static RS1_2024_25.API.Data.Models.DTO.DocumentDto;
 using static RS1_2024_25.API.Data.Models.DTO.MachineDto;
@@ -22,70 +25,129 @@ namespace FIT_Api_Example.Endpoints
     public class ProductController(ApplicationDbContext _db) : ControllerBase
     {
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult<ProductResponse>> PostProduct(ProductRequest request)
         {
-            var product = new Product
+            Product? lastProduct;
+            var numberOfRecords = await _db.Products.CountAsync();
+            if (numberOfRecords == 0)
+                lastProduct = null;
+            else
+                lastProduct = await _db.Products.OrderByDescending(p => p.ProductID)
+                    .FirstOrDefaultAsync(); 
+            int productid = 0;
+
+            if (lastProduct == null)
+                productid++;
+            else
+                productid= lastProduct.ProductID+1;
+            var product = new Product()
             {
+                ProductID = productid,
                 ProductName = request.ProductName,
                 ProductDescription = request.ProductDescription,
-                ProductImages = request.ProductImages,
                 UnitPrice = request.UnitPrice,
                 Process = request.Process,
                 Category = request.Category,
                 MaterialID = request.MaterialID,
                 MachineID = request.MachineID,
-                ArrayIndex=request.ArrayIndex,
             };
 
             _db.Products.Add(product);
+            ProductImage productImage;
+
+            foreach (var image in request.ProductImages)
+            {
+                productImage = new ProductImage()
+                {
+
+                    ProductID = product.ProductID,
+                    Image = Convert.FromBase64String(image.ToString()),
+                };
+
+                _db.ProductImages.Add(productImage);
+            }
             await _db.SaveChangesAsync();
            return Ok();
         }
 
 
         [HttpGet]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult<ProductResponse>> GetAll()
         {
-            var products = await _db.Products.Select(p=> new ProductResponse
+            var products = await _db.Products.Include(p => p.ProductImages).Select(p => new ProductResponse
             {
                 ProductID = p.ProductID,
                 ProductName = p.ProductName,
                 ProductDescription = p.ProductDescription,
-                ProductImages = p.ProductImages,
                 UnitPrice = p.UnitPrice,
                 Process = p.Process,
+                ProductImages = p.ProductImages.Select(i => Convert.ToBase64String(i.Image)).ToArray(),
                 Category = p.Category,
                 MaterialID = p.MaterialID,
                 MachineID = p.MachineID,
-                ArrayIndex = p.ArrayIndex,
+                MachineName = p.Machine.MachineName,
+                MaterialName = p.Material.MaterialName,
+                FacilityID= p.Machine.FacilityID
             }).ToArrayAsync();
             return Ok(products);
         }
 
-        [HttpPut("{ProductID}/{MaterialID}")]
-        public async Task<ActionResult<string>> PutProduct(int ProductID,int MaterialID,ProductRequest request)
+        [HttpPut("{ProductID}")]
+        [Authorize(Roles = "Admin")]
+        public async Task<ActionResult<string>> PutProduct(int ProductID,ProductRequest request)
         {
-            var product = await _db.Products.Where(p => p.ProductID == ProductID && p.MaterialID == MaterialID).FirstOrDefaultAsync();
+            var product = await _db.Products.Where(p => p.ProductID == ProductID).FirstOrDefaultAsync();
             if (product == null) 
                 return NotFound();
             product.ProductDescription = request.ProductDescription;
-            product.ProductImages = request.ProductImages;
             product.UnitPrice = request.UnitPrice;
             product.Process = request.Process;
             product.Category = request.Category;
             product.MachineID = request.MachineID;
-            product.ArrayIndex = request.ArrayIndex;
+            product.ProductName = request.ProductName;
 
+            if(request.ProductImages.Count() > 0)
+            {
+                ProductImage[] productImage;
+                productImage = await _db.ProductImages.Where(p => p.ProductID == ProductID).ToArrayAsync();
+
+                foreach (var productImg in productImage)
+                {
+                    _db.ProductImages.Remove(productImg);
+                }
+
+                productImage=new ProductImage[request.ProductImages.Count()];
+                for (int i = 0; i < request.ProductImages.Count(); i++)
+                {
+                    productImage[i] = new ProductImage()
+                    {
+                        ProductID = product.ProductID,
+                        Image = Convert.FromBase64String(request.ProductImages[i].ToString()),
+                    };
+                    _db.ProductImages.Add(productImage[i]);
+                }
+            }
             _db.Products.Update(product);
             await _db.SaveChangesAsync();
             return Ok();
         }
-        [HttpDelete("{ProductID}/{MaterialID}")]
-        public async Task<ActionResult<string>> DeleteDocument(int ProductID,int MaterialID)
+
+
+        [HttpDelete("{ProductID}")]
+        [Authorize(Roles = "Admin")]
+        public async Task<ActionResult<string>> DeleteProduct(int ProductID)
         {
 
 
-            var product = await _db.Products.Where(p => p.ProductID == ProductID && p.MaterialID == MaterialID).FirstOrDefaultAsync() ?? throw new KeyNotFoundException("Product not found");
+            var product = await _db.Products.Where(p => p.ProductID == ProductID).FirstAsync() ?? throw new KeyNotFoundException("Product not found");
+            var productImages = await _db.ProductImages.Where(p => p.ProductID == ProductID).ToArrayAsync();
+
+            foreach (var productImage in productImages)
+            {
+                _db.ProductImages.Remove(productImage);
+            }
 
             _db.Products.Remove(product);
             _db.SaveChanges();

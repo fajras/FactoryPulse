@@ -1,75 +1,119 @@
-import {Component, HostListener} from '@angular/core';
-import {Facility, Location, Machine} from '../facility/facilityVM';
+import {Component, HostListener, OnInit} from '@angular/core';
 import {User} from '../../../models/user.model';
 import {AuthService} from '../../../services/auth-services/auth.service';
-import {Router} from '@angular/router';
-import {HttpClient} from '@angular/common/http';
 import {ToastrService} from 'ngx-toastr';
-import {ThemeService} from '../../../services/theme.service';
+import {ThemeService} from '../../../services/Theme-service/theme.service';
 import {Product} from '../../../models/productDto';
+import {debounceTime, distinctUntilChanged} from 'rxjs';
+import {Router} from '@angular/router';
+import {AudioService} from '../../../services/Audio-service/audio-service.service';
+import {ProductService} from '../../../endpoints/product-endpoints/product.service';
+import {OwlOptions} from 'ngx-owl-carousel-o';
+import {animate, state, style, transition, trigger} from '@angular/animations';
+import {Material} from '../../../models/MaterialDto';
+import {HttpClient} from '@angular/common/http';
+import {Facility, Machine} from '../../../endpoints/facility-endpoint/facility-endpoint.service';
+
 
 @Component({
   selector: 'app-admin-products',
   standalone: false,
 
   templateUrl: './admin-products.component.html',
-  styleUrl: './admin-products.component.css'
+  styleUrl: './admin-products.component.css',
+  animations: [
+    trigger('fadeInOut', [
+      state('void', style({ opacity: 0 })), // Initial state
+      transition(':enter', [
+        animate('500ms ease-in', style({ opacity: 1 })) // Fade in
+      ]),
+      transition(':leave', [
+        animate('500ms ease-out', style({ opacity: 0 })) // Fade out
+      ])
+    ])
+  ]
 })
-export class AdminProductsComponent {
+export class AdminProductsComponent implements OnInit {
   products: Product[] = [];
   filterProducts: Product[] = [];
   suggestedProducts: string[] = [];
-  locations: Location[] = [];
+  productImages: ProductImages[] = [];
   selectedSuggestionIndex: number = -1;
   isDarkMode: boolean = false;
-
-  private productApi = 'http://localhost:7000/api/Product';
-  private locationApi = 'http://localhost:7000/api/location';
-  private machineApi = 'http://localhost:7000/machines';
-  private facilityApi ='http://localhost:7000/Facilities';
-  private materialApi = 'http://localhost:7000/Material';
-
+  test: string = 'test';
+  productClicked: boolean = false;
   searchQuery: string = '';
   user?: User;
   currentStep = 1;
+  productClickedObj: Product = {productID: 0 ,
+    productDescription: '',
+    productName: '',
+    productImages: [],
+    machineName:'',
+    materialName:'',
+    machineID:0,
+    category:'',
+    process:'',
+    materialID:0,
+    unitPrice:0,
+    facilityID:0
+  };
+  private materialApi = 'http://localhost:7000/Material';
+  private machineApi = 'http://localhost:7000/Machines/facility';
+  private facilityApi = 'http://localhost:7000/Facilities';
+  facilites: Facility[] = [];
+  materials:Material[] = [];
+  machines: Machine[] = [];
+  typeMachine: string='input';
+  public MachinesCache = new Map<number,Machine[]>();
 
   constructor(
+    private http: HttpClient,
     private authService: AuthService,
     private router: Router,
-    private http: HttpClient,
     private toastr: ToastrService,
-    public  themeService: ThemeService
-  ) {}
+    public themeService: ThemeService,
+    private audioService: AudioService,
+    private productService: ProductService,
+  ) {
+  }
+
   ngOnInit(): void {
     this.themeService.darkMode$.subscribe((mode) => {
       this.isDarkMode = mode;
     });
 
     this.loadProducts();
+    this.loadMaterials();
+    this.loadFacilities();
+
     this.authService.user().subscribe({
       next: (response) => {
         this.user = response;
       },
     });
     this.user = this.authService.getuser();
+
   }
 
-
   onLogout(): void {
+    this.audioService.playClickAudio();
     this.authService.logout();
     this.router.navigateByUrl('/');
   }
 
   goBack(): void {
     if (this.currentStep === 1) {
+      this.audioService.playClickAudio();
       this.router.navigate(['/landing-page']);
     }
   }
 
   loadProducts(): void {
-    this.http.get<Product[]>(this.productApi).subscribe({
+    this.productService.getProducts().subscribe({
       next: (data) => {
-        this.products = data.sort((a:Product, b:Product) =>
+        console.log(data);
+        this.products = data.sort((a: Product, b: Product) =>
           a.productName.localeCompare(b.productName)
         );
         this.filterProducts = [...this.products];
@@ -77,17 +121,13 @@ export class AdminProductsComponent {
       },
       error: (err) => {
         console.error('Failed to load products:', err);
-      },
+      }
     });
 
   }
-  toggleTheme(): void {
-    this.isDarkMode = !this.isDarkMode;
-  }
 
 
-
-  filProducts(): void {
+  fillProducts(): void {
     const query = this.searchQuery.toLowerCase();
     this.filterProducts = this.products.filter((product) =>
       product.productName.toLowerCase().includes(query)
@@ -101,7 +141,7 @@ export class AdminProductsComponent {
 
   applySuggestion(suggestion: string): void {
     this.searchQuery = suggestion;
-    this.filProducts();
+    this.fillProducts();
     this.suggestedProducts = [];
     this.selectedSuggestionIndex = -1;
   }
@@ -119,17 +159,17 @@ export class AdminProductsComponent {
   }
 
 
-  deleteProduct(productID: number,materialID:number): void {
-    console.log(productID)
-    this.http.delete(`${this.productApi}/${productID}/${materialID}`).subscribe({
+  deleteProduct(productID: number): void {
+    this.audioService.playClickAudio();
+    this.productService.deleteProduct(productID).subscribe({
       next: () => {
         this.products = this.products.filter(s => s.productID !== productID);
         this.filterProducts = this.filterProducts.filter(s => s.productID !== productID);
-
+        this.audioService.playNotificationAudio();
         this.toastr.success('Product deleted successfully.', 'Success');
       },
       error: (err) => {
-        console.error('Failed to delete product:', err);
+        this.audioService.playNotificationAudio();
         this.toastr.error('Failed to delete product.', 'Error');
       },
     });
@@ -137,21 +177,28 @@ export class AdminProductsComponent {
 
 
   updateProduct(product: Product): void {
-    console.log('Sending update request:', product);
-    this.http.put(`${this.productApi}/${product.productID}/${product.materialID}`, product).subscribe({
-      next: (response) => {
-        console.log('Update response:', response);
-        this.toastr.success('Product updated successfully!', 'Success');
-      },
-      error: (err) => {
-        console.error('Failed to update product:', err);
-        this.toastr.error('Failed to update product.', 'Error');
-      },
-    });
+    console.log(product);
+    this.productService.updateProduct(product.productID, product)
+      .pipe(
+        debounceTime(300),
+        distinctUntilChanged((prev, curr) => JSON.stringify(prev) === JSON.stringify(curr))
+      )
+      .subscribe({
+        next: (response) => {
+          console.log('Update response:', response);
+          this.audioService.playNotificationAudio();
+          this.toastr.success('Product updated successfully!', 'Success');
+        },
+        error: (err) => {
+          this.audioService.playNotificationAudio();
+          this.toastr.error('Failed to update product.', 'Error');
+        },
+      });
   }
 
-  addNewFacility(): void {
-    this.router.navigate(['/admin-product-add']);
+  addNewProduct(): void {
+    this.audioService.playClickAudio();
+    this.router.navigate(['admin/admin-products-add']);
   }
 
   @HostListener('keydown', ['$event'])
@@ -176,4 +223,118 @@ export class AdminProductsComponent {
       }
     }
   }
+
+  loadImages(ProductID: number): void {
+    this.productClicked=true;
+    console.log("Product Clicked: ", ProductID);
+    console.log("Product lenght",this.products.length);
+    this.productImages = [];
+    let product = this.products.filter(p => p.productID == ProductID)[0];
+    this.productClickedObj =product;
+      let images = product.productImages;
+    for (let i = 0; i < images.length; i++) {
+      const image: ProductImages = {
+        src: 'data:image/png;base64,' + images[i],
+        title: product.productName,
+        alt: product.productDescription,
+        id: String(i+1),
+      }
+      this.productImages.push(image);
+    }
+  }
+  customOptions: OwlOptions
+    = {
+    loop: true,
+    mouseDrag: true,
+    touchDrag: true,
+    pullDrag: true,
+    dots: false,
+    navSpeed: 700,
+    navText: ['Next', 'Previous'],
+    responsive: {
+      0: {
+        items: 1
+      },
+      400: {
+        items: this.loadItems(400)
+      },
+      740: {
+        items: this.loadItems(740)
+      },
+      940: {
+        items: this.loadItems(940)
+      }
+    },
+    nav: false
+  }
+
+  loadItems(pixels:number) : number
+  {
+    if (this.productImages.length > 1)
+    {
+      if(pixels==400)
+      {
+        return 2;
+      }
+      if(pixels==740)
+      {
+        if(this.productImages.length >=3)
+          return 3;
+      }
+      if(pixels==940)
+      {
+        if(this.productImages.length >=4)
+          return this.productImages.length;
+      }
+    }
+    return 1;
+  }
+
+  loadMaterials()
+  {
+    this.http.get<Material[]>(this.materialApi + '?AddAuth=true').subscribe({
+      next: (data : Material[]) => {
+        // Check if `data` is a single object and convert it to an array
+          this.materials = data; // Wrap the object in an array
+      },
+      error: (error: any): void => {
+      }
+    });
+  }
+
+  loadFacilities() : void
+  {
+    this.http.get<Facility[]>(this.facilityApi + '?AddAuth=true').subscribe({
+      next: (data) => {
+        this.facilites= data;
+      },
+      error: (error) => {
+      }
+    });
+  }
+
+  loadMachines(facilityID:number) : void
+  {
+    this.http.get<Machine[]>(this.machineApi + `/${facilityID}?AddAuth=true'`).subscribe({
+      next: (data) => {
+        // Check if `data` is a single object and convert it to an array
+        if (!Array.isArray(data)) {
+          this.machines = [data]; // Wrap the object in an array
+        } else {
+          this.machines = data; // It's already an array
+        }
+      },
+      error: (error: any): void => {
+        this.machines= [];
+      }
+    });
+  }
+
+}
+export interface ProductImages
+{
+  src: string;
+  id:string;
+  alt: string;
+  title:string;
 }

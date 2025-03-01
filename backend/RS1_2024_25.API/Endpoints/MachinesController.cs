@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Data.Models.DTO;
 using RS1_2024_25.API.Repositories.Implementation;
@@ -20,6 +21,8 @@ public class MachinesController : ControllerBase
     }
 
     [HttpGet("facility/{facilityId}")]
+    [Authorize(Roles = "Admin")]
+
     public async Task<ActionResult<IEnumerable<MachineDto>>> GetMachinesByFacility(int facilityId)
     {
         var machines = await _repository.GetAllByFacilityAsync(facilityId);
@@ -35,6 +38,8 @@ public class MachinesController : ControllerBase
 
 
     [HttpGet("{id}")]
+    [Authorize(Roles = "Admin")]
+
     public async Task<ActionResult<MachineDto>> GetById(int id)
     {
         var machine = await _repository.GetByIdAsync(id);
@@ -44,12 +49,16 @@ public class MachinesController : ControllerBase
         {
             MachineID = machine.MachineID,
             MachineName = machine.MachineName,
-            MachineType = machine.MachineType
+            MachineType = machine.MachineType,
+            Status = machine.Status,
+            FacilityID = machine.FacilityID
         });
     }
 
 
     [HttpPost]
+    [Authorize(Roles = "Admin")]
+
     public async Task<ActionResult<Machine>> Create(CreateMachineDto dto)
     {
         var machine = new Machine
@@ -65,6 +74,8 @@ public class MachinesController : ControllerBase
     }
 
     [HttpDelete("{id}")]
+    [Authorize(Roles = "Admin")]
+
     public async Task<ActionResult> Delete(int id)
     {
         var deleted = await _repository.DeleteAsync(id);

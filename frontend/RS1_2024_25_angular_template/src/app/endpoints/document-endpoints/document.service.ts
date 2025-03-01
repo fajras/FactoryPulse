@@ -14,19 +14,19 @@ export class DocumentService {
   constructor(private http: HttpClient) { }
 
   getDocuments(pageNumber:number,pageSize:number,role:string): Observable<DocumentDto[]> {
-    return this.http.get<DocumentDto[]>(`${this.baseUrl}/${pageNumber}/${pageSize}/${role}`);
+    return this.http.get<DocumentDto[]>(`${this.baseUrl}/${pageNumber}/${pageSize}/${role}`+'?AddAuth=true');
   }
 
   getDocument(id: number): Observable<DocumentDto> {
-    return this.http.get<DocumentDto>(`${this.baseUrl}/${id}`);
+    return this.http.get<DocumentDto>(`${this.baseUrl}/${id}`+'?AddAuth=true');
   }
 
   createDocument(data: DocumentDto): Observable<DocumentDto> {
-    return this.http.post<DocumentDto>(`${this.baseUrl}`, data);
+    return this.http.post<DocumentDto>(`${this.baseUrl}`+'?AddAuth=true', data);
   }
 
   updateDocument(id: number, data: DocumentDto): Observable<DocumentDto> {
-    return this.http.put<DocumentDto>(`${this.baseUrl}/${id}`, data);
+    return this.http.put<DocumentDto>(`${this.baseUrl}/${id}`+'?AddAuth=true', data);
   }
 
   deleteDocument(id: number): Observable<void> {

@@ -4,15 +4,15 @@
     {
         public class ProductRequest
         {
+            public int ProductID { get; set; }
             public string ProductName { get; set; }
             public string ProductDescription { get; set; }
-            public string ProductImages { get; set; }
+            public string[] ProductImages { get; set; }
             public decimal UnitPrice { get; set; }
             public string Process { get; set; }
             public string Category { get; set; }
             public int MaterialID { get; set; }
             public int MachineID { get; set; }
-            public int ArrayIndex { get; set; }
         }
 
         public class ProductResponse
@@ -20,13 +20,15 @@
             public int ProductID { get; set; }
             public string ProductName { get; set; }
             public string ProductDescription { get; set; }
-            public string ProductImages { get; set; }
+            public string[] ProductImages { get; set; }
             public decimal UnitPrice { get; set; }
             public string Process { get; set; }
             public string Category { get; set; }
             public int MaterialID { get; set; }
+            public string MaterialName { get; set; }
             public int MachineID { get; set; }
-            public int ArrayIndex { get; set; }
+            public string MachineName { get; set; }
+            public int FacilityID { get; set; }
         }
     }
 }

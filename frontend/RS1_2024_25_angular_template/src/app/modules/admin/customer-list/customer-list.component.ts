@@ -1,13 +1,13 @@
 import {Component, HostListener} from '@angular/core';
 import {User} from '../../../models/user.model';
-import {Supplier} from '../supplier-list/SupplierVM';
 import {AuthService} from '../../../services/auth-services/auth.service';
 import {Router} from '@angular/router';
 import {HttpClient} from '@angular/common/http';
 import {ToastrService} from 'ngx-toastr';
 import { FormsModule } from '@angular/forms';
-import {Customer} from './CustomerVM';
-import {ThemeService} from '../../../services/theme.service';
+import {ThemeService} from '../../../services/Theme-service/theme.service';
+import {CustomerService} from '../../../endpoints/customer-endpoints/customer.service';
+import {Customer} from '../../../models/customer.model';
 
 @Component({
     selector: 'app-customer-list',
@@ -24,18 +24,18 @@ export class CustomerListComponent {
   currentStep = 1;
   selectedSuggestionIndex: number = -1;
 
-  private apiUrl = 'http://localhost:7000/customer';
 
   constructor(
     private authService: AuthService,
     private router: Router,
     private http: HttpClient,
     private toastr: ToastrService,
-    public themeService: ThemeService
+    public themeService: ThemeService,
+    private customerService: CustomerService
   ) {}
   isDarkMode: boolean = false;
   ngOnInit(): void {
-    this.themeService.darkMode$.subscribe((mode) => {
+    this.themeService.darkMode$.subscribe((mode:boolean) => {
       this.isDarkMode = mode;
     });
 
@@ -60,7 +60,7 @@ export class CustomerListComponent {
   }
 
   loadCustomers(): void {
-    this.http.get<Customer[]>(this.apiUrl).subscribe({
+    this.customerService.getCustomers().subscribe({
       next: (data) => {
         this.customers = data.sort((a, b) =>
           a.companyName.localeCompare(b.companyName)
@@ -113,7 +113,7 @@ export class CustomerListComponent {
 
 
   deleteCustomer(customerId: number): void {
-    this.http.delete(`${this.apiUrl}/${customerId}`).subscribe({
+    this.customerService.deleteCustomer(customerId).subscribe({
       next: () => {
         this.customers = this.customers.filter(s => s.id !== customerId);
         this.filteredCustomers = this.filteredCustomers.filter(s => s.id !== customerId);

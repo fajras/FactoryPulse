@@ -1,4 +1,7 @@
-body {
+* {
+  box-sizing: border-box;
+}
+body{
   font-family: 'Poppins', sans-serif;
   margin: 0;
   padding: 0;
@@ -89,6 +92,7 @@ h2 {
   flex: 1;
   position: relative;
   display: flex;
+  align-items: center;
   flex-direction: column;
   background-color: rgba(0, 0, 0, 0.6);
 }
@@ -132,6 +136,8 @@ h2 {
   flex: 1;
   padding: 30px;
   overflow-y: auto;
+  width: 100%;
+  height: 100%;
 }
 
 .btn-back {
@@ -579,4 +585,124 @@ table.dark-mode .machine-table td {
 .suggestions li.active {
   background-color: #600808;
   color: white;
+}
+.slideshow
+{
+  flex:1;
+  max-width: 640px;
+  max-height:640px;
+  margin-right: 10px;
+  margin-left: 10px;
+  margin-bottom: 10px;
+  border-radius: 15px;
+  justify-content: center;
+  align-items: center;
+  border: 7px solid #600808;
+  background-color: #f8caca;
+}
+.slideshow.dark-mode
+{
+  border: 7px solid black;
+  background-color: #333333;
+  color: #ffffff;
+}
+
+::ng-deep .owl-carousel .owl-nav div.owl-prev,
+::ng-deep .owl-carousel .owl-nav div.owl-next {
+  background: #600808/* Change the navigation button background color */
+}
+::ng-deep .owl-carousel .owl-nav div.owl-prev.dark-mode,
+::ng-deep .owl-carousel .owl-nav div.owl-next.dark-mode {
+  background: #333333;/* Change the navigation button background color */
+  color:white;
+}
+
+
+::ng-deep .owl-carousel .owl-nav div.owl-prev:hover,
+::ng-deep .owl-carousel .owl-nav div.owl-next:hover{
+  background-color: #A10000;
+  color: #ffffff;
+  transform: scale(1.05);
+  cursor: pointer;
+}
+
+::ng-deep div.owl-dots.ng-star-inserted div.owl-dot.active.ng-star-inserted span {
+  background:#600808; /* Change dot background color */
+}
+::ng-deep div.owl-dots.ng-star-inserted div.owl-dot.ng-star-inserted span {
+  background:white; /* Change dot background color */
+}
+.product-details
+{
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  max-width: 100%;
+}
+.form-control-product-description
+{
+  padding: 0.75rem;
+  color: #A10000;
+  background-color: #fde1e1;
+  border: 1px solid #A10000;
+  border-radius: 5px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+  height: 100%;
+  width: 100%;
+  margin-top: 10px;
+}
+.product-description-header {
+  background-color: #600808;
+  color: #ffffff;
+  border: 1px solid #A10000;
+  border-radius: 15px;
+  padding: 10px;
+  justify-content: center;
+  text-align: center;
+}
+
+.product-description-header.dark-mode{
+  background-color: #333333;
+  border: 1px solid black;
+}
+
+.product-description-header h2
+{
+  margin: 0;
+  font-weight: bold;
+  font-size: 20px !important;
+  font-style: italic;
+}
+.product-description-container
+{
+  display: flex;
+  flex-direction: column;
+}
+
+.close-description-btn {
+  padding: 0.5rem 1rem;
+  background-color: #600808;
+  color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  margin-top:10px;
+}
+.close-description-btn.dark-mode{
+  background-color: black;
+  color: white;
+}
+
+.close-description-btn:hover {
+  background-color: #A10000;
+  color: #ffffff;
+  transform: scale(1.05);
+}
+.close-description-btn.dark-mode:hover {
+  background-color:white;
+  color: black;
 }

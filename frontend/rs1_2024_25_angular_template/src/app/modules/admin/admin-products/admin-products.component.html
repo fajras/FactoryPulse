@@ -14,7 +14,7 @@
     </div>
 
     <!-- Main Section -->
-    <main class="main">
+    <main class="main" >
       <button type="button" (click)="goBack()" class="btn-back">
         <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="currentColor" class="bi bi-tools" viewBox="0 0 16 16">
           <path
@@ -30,7 +30,7 @@
             type="text"
             placeholder="Search by Facility Name..."
             [(ngModel)]="searchQuery"
-            (input)="filProducts()"
+            (input)="fillProducts()"
             class="search-input"
           />
           <ul class="suggestions" *ngIf="suggestedProducts.length > 0">
@@ -52,18 +52,17 @@
           <th>#</th>
           <th>PRODUCT NAME</th>
           <th>MATERIAL NAME</th>
-          <th>PRODUCT DESCRIPTION</th>
-          <th>PRODUCT IMAGES</th>
           <th>UNIT PRICE</th>
           <th>PROCESS</th>
           <th>CATEGORY</th>
+          <th>FACILITY NAME</th>
           <th>MACHINE NAME</th>
           <th>
             <i
               class="bi bi-plus-circle-fill add-icon"
               style="margin-left: 50px; cursor: pointer"
               [ngClass]="{ 'dark-icon': isDarkMode, 'light-icon': !isDarkMode }"
-              (click)="addNewFacility()">
+              (click)="addNewProduct()">
             </i>
             <i
               class="bi bi-lightbulb-fill toggle-theme" style="margin-left: 50px"
@@ -74,78 +73,122 @@
         <tbody>
         <ng-container *ngFor="let product of filterProducts; let i = index">
           <!-- Product Row -->
-          <tr>
+          <tr (click)="loadImages(product.productID)">
             <td>{{ i + 1 }}</td>
             <td>
               <input
                 [(ngModel)]="product.productName"
                 class="form-control-worker"
                 [ngClass]="{ 'dark-mode': isDarkMode }"
-                (blur)="updateProduct(product)" />
+                (change)="updateProduct(product)"
+                />
             </td>
             <td>
-              <input
-                [(ngModel)]="product.materialID"
+              <select
+                [(ngModel)]="product.materialName"
                 class="form-control-worker"
                 [ngClass]="{ 'dark-mode': isDarkMode }"
-                (blur)="updateProduct(product)" />
-            </td>
-            <td>
-              <input
-                [(ngModel)]="product.productDescription"
-                class="form-control-worker"
-                [ngClass]="{ 'dark-mode': isDarkMode }"
-                (blur)="updateProduct(product)" />
-            </td>
-            <td>
-              <input
-                [(ngModel)]="product.productImages"
-                class="form-control-worker"
-                [ngClass]="{ 'dark-mode': isDarkMode }"
-                (blur)="updateProduct(product)" />
+                (change)="updateProduct(product)"
+                >
+                <option *ngFor="let material of materials" [value]="material.materialName">{{material.materialName}}</option>
+              </select>
             </td>
             <td>
               <input
                 [(ngModel)]="product.unitPrice"
+                type="number"
                 class="form-control-worker"
                 [ngClass]="{ 'dark-mode': isDarkMode }"
-                (blur)="updateProduct(product)" />
+                (change)="updateProduct(product)"
+                />
             </td>
             <td>
               <input
                 [(ngModel)]="product.process"
                 class="form-control-worker"
                 [ngClass]="{ 'dark-mode': isDarkMode }"
-                (blur)="updateProduct(product)" />
+                (change)="updateProduct(product)"
+                />
             </td>
             <td>
               <input
                 [(ngModel)]="product.category"
                 class="form-control-worker"
                 [ngClass]="{ 'dark-mode': isDarkMode }"
-                (blur)="updateProduct(product)" />
+                (change)="updateProduct(product)"
+                />
             </td>
             <td>
-              <input
-                [(ngModel)]="product.materialID"
+              <select [(ngModel)]="product.facilityID"
+                      class="form-control-worker"
+                      [ngClass]="{ 'dark-mode': isDarkMode }"
+                      (change)="loadMachines(product.facilityID)"
+                      (focusout)="loadMachines(product.facilityID)"
+                      (click)="typeMachine='drop'">
+                <option *ngFor="let facility of facilites" [value]="facility.facilityID">
+                  {{facility.facilityName}}
+                </option>
+              </select>
+            </td>
+            <td *ngIf="typeMachine=='input'">
+                  <input [(ngModel)]="product.machineName"
+                         class="form-control-worker"
+                         [ngClass]="{ 'dark-mode': isDarkMode }" />
+            </td>
+            <td *ngIf="typeMachine=='drop'">
+              <select
+                [(ngModel)]="product.machineID"
                 class="form-control-worker"
                 [ngClass]="{ 'dark-mode': isDarkMode }"
-                (blur)="updateProduct(product)" />
+                (change)="updateProduct(product)"
+                >
+                <option *ngFor="let machine of machines" [value]="machine.machineID">
+                  {{machine.machineName}}
+                </option>
+              </select>
             </td>
             <td>
               <button
                 class="btn btn-delete ms-2"
                 [ngClass]="{ 'dark-mode': isDarkMode }"
-                (click)="deleteProduct(product.productID,product.materialID)">
+                (click)="deleteProduct(product.productID)">
                 Delete
               </button>
+            </td>
           </tr>
         </ng-container>
         </tbody>
       </table>
+      <div class="product-details" *ngIf="productClicked" @fadeInOut>
+        <div class="slideshow" [ngClass]="{ 'dark-mode': isDarkMode }">
+         <owl-carousel-o [options]="customOptions" >
+            <ng-template *ngFor="let image of productImages" carouselSlide >
+             <img src="{{image.src}}" alt="{{image.alt}}" style="max-width: 100%; height: 200px" />
+            </ng-template>
+          </owl-carousel-o>
+        </div>
+        <div class="product-description-container">
+            <div class="product-description-header" [ngClass]="{ 'dark-mode': isDarkMode }">
+              <h2>
+                PRODUCT DESCRIPTION
+              </h2>
+            </div>
+            <input
+              [(ngModel)]="productClickedObj.productDescription"
+              class="form-control-product-description"
+              [ngClass]="{ 'dark-mode': isDarkMode }"
+              (blur)="updateProduct(productClickedObj)" />
+            <button class="close-description-btn"
+                    (click)="productClicked=false"
+                    [ngClass]="{ 'dark-mode': isDarkMode }">
+            Close Description
+            </button>
+        </div>
+      </div>
     </main>
   </div>
 </div>
+
 
 
 

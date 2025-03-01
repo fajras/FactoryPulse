@@ -25,3 +25,16 @@ export interface CreateSupplierDto extends CreateUserDto {
   supplierIdNumber: string;
 }
 
+export interface CreateWorkerDto {
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
+  roleID: number;
+  phoneNumber: string;
+  status: boolean;
+  locationID: number;
+  position: string;
+}
+
+

@@ -18,7 +18,6 @@ import {CooperatorEditComponent} from './modules/admin/cooperator-edit/cooperato
 import {CustomerEditComponent} from './modules/admin/customer-edit/customer-edit.component';
 import {CustomerListComponent} from './modules/admin/customer-list/customer-list.component';
 import {WorkerListComponent} from './modules/admin/worker-list/worker-list.component';
-import {WorkerEditComponent} from './modules/admin/worker-edit/worker-edit.component';
 import {CreateOrderComponent} from './modules/customer/create-order/create-order.component';
 import {CustomerOrderListComponent} from './modules/customer/customer-order-list/customer-order-list.component';
 import {FacilityListComponent} from './modules/admin/facility/facility.component';
@@ -48,25 +47,6 @@ const routes: Routes = [
 
 
 // ADMIN
-  { path: 'dashboard', component: DashboardComponent },
-  { path: 'worker-list', component: WorkerListComponent },
-  { path: 'worker-edit/:id', component: WorkerEditComponent },
-  { path: 'admin-tasks', component: AdminTasksComponent },
-  { path: 'cooperator-list', component: CooperatorListComponent },
-  { path: 'cooperator-edit/:id', component: CooperatorEditComponent },
-  { path: 'customer-list', component: CustomerListComponent },
-  { path: 'customer-edit/:id', component: CustomerEditComponent },
-  { path: 'admin-orders', component: AdminOrdersComponent },
-  { path: 'supplier-list', component: SupplierListComponent },
-  { path: 'supplier-edit/:id', component: SupplierEditComponent },
-  { path: 'admin-purchases', component: AdminPurchasesComponent },
-  { path: 'admin-storage', component: AdminStorageComponent },
-  { path: 'document-management', component: DocumentManagementComponent },
-  { path: 'facility', component: FacilityListComponent },
-  { path: 'facility-add', component: FacilityAddComponent },
-  { path: 'document-edit/:id', component:DocumentEditComponent},
-  { path: 'admin-product-add', component: AdminProductAddComponent },
-  { path: 'admin-products',component: AdminProductsComponent },
 
 
 
@@ -98,19 +78,12 @@ const routes: Routes = [
   {
     path: 'admin',
     canActivate: [AuthGuard],
-    data: { isAdmin: true },
+    data: { roles: ['Admin'] },
     loadChildren: () =>
       import('./modules/admin/admin.module').then((m) => m.AdminModule),
   },
 
-  // Lazy loading za pojedinačne admin submodule
-  {
-    path: 'admin/users',
-    loadChildren: () =>
-      import('./modules/admin/user-management/user-management.module').then(
-        (m) => m.UserManagementModule
-      ),
-  },
+
 
 
   // Public module lazy loading

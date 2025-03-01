@@ -2,12 +2,14 @@ export interface Product
 {
   productID: number,
   materialID: number,
+  materialName: string | null,
   productName: string,
   productDescription: string,
-  productImages: string,
+  productImages: string[],
   unitPrice: number,
   process:string,
   category: string,
   machineID: number,
-  ArrayIndex: number,
+  machineName: string | null,
+  facilityID: number
 }
