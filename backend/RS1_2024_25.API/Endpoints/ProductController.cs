@@ -26,133 +26,176 @@ namespace FIT_Api_Example.Endpoints
     {
         [HttpPost]
         [Authorize(Roles = "Admin")]
-        public async Task<ActionResult<ProductResponse>> PostProduct(ProductRequest request)
+        public async Task<ActionResult<ProductResponse>> PostProduct(ProductRequest request,CancellationToken cancellationToken)
         {
-            Product? lastProduct;
-            var numberOfRecords = await _db.Products.CountAsync();
-            if (numberOfRecords == 0)
-                lastProduct = null;
-            else
-                lastProduct = await _db.Products.OrderByDescending(p => p.ProductID)
-                    .FirstOrDefaultAsync(); 
-            int productid = 0;
-
-            if (lastProduct == null)
-                productid++;
-            else
-                productid= lastProduct.ProductID+1;
-            var product = new Product()
+            try
             {
-                ProductID = productid,
-                ProductName = request.ProductName,
-                ProductDescription = request.ProductDescription,
-                UnitPrice = request.UnitPrice,
-                Process = request.Process,
-                Category = request.Category,
-                MaterialID = request.MaterialID,
-                MachineID = request.MachineID,
-            };
+                Product? lastProduct;
+                var numberOfRecords = await _db.Products.CountAsync(cancellationToken);
+                if (numberOfRecords == 0)
+                    lastProduct = null;
+                else
+                    lastProduct = await _db.Products.OrderByDescending(p => p.ProductID)
+                        .FirstOrDefaultAsync(cancellationToken);
+                int productid = 0;
 
-            _db.Products.Add(product);
-            ProductImage productImage;
-
-            foreach (var image in request.ProductImages)
-            {
-                productImage = new ProductImage()
+                if (lastProduct == null)
+                    productid++;
+                else
+                    productid = lastProduct.ProductID + 1;
+                var product = new Product()
                 {
-
-                    ProductID = product.ProductID,
-                    Image = Convert.FromBase64String(image.ToString()),
+                    ProductID = productid,
+                    ProductName = request.ProductName,
+                    ProductDescription = request.ProductDescription,
+                    UnitPrice = request.UnitPrice,
+                    Process = request.Process,
+                    Category = request.Category,
+                    MaterialID = request.MaterialID,
+                    MachineID = request.MachineID,
                 };
 
-                _db.ProductImages.Add(productImage);
+                await _db.Products.AddAsync(product, cancellationToken);
+                ProductImage productImage;
+
+                foreach (var image in request.ProductImages)
+                {
+                    productImage = new ProductImage()
+                    {
+
+                        ProductID = product.ProductID,
+                        Image = Convert.FromBase64String(image.ToString()),
+                    };
+
+                    await _db.ProductImages.AddAsync(productImage, cancellationToken);
+                }
+                await _db.SaveChangesAsync(cancellationToken);
+                return Ok();
             }
-            await _db.SaveChangesAsync();
-           return Ok();
+            catch (OperationCanceledException)
+            {
+                return StatusCode(499, "Request was cancelled by the client");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
         }
 
 
         [HttpGet]
         [Authorize(Roles = "Admin")]
-        public async Task<ActionResult<ProductResponse>> GetAll()
+        public async Task<ActionResult<ProductResponse>> GetAll(CancellationToken cancellationToken)
         {
-            var products = await _db.Products.Include(p => p.ProductImages).Select(p => new ProductResponse
+            try
             {
-                ProductID = p.ProductID,
-                ProductName = p.ProductName,
-                ProductDescription = p.ProductDescription,
-                UnitPrice = p.UnitPrice,
-                Process = p.Process,
-                ProductImages = p.ProductImages.Select(i => Convert.ToBase64String(i.Image)).ToArray(),
-                Category = p.Category,
-                MaterialID = p.MaterialID,
-                MachineID = p.MachineID,
-                MachineName = p.Machine.MachineName,
-                MaterialName = p.Material.MaterialName,
-                FacilityID= p.Machine.FacilityID
-            }).ToArrayAsync();
-            return Ok(products);
+                var products = await _db.Products.Include(p => p.ProductImages).Select(p => new ProductResponse
+                {
+                    ProductID = p.ProductID,
+                    ProductName = p.ProductName,
+                    ProductDescription = p.ProductDescription,
+                    UnitPrice = p.UnitPrice,
+                    Process = p.Process,
+                    ProductImages = p.ProductImages.Select(i => Convert.ToBase64String(i.Image)).ToArray(),
+                    Category = p.Category,
+                    MaterialID = p.MaterialID,
+                    MachineID = p.MachineID,
+                    MachineName = p.Machine.MachineName,
+                    MaterialName = p.Material.MaterialName,
+                    FacilityID = p.Machine.FacilityID
+                }).ToArrayAsync(cancellationToken);
+                return Ok(products);
+            }
+            catch (OperationCanceledException)
+            {
+                return StatusCode(499, "Request was cancelled by the client");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
         }
 
         [HttpPut("{ProductID}")]
         [Authorize(Roles = "Admin")]
-        public async Task<ActionResult<string>> PutProduct(int ProductID,ProductRequest request)
+        public async Task<ActionResult<string>> PutProduct(int ProductID,ProductRequest request, CancellationToken cancellationToken)
         {
-            var product = await _db.Products.Where(p => p.ProductID == ProductID).FirstOrDefaultAsync();
-            if (product == null) 
-                return NotFound();
-            product.ProductDescription = request.ProductDescription;
-            product.UnitPrice = request.UnitPrice;
-            product.Process = request.Process;
-            product.Category = request.Category;
-            product.MachineID = request.MachineID;
-            product.ProductName = request.ProductName;
-
-            if(request.ProductImages.Count() > 0)
+            try
             {
-                ProductImage[] productImage;
-                productImage = await _db.ProductImages.Where(p => p.ProductID == ProductID).ToArrayAsync();
+                var product = await _db.Products.Where(p => p.ProductID == ProductID).FirstOrDefaultAsync(cancellationToken);
+                if (product == null)
+                    return NotFound();
+                product.ProductDescription = request.ProductDescription;
+                product.UnitPrice = request.UnitPrice;
+                product.Process = request.Process;
+                product.Category = request.Category;
+                product.MachineID = request.MachineID;
+                product.ProductName = request.ProductName;
 
-                foreach (var productImg in productImage)
+                if (request.ProductImages.Count() > 0)
                 {
-                    _db.ProductImages.Remove(productImg);
-                }
+                    ProductImage[] productImage;
+                    productImage = await _db.ProductImages.Where(p => p.ProductID == ProductID).ToArrayAsync(cancellationToken);
 
-                productImage=new ProductImage[request.ProductImages.Count()];
-                for (int i = 0; i < request.ProductImages.Count(); i++)
-                {
-                    productImage[i] = new ProductImage()
+                    foreach (var productImg in productImage)
                     {
-                        ProductID = product.ProductID,
-                        Image = Convert.FromBase64String(request.ProductImages[i].ToString()),
-                    };
-                    _db.ProductImages.Add(productImage[i]);
+                        _db.ProductImages.Remove(productImg);
+                    }
+
+                    productImage = new ProductImage[request.ProductImages.Count()];
+                    for (int i = 0; i < request.ProductImages.Count(); i++)
+                    {
+                        productImage[i] = new ProductImage()
+                        {
+                            ProductID = product.ProductID,
+                            Image = Convert.FromBase64String(request.ProductImages[i].ToString()),
+                        };
+                        await _db.ProductImages.AddAsync(productImage[i], cancellationToken);
+                    }
                 }
+                _db.Products.Update(product);
+                await _db.SaveChangesAsync(cancellationToken);
+                return Ok();
             }
-            _db.Products.Update(product);
-            await _db.SaveChangesAsync();
-            return Ok();
+            catch (OperationCanceledException)
+            {
+                return StatusCode(499, "Request was cancelled by the client");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
         }
 
 
         [HttpDelete("{ProductID}")]
         [Authorize(Roles = "Admin")]
-        public async Task<ActionResult<string>> DeleteProduct(int ProductID)
+        public async Task<ActionResult<string>> DeleteProduct(int ProductID, CancellationToken cancellationToken)
         {
-
-
-            var product = await _db.Products.Where(p => p.ProductID == ProductID).FirstAsync() ?? throw new KeyNotFoundException("Product not found");
-            var productImages = await _db.ProductImages.Where(p => p.ProductID == ProductID).ToArrayAsync();
-
-            foreach (var productImage in productImages)
+            try
             {
-                _db.ProductImages.Remove(productImage);
+
+                var product = await _db.Products.Where(p => p.ProductID == ProductID).FirstAsync(cancellationToken) ?? throw new KeyNotFoundException("Product not found");
+                var productImages = await _db.ProductImages.Where(p => p.ProductID == ProductID).ToArrayAsync(cancellationToken);
+
+                foreach (var productImage in productImages)
+                {
+                    _db.ProductImages.Remove(productImage);
+                }
+
+                _db.Products.Remove(product);
+                await _db.SaveChangesAsync(cancellationToken);
+
+                return Ok(product);
             }
-
-            _db.Products.Remove(product);
-            _db.SaveChanges();
-
-            return Ok(product);
+            catch (OperationCanceledException)
+            {
+                return StatusCode(499, "Request was cancelled by the client");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
         }
     }
 }

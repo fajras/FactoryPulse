@@ -124,25 +124,25 @@
                       [ngClass]="{ 'dark-mode': isDarkMode }"
                       (change)="loadMachines(product.facilityID)"
                       (focusout)="loadMachines(product.facilityID)"
-                      (click)="typeMachine='drop'">
+                      (click)="TypeProductsCache.set(product.productID,'drop')">
                 <option *ngFor="let facility of facilites" [value]="facility.facilityID">
                   {{facility.facilityName}}
                 </option>
               </select>
             </td>
-            <td *ngIf="typeMachine=='input'">
+            <td *ngIf="TypeProductsCache.get(product.productID)=='input'">
                   <input [(ngModel)]="product.machineName"
                          class="form-control-worker"
-                         [ngClass]="{ 'dark-mode': isDarkMode }" />
+                         [ngClass]="{ 'dark-mode': isDarkMode }" disabled/>
             </td>
-            <td *ngIf="typeMachine=='drop'">
+            <td *ngIf="TypeProductsCache.get(product.productID)=='drop'">
               <select
                 [(ngModel)]="product.machineID"
                 class="form-control-worker"
                 [ngClass]="{ 'dark-mode': isDarkMode }"
                 (change)="updateProduct(product)"
                 >
-                <option *ngFor="let machine of machines" [value]="machine.machineID">
+                <option *ngFor="let machine of MachinesCache.get(product.facilityID)" [value]="machine.machineID">
                   {{machine.machineName}}
                 </option>
               </select>
