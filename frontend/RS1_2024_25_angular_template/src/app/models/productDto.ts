@@ -11,4 +11,5 @@ export interface Product
   category: string,
   machineID: number,
   machineName: string | null,
+  facilityID: number
 }

@@ -74,6 +74,7 @@ export class AdminProductAddComponent implements OnInit {
       productID: 0,
       machineName: null,
       materialName: null,
+      facilityID:0
     };
     console.log(this.product);
 
@@ -140,6 +141,7 @@ export class AdminProductAddComponent implements OnInit {
           }
         },
         error: (error: any): void => {
+          this.machines=[];
         }
       });
   }

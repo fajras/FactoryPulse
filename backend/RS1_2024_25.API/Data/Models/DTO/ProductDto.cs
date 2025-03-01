@@ -28,6 +28,7 @@
             public string MaterialName { get; set; }
             public int MachineID { get; set; }
             public string MachineName { get; set; }
+            public int FacilityID { get; set; }
         }
     }
 }

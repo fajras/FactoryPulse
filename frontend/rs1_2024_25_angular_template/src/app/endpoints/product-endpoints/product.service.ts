@@ -14,16 +14,16 @@ export class ProductService {
 
 
   createProduct(data: Product): Observable<Product> {
-    return this.http.post<Product>(`${this.baseUrl}`, data);
+    return this.http.post<Product>(`${this.baseUrl}`+'?AddAuth=true', data);
   }
   deleteProduct(productID:number):Observable<Product> {
-    return this.http.delete<Product>(`${this.baseUrl}/${productID}`);
+    return this.http.delete<Product>(`${this.baseUrl}/${productID}`+'?AddAuth=true');
   }
   getProducts():Observable<Product[]> {
-    return this.http.get<Product[]>(`${this.baseUrl}`);
+    return this.http.get<Product[]>(`${this.baseUrl}`+'?AddAuth=true');
   }
   updateProduct(productID:number, data: Product):Observable<Product> {
-    return this.http.put<Product>(`${this.baseUrl}/${productID}`, data);
+    return this.http.put<Product>(`${this.baseUrl}/${productID}`+'?AddAuth=true', data);
   }
 
 }

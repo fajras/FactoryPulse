@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Conventions;
 using Microsoft.OpenApi.Validations;
@@ -24,6 +25,7 @@ namespace FIT_Api_Example.Endpoints
     public class ProductController(ApplicationDbContext _db) : ControllerBase
     {
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult<ProductResponse>> PostProduct(ProductRequest request)
         {
             Product? lastProduct;
@@ -71,6 +73,7 @@ namespace FIT_Api_Example.Endpoints
 
 
         [HttpGet]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult<ProductResponse>> GetAll()
         {
             var products = await _db.Products.Include(p => p.ProductImages).Select(p => new ProductResponse
@@ -86,11 +89,13 @@ namespace FIT_Api_Example.Endpoints
                 MachineID = p.MachineID,
                 MachineName = p.Machine.MachineName,
                 MaterialName = p.Material.MaterialName,
+                FacilityID= p.Machine.FacilityID
             }).ToArrayAsync();
             return Ok(products);
         }
 
         [HttpPut("{ProductID}")]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult<string>> PutProduct(int ProductID,ProductRequest request)
         {
             var product = await _db.Products.Where(p => p.ProductID == ProductID).FirstOrDefaultAsync();
@@ -131,11 +136,12 @@ namespace FIT_Api_Example.Endpoints
 
 
         [HttpDelete("{ProductID}")]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult<string>> DeleteProduct(int ProductID)
         {
 
 
-            var product = await _db.Products.Where(p => p.ProductID == ProductID).FirstOrDefaultAsync() ?? throw new KeyNotFoundException("Product not found");
+            var product = await _db.Products.Where(p => p.ProductID == ProductID).FirstAsync() ?? throw new KeyNotFoundException("Product not found");
             var productImages = await _db.ProductImages.Where(p => p.ProductID == ProductID).ToArrayAsync();
 
             foreach (var productImage in productImages)

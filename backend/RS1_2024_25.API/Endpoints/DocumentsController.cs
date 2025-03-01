@@ -1,5 +1,6 @@
 ﻿using Azure;
 using Azure.Core;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Validations;
@@ -22,6 +23,7 @@ namespace FIT_Api_Example.Endpoints
     public class DocumentController(ApplicationDbContext _db) : ControllerBase
     {
         [HttpGet("{pageNumber}/{pageSize}/{role}")]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult<DocumentResponse[]>> GetDocuments(int pageNumber=1,int pageSize=10, string role="")
         {
             if (String.IsNullOrEmpty(role))
@@ -77,6 +79,7 @@ namespace FIT_Api_Example.Endpoints
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult<DocumentResponse>> PostDocument(DocumentRequest request)
         {
             var document = new RS1_2024_25.API.Data.Models.Domain.Document
@@ -140,6 +143,7 @@ namespace FIT_Api_Example.Endpoints
         }
 
         [HttpGet("{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult<string>> GetDocumentById(int id)
         {
             var document = await _db.Documents.FindAsync(id) ?? throw new KeyNotFoundException("Document not found");
@@ -161,6 +165,7 @@ namespace FIT_Api_Example.Endpoints
 
         
         [HttpPut("{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult<string>> PutDocument(int id ,DocumentRequest request)
         {
             if(id==0) 
@@ -194,6 +199,7 @@ namespace FIT_Api_Example.Endpoints
 
   
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult<string>> DeleteDocument(int id)
         {
             if (id == 0)

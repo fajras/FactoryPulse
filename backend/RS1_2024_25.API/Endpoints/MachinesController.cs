@@ -49,7 +49,9 @@ public class MachinesController : ControllerBase
         {
             MachineID = machine.MachineID,
             MachineName = machine.MachineName,
-            MachineType = machine.MachineType
+            MachineType = machine.MachineType,
+            Status = machine.Status,
+            FacilityID = machine.FacilityID
         });
     }
 

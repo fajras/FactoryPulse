@@ -8,9 +8,11 @@ import {debounceTime, distinctUntilChanged} from 'rxjs';
 import {Router} from '@angular/router';
 import {AudioService} from '../../../services/Audio-service/audio-service.service';
 import {ProductService} from '../../../endpoints/product-endpoints/product.service';
-import {Base64HandlerService} from '../../../services/Base64Handler-service/base64-handler.service';
 import {OwlOptions} from 'ngx-owl-carousel-o';
 import {animate, state, style, transition, trigger} from '@angular/animations';
+import {Material} from '../../../models/MaterialDto';
+import {HttpClient} from '@angular/common/http';
+import {Facility, Machine} from '../../../endpoints/facility-endpoint/facility-endpoint.service';
 
 
 @Component({
@@ -53,12 +55,22 @@ export class AdminProductsComponent implements OnInit {
     category:'',
     process:'',
     materialID:0,
-    unitPrice:0};
+    unitPrice:0,
+    facilityID:0
+  };
+  private materialApi = 'http://localhost:7000/Material';
+  private machineApi = 'http://localhost:7000/Machines/facility';
+  private facilityApi = 'http://localhost:7000/Facilities';
+  facilites: Facility[] = [];
+  materials:Material[] = [];
+  machines: Machine[] = [];
+  typeMachine: string='input';
+  public MachinesCache = new Map<number,Machine[]>();
 
   constructor(
+    private http: HttpClient,
     private authService: AuthService,
     private router: Router,
-    public base64Handler: Base64HandlerService,
     private toastr: ToastrService,
     public themeService: ThemeService,
     private audioService: AudioService,
@@ -72,6 +84,9 @@ export class AdminProductsComponent implements OnInit {
     });
 
     this.loadProducts();
+    this.loadMaterials();
+    this.loadFacilities();
+
     this.authService.user().subscribe({
       next: (response) => {
         this.user = response;
@@ -80,7 +95,6 @@ export class AdminProductsComponent implements OnInit {
     this.user = this.authService.getuser();
 
   }
-
 
   onLogout(): void {
     this.audioService.playClickAudio();
@@ -98,6 +112,7 @@ export class AdminProductsComponent implements OnInit {
   loadProducts(): void {
     this.productService.getProducts().subscribe({
       next: (data) => {
+        console.log(data);
         this.products = data.sort((a: Product, b: Product) =>
           a.productName.localeCompare(b.productName)
         );
@@ -111,10 +126,6 @@ export class AdminProductsComponent implements OnInit {
 
   }
 
-  grabObject(product: Product): void
-  {
-
-  }
 
   fillProducts(): void {
     const query = this.searchQuery.toLowerCase();
@@ -166,6 +177,7 @@ export class AdminProductsComponent implements OnInit {
 
 
   updateProduct(product: Product): void {
+    console.log(product);
     this.productService.updateProduct(product.productID, product)
       .pipe(
         debounceTime(300),
@@ -253,7 +265,7 @@ export class AdminProductsComponent implements OnInit {
         items: this.loadItems(940)
       }
     },
-    nav: true
+    nav: false
   }
 
   loadItems(pixels:number) : number
@@ -277,6 +289,47 @@ export class AdminProductsComponent implements OnInit {
     }
     return 1;
   }
+
+  loadMaterials()
+  {
+    this.http.get<Material[]>(this.materialApi + '?AddAuth=true').subscribe({
+      next: (data : Material[]) => {
+        // Check if `data` is a single object and convert it to an array
+          this.materials = data; // Wrap the object in an array
+      },
+      error: (error: any): void => {
+      }
+    });
+  }
+
+  loadFacilities() : void
+  {
+    this.http.get<Facility[]>(this.facilityApi + '?AddAuth=true').subscribe({
+      next: (data) => {
+        this.facilites= data;
+      },
+      error: (error) => {
+      }
+    });
+  }
+
+  loadMachines(facilityID:number) : void
+  {
+    this.http.get<Machine[]>(this.machineApi + `/${facilityID}?AddAuth=true'`).subscribe({
+      next: (data) => {
+        // Check if `data` is a single object and convert it to an array
+        if (!Array.isArray(data)) {
+          this.machines = [data]; // Wrap the object in an array
+        } else {
+          this.machines = data; // It's already an array
+        }
+      },
+      error: (error: any): void => {
+        this.machines= [];
+      }
+    });
+  }
+
 }
 export interface ProductImages
 {
