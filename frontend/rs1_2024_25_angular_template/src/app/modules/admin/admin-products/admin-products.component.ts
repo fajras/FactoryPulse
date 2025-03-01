@@ -2,7 +2,6 @@ import {Component, HostListener, OnInit} from '@angular/core';
 import {User} from '../../../models/user.model';
 import {AuthService} from '../../../services/auth-services/auth.service';
 import {ToastrService} from 'ngx-toastr';
-import {ThemeService} from '../../../services/Theme-service/theme.service';
 import {Product} from '../../../models/productDto';
 import {debounceTime, distinctUntilChanged} from 'rxjs';
 import {Router} from '@angular/router';
@@ -13,6 +12,7 @@ import {animate, state, style, transition, trigger} from '@angular/animations';
 import {Material} from '../../../models/MaterialDto';
 import {HttpClient} from '@angular/common/http';
 import {Facility, Machine} from '../../../endpoints/facility-endpoint/facility-endpoint.service';
+import {ThemeService} from '../../../services/Theme-service/theme.service';
 
 
 @Component({
@@ -65,7 +65,9 @@ export class AdminProductsComponent implements OnInit {
   materials:Material[] = [];
   machines: Machine[] = [];
   typeMachine: string='input';
+  typeProductID: number=0;
   public MachinesCache = new Map<number,Machine[]>();
+  public TypeProductsCache = new Map<number,string>();
 
   constructor(
     private http: HttpClient,
@@ -79,7 +81,7 @@ export class AdminProductsComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.themeService.darkMode$.subscribe((mode) => {
+    this.themeService.darkMode$.subscribe((mode : boolean) => {
       this.isDarkMode = mode;
     });
 
@@ -112,12 +114,14 @@ export class AdminProductsComponent implements OnInit {
   loadProducts(): void {
     this.productService.getProducts().subscribe({
       next: (data) => {
-        console.log(data);
         this.products = data.sort((a: Product, b: Product) =>
           a.productName.localeCompare(b.productName)
         );
         this.filterProducts = [...this.products];
         this.selectedSuggestionIndex = -1;
+        data.forEach(product => {
+          this.TypeProductsCache.set(product.productID,'input');
+        });
       },
       error: (err) => {
         console.error('Failed to load products:', err);
@@ -319,9 +323,11 @@ export class AdminProductsComponent implements OnInit {
       next: (data) => {
         // Check if `data` is a single object and convert it to an array
         if (!Array.isArray(data)) {
-          this.machines = [data]; // Wrap the object in an array
+          //this.machines = [data]; // Wrap the object in an array
+          this.MachinesCache.set(facilityID,[data]);
         } else {
-          this.machines = data; // It's already an array
+          //this.machines = data; // It's already an array
+          this.MachinesCache.set(facilityID,data);
         }
       },
       error: (error: any): void => {
