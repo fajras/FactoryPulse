@@ -44,6 +44,9 @@ export class AdminProductsComponent implements OnInit {
   productClicked: boolean = false;
   searchQuery: string = '';
   user?: User;
+  pages: number=0;
+  currentPage: number = 1;
+  totalCount: number=0;
   currentStep = 1;
   productClickedObj: Product = {productID: 0 ,
     productDescription: '',
@@ -58,14 +61,15 @@ export class AdminProductsComponent implements OnInit {
     unitPrice:0,
     facilityID:0
   };
+
   private materialApi = 'http://localhost:7000/Material';
   private machineApi = 'http://localhost:7000/Machines/facility';
   private facilityApi = 'http://localhost:7000/Facilities';
   facilites: Facility[] = [];
   materials:Material[] = [];
   machines: Machine[] = [];
-  typeMachine: string='input';
-  typeProductID: number=0;
+
+
   public MachinesCache = new Map<number,Machine[]>();
   public TypeProductsCache = new Map<number,string>();
 
@@ -75,7 +79,7 @@ export class AdminProductsComponent implements OnInit {
     private router: Router,
     private toastr: ToastrService,
     public themeService: ThemeService,
-    private audioService: AudioService,
+    public audioService: AudioService,
     private productService: ProductService,
   ) {
   }
@@ -111,15 +115,17 @@ export class AdminProductsComponent implements OnInit {
     }
   }
 
-  loadProducts(): void {
-    this.productService.getProducts().subscribe({
-      next: (data) => {
-        this.products = data.sort((a: Product, b: Product) =>
+  loadProducts(_pageNumber: number=1,_pageSize:number=5,status: boolean = false): void {
+    this.productService.getProducts({Status: status,pageNumber:_pageNumber,pageSize: _pageSize}).subscribe({
+      next: (data ) => {
+        this.products = data.dataItems.sort((a: Product, b: Product) =>
           a.productName.localeCompare(b.productName)
         );
         this.filterProducts = [...this.products];
         this.selectedSuggestionIndex = -1;
-        data.forEach(product => {
+        this.pages=data.totalPages;
+        this.totalCount = data.totalCount;
+        data.dataItems.forEach((product:Product)   => {
           this.TypeProductsCache.set(product.productID,'input');
         });
       },
@@ -336,6 +342,7 @@ export class AdminProductsComponent implements OnInit {
     });
   }
 
+  protected readonly AudioService = AudioService;
 }
 export interface ProductImages
 {

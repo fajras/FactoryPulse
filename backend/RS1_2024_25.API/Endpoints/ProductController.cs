@@ -85,11 +85,13 @@ namespace FIT_Api_Example.Endpoints
 
         [HttpGet]
         [Authorize(Roles = "Admin")]
-        public async Task<ActionResult<ProductResponse>> GetAll(CancellationToken cancellationToken)
+        public async Task<ActionResult<MyPagedList<ProductResponse>>> GetAll([FromQuery] ProductGetAllRequest request,CancellationToken cancellationToken)
         {
             try
             {
-                var products = await _db.Products.Include(p => p.ProductImages).Select(p => new ProductResponse
+                var productsQuery=_db.Products.Include(p => p.ProductImages).AsQueryable();
+
+                var products = productsQuery.Select(p => new ProductResponse
                 {
                     ProductID = p.ProductID,
                     ProductName = p.ProductName,
@@ -103,8 +105,9 @@ namespace FIT_Api_Example.Endpoints
                     MachineName = p.Machine.MachineName,
                     MaterialName = p.Material.MaterialName,
                     FacilityID = p.Machine.FacilityID
-                }).ToArrayAsync(cancellationToken);
-                return Ok(products);
+                });
+                var result = await MyPagedList<ProductResponse>.CreateAsync(products, request, cancellationToken);
+                return result;
             }
             catch (OperationCanceledException)
             {
@@ -197,5 +200,10 @@ namespace FIT_Api_Example.Endpoints
                 return StatusCode(500, $"Internal server error: {ex.Message}");
             }
         }
+    }
+    
+    public class ProductGetAllRequest : MyPagedRequest
+    {
+        public bool Status { get; set; }
     }
 }

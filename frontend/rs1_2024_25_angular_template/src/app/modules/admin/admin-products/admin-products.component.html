@@ -58,6 +58,14 @@
           <th>FACILITY NAME</th>
           <th>MACHINE NAME</th>
           <th>
+            <div class="combo-container">
+              <select id="PageSelect" [(ngModel)]="currentPage" style="width: 50px;"  (change)="loadProducts(currentPage)">
+                <option value="{{i+1}}" *ngFor="let item of [].constructor(pages); let i = index">{{i+1}}</option>
+              </select>
+            </div>
+          </th>
+
+          <th>
             <i
               class="bi bi-plus-circle-fill add-icon"
               style="margin-left: 50px; cursor: pointer"
@@ -73,7 +81,7 @@
         <tbody>
         <ng-container *ngFor="let product of filterProducts; let i = index">
           <!-- Product Row -->
-          <tr (click)="loadImages(product.productID)">
+          <tr (click)="loadImages(product.productID); audioService.playClickAudio()">
             <td>{{ i + 1 }}</td>
             <td>
               <input
@@ -148,6 +156,9 @@
               </select>
             </td>
             <td>
+
+            </td>
+            <td>
               <button
                 class="btn btn-delete ms-2"
                 [ngClass]="{ 'dark-mode': isDarkMode }"
@@ -179,7 +190,7 @@
               [ngClass]="{ 'dark-mode': isDarkMode }"
               (blur)="updateProduct(productClickedObj)" />
             <button class="close-description-btn"
-                    (click)="productClicked=false"
+                    (click)="productClicked=false; audioService.playClickAudio()"
                     [ngClass]="{ 'dark-mode': isDarkMode }">
             Close Description
             </button>

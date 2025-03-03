@@ -1,8 +1,10 @@
-﻿namespace RS1_2024_25.API.Data.Models.DTO
+﻿using RS1_2024_25.API.Helper;
+
+namespace RS1_2024_25.API.Data.Models.DTO
 {
     public class ProductDto
     {
-        public class ProductRequest
+        public class ProductRequest 
         {
             public int ProductID { get; set; }
             public string ProductName { get; set; }
