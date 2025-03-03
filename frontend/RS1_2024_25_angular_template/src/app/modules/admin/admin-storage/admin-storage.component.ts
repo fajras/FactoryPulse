@@ -4,8 +4,9 @@ import {ToastrService} from 'ngx-toastr';
 import {User} from '../../../models/user.model';
 import {AuthService} from '../../../services/auth-services/auth.service';
 import {Router} from '@angular/router';
-import {ThemeService} from '../../../services/theme.service';
 import {StorageEndpointService} from '../../../endpoints/storage-endpoints/storage-endpoint.service';
+import {ThemeService} from '../../../services/Theme-service/theme.service';
+
 
 export interface Material {
   materialID: number;
@@ -204,8 +205,11 @@ export class AdminStorageComponent  implements OnInit {
       },
     });
   }
-
-
 }
+
+
+
+
+
 
 

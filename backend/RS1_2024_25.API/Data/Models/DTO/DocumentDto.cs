@@ -19,14 +19,14 @@ namespace RS1_2024_25.API.Data.Models.DTO
         public class DocumentResponse
         {
             public int ID { get; set; } 
-            public string DocumentName { get; set; } // ID for document type
-            public string DocumentType { get; set; }
-            public string Content { get; set; }
-            public DateTime CreatedDate { get; set; }
-            public string UserID { get; set; }
-            public bool Status { get; set; } // Boolean
-            public string Role { get; set; }
-            public string UserName { get; set; }
+            public string documentName { get; set; } // ID for document type
+            public string documentType { get; set; }
+            public string content { get; set; }
+            public DateTime createdDate { get; set; }
+            public string userID { get; set; }
+            public bool status { get; set; } // Boolean
+            public string role { get; set; }
+            public string userName { get; set; }
         }
     }
 }

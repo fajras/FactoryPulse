@@ -1,5 +1,5 @@
 import {NgModule} from '@angular/core';
-import {CommonModule} from '@angular/common';
+import {CommonModule, NgOptimizedImage} from '@angular/common';
 import {MatSnackBarModule} from '@angular/material/snack-bar';
 import {AdminRoutingModule} from './admin-routing.module';
 import {DashboardComponent} from './dashboard/dashboard.component';
@@ -25,6 +25,15 @@ import { AdminStorageComponent } from './admin-storage/admin-storage.component';
 import { FacilityAddComponent } from './facility-add/facility-add.component';
 import {DocumentEditComponent} from './document-edit/document-edit.component';
 import { AdminLayoutComponent } from './admin-layout/admin-layout.component';
+import {AdminProductsComponent} from './admin-products/admin-products.component';
+import {AdminProductAddComponent} from './admin-product-add/admin-product-add.component';
+import { NgFor } from '@angular/common';
+import { Component} from '@angular/core';
+import { RouterLink } from '@angular/router';
+import {
+  CarouselHolderComponent,
+} from './carousel-holder-component/carousel-holder-component.component';
+import {CarouselModule} from 'ngx-owl-carousel-o';
 import {TranslateModule} from '@ngx-translate/core';
 
 
@@ -50,7 +59,10 @@ import {TranslateModule} from '@ngx-translate/core';
     AdminStorageComponent,
     FacilityAddComponent,
     DocumentEditComponent,
-    AdminLayoutComponent
+    AdminLayoutComponent,
+    AdminProductsComponent,
+    AdminProductAddComponent,
+    CarouselHolderComponent ,
   ],
   imports: [
     CommonModule,
@@ -58,7 +70,12 @@ import {TranslateModule} from '@ngx-translate/core';
     FormsModule,
     SharedModule,
     MatSnackBarModule,
-    TranslateModule
+    TranslateModule,
+    MatSnackBarModule,
+    NgFor,
+    RouterLink,
+    NgOptimizedImage,
+    CarouselModule
   ],
   exports: [
     SideNavComponent,

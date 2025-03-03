@@ -2,7 +2,7 @@ import {Component, ElementRef, HostListener, OnInit} from '@angular/core';
 import { Router } from '@angular/router';
 import { DocumentService} from '../../../endpoints/document-endpoints/document.service';
 import { DocumentDto} from '../../../models/documentDto';
-import {ThemeService} from '../../../services/theme.service';
+import {ThemeService} from '../../../services/Theme-service/theme.service';
 import {User} from '../../../models/user.model';
 import {AuthService} from '../../../services/auth-services/auth.service';
 import {ToastrService} from 'ngx-toastr';
@@ -217,7 +217,7 @@ export class CooperatorDocumentManagementComponent implements OnInit {
   }
 
   //Getovanje fajlova iz baze podataka
-  getDocuments(filter: string | null = "ALL"): void {
+  getDocuments(): void {
     this.documentService.getDocuments(this.pageNumber, this.pageSize,this.UserRole).subscribe(
       {
         next: (response: any) => {

@@ -28,7 +28,7 @@ public class MachinesController : ControllerBase
         var machines = await _repository.GetAllByFacilityAsync(facilityId);
         var result = machines.Select(m => new GetMachineDto
         {
-            id=m.MachineID,
+            MachineID=m.MachineID,
             MachineName = m.MachineName,
             MachineType = m.MachineType
         });
@@ -47,9 +47,11 @@ public class MachinesController : ControllerBase
 
         return Ok(new GetMachineDto
         {
-            id = machine.MachineID,
+            MachineID = machine.MachineID,
             MachineName = machine.MachineName,
-            MachineType = machine.MachineType
+            MachineType = machine.MachineType,
+            Status = machine.Status,
+            FacilityID = machine.FacilityID
         });
     }
 

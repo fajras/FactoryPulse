@@ -22,6 +22,8 @@ import {
   CooperatorDocumentManagementComponent
 } from './modules/cooperator/cooperator-document-management/cooperator-document-management.component';
 import {authGuard} from './modules/auth/guards/auth.guard';
+import {AdminProductAddComponent} from './modules/admin/admin-product-add/admin-product-add.component';
+import {AdminProductsComponent} from './modules/admin/admin-products/admin-products.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/landing-page', pathMatch: 'full' }, // Default ruta

@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { AuthService } from '../../../services/auth-services/auth.service';
 import { User } from '../../../models/user.model';
 import {ToastrService} from 'ngx-toastr';
-import {ThemeService} from '../../../services/theme.service';
+import {ThemeService} from '../../../services/Theme-service/theme.service';
 import {Facility, FacilityEndpointService, Machine,Location} from '../../../endpoints/facility-endpoint/facility-endpoint.service';
 
 @Component({
@@ -36,7 +36,7 @@ export class FacilityListComponent {
     private facilityService: FacilityEndpointService,
   ) {}
   ngOnInit(): void {
-    this.themeService.darkMode$.subscribe((mode) => {
+    this.themeService.darkMode$.subscribe((mode:boolean) => {
       this.isDarkMode = mode;
     });
 

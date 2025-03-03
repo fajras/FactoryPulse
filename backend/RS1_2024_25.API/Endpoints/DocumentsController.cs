@@ -1,5 +1,6 @@
 ﻿using Azure;
 using Azure.Core;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Validations;
@@ -22,6 +23,7 @@ namespace FIT_Api_Example.Endpoints
     public class DocumentController(ApplicationDbContext _db) : ControllerBase
     {
         [HttpGet("{pageNumber}/{pageSize}/{role}")]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult<DocumentResponse[]>> GetDocuments(int pageNumber=1,int pageSize=10, string role="")
         {
             if (String.IsNullOrEmpty(role))
@@ -51,19 +53,6 @@ namespace FIT_Api_Example.Endpoints
                     .Take(pageSize)
                     .ToArrayAsync();
             }
-            //var documents = _db.Documents
-            //                .Select(c => new DocumentResponse
-            //                {
-            //                    ID=c.ID,
-            //                    DocumentType=c.DocumentType,
-            //                    Content=Convert.ToBase64String(c.Content),  
-            //                    CreatedDate=c.CreatedDate,
-            //                    CooperatorID=c.CooperatorID,
-            //                    Status=c.Status,
-            //                    DocumentName=c.DocumentName,
-            //                    UserID=c.UserID
-            //                })
-            //                .ToArray();
 
             DocumentResponse[] documentArray = new DocumentResponse[documents.Length];
            for(int i=0;i<documents.Length;i++)
@@ -71,14 +60,14 @@ namespace FIT_Api_Example.Endpoints
                 documentArray[i] = new DocumentResponse
                 {
                     ID = documents[i].ID,
-                    Content = DocumentEncryption.EncryptContent(Convert.ToBase64String(documents[i].Content)),
-                    CreatedDate = documents[i].CreatedDate,
-                    DocumentType = documents[i].DocumentType,
-                    Status = documents[i].Status,
-                    UserID = documents[i].UserID,
-                    DocumentName = documents[i].DocumentName,
-                    Role = documents[i].Role,
-                    UserName = documents[i].UserName,
+                    content = DocumentEncryption.EncryptContent(Convert.ToBase64String(documents[i].Content)),
+                    createdDate = documents[i].CreatedDate,
+                    documentType = documents[i].DocumentType,
+                    status = documents[i].Status,
+                    userID = documents[i].UserID,
+                    documentName = documents[i].DocumentName,
+                    role = documents[i].Role,
+                    userName = documents[i].UserName,
                 };
             }
 
@@ -90,6 +79,7 @@ namespace FIT_Api_Example.Endpoints
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult<DocumentResponse>> PostDocument(DocumentRequest request)
         {
             var document = new RS1_2024_25.API.Data.Models.Domain.Document
@@ -124,22 +114,22 @@ namespace FIT_Api_Example.Endpoints
                 var response = new DocumentResponse
                 {
                     ID = document.ID,
-                    Content = Convert.ToBase64String(document.Content),
-                    CreatedDate = document.CreatedDate,
-                    DocumentType = document.DocumentType,
-                    Status = document.Status,
-                    UserID = document.UserID,
-                    UserName = document.UserName,
-                    DocumentName = document.DocumentName,
-                    Role=document.Role
+                    content = Convert.ToBase64String(document.Content),
+                    createdDate = document.CreatedDate,
+                    documentType = document.DocumentType,
+                    status = document.Status,
+                    userID = document.UserID,
+                    userName = document.UserName,
+                    documentName = document.DocumentName,
+                    role=document.Role
                 };
-                string title = "New document has been uploaded ->" + response.DocumentName;
-                string body = "User: " + response.UserName + " created new document on the system!\nDocument name: " + response.DocumentName + "\nDocument Type: " + response.DocumentType;
+                string title = "New document has been uploaded ->" + response.documentName;
+                string body = "User: " + response.userName + " created new document on the system!\nDocument name: " + response.documentName + "\nDocument Type: " + response.documentType;
                
-                FirebaseNotificationSender.topic = response.Role;
+                FirebaseNotificationSender.topic = response.role;
               await FirebaseNotificationSender.SendNotificationAsync(title, body);
 
-                if (response.Role != "Admin")
+                if (response.role != "Admin")
                 {
                     FirebaseNotificationSender.topic = "Admin";
                     await FirebaseNotificationSender.SendNotificationAsync(title, body);
@@ -153,6 +143,7 @@ namespace FIT_Api_Example.Endpoints
         }
 
         [HttpGet("{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult<string>> GetDocumentById(int id)
         {
             var document = await _db.Documents.FindAsync(id) ?? throw new KeyNotFoundException("Document not found");
@@ -160,20 +151,21 @@ namespace FIT_Api_Example.Endpoints
             var response = new DocumentResponse
             {
                 ID = document.ID,
-                Content = DocumentEncryption.EncryptContent(Convert.ToBase64String(document.Content)),
-                CreatedDate = document.CreatedDate,
-                DocumentType = document.DocumentType,
-                Status = document.Status,
-                UserID = document.UserID,
-                DocumentName = document.DocumentName,
-                Role = document.Role,
-                UserName = document.UserName,
+                content = DocumentEncryption.EncryptContent(Convert.ToBase64String(document.Content)),
+                createdDate = document.CreatedDate,
+                documentType = document.DocumentType,
+                status = document.Status,
+                userID = document.UserID,
+                documentName = document.DocumentName,
+                role = document.Role,
+                userName = document.UserName,
             };
             return Ok(response);
         }
 
         
         [HttpPut("{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult<string>> PutDocument(int id ,DocumentRequest request)
         {
             if(id==0) 
@@ -207,6 +199,7 @@ namespace FIT_Api_Example.Endpoints
 
   
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult<string>> DeleteDocument(int id)
         {
             if (id == 0)

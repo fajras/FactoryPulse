@@ -3,8 +3,8 @@ import {User} from '../../../models/user.model';
 import {AuthService} from '../../../services/auth-services/auth.service';
 import { Router} from '@angular/router';
 import {ToastrService} from 'ngx-toastr';
-import {ThemeService} from '../../../services/theme.service';
 import {Worker, WorkerService} from '../../../endpoints/worker-endpoint/worker-endpoint.service';
+import {ThemeService} from '../../../services/Theme-service/theme.service';
 
 @Component({
     selector: 'app-worker-list',

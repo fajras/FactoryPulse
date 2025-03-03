@@ -78,7 +78,7 @@
             <input
               [(ngModel)]="facility.facilityName"
               class="form-control-worker"
-              [ngClass]="{ 'dark-mode': isDarkMode, 'invalid-field': facility.invalid && !facility.facilityName?.trim() }"
+              [ngClass]="{ 'dark-mode': isDarkMode, 'invalid-field': facility.invalid && !facility.facilityName.trim() }"
               (blur)="updateFacility(facility)" />
           </td>
           <td>

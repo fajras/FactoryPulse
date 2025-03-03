@@ -9,14 +9,6 @@ import {SharedModule} from './modules/shared/shared.module';
 import { HttpClientModule } from '@angular/common/http';
 import { AuthModule} from './modules/auth/auth.module';
 import { LandingPageComponent } from './modules/landing-page/landing-page/landing-page.component';
-import {RegisterUserComponent} from './modules/public/register-user/register-user.component';
-import {LoginComponent} from './modules/public/login/login.component';
-import { DashboardComponent } from './modules/admin/dashboard/dashboard.component';
-import { DashboardCustomerComponent } from './modules/customer/dashboard-customer/dashboard-customer.component';
-import { SideNavComponent } from './modules/admin/dashboard/side-nav/side-nav.component';
-import { MainComponent } from './modules/admin/dashboard/main/main.component';
-import { DashboardCooperatorComponent } from './modules/cooperator/dashboard-cooperator/dashboard-cooperator.component';
-import { DashboardWorkerComponent } from './modules/worker/dashboard-worker/dashboard-worker.component';
 import {AdminModule} from './modules/admin/admin.module';
 import {RouterModule} from '@angular/router';
 import {WorkerModule} from './modules/worker/worker.module';
@@ -29,6 +21,9 @@ import {MatSnackBarModule} from '@angular/material/snack-bar';
 import { environment } from "../environments/environment";
 import { initializeApp } from "firebase/app";
 import {AuthInterceptor} from './interceptors/auth.interceptor';
+import {CarouselModule} from 'ngx-owl-carousel-o';
+
+
 import {TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {TranslateHttpLoader} from '@ngx-translate/http-loader';
 import {LanguageService} from './services/language.service';
@@ -70,6 +65,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     }),
     MatSnackBarModule,
     BrowserModule,
+    CarouselModule
   ],
   providers: [LanguageService,
     {

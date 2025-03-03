@@ -24,6 +24,8 @@ export interface Machine {
   machineID: number;
   machineName: string;
   machineType: string;
+  status: boolean;
+  facilityID: number;
 }
 export interface Facility {
   facilityID: number;

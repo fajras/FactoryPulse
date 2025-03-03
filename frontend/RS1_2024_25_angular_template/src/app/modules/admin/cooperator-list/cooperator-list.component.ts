@@ -4,7 +4,7 @@ import {AuthService} from '../../../services/auth-services/auth.service';
 import {Router} from '@angular/router';
 import {HttpClient} from '@angular/common/http';
 import {ToastrService} from 'ngx-toastr';
-import {ThemeService} from '../../../services/theme.service';
+import {ThemeService} from '../../../services/Theme-service/theme.service';
 import {CooperatorService} from '../../../endpoints/cooperator-endpoints/cooperator.service';
 import {Cooperator} from '../../../models/cooperator.model';
 @Component({
@@ -35,7 +35,7 @@ export class CooperatorListComponent {
   ) {}
 
   ngOnInit(): void {
-    this.themeService.darkMode$.subscribe((mode) => {
+    this.themeService.darkMode$.subscribe((mode:boolean) => {
       this.isDarkMode = mode;
     });
 

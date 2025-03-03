@@ -3,7 +3,7 @@ import { User } from '../../../models/user.model';
 import { AuthService } from '../../../services/auth-services/auth.service';
 import { Router } from '@angular/router';
 import {ToastrService} from 'ngx-toastr';
-import {ThemeService} from '../../../services/theme.service';
+import {ThemeService} from '../../../services/Theme-service/theme.service';
 import {SupplierService} from '../../../endpoints/supplier-endpoints/supplier.service';
 import {Supplier} from '../../../models/supplier.model';
 
@@ -32,7 +32,7 @@ export class SupplierListComponent {
   ) {}
   isDarkMode: boolean = false;
   ngOnInit(): void {
-    this.themeService.darkMode$.subscribe((mode) => {
+    this.themeService.darkMode$.subscribe((mode:boolean) => {
       this.isDarkMode = mode;
     });
     this.loadSuppliers();

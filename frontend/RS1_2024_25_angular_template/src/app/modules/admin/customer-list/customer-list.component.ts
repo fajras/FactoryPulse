@@ -5,7 +5,7 @@ import {Router} from '@angular/router';
 import {HttpClient} from '@angular/common/http';
 import {ToastrService} from 'ngx-toastr';
 import { FormsModule } from '@angular/forms';
-import {ThemeService} from '../../../services/theme.service';
+import {ThemeService} from '../../../services/Theme-service/theme.service';
 import {CustomerService} from '../../../endpoints/customer-endpoints/customer.service';
 import {Customer} from '../../../models/customer.model';
 
@@ -35,7 +35,7 @@ export class CustomerListComponent {
   ) {}
   isDarkMode: boolean = false;
   ngOnInit(): void {
-    this.themeService.darkMode$.subscribe((mode) => {
+    this.themeService.darkMode$.subscribe((mode:boolean) => {
       this.isDarkMode = mode;
     });
 
