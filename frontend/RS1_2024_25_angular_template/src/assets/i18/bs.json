@@ -155,6 +155,20 @@
     "Email": "Email",
     "PhoneNumber": "Broj telefona",
     "Delete": "Obriši"
+  },
+  "AdminProducts": {
+    "Logout": "Odjava",
+    "SearchPlaceholder": "Pretraži po imenu proizvoda...",
+    "ProductName": "Naziv Proizvoda",
+    "MaterialName": "Naziv Materijala",
+    "UnitPrice": "Cijena (kom)",
+    "Process": "Proces",
+    "Category": "Kategorija",
+    "FacilityName": "Naziv Pogona",
+    "MachineName": "Naziv Mašine",
+    "Delete": "Obriši",
+    "ProductDescription": "Opis Proizvoda",
+    "CloseDescription": "Zatvori Opis"
   }
 
 }

@@ -156,7 +156,20 @@
     "Email": "E-Mail",
     "PhoneNumber": "Telefonnummer",
     "Delete": "Löschen"
+  },
+  "AdminProducts": {
+    "Logout": "Abmelden",
+    "SearchPlaceholder": "Suche nach Produktname...",
+    "ProductName": "Produktname",
+    "MaterialName": "Materialname",
+    "UnitPrice": "Stückpreis",
+    "Process": "Prozess",
+    "Category": "Kategorie",
+    "FacilityName": "Anlagenname",
+    "MachineName": "Maschinenname",
+    "Delete": "Löschen",
+    "ProductDescription": "Produktbeschreibung",
+    "CloseDescription": "Beschreibung schließen"
   }
-
 }
 

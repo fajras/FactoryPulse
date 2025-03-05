@@ -10,7 +10,7 @@
     <!-- User Actions -->
     <div class="user-actions">
       <span class="user-email">{{ user?.email }}</span>
-      <button class="btn btn-primary logout-btn ms-3" (click)="onLogout()">Logout</button>
+      <button class="btn btn-primary logout-btn ms-3" (click)="onLogout()">{{ 'AdminProducts.Logout' | translate }}</button>
     </div>
 
     <!-- Main Section -->
@@ -28,7 +28,7 @@
           <input
             #searchInput
             type="text"
-            placeholder="Search by Facility Name..."
+            placeholder="{{'AdminProducts.SearchPlaceholder' | translate }}"
             [(ngModel)]="searchQuery"
             (input)="fillProducts()"
             class="search-input"
@@ -50,13 +50,13 @@
         <thead>
         <tr style="background-color: #600808; color: #ffffff;">
           <th>#</th>
-          <th>PRODUCT NAME</th>
-          <th>MATERIAL NAME</th>
-          <th>UNIT PRICE</th>
-          <th>PROCESS</th>
-          <th>CATEGORY</th>
-          <th>FACILITY NAME</th>
-          <th>MACHINE NAME</th>
+          <th>{{ 'AdminProducts.ProductName' | translate }}</th>
+          <th>{{ 'AdminProducts.MaterialName' | translate }}</th>
+          <th>{{ 'AdminProducts.UnitPrice' | translate }}</th>
+          <th>{{ 'AdminProducts.Process' | translate }}</th>
+          <th>{{ 'AdminProducts.Category' | translate }}</th>
+          <th>{{ 'AdminProducts.FacilityName' | translate }}</th>
+          <th>{{ 'AdminProducts.MachineName' | translate }}</th>
           <th>
             <div class="combo-container">
               <select id="PageSelect" [(ngModel)]="currentPage" style="width: 50px;"  (change)="loadProducts(currentPage)">
@@ -163,7 +163,7 @@
                 class="btn btn-delete ms-2"
                 [ngClass]="{ 'dark-mode': isDarkMode }"
                 (click)="deleteProduct(product.productID)">
-                Delete
+                {{ 'AdminProducts.Delete' | translate }}
               </button>
             </td>
           </tr>
@@ -181,7 +181,7 @@
         <div class="product-description-container">
             <div class="product-description-header" [ngClass]="{ 'dark-mode': isDarkMode }">
               <h2>
-                PRODUCT DESCRIPTION
+                {{ 'AdminProducts.ProductDescription' | translate }}
               </h2>
             </div>
             <input
@@ -192,7 +192,7 @@
             <button class="close-description-btn"
                     (click)="productClicked=false; audioService.playClickAudio()"
                     [ngClass]="{ 'dark-mode': isDarkMode }">
-            Close Description
+              {{ 'AdminProducts.CloseDescription' | translate }}
             </button>
         </div>
       </div>

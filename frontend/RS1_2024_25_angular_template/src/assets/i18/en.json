@@ -155,7 +155,19 @@
     "Email": "Email",
     "PhoneNumber": "Phone Number",
     "Delete": "Delete"
+  },
+  "AdminProducts": {
+    "Logout": "Logout",
+    "SearchPlaceholder": "Search by Product Name...",
+    "ProductName": "Product Name",
+    "MaterialName": "Material Name",
+    "UnitPrice": "Unit Price",
+    "Process": "Process",
+    "Category": "Category",
+    "FacilityName": "Facility Name",
+    "MachineName": "Machine Name",
+    "Delete": "Delete",
+    "ProductDescription": "Product Description",
+    "CloseDescription": "Close Description"
   }
-
-
 }
