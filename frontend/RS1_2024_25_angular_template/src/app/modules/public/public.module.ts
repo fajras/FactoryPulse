@@ -10,6 +10,7 @@ import {PublicLayoutComponent} from './public-layout/public-layout.component';
 import {FormsModule} from '@angular/forms';
 import {DocumentManagementComponent} from '../admin/document-management/document-management.component';
 import {AdminModule} from "../admin/admin.module";
+import {TranslatePipe} from "@ngx-translate/core";
 
 @NgModule({
   declarations: [
@@ -24,7 +25,8 @@ import {AdminModule} from "../admin/admin.module";
         CommonModule,
         PublicRoutingModule,
         FormsModule,
-        AdminModule
+        AdminModule,
+        TranslatePipe
     ],
 
 })
