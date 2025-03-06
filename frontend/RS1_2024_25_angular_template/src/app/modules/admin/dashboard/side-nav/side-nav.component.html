@@ -52,15 +52,12 @@
 
   <div class="nav-item" [class.active]="isActive('admin/facility')" (click)="goToPage(11)">
     <i class="bi bi-building"></i>
-    <span>Facility</span>
+    <span>{{ 'Admin.Facility' | translate }}</span>
   </div>
   <div class="nav-item" [class.active]="isActive('/admin-products')"  (click)="goToPage(12)">
     <i class="bi bi-file-earmark-text"></i>
     <span>Product</span>
   </div>
-    <span>{{ 'Admin.Facility' | translate }}</span>
-  </div>
-
 <div class="language-switcher">
   <button class="lang-btn" (click)="changeLanguage('en')">
     <img src="assets/img/GB_flag.png" alt="English">
@@ -71,4 +68,8 @@
   <button class="lang-btn" (click)="changeLanguage('de')">
     <img src="assets/img/de_flag.png" alt="Deutsch">
   </button>
+  <button class="lang-btn" (click)="changeLanguage('fr')">
+    <img src="assets/img/fr_flag.png" alt="French">
+  </button>
+  </div>
 </div>
