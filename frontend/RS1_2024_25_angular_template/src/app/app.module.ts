@@ -56,7 +56,7 @@ export function HttpLoaderFactory(http: HttpClient) {
       positionClass: 'toast-top-right',
       preventDuplicates: true,
     }),
-    TranslateModule.forRoot({ // ✅ OVO je važno!
+    TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
         useFactory: HttpLoaderFactory,
