@@ -22,8 +22,12 @@ export class AppComponent implements OnInit {
   message:any = null;
   constructor(public themeService: ThemeService,
               private toastr: ToastrService,
-              private authService: AuthService)
+              private authService: AuthService,
+              private translate:TranslateService)
   {
+    const savedLang = localStorage.getItem('lang') || 'en';
+    translate.setDefaultLang(savedLang);
+    translate.use(savedLang);
   }
 
 

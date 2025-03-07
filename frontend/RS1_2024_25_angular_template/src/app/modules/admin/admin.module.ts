@@ -75,7 +75,8 @@ import {TranslateModule} from '@ngx-translate/core';
     NgFor,
     RouterLink,
     NgOptimizedImage,
-    CarouselModule
+    CarouselModule,
+    TranslateModule.forChild()
   ],
   exports: [
     SideNavComponent,
