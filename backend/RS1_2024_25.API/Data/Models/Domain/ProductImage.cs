@@ -11,6 +11,6 @@ namespace RS1_2024_25.API.Data.Models.Domain
         [ForeignKey(nameof(Product))]
         public int ProductID { get; set; }
         public Product Product { get; set; }
-        public byte[] Image { get; set; }
+        public string Image { get; set; }
     }
 }

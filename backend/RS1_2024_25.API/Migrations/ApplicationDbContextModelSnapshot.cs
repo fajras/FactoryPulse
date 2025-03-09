@@ -397,6 +397,10 @@ namespace RS1_2024_25.API.Migrations
 
                     b.HasKey("ProductID");
 
+                    b.HasIndex("MachineID");
+
+                    b.HasIndex("MaterialID");
+
                     b.ToTable("Products");
                 });
 
@@ -408,9 +412,9 @@ namespace RS1_2024_25.API.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ProductImageID"));
 
-                    b.Property<byte[]>("Image")
+                    b.Property<string>("Image")
                         .IsRequired()
-                        .HasColumnType("varbinary(max)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("ProductID")
                         .HasColumnType("int");
@@ -680,6 +684,25 @@ namespace RS1_2024_25.API.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("RS1_2024_25.API.Data.Models.Domain.Product", b =>
+                {
+                    b.HasOne("RS1_2024_25.API.Data.Models.Domain.Machine", "Machine")
+                        .WithMany()
+                        .HasForeignKey("MachineID")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("RS1_2024_25.API.Data.Models.Domain.Material", "Material")
+                        .WithMany()
+                        .HasForeignKey("MaterialID")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Machine");
+
+                    b.Navigation("Material");
                 });
 
             modelBuilder.Entity("RS1_2024_25.API.Data.Models.Domain.ProductImage", b =>

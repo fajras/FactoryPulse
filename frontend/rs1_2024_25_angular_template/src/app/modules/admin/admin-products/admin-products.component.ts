@@ -172,7 +172,7 @@ export class AdminProductsComponent implements OnInit {
   deleteProduct(productID: number): void {
     this.audioService.playClickAudio();
     this.productService.deleteProduct(productID).subscribe({
-      next: () => {
+      next: (data:Product) => {
         this.products = this.products.filter(s => s.productID !== productID);
         this.filterProducts = this.filterProducts.filter(s => s.productID !== productID);
         this.audioService.playNotificationAudio();
@@ -243,12 +243,12 @@ export class AdminProductsComponent implements OnInit {
     this.productClickedObj =product;
       let images = product.productImages;
     for (let i = 0; i < images.length; i++) {
-      const image: ProductImages = {
+      let image: ProductImages = {
         src: 'data:image/png;base64,' + images[i],
         title: product.productName,
         alt: product.productDescription,
         id: String(i+1),
-      }
+      };
       this.productImages.push(image);
     }
   }
@@ -260,7 +260,7 @@ export class AdminProductsComponent implements OnInit {
     pullDrag: true,
     dots: false,
     navSpeed: 700,
-    navText: ['Next', 'Previous'],
+    navText: ['<<', '>>'],
     responsive: {
       0: {
         items: 1
@@ -275,7 +275,7 @@ export class AdminProductsComponent implements OnInit {
         items: this.loadItems(940)
       }
     },
-    nav: false
+    nav: true
   }
 
   loadItems(pixels:number) : number

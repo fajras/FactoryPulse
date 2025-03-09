@@ -56,15 +56,15 @@ namespace FIT_Api_Example.Endpoints
                 };
 
                 await _db.Products.AddAsync(product, cancellationToken);
-                ProductImage productImage;
+   
 
-                foreach (var image in request.ProductImages)
+                for(int i=0; i< request.ProductImages.Length; i++)
                 {
-                    productImage = new ProductImage()
+                    var productImage = new ProductImage()
                     {
 
                         ProductID = product.ProductID,
-                        Image = Convert.FromBase64String(image.ToString()),
+                        Image = request.ProductImages[i],
                     };
 
                     await _db.ProductImages.AddAsync(productImage, cancellationToken);
@@ -98,7 +98,7 @@ namespace FIT_Api_Example.Endpoints
                     ProductDescription = p.ProductDescription,
                     UnitPrice = p.UnitPrice,
                     Process = p.Process,
-                    ProductImages = p.ProductImages.Select(i => Convert.ToBase64String(i.Image)).ToArray(),
+                    ProductImages = p.ProductImages.Select(i => i.Image).ToArray(),
                     Category = p.Category,
                     MaterialID = p.MaterialID,
                     MachineID = p.MachineID,
@@ -126,6 +126,7 @@ namespace FIT_Api_Example.Endpoints
             try
             {
                 var product = await _db.Products.Where(p => p.ProductID == ProductID).FirstOrDefaultAsync(cancellationToken);
+
                 if (product == null)
                     return NotFound();
                 product.ProductDescription = request.ProductDescription;
@@ -151,7 +152,8 @@ namespace FIT_Api_Example.Endpoints
                         productImage[i] = new ProductImage()
                         {
                             ProductID = product.ProductID,
-                            Image = Convert.FromBase64String(request.ProductImages[i].ToString()),
+                            //Image = Convert.FromBase64String(request.ProductImages[i].ToString()),
+                            Image= request.ProductImages[i]
                         };
                         await _db.ProductImages.AddAsync(productImage[i], cancellationToken);
                     }

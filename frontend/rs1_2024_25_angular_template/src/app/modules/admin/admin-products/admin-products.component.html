@@ -172,8 +172,8 @@
       </table>
       <div class="product-details" *ngIf="productClicked" @fadeInOut>
         <div class="slideshow" [ngClass]="{ 'dark-mode': isDarkMode }">
-         <owl-carousel-o [options]="customOptions" >
-            <ng-template *ngFor="let image of productImages" carouselSlide >
+         <owl-carousel-o [options]="customOptions" [ngClass]="{ 'dark-mode': isDarkMode }">
+            <ng-template *ngFor="let image of productImages" carouselSlide  let-owlItem>
              <img src="{{image.src}}" alt="{{image.alt}}" style="max-width: 100%; height: 200px" />
             </ng-template>
           </owl-carousel-o>
