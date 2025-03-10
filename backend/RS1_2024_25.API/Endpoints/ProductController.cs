@@ -64,7 +64,7 @@ namespace FIT_Api_Example.Endpoints
                     {
 
                         ProductID = product.ProductID,
-                        Image = request.ProductImages[i],
+                        Image = Convert.FromBase64String(request.ProductImages[i]),
                     };
 
                     await _db.ProductImages.AddAsync(productImage, cancellationToken);
@@ -98,7 +98,7 @@ namespace FIT_Api_Example.Endpoints
                     ProductDescription = p.ProductDescription,
                     UnitPrice = p.UnitPrice,
                     Process = p.Process,
-                    ProductImages = p.ProductImages.Select(i => i.Image).ToArray(),
+                    ProductImages = p.ProductImages.Select(i => Convert.ToBase64String(i.Image)).ToArray(),
                     Category = p.Category,
                     MaterialID = p.MaterialID,
                     MachineID = p.MachineID,
@@ -152,8 +152,7 @@ namespace FIT_Api_Example.Endpoints
                         productImage[i] = new ProductImage()
                         {
                             ProductID = product.ProductID,
-                            //Image = Convert.FromBase64String(request.ProductImages[i].ToString()),
-                            Image= request.ProductImages[i]
+                            Image = Convert.FromBase64String(request.ProductImages[i].ToString()),
                         };
                         await _db.ProductImages.AddAsync(productImage[i], cancellationToken);
                     }
@@ -175,13 +174,14 @@ namespace FIT_Api_Example.Endpoints
 
         [HttpDelete("{ProductID}")]
         [Authorize(Roles = "Admin")]
-        public async Task<ActionResult<string>> DeleteProduct(int ProductID, CancellationToken cancellationToken)
+        public async Task<ActionResult<bool>> DeleteProduct(int ProductID, CancellationToken cancellationToken)
         {
             try
             {
-
-                var product = await _db.Products.Where(p => p.ProductID == ProductID).FirstAsync(cancellationToken) ?? throw new KeyNotFoundException("Product not found");
+                var product = await _db.Products.Where(p => p.ProductID == ProductID)
+                    .FirstAsync(cancellationToken) ?? throw new KeyNotFoundException("Product not found");
                 var productImages = await _db.ProductImages.Where(p => p.ProductID == ProductID).ToArrayAsync(cancellationToken);
+
 
                 foreach (var productImage in productImages)
                 {
@@ -191,7 +191,7 @@ namespace FIT_Api_Example.Endpoints
                 _db.Products.Remove(product);
                 await _db.SaveChangesAsync(cancellationToken);
 
-                return Ok(product);
+                return Ok(true);
             }
             catch (OperationCanceledException)
             {

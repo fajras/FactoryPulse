@@ -172,11 +172,12 @@ export class AdminProductsComponent implements OnInit {
   deleteProduct(productID: number): void {
     this.audioService.playClickAudio();
     this.productService.deleteProduct(productID).subscribe({
-      next: (data:Product) => {
+      next: (data:boolean) => {
         this.products = this.products.filter(s => s.productID !== productID);
         this.filterProducts = this.filterProducts.filter(s => s.productID !== productID);
         this.audioService.playNotificationAudio();
         this.toastr.success('Product deleted successfully.', 'Success');
+        this.productClicked=false;
       },
       error: (err) => {
         this.audioService.playNotificationAudio();
