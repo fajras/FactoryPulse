@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import {ToastrService} from 'ngx-toastr';
 import {SupplierService} from '../../../endpoints/supplier-endpoints/supplier.service';
+import {AudioService} from '../../../services/Audio-service/audio-service.service';
 
 @Component({
     selector: 'app-supplier-edit',
@@ -16,7 +17,8 @@ export class SupplierEditComponent {
     private route: ActivatedRoute,
     private router: Router,
     private toastr: ToastrService,
-    private supplierService:SupplierService
+    private supplierService:SupplierService,
+    private audioService: AudioService
 
   ) {}
 
@@ -32,6 +34,8 @@ export class SupplierEditComponent {
         this.supplier = data;
       },
       error: (err) => {
+        this.audioService.playErrorAudio();
+
         console.error('Failed to load supplier data:', err);
         this.toastr.error('Failed to load supplier data.', 'Error');
         this.router.navigate(['admin/supplier-list']);
@@ -48,6 +52,8 @@ export class SupplierEditComponent {
         setTimeout(() => this.router.navigate(['admin/supplier-list']), 1500);
       },
       error: (err) => {
+        this.audioService.playErrorAudio();
+
         console.error('Failed to save changes:', err);
         this.toastr.error('Failed to save changes.', 'Error');
       },

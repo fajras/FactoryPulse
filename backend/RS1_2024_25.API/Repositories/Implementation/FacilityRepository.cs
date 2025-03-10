@@ -16,9 +16,9 @@ namespace RS1_2024_25.API.Data.Repositories
             _context = context;
         }
 
-        public async Task<IEnumerable<Facility>> GetAllAsync()
+        public IQueryable<Facility> GetAllAsync()
         {
-            return await _context.Facilities.ToListAsync();
+            return _context.Facilities.AsQueryable();
         }
 
         public async Task<Facility> GetByIdAsync(int id)

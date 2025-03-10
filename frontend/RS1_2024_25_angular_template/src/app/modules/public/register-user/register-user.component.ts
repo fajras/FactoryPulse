@@ -12,6 +12,7 @@ import {LocationDto} from '../../../models/LocationDto';
 import { WorkerService} from '../../../endpoints/worker-endpoint/worker-endpoint.service';
 import { AbstractControl, ValidationErrors } from '@angular/forms';
 import {NgClass, NgForOf, NgIf} from '@angular/common';
+import {AudioService} from '../../../services/Audio-service/audio-service.service';
 
 export function noWhitespaceValidator(control: AbstractControl): ValidationErrors | null {
   const isValid = control.value && control.value.trim().length >= 2;
@@ -48,7 +49,9 @@ export class RegisterUserComponent implements OnInit {
     private customerService: CustomerService,
     private workerService:WorkerService,
     private locationService : LocationService,
-    private router: Router
+    private router: Router,
+    private audioService: AudioService
+
   ) {}
 
 
@@ -146,6 +149,8 @@ export class RegisterUserComponent implements OnInit {
           this.createUser();
         },
         error: (error) => {
+
+
           console.error('Error creating Location:', error);
         }
       });
@@ -169,12 +174,12 @@ export class RegisterUserComponent implements OnInit {
         position: this.registerForm.get('position')?.value
       };
       this.workerService.createWorker(workerData).subscribe({
-        next: (response) => {
+        next: (response) => {this.audioService.playSuccessAudio();
           console.log('Worker created:', response);
           this.router.navigateByUrl('/login');
 
         },
-        error: (error) => {
+        error: (error) => { this.audioService.playErrorAudio();
           console.error('Error creating Worker:', error);
         }
       });
@@ -192,12 +197,12 @@ export class RegisterUserComponent implements OnInit {
         supplierIdNumber: this.registerForm.get('supplierIdNumber')?.value
       };
       this.supplierService.createSupplier(supplierData).subscribe({
-        next: (response) => {
+        next: (response) => {this.audioService.playSuccessAudio();
           console.log('Supplier created:', response);
           this.router.navigateByUrl('/login');
 
         },
-        error: (error) => {
+        error: (error) => { this.audioService.playErrorAudio();
           console.error('Error creating Supplier:', error);
         }
       });
@@ -215,12 +220,12 @@ export class RegisterUserComponent implements OnInit {
         customerIdNumber: this.registerForm.get('customerIdNumber')?.value
       };
       this.customerService.createCustomer(customerData).subscribe({
-        next: (response) => {
+        next: (response) => {this.audioService.playSuccessAudio();
           console.log('Customer created:', response);
           this.router.navigateByUrl('/login');
 
         },
-        error: (error) => {
+        error: (error) => { this.audioService.playErrorAudio();
           console.error('Error creating Customer:', error);
         }
       });
@@ -238,11 +243,11 @@ export class RegisterUserComponent implements OnInit {
         cooperatorIdNumber: this.registerForm.get('cooperatorIdNumber')?.value
       };
       this.cooperatorService.createCooperator(cooperatorData).subscribe({
-        next: (response) => {
+        next: (response) => { this.audioService.playSuccessAudio();
           console.log('Cooperator created:', response);
           this.router.navigateByUrl('/login');
         },
-        error: (error) => {
+        error: (error) => { this.audioService.playErrorAudio();
           console.error('Error creating Cooperator:', error);
         }
       });

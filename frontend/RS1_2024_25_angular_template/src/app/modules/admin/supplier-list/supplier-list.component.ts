@@ -6,6 +6,8 @@ import {ToastrService} from 'ngx-toastr';
 import {ThemeService} from '../../../services/Theme-service/theme.service';
 import {SupplierService} from '../../../endpoints/supplier-endpoints/supplier.service';
 import {Supplier} from '../../../models/supplier.model';
+import {MyPagedRequest} from '../../../helper/my-paged-request';
+import {AudioService} from '../../../services/Audio-service/audio-service.service';
 
 @Component({
     selector: 'app-supplier-list',
@@ -22,13 +24,20 @@ export class SupplierListComponent {
   currentStep = 1;
   selectedSuggestionIndex: number = -1;
 
+  pageNumber: number = 1;
+  totalPages: number = 0;
+  totalItems: number = 0;
+  pages: number[] = [];
+
 
   constructor(
     private authService: AuthService,
     private router: Router,
     private toastr: ToastrService,
     public themeService:ThemeService,
-    private supplierService:SupplierService
+    private supplierService:SupplierService,
+    private audioService: AudioService
+
   ) {}
   isDarkMode: boolean = false;
   ngOnInit(): void {
@@ -45,8 +54,10 @@ export class SupplierListComponent {
   }
 
   onLogout(): void {
+    this.audioService.playClickAudio();
     this.authService.logout();
-    this.router.navigateByUrl('/');
+    this.router.navigateByUrl('/landing-page');
+
   }
 
   goBack(): void {
@@ -54,20 +65,30 @@ export class SupplierListComponent {
       this.router.navigate(['admin/dashboard']);
     }
   }
-
-  loadSuppliers(): void {
-    this.supplierService.getSuppliers().subscribe({
+  loadSuppliers(page: number = 1, pageSize: number = 10): void {
+    const request: MyPagedRequest = { pageNumber: page, pageSize: pageSize };
+    this.supplierService.getSuppliers(request).subscribe({
       next: (data) => {
-        this.suppliers = data.sort((a, b) =>
+        this.suppliers = data.dataItems.sort((a, b) =>
           a.supplierName.localeCompare(b.supplierName)
         );
         this.filteredSuppliers = [...this.suppliers];
+        this.totalItems = data.totalCount;
+        this.totalPages = Math.ceil(this.totalItems / pageSize);
+        this.pages = Array.from({ length: this.totalPages }, (_, i) => i + 1);
         this.selectedSuggestionIndex = -1;
       },
       error: (err) => {
+        this.audioService.playErrorAudio();
+
         console.error('Failed to load suppliers:', err);
       },
     });
+  }
+  loadPage(event: Event) {
+    console.log((event.target as HTMLSelectElement).value);
+    this.pageNumber = parseInt(((event.target as HTMLSelectElement).value), 10);
+    this.loadSuppliers();
   }
 
   toggleTheme(): void {
@@ -117,6 +138,8 @@ export class SupplierListComponent {
           this.toastr.success('Supplier deleted successfully.', 'Success');
         },
         error: (err) => {
+          this.audioService.playErrorAudio();
+
           this.toastr.error('Failed to delete supplier:', 'Error');
           alert('Failed to delete supplier. Please try again later.');
         }

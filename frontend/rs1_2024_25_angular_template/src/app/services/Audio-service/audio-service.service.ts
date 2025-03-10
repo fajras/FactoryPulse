@@ -22,4 +22,9 @@ export class AudioService {
     const audio=new Audio('../assets/Audio/click.mp3');
     audio.play();
   }
+  playSuccessAudio()
+  {
+    const audio=new Audio('../assets/Audio/success.mp3');
+    audio.play();
+  }
 }

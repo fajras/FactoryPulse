@@ -26,15 +26,12 @@ import {AdminProductAddComponent} from './modules/admin/admin-product-add/admin-
 import {AdminProductsComponent} from './modules/admin/admin-products/admin-products.component';
 
 const routes: Routes = [
-  { path: '', redirectTo: '/landing-page', pathMatch: 'full' }, // Default ruta
+  { path: '', redirectTo: '/landing-page', pathMatch: 'full' },
   { path: 'landing-page', component: LandingPageComponent },
   { path: 'register', component: RegisterUserComponent },
   { path: 'login', component: LoginComponent },
   { path: 'unauthorized', component: UnauthorizedComponent },
 
-
-
-  // Lazy loading za admin module
   {
     path: 'admin',
     canActivate: [AuthGuard],
@@ -74,21 +71,18 @@ const routes: Routes = [
       import('./modules/worker/worker.module').then((m) => m.WorkerModule),
   },
 
-  // Public module lazy loading
   {
     path: 'public',
     loadChildren: () =>
       import('./modules/public/public.module').then((m) => m.PublicModule),
   },
 
-  // Auth module lazy loading
   {
     path: 'auth',
     loadChildren: () =>
       import('./modules/auth/auth.module').then((m) => m.AuthModule),
   },
 
-  // Catch-all wildcard ruta
   { path: '**', redirectTo: '/landing-page', pathMatch: 'full' },
 ];
 

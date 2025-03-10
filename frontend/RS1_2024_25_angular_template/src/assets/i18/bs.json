@@ -15,7 +15,8 @@
     "Purchases": "Kupovine",
     "Storage": "Skladište",
     "Documents": "Dokumenti",
-    "Facility": "Postrojenje"
+    "Facility": "Postrojenja",
+    "Product": "Proizvodi"
   },
   "Common": {
     "Logout": "Odjava",

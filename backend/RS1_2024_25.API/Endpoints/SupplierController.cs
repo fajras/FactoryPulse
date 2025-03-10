@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Data.Models.DTO;
+using RS1_2024_25.API.Helper;
 using RS1_2024_25.API.Repositories.Implementation;
 using RS1_2024_25.API.Repositories.Interface;
 using System.Collections.Generic;
@@ -33,30 +34,24 @@ namespace RS1_2024_25.API.Endpoints
 
         [HttpGet]
         [Authorize(Roles = "Admin")]
-
-        public async Task<ActionResult<IEnumerable<SupplierDto>>> GetAllSuppliers()
+        public async Task<ActionResult<IEnumerable<SupplierDto>>> GetAllSuppliers([FromQuery] MyPagedRequest request, CancellationToken cancellationToken = default)
         {
             try
             {
-                var suppliers = await supplierRepository.GetAllSuppliersAsync();
+                var query = supplierRepository.GetAllSuppliersAsync()
+                   .Select(supplier => new GetAllSuppliersDto
+                   {
+                       Id = supplier.UserID,
+                       SupplierName = supplier.SupplierName,
+                       SupplierIdNumber = supplier.SupplierIdNumber,
+                       FirstName = supplier.User.FirstName,
+                       LastName = supplier.User.LastName,
+                       Email = supplier.User.Email,
+                       PhoneNumber = supplier.User.PhoneNumber
+                   });
 
-                if (suppliers == null || !suppliers.Any())
-                {
-                    return NotFound("No suppliers found.");
-                }
-
-                var supplierDtos = suppliers.Select(supplier => new GetAllSuppliersDto
-                {
-                    Id=supplier.UserID,
-                    SupplierName = supplier.SupplierName,
-                    SupplierIdNumber = supplier.SupplierIdNumber,
-                    FirstName = supplier.User?.FirstName,
-                    LastName = supplier.User?.LastName,
-                    Email = supplier.User?.Email,
-                    PhoneNumber = supplier.User?.PhoneNumber
-                }).ToList();
-
-                return Ok(supplierDtos);
+                var result = await MyPagedList<GetAllSuppliersDto>.CreateAsync(query, request, cancellationToken);
+                return Ok(result);
             }
             catch (Exception ex)
             {
@@ -64,7 +59,6 @@ namespace RS1_2024_25.API.Endpoints
                 return StatusCode(500, "An error occurred while fetching suppliers.");
             }
         }
-
 
 
 

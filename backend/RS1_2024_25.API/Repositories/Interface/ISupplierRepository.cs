@@ -8,7 +8,7 @@ namespace RS1_2024_25.API.Repositories.Interface
     {
         Task<Supplier> CreateSupplierAsync(Supplier supplier);
         Task<Supplier> GetSupplierByIdAsync(int id); 
-        Task<IEnumerable<Supplier>> GetAllSuppliersAsync(); 
+        IQueryable<Supplier> GetAllSuppliersAsync(); 
         Task UpdateSupplierAsync(Supplier supplier);
         Task DeleteSupplierAsync(int id);
     }

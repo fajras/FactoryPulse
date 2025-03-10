@@ -8,6 +8,8 @@ import { FormsModule } from '@angular/forms';
 import {ThemeService} from '../../../services/Theme-service/theme.service';
 import {CustomerService} from '../../../endpoints/customer-endpoints/customer.service';
 import {Customer} from '../../../models/customer.model';
+import {MyPagedRequest} from '../../../helper/my-paged-request';
+import {AudioService} from '../../../services/Audio-service/audio-service.service';
 
 @Component({
     selector: 'app-customer-list',
@@ -24,6 +26,10 @@ export class CustomerListComponent {
   currentStep = 1;
   selectedSuggestionIndex: number = -1;
 
+  pageNumber: number = 1;
+  totalPages: number = 0;
+  totalItems: number = 0;
+  pages: number[] = [];
 
   constructor(
     private authService: AuthService,
@@ -31,7 +37,8 @@ export class CustomerListComponent {
     private http: HttpClient,
     private toastr: ToastrService,
     public themeService: ThemeService,
-    private customerService: CustomerService
+    private customerService: CustomerService,
+    private audioService: AudioService
   ) {}
   isDarkMode: boolean = false;
   ngOnInit(): void {
@@ -49,8 +56,10 @@ export class CustomerListComponent {
   }
 
   onLogout(): void {
+    this.audioService.playClickAudio();
     this.authService.logout();
-    this.router.navigateByUrl('');
+    this.router.navigateByUrl('/landing-page');
+
   }
 
   goBack(): void {
@@ -59,19 +68,29 @@ export class CustomerListComponent {
     }
   }
 
-  loadCustomers(): void {
-    this.customerService.getCustomers().subscribe({
+  loadCustomers(page: number = 1, pageSize: number = 10): void {
+    const request: MyPagedRequest = { pageNumber: page, pageSize: pageSize };
+    this.customerService.getCustomers(request).subscribe({
       next: (data) => {
-        this.customers = data.sort((a, b) =>
+        this.customers = data.dataItems.sort((a, b) =>
           a.companyName.localeCompare(b.companyName)
         );
         this.filteredCustomers = [...this.customers];
+        this.totalItems = data.totalCount;
+        this.totalPages = Math.ceil(this.totalItems / pageSize);
+        this.pages = Array.from({ length: this.totalPages }, (_, i) => i + 1);
         this.selectedSuggestionIndex = -1;
       },
-      error: (err) => {
+      error: (err) => {        this.audioService.playErrorAudio();
+
         console.error('Failed to load customers:', err);
       },
     });
+  }
+  loadPage(event: Event) {
+    console.log((event.target as HTMLSelectElement).value);
+    this.pageNumber = parseInt(((event.target as HTMLSelectElement).value), 10);
+    this.loadCustomers();
   }
   toggleTheme(): void {
     this.isDarkMode = !this.isDarkMode;
@@ -119,7 +138,8 @@ export class CustomerListComponent {
         this.filteredCustomers = this.filteredCustomers.filter(s => s.id !== customerId);
         this.toastr.success('Customer deleted successfully.', 'Success');
       },
-      error: (err) => {
+      error: (err) => {        this.audioService.playErrorAudio();
+
         this.toastr.error('Failed to delete customer:', 'Error');
         alert('Failed to delete customer. Please try again later.');
       }

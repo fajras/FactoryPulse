@@ -3,6 +3,10 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import {MyConfig} from '../../my-config';
 import {CreateWorkerDto} from '../../models/CreateUserDto';
+import {MyPagedRequest} from '../../helper/my-paged-request';
+import {buildHttpParams} from '../../helper/http-params.helper';
+import {MyPagedList} from '../../helper/My-Paged-List';
+import {Supplier} from '../../models/supplier.model';
 
 export interface Worker {
   workerID: number;
@@ -26,8 +30,10 @@ export class WorkerService {
 
   constructor(private http: HttpClient) {}
 
-  getAllWorkers(): Observable<Worker[]> {
-    return this.http.get<Worker[]>(`${this.apiUrl}?AddAuth=true`);
+
+  getAllWorkers(request:MyPagedRequest){
+    const params = buildHttpParams(request);
+    return this.http.get<MyPagedList<Worker>>(`${this.apiUrl}?AddAuth=true`,{params});
   }
 
   getWorkerById(id: number): Observable<Worker> {

@@ -15,7 +15,8 @@
     "Purchases": "Achats",
     "Storage": "Stockage",
     "Documents": "Documents",
-    "Facility": "Installation"
+    "Facility": "Installation",
+    "Products": "Produits"
   },
   "Common": {
     "Logout": "Déconnexion",

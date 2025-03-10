@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Data.Models.DTO;
+using RS1_2024_25.API.Helper;
 using RS1_2024_25.API.Repositories.Implementation;
 using RS1_2024_25.API.Repositories.Interface;
 using System.Collections.Generic;
@@ -31,24 +32,24 @@ namespace RS1_2024_25.API.Endpoints
 
         [HttpGet]
         [Authorize(Roles = "Admin")]
-
-        public async Task<ActionResult<IEnumerable<CustomerDto>>> GetAllCustomers()
+        public async Task<ActionResult<IEnumerable<CustomerDto>>> GetAllCustomers([FromQuery] MyPagedRequest request, CancellationToken cancellationToken = default)
         {
-            var customers = await customerRepository.GetAllCustomersAsync();
+            var query = customerRepository.GetAllCustomersAsync()
+               .Select(customer => new GetAllCustomersDto
+               {
+                   Id = customer.UserID,
+                   CompanyName = customer.CompanyName,
+                   CustomerIdNumber = customer.CustomerIdNumber,
+                   FirstName = customer.User.FirstName,
+                   LastName = customer.User.LastName,
+                   Email = customer.User.Email,
+                   PhoneNumber = customer.User.PhoneNumber
+               });
 
-            var customerDtos = customers.Select(customer => new GetAllCustomersDto
-            {
-                Id = customer.UserID,
-                CompanyName = customer.CompanyName,
-                CustomerIdNumber = customer.CustomerIdNumber,
-                FirstName = customer.User?.FirstName,
-                LastName = customer.User?.LastName,
-                Email = customer.User?.Email,
-                PhoneNumber = customer.User?.PhoneNumber
-            }).ToList();
-
-            return Ok(customerDtos);
+            var result = await MyPagedList<GetAllCustomersDto>.CreateAsync(query, request, cancellationToken);
+            return Ok(result);
         }
+
 
         [HttpGet("{id}")]
         [Authorize(Roles = "Admin")]

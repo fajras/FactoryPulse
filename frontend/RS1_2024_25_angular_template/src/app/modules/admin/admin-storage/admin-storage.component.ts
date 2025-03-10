@@ -6,6 +6,8 @@ import {AuthService} from '../../../services/auth-services/auth.service';
 import {Router} from '@angular/router';
 import {StorageEndpointService} from '../../../endpoints/storage-endpoints/storage-endpoint.service';
 import {ThemeService} from '../../../services/Theme-service/theme.service';
+import {MyPagedRequest} from '../../../helper/my-paged-request';
+import {AudioService} from '../../../services/Audio-service/audio-service.service';
 
 
 export interface Material {
@@ -36,14 +38,20 @@ export class AdminStorageComponent  implements OnInit {
   currentStep = 1;
   showAddMaterialForm: boolean = false;
 
-
+  pageNumber: number = 1;
+  totalPages: number = 0;
+  totalItems: number = 0;
+  pages: number[] = [];
 
   constructor(private http: HttpClient,
               private toastr: ToastrService,
               private authService: AuthService,
               private router: Router,
               public themeService: ThemeService,
-              private storeageService: StorageEndpointService) {}
+              private storeageService: StorageEndpointService,
+              private audioService: AudioService
+  ) {}
+
 
   ngOnInit(): void {
     this.themeService.darkMode$.subscribe((mode) => {
@@ -71,21 +79,33 @@ export class AdminStorageComponent  implements OnInit {
   }
 
 
-  loadMaterials(): void {
-    this.storeageService.getMaterials().subscribe({
+  loadMaterials(page: number = 1, pageSize: number = 10): void {
+    const request: MyPagedRequest = { pageNumber: page, pageSize: pageSize };
+    this.storeageService.getMaterials(request).subscribe({
       next: (data) => {
-        this.materials = data;
+        this.materials = data.dataItems.sort((a, b) =>
+          a.materialName.localeCompare(b.materialName)
+        );
         this.filteredMaterials = [...this.materials];
+        this.totalItems = data.totalCount;
+        this.totalPages = Math.ceil(this.totalItems / pageSize);
+        this.pages = Array.from({ length: this.totalPages }, (_, i) => i + 1);
         this.selectedSuggestionIndex = -1;
       },
-      error: (err) => {
+      error: (err) => {this.audioService.playErrorAudio();
         console.error('Failed to load materials:', err);
         this.toastr.error('Failed to load materials.', 'Error');
       },
     });
   }
+  loadPage(event: Event) {
+    console.log((event.target as HTMLSelectElement).value);
+    this.pageNumber = parseInt(((event.target as HTMLSelectElement).value), 10);
+    this.loadMaterials();
+  }
 
   onLogout(): void {
+    this.audioService.playClickAudio();
     this.authService.logout();
     this.router.navigateByUrl('/landing-page');
   }
@@ -149,7 +169,7 @@ export class AdminStorageComponent  implements OnInit {
       next: () => {
         this.toastr.success('Quantity updated successfully!', 'Success');
       },
-      error: (err) => {
+      error: (err) => {this.audioService.playErrorAudio();
         console.error('Failed to update quantity:', err);
         this.toastr.error('Failed to update quantity.', 'Error');
       },
@@ -163,7 +183,7 @@ export class AdminStorageComponent  implements OnInit {
         this.filteredMaterials = this.filteredMaterials.filter((m) => m.materialID !== materialID);
         this.toastr.success('Material deleted successfully!', 'Success');
       },
-      error: (err) => {
+      error: (err) => {this.audioService.playErrorAudio();
         console.error('Failed to delete material:', err);
         this.toastr.error('Failed to delete material.', 'Error');
       },
@@ -199,7 +219,7 @@ export class AdminStorageComponent  implements OnInit {
         this.showAddMaterialForm = false;
         this.newMaterial = { materialID: 0, materialName: '', unitOfMeasure: '', quantityAvailable: 0, reorderLevel: 0, status: false };
       },
-      error: (err) => {
+      error: (err) => {this.audioService.playErrorAudio();
         console.error('Failed to add material:', err);
         this.toastr.error('Failed to add material.', 'Error');
       },

@@ -3,6 +3,7 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {HttpClient} from '@angular/common/http';
 import {ToastrService} from 'ngx-toastr';
 import {CooperatorService} from '../../../endpoints/cooperator-endpoints/cooperator.service';
+import {AudioService} from '../../../services/Audio-service/audio-service.service';
 
 @Component({
     selector: 'app-cooperator-edit',
@@ -18,6 +19,8 @@ export class CooperatorEditComponent {
     private router: Router,
     private toastr: ToastrService,
     private cooperatorService: CooperatorService,
+    private audioService: AudioService
+
   ) {}
 
   ngOnInit(): void {
@@ -31,7 +34,7 @@ export class CooperatorEditComponent {
         console.log('Cooperator data loaded:', data);
         this.cooperator = data;
       },
-      error: (err) => {
+      error: (err) => {this.audioService.playErrorAudio();
         console.error('Failed to load cooperator data:', err);
         this.toastr.error('Failed to load cooperator data.', 'Error');
         this.router.navigate(['admin/cooperator-list']);
@@ -47,7 +50,7 @@ export class CooperatorEditComponent {
         this.toastr.success('Changes saved successfully!', 'Success');
         setTimeout(() => this.router.navigate(['admin/cooperator-list']), 1500);
       },
-      error: (err) => {
+      error: (err) => {this.audioService.playErrorAudio();
         console.error('Failed to save changes:', err);
         this.toastr.error('Failed to save changes.', 'Error');
       },

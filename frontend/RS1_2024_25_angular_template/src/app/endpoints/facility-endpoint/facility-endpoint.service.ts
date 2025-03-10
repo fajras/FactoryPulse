@@ -2,6 +2,10 @@ import { Injectable } from '@angular/core';
 import {MyConfig} from '../../my-config';
 import {HttpClient} from '@angular/common/http';
 import {Observable} from 'rxjs';
+import {MyPagedRequest} from '../../helper/my-paged-request';
+import {buildHttpParams} from '../../helper/http-params.helper';
+import {MyPagedList} from '../../helper/My-Paged-List';
+import {Customer} from '../../models/customer.model';
 
 
 interface FacilityCreate {
@@ -52,10 +56,10 @@ export class FacilityEndpointService {
     return this.http.post<Facility>(`${this.baseUrl}?AddAuth=true`, facility);
   }
 
-  getFacilities(): Observable<Facility[]> {
-    return this.http.get<Facility[]>(`${this.baseUrl}?AddAuth=true`);
+  getFacilities(request:MyPagedRequest){
+    const params = buildHttpParams(request);
+    return this.http.get<MyPagedList<Facility>>(`${this.baseUrl}?AddAuth=true`,{params});
   }
-
   updateFacility(id: number, facility: Facility): Observable<Facility> {
     return this.http.put<Facility>(`${this.baseUrl}/${id}?AddAuth=true`, facility);
   }

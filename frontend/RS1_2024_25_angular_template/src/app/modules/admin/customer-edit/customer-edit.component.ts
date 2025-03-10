@@ -3,6 +3,7 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {HttpClient} from '@angular/common/http';
 import {ToastrService} from 'ngx-toastr';
 import {CustomerService} from '../../../endpoints/customer-endpoints/customer.service';
+import {AudioService} from '../../../services/Audio-service/audio-service.service';
 
 @Component({
     selector: 'app-customer-edit',
@@ -19,7 +20,9 @@ export class CustomerEditComponent {
     private router: Router,
     private http: HttpClient,
     private toastr: ToastrService,
-    private customerService: CustomerService
+    private customerService: CustomerService,
+    private audioService: AudioService
+
 
   ) {}
 
@@ -35,6 +38,8 @@ export class CustomerEditComponent {
         this.customer = data;
       },
       error: (err) => {
+        this.audioService.playErrorAudio();
+
         console.error('Failed to load Customer data:', err);
         this.toastr.error('Failed to load Customer data.', 'Error'); // Error notification
         this.router.navigate(['admin/customer-list']);
@@ -51,6 +56,8 @@ export class CustomerEditComponent {
         setTimeout(() => this.router.navigate(['admin/customer-list']), 1500); // Redirect after 1.5 seconds
       },
       error: (err) => {
+        this.audioService.playErrorAudio();
+
         console.error('Failed to save changes:', err);
         this.toastr.error('Failed to save changes.', 'Error'); // Error notification
       },

@@ -30,13 +30,9 @@ namespace RS1_2024_25.API.Repositories.Implementation
                 .Include(c => c.User)
                 .FirstOrDefaultAsync(c => c.UserID == id);
         }
-
-        public async Task<IEnumerable<Customer>> GetAllCustomersAsync()
+        public IQueryable<Customer> GetAllCustomersAsync()
         {
-            return await dbContext.Customers
-               
-                .Include(c => c.User)
-                .ToListAsync();
+            return dbContext.Customers.Include(c => c.User).AsQueryable();
         }
 
         public async Task UpdateCustomerAsync(Customer customer)

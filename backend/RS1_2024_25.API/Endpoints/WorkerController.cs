@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using RS1_2024_25.API.Data;
 using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Data.Models.DTO;
+using RS1_2024_25.API.Helper;
 using RS1_2024_25.API.Repositories.Implementation;
 using RS1_2024_25.API.Repositories.Interface;
 using System.Collections.Generic;
@@ -29,27 +30,27 @@ namespace RS1_2024_25.API.Endpoints
             this.passwordHasher = passwordHasher;
         }
 
-        
+
         [HttpGet]
         [Authorize(Roles = "Admin")]
-
-        public async Task<ActionResult<IEnumerable<WorkerDto>>> GetAllWorkers( )
+        public async Task<ActionResult<IEnumerable<WorkerDto>>> GetAllWorkers([FromQuery] MyPagedRequest request, CancellationToken cancellationToken = default)
         {
-            var workers = await workerRepository.GetAllWorkersAsync();
+            var query = workerRepository.GetAllWorkersAsync()
+               .Select(worker => new GetAllWorkersDto
+               {
+                   WorkerID = worker.WorkerID,
+                   UserID = worker.UserID,
+                   FirstName = worker.User.FirstName,
+                   LastName = worker.User.LastName,
+                   Email = worker.User.Email,
+                   PhoneNumber = worker.User.PhoneNumber,
+                   Position = worker.Position
+               });
 
-            var workerDtos = workers.Select(worker => new GetAllWorkersDto
-            {
-                WorkerID = worker.WorkerID,
-                UserID=worker.UserID,
-                FirstName = worker.User?.FirstName,
-                LastName = worker.User?.LastName,
-                Email = worker.User?.Email,
-                PhoneNumber = worker.User?.PhoneNumber,
-                Position = worker.Position
-            }).ToList();
-
-            return Ok(workerDtos);
+            var result = await MyPagedList<GetAllWorkersDto>.CreateAsync(query, request, cancellationToken);
+            return Ok(result);
         }
+
 
         [HttpGet("{id}")]
         [Authorize(Roles = "Admin")]

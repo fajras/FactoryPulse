@@ -54,7 +54,13 @@
           <th>{{ 'Table.MaterialName' | translate }}</th>
           <th>{{ 'Table.UnitOfMeasure' | translate }}</th>
           <th>{{ 'Table.QuantityAvailable' | translate }}</th>
+          <th>  </th>
           <th>
+            <i  class="combo-container">
+              <select id="PageSelect"  style="width: 50px;"  (change)="loadPage($event)">
+                <option value="{{i}}" *ngFor="let i of pages">{{i}}</option>
+              </select>
+            </i>
             <i
               class="bi bi-plus-circle-fill add-icon"
               style="margin-left: 50px; cursor: pointer"
@@ -85,6 +91,7 @@
               class="form-control-quantity"
             />
           </td>
+          <td>  </td>
           <td>
             <button
               class="btn-delete"

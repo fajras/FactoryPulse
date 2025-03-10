@@ -1,13 +1,17 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using Azure.Core;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Data.Models.DTO;
+using RS1_2024_25.API.Helper;
 using RS1_2024_25.API.Repositories.Implementation;
 using RS1_2024_25.API.Repositories.Interface;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace RS1_2024_25.API.Endpoints
 {
@@ -27,21 +31,23 @@ namespace RS1_2024_25.API.Endpoints
 
         [HttpGet]
         [Authorize(Roles = "Admin")]
-        public async Task<ActionResult<IEnumerable<CooperatorDto>>> GetAllCooperators( )
+        public async Task<ActionResult<IEnumerable<CooperatorDto>>> GetAllCooperators([FromQuery] MyPagedRequest request, CancellationToken cancellationToken = default)
         {
-            var cooperators = await cooperatorRepository.GetAllCooperatorsAsync();
-            var cooperatorDtos = cooperators.Select(c => new GetAllCooperatorsDto
-            {
-                Id = c.UserID,
-                CooperatorName = c.CooperatorName,
-                CooperatorIdNumber = c.CooperatorIdNumber,
-                FirstName = c.User?.FirstName,
-                LastName = c.User?.LastName,
-                Email = c.User?.Email,
-                PhoneNumber = c.User?.PhoneNumber
-            }).ToList();
 
-            return Ok(cooperatorDtos);
+            var query = cooperatorRepository.GetAllCooperatorsAsync()
+               .Select(c => new GetAllCooperatorsDto
+               {
+                   Id = c.UserID,
+                   CooperatorName = c.CooperatorName,
+                   CooperatorIdNumber = c.CooperatorIdNumber,
+                   FirstName = c.User.FirstName,
+                   LastName = c.User.LastName,
+                   Email = c.User.Email,
+                   PhoneNumber = c.User.PhoneNumber
+               });
+
+            var result = await MyPagedList<GetAllCooperatorsDto>.CreateAsync(query, request, cancellationToken);
+            return Ok(result);
         }
 
         [HttpPost]
@@ -157,4 +163,6 @@ namespace RS1_2024_25.API.Endpoints
           
         }
     }
+  
+
 }

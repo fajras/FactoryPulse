@@ -15,7 +15,8 @@
     "Purchases": "Purchases",
     "Storage": "Storage",
     "Documents": "Documents",
-    "Facility": "Facility"
+    "Facility": "Facilities",
+    "Product": "Products"
   },
   "Common": {
     "Logout": "Logout",
@@ -65,7 +66,7 @@
     "PhoneNumber": "Phone Number",
     "Edit": "Edit",
     "Delete": "Delete",
-    "Logout": "Abmelden"
+    "Logout": "Logout"
   },
   "CustomerList": {
     "Logout": "Logout",

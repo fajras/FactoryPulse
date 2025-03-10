@@ -5,6 +5,9 @@ import {MyConfig} from '../../my-config';
 import { Cooperator } from '../../models/cooperator.model';
 import {CreateCooperatorDto} from '../../models/CreateUserDto';
 import {CookieService} from 'ngx-cookie-service';
+import {MyPagedRequest} from '../../helper/my-paged-request';
+import {buildHttpParams} from '../../helper/http-params.helper';
+import {MyPagedList} from '../../helper/My-Paged-List';
 @Injectable({
   providedIn: 'root'
 })
@@ -13,8 +16,9 @@ export class CooperatorService {
 
   constructor(private http: HttpClient, private cookieService:CookieService) { }
 
-  getCooperators(): Observable<Cooperator[]> {
-    return this.http.get<Cooperator[]>(`${this.baseUrl}?AddAuth=true`);
+  getCooperators(request:MyPagedRequest){
+    const params = buildHttpParams(request);
+    return this.http.get<MyPagedList<Cooperator>>(`${this.baseUrl}?AddAuth=true`,{params});
   }
 
   getCooperatorById(id: number): Observable<Cooperator> {

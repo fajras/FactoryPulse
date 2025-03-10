@@ -4,6 +4,10 @@ import { Observable } from 'rxjs';
 import {MyConfig} from '../../my-config';
 import { Supplier } from '../../models/supplier.model';
 import {CreateSupplierDto} from '../../models/CreateUserDto';
+import {MyPagedRequest} from '../../helper/my-paged-request';
+import {buildHttpParams} from '../../helper/http-params.helper';
+import {MyPagedList} from '../../helper/My-Paged-List';
+import {Facility} from '../facility-endpoint/facility-endpoint.service';
 @Injectable({
   providedIn: 'root'
 })
@@ -11,10 +15,10 @@ export class SupplierService {
   private baseUrl = `${MyConfig.api_address}/supplier`;
   constructor(private http: HttpClient) { }
 
-  getSuppliers(): Observable<Supplier[]> {
-    return this.http.get<Supplier[]>(`${this.baseUrl}?AddAuth=true`);
+  getSuppliers(request:MyPagedRequest){
+    const params = buildHttpParams(request);
+    return this.http.get<MyPagedList<Supplier>>(`${this.baseUrl}?AddAuth=true`,{params});
   }
-
   getSupplierById(id: number): Observable<Supplier> {
     return this.http.get<Supplier>(`${this.baseUrl}/${id}?AddAuth=true`);
   }

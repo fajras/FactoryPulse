@@ -7,6 +7,10 @@ import {ToastrService} from 'ngx-toastr';
 import {ThemeService} from '../../../services/Theme-service/theme.service';
 import {CooperatorService} from '../../../endpoints/cooperator-endpoints/cooperator.service';
 import {Cooperator} from '../../../models/cooperator.model';
+import {AudioService} from '../../../services/Audio-service/audio-service.service';
+import {finalize, tap} from 'rxjs/operators';
+import {DocumentDto} from '../../../models/documentDto';
+import {MyPagedRequest} from '../../../helper/my-paged-request';
 @Component({
     selector: 'app-cooperator-list',
     templateUrl: './cooperator-list.component.html',
@@ -24,6 +28,12 @@ export class CooperatorListComponent {
   selectedSuggestionIndex: number = -1;
 
 
+  pageNumber: number = 1;
+  totalPages: number = 0;
+  totalItems: number = 0;
+  pages: number[] = [];
+
+
   constructor(
     private authService: AuthService,
     private router: Router,
@@ -31,7 +41,7 @@ export class CooperatorListComponent {
     private toastr: ToastrService,
     public themeService: ThemeService,
     private cooperatorService: CooperatorService,
-
+    private audioService: AudioService
   ) {}
 
   ngOnInit(): void {
@@ -51,9 +61,12 @@ export class CooperatorListComponent {
   toggleTheme(): void {
     this.isDarkMode = !this.isDarkMode;
   }
+
   onLogout(): void {
+    this.audioService.playClickAudio();
     this.authService.logout();
     this.router.navigateByUrl('/landing-page');
+
   }
 
   goBack(): void {
@@ -62,21 +75,30 @@ export class CooperatorListComponent {
     }
   }
 
-  loadCooperators(): void {
-    this.cooperatorService.getCooperators().subscribe({
+  loadCooperators(page: number = 1, pageSize: number = 10): void {
+    const request: MyPagedRequest = { pageNumber: page, pageSize: pageSize };
+    this.cooperatorService.getCooperators(request).subscribe({
       next: (data) => {
-        this.cooperators = data.sort((a, b) =>
+        this.cooperators = data.dataItems.sort((a, b) =>
           a.cooperatorName.localeCompare(b.cooperatorName)
         );
+
+        this.totalItems = data.totalCount;
+        this.totalPages = Math.ceil(this.totalItems / 10);
+        this.pages = Array.from({length: this.totalPages}, (_, i) => i + 1);
+
+
         this.filteredCooperator = [...this.cooperators];
         this.suggestedCooperator = [];
         this.selectedSuggestionIndex = -1;
       },
-      error: (err) => {
+      error: (err) => {        this.audioService.playErrorAudio();
+
         console.error('Failed to load suppliers:', err);
       },
     });
   }
+
 
   editCooperator(cooperatorId: number): void {
     console.log(cooperatorId);
@@ -122,12 +144,20 @@ export class CooperatorListComponent {
         this.filteredCooperator = this.filteredCooperator.filter(s => s.id !== cooperatorId);
         this.toastr.success('cooperator deleted successfully.', 'Success');
       },
-      error: (err) => {
+      error: (err) => {        this.audioService.playErrorAudio();
+
         this.toastr.error('Failed to delete cooperator:', 'Error');
       }
     });
 
   }
+
+  loadPage(event: Event) {
+    console.log((event.target as HTMLSelectElement).value);
+    this.pageNumber = parseInt(((event.target as HTMLSelectElement).value), 10);
+    this.loadCooperators();
+  }
+
 
   @HostListener('keydown', ['$event'])
   handleKeydown(event: KeyboardEvent): void {

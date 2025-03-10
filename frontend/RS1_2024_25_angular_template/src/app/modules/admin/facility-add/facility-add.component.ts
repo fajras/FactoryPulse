@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import {FacilityEndpointService} from '../../../endpoints/facility-endpoint/facility-endpoint.service';
 import {LocationService} from '../../../endpoints/location-endpoints/location.service';
+import {AudioService} from '../../../services/Audio-service/audio-service.service';
 @Component({
     selector: 'app-add-facility',
     templateUrl: './facility-add.component.html',
@@ -33,6 +34,7 @@ export class FacilityAddComponent {
     private router: Router,
     private toastr: ToastrService,
     private facilityService: FacilityEndpointService,
+    private audioService: AudioService
   ) {}
 
   ngOnInit(): void {
@@ -51,13 +53,13 @@ export class FacilityAddComponent {
             this.toastr.success('Facility added successfully!', 'Success');
             setTimeout(() => this.router.navigate(['admin/facility']), 1500);
           },
-          error: (err) => {
+          error: (err) => {this.audioService.playErrorAudio();
             console.error('Failed to add facility:', err);
             this.toastr.error('Failed to add facility.', 'Error');
           },
         });
       },
-      error: (err) => {
+      error: (err) => {this.audioService.playErrorAudio();
         console.error('Failed to add location:', err);
         this.toastr.error('Failed to add location.', 'Error');
       },

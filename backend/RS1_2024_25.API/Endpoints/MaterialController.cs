@@ -6,6 +6,7 @@ using RS1_2024_25.API.Data.Models.DTO;
 using static RS1_2024_25.API.Repositories.Interface.IMaterialRepository;
 using RS1_2024_25.API.Repositories.Interface;
 using Microsoft.AspNetCore.Authorization;
+using RS1_2024_25.API.Helper;
 
 namespace RS1_2024_25.API.Controllers
 {
@@ -23,23 +24,23 @@ namespace RS1_2024_25.API.Controllers
 
         [HttpGet]
         [Authorize(Roles = "Admin")]
-
-        public async Task<ActionResult<IEnumerable<MaterialReadDTO>>> GetAll()
+        public async Task<ActionResult<IEnumerable<MaterialReadDTO>>> GetAll([FromQuery] MyPagedRequest request, CancellationToken cancellationToken = default)
         {
-            var materials = await _repository.GetAllAsync();
+            var query = _repository.GetAllAsync()
+               .Select(m => new MaterialReadDTO
+               {
+                   MaterialID = m.MaterialID,
+                   MaterialName = m.MaterialName,
+                   UnitOfMeasure = m.UnitOfMeasure,
+                   QuantityAvailable = m.QuantityAvailable,
+                   ReorderLevel = m.ReorderLevel,
+                   Status = m.Status
+               });
 
-            var materialDTOs = materials.Select(m => new MaterialReadDTO
-            {
-                MaterialID = m.MaterialID,
-                MaterialName = m.MaterialName,
-                UnitOfMeasure = m.UnitOfMeasure,
-                QuantityAvailable = m.QuantityAvailable,
-                ReorderLevel = m.ReorderLevel,
-                Status = m.Status
-            });
-
-            return Ok(materialDTOs);
+            var result = await MyPagedList<MaterialReadDTO>.CreateAsync(query, request, cancellationToken);
+            return Ok(result);
         }
+
 
         [HttpGet("{id}")]
         [Authorize(Roles = "Admin")]

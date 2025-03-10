@@ -8,7 +8,7 @@ body {
 .landing-container {
   display: flex;
   height: 100vh;
-  background: url("/assets/img/bodyBack.jpg") center center no-repeat;
+  background: url("src/assets/img/bodyBack.jpg") center center no-repeat;
   background-size: cover;
 }
 

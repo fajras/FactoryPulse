@@ -6,6 +6,8 @@ import { User } from '../../../models/user.model';
 import {ToastrService} from 'ngx-toastr';
 import {ThemeService} from '../../../services/Theme-service/theme.service';
 import {Facility, FacilityEndpointService, Machine,Location} from '../../../endpoints/facility-endpoint/facility-endpoint.service';
+import {MyPagedRequest} from '../../../helper/my-paged-request';
+import {AudioService} from '../../../services/Audio-service/audio-service.service';
 
 @Component({
     selector: 'app-facility',
@@ -26,6 +28,11 @@ export class FacilityListComponent {
   currentStep = 1;
   showMachines?: boolean;
 
+  pageNumber: number = 1;
+  totalPages: number = 0;
+  totalItems: number = 0;
+  pages: number[] = [];
+
 
   constructor(
     private authService: AuthService,
@@ -34,6 +41,7 @@ export class FacilityListComponent {
     private toastr: ToastrService,
     public  themeService: ThemeService,
     private facilityService: FacilityEndpointService,
+    private audioService: AudioService
   ) {}
   ngOnInit(): void {
     this.themeService.darkMode$.subscribe((mode:boolean) => {
@@ -61,6 +69,7 @@ export class FacilityListComponent {
   }
 
   onLogout(): void {
+    this.audioService.playClickAudio();
     this.authService.logout();
     this.router.navigateByUrl('/');
   }
@@ -71,21 +80,33 @@ export class FacilityListComponent {
     }
   }
 
-  loadFacilities(): void {
-    this.facilityService.getFacilities().subscribe({
+  loadFacilities(page: number = 1, pageSize: number = 10): void {
+    const request: MyPagedRequest = { pageNumber: page, pageSize: pageSize };
+    this.facilityService.getFacilities(request).subscribe({
       next: (data) => {
-        this.facilities = data.sort((a, b) =>
+        this.facilities = data.dataItems.sort((a, b) =>
           a.facilityName.localeCompare(b.facilityName)
         );
         this.filterFacility = [...this.facilities];
+        this.totalItems = data.totalCount;
+        this.totalPages = Math.ceil(this.totalItems / pageSize);
+        this.pages = Array.from({ length: this.totalPages }, (_, i) => i + 1);
         this.selectedSuggestionIndex = -1;
       },
       error: (err) => {
-        console.error('Failed to load suppliers:', err);
+        this.audioService.playErrorAudio();
+
+        console.error('Failed to load facilities:', err);
       },
     });
-
   }
+
+  loadPage(event: Event) {
+    console.log((event.target as HTMLSelectElement).value);
+    this.pageNumber = parseInt(((event.target as HTMLSelectElement).value), 10);
+    this.loadFacilities();
+  }
+
   toggleTheme(): void {
     this.isDarkMode = !this.isDarkMode;
   }
@@ -137,6 +158,8 @@ export class FacilityListComponent {
         this.toastr.success('Facility deleted successfully.', 'Success');
       },
       error: (err) => {
+        this.audioService.playErrorAudio();
+
         console.error('Failed to delete facility:', err);
         this.toastr.error('Failed to delete facility.', 'Error');
       },
@@ -151,6 +174,8 @@ export class FacilityListComponent {
       facility.numberOfOperations == null
     ) {
       facility.invalid = true;
+      this.audioService.playErrorAudio();
+
       this.toastr.error('All fields are required before updating!', 'Validation Error');
       return;
     }
@@ -161,6 +186,8 @@ export class FacilityListComponent {
         this.toastr.success('Facility updated successfully!', 'Success');
       },
       error: (err) => {
+        this.audioService.playErrorAudio();
+
         console.error('Failed to update facility:', err);
         this.toastr.error('Failed to update facility.', 'Error');
       },
@@ -180,6 +207,8 @@ export class FacilityListComponent {
           facility.showMachines = true;
         },
         error: (err) => {
+          this.audioService.playErrorAudio();
+
           console.error('Failed to load machines:', err);
         },
       });
@@ -218,6 +247,8 @@ export class FacilityListComponent {
         this.toggleAddMachineForm(facility);
       },
       error: (err) => {
+        this.audioService.playErrorAudio();
+
         console.error('Failed to add machine:', err);
         this.toastr.error('Failed to add machine.', 'Error');
       },
@@ -233,7 +264,8 @@ export class FacilityListComponent {
         facility.machines = facility.machines?.filter(machine => machine.machineID !== machineID);
         this.toastr.success('Machine deleted successfully.', 'Success');
       },
-      error: (err) => {
+      error: (err) => {        this.audioService.playErrorAudio();
+
         console.error('Failed to delete machine:', err);
         this.toastr.error('Failed to delete machine.', 'Error');
       },

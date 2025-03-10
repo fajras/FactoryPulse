@@ -31,11 +31,9 @@ namespace RS1_2024_25.API.Repositories.Implementation
                 .FirstOrDefaultAsync();
         }
 
-        public async Task<IEnumerable<Supplier>> GetAllSuppliersAsync()
+        public IQueryable<Supplier> GetAllSuppliersAsync()
         {
-            return await dbContext.Suppliers
-                .Include(s => s.User) 
-                .ToListAsync();
+            return dbContext.Suppliers.Include(c => c.User).AsQueryable();
         }
 
         public async Task UpdateSupplierAsync(Supplier supplier)
