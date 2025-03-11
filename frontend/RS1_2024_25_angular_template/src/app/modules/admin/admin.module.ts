@@ -35,6 +35,8 @@ import {
 } from './carousel-holder-component/carousel-holder-component.component';
 import {CarouselModule} from 'ngx-owl-carousel-o';
 import {TranslateModule} from '@ngx-translate/core';
+import {MatDialogActions, MatDialogClose, MatDialogContent, MatDialogTitle} from "@angular/material/dialog";
+import {MatButton} from '@angular/material/button';
 
 
 @NgModule({
@@ -76,7 +78,12 @@ import {TranslateModule} from '@ngx-translate/core';
     RouterLink,
     NgOptimizedImage,
     CarouselModule,
-    TranslateModule.forChild()
+    TranslateModule.forChild(),
+    MatDialogContent,
+    MatDialogActions,
+    MatDialogClose,
+    MatButton,
+    MatDialogTitle
   ],
   exports: [
     SideNavComponent,

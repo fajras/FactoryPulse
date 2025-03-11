@@ -53,3 +53,47 @@
   background-color: #666666;
   color: #ffffff;
 }
+
+/* Global Button Styles */
+.mat-mdc-button,
+.mat-mdc-raised-button,
+.mat-mdc-outlined-button,
+.mat-mdc-unelevated-button {
+  background-color: #600808 !important;
+  color: white !important;
+  padding: 10px 20px !important;
+  border: none !important;
+  border-radius: 5px !important;
+  cursor: pointer !important;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* Hover Effect */
+.mat-mdc-button:hover,
+.mat-mdc-raised-button:hover,
+.mat-mdc-outlined-button:hover,
+.mat-mdc-unelevated-button:hover {
+  background-color: #820000 !important;
+  transform: scale(1.05);
+}
+
+/* Dark Mode Support */
+.dark-mode .mat-mdc-button,
+.dark-mode .mat-mdc-raised-button,
+.dark-mode .mat-mdc-outlined-button,
+.dark-mode .mat-mdc-unelevated-button {
+  background-color: #333333 !important;
+  color: #ffffff !important;
+  border: 1px solid #555555 !important;
+}
+
+/* Dark Mode Hover */
+.dark-mode .mat-mdc-button:hover,
+.dark-mode .mat-mdc-raised-button:hover,
+.dark-mode .mat-mdc-outlined-button:hover,
+.dark-mode .mat-mdc-unelevated-button:hover {
+  background-color: darkgray !important;
+  transform: scale(1.05);
+}
+
+

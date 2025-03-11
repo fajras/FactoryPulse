@@ -1,4 +1,4 @@
-import {Component, HostListener, OnInit} from '@angular/core';
+import {Component, HostListener, inject, OnInit} from '@angular/core';
 import {User} from '../../../models/user.model';
 import {AuthService} from '../../../services/auth-services/auth.service';
 import {ToastrService} from 'ngx-toastr';
@@ -13,6 +13,8 @@ import {Material} from '../../../models/MaterialDto';
 import {HttpClient} from '@angular/common/http';
 import {Facility, Machine} from '../../../endpoints/facility-endpoint/facility-endpoint.service';
 import {ThemeService} from '../../../services/Theme-service/theme.service';
+import {MatDialog} from '@angular/material/dialog';
+import {ProductDescriptionDialogComponent} from '../../product-description-dialog/product-description-dialog.component';
 
 
 @Component({
@@ -34,6 +36,8 @@ import {ThemeService} from '../../../services/Theme-service/theme.service';
   ]
 })
 export class AdminProductsComponent implements OnInit {
+  readonly dialog = inject(MatDialog);
+
   products: Product[] = [];
   filterProducts: Product[] = [];
   suggestedProducts: string[] = [];
@@ -343,7 +347,17 @@ export class AdminProductsComponent implements OnInit {
     });
   }
 
-  protected readonly AudioService = AudioService;
+  openDialog(productImages: ProductImages[], productName:string, productDescription:string) {
+    const dialogRef = this.dialog.open(ProductDescriptionDialogComponent, {
+      width: '600px',
+      data: { images: productImages, productName: productName, productDescription: productDescription }, // Pass images as data
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      console.log('Dialog closed', result);
+    });
+  }
+
 }
 export interface ProductImages
 {
@@ -352,3 +366,4 @@ export interface ProductImages
   alt: string;
   title:string;
 }
+

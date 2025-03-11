@@ -33,6 +33,19 @@ export class Base64HandlerService {
     return [];
   }
 
+async FilesFormat(event: Event) {
+    let filesFormat: string[] = [];
+  const input = event.target as HTMLInputElement;
+
+  if (input.files && input.files.length > 0) {
+    const files = input.files;
+    for (let i = 0; i < files.length; i++) {
+        filesFormat.push(files[i].type);
+      }
+    }
+  return [];
+}
+
   Base64ToBlobInputElement(base64: string, event: Event) {
     try {
       let buffer=this.Base64ToArrayBuffer(base64);
