@@ -30,7 +30,11 @@ namespace FIT_Api_Example.Endpoints
         {
             try
             {
-                Product? lastProduct;
+                if(!ModelState.IsValid)
+                {
+                    return BadRequest("Request is invalid, field validation failed!");
+                }
+                    Product? lastProduct;
                 var numberOfRecords = await _db.Products.CountAsync(cancellationToken);
                 if (numberOfRecords == 0)
                     lastProduct = null;
@@ -125,6 +129,11 @@ namespace FIT_Api_Example.Endpoints
         {
             try
             {
+                if (!ModelState.IsValid)
+                {
+                    return BadRequest("Request is invalid, field validation failed!");
+                }
+
                 var product = await _db.Products.Where(p => p.ProductID == ProductID).FirstOrDefaultAsync(cancellationToken);
 
                 if (product == null)
@@ -178,6 +187,11 @@ namespace FIT_Api_Example.Endpoints
         {
             try
             {
+                if( ProductID ==0)
+                {
+                    return BadRequest("Object doesn't exist with that ID");
+                }
+
                 var product = await _db.Products.Where(p => p.ProductID == ProductID)
                     .FirstAsync(cancellationToken) ?? throw new KeyNotFoundException("Product not found");
                 var productImages = await _db.ProductImages.Where(p => p.ProductID == ProductID).ToArrayAsync(cancellationToken);

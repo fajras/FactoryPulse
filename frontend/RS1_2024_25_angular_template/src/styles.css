@@ -76,24 +76,26 @@
   background-color: #820000 !important;
   transform: scale(1.05);
 }
-
 /* Dark Mode Support */
-.dark-mode .mat-mdc-button,
-.dark-mode .mat-mdc-raised-button,
-.dark-mode .mat-mdc-outlined-button,
-.dark-mode .mat-mdc-unelevated-button {
+.mat-mdc-button.dark-mode,
+.mat-mdc-raised-button.dark-mode ,
+.mat-mdc-outlined-button.dark-mode ,
+.mat-mdc-unelevated-button.dark-mode {
   background-color: #333333 !important;
   color: #ffffff !important;
   border: 1px solid #555555 !important;
 }
 
+
 /* Dark Mode Hover */
-.dark-mode .mat-mdc-button:hover,
-.dark-mode .mat-mdc-raised-button:hover,
-.dark-mode .mat-mdc-outlined-button:hover,
-.dark-mode .mat-mdc-unelevated-button:hover {
+
+.mat-mdc-button.dark-mode:hover,
+.mat-mdc-raised-button.dark-mode:hover,
+.mat-mdc-outlined-button.dark-mode:hover,
+.mat-mdc-unelevated-button.dark-mode:hover {
   background-color: darkgray !important;
   transform: scale(1.05);
 }
+
 
 

@@ -249,7 +249,7 @@ export class AdminProductsComponent implements OnInit {
       let images = product.productImages;
     for (let i = 0; i < images.length; i++) {
       let image: ProductImages = {
-        src: 'data:image/png;base64,' + images[i],
+        src: 'data:image;base64,' + images[i],
         title: product.productName,
         alt: product.productDescription,
         id: String(i+1),
@@ -347,10 +347,10 @@ export class AdminProductsComponent implements OnInit {
     });
   }
 
-  openDialog(productImages: ProductImages[], productName:string, productDescription:string) {
+  openDialog(productImages: ProductImages[], productName:string, productDescription:string, darkMode:boolean) {
     const dialogRef = this.dialog.open(ProductDescriptionDialogComponent, {
       width: '600px',
-      data: { images: productImages, productName: productName, productDescription: productDescription }, // Pass images as data
+      data: { images: productImages, productName: productName, productDescription: productDescription,darkMode }, // Pass images as data
     });
 
     dialogRef.afterClosed().subscribe(result => {

@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import {Component, Inject, OnInit} from '@angular/core';
 import {
   MAT_DIALOG_DATA,
   MatDialogActions,
@@ -9,6 +9,7 @@ import {
 import {CarouselModule, OwlOptions} from 'ngx-owl-carousel-o';
 import {NgForOf} from '@angular/common';
 import {MatButton} from '@angular/material/button';
+import {ThemeService} from '../../services/Theme-service/theme.service';
 
 @Component({
   selector: 'app-product-description-dialog',
@@ -24,8 +25,21 @@ import {MatButton} from '@angular/material/button';
   ],
   styleUrls: ['./product-description-dialog.component.css']
 })
-export class ProductDescriptionDialogComponent {
+export class ProductDescriptionDialogComponent implements OnInit {
   images: any[];
+  isDarkMode: boolean = false;
+
+  ngOnInit(): void {
+    this.themeService.darkMode$.subscribe((mode: boolean) => {
+      this.isDarkMode = mode;
+    });
+  }
+
+  constructor(@Inject(MAT_DIALOG_DATA) public data: { images: any[], productName:string,
+    productDescription:string, darkMode: boolean }, public themeService: ThemeService,) {
+    this.images = data.images;
+    this.isDarkMode = data.darkMode;
+  }
 
   customOptions: OwlOptions = {
     loop: true,
@@ -42,8 +56,4 @@ export class ProductDescriptionDialogComponent {
     },
     nav: true
   };
-
-  constructor(@Inject(MAT_DIALOG_DATA) public data: { images: any[], productName:string, productDescription:string }) {
-    this.images = data.images;
-  }
 }

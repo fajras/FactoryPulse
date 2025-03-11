@@ -81,7 +81,7 @@
         <tbody>
         <ng-container *ngFor="let product of filterProducts; let i = index">
           <!-- Product Row -->
-          <tr (click)="loadImages(product.productID)">
+          <tr>
             <td>{{ i + 1 }}</td>
             <td>
               <input
@@ -159,7 +159,7 @@
               <button
                 class="btn btn-delete ms-2"
                 [ngClass]="{ 'dark-mode': isDarkMode }"
-                (click)="openDialog(this.productImages,product.productName,product.productDescription);audioService.playClickAudio()">
+                (click)="loadImages(product.productID);openDialog(this.productImages,product.productName,product.productDescription,isDarkMode);audioService.playClickAudio()">
                 View
               </button>
             </td>
