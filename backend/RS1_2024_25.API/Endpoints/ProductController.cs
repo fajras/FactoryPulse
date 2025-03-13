@@ -30,7 +30,11 @@ namespace FIT_Api_Example.Endpoints
         {
             try
             {
-                Product? lastProduct;
+                if(!ModelState.IsValid)
+                {
+                    return BadRequest("Request is invalid, field validation failed!");
+                }
+                    Product? lastProduct;
                 var numberOfRecords = await _db.Products.CountAsync(cancellationToken);
                 if (numberOfRecords == 0)
                     lastProduct = null;
@@ -56,15 +60,15 @@ namespace FIT_Api_Example.Endpoints
                 };
 
                 await _db.Products.AddAsync(product, cancellationToken);
-                ProductImage productImage;
+   
 
-                foreach (var image in request.ProductImages)
+                for(int i=0; i< request.ProductImages.Length; i++)
                 {
-                    productImage = new ProductImage()
+                    var productImage = new ProductImage()
                     {
 
                         ProductID = product.ProductID,
-                        Image = Convert.FromBase64String(image.ToString()),
+                        Image = Convert.FromBase64String(request.ProductImages[i]),
                     };
 
                     await _db.ProductImages.AddAsync(productImage, cancellationToken);
@@ -125,7 +129,13 @@ namespace FIT_Api_Example.Endpoints
         {
             try
             {
+                if (!ModelState.IsValid)
+                {
+                    return BadRequest("Request is invalid, field validation failed!");
+                }
+
                 var product = await _db.Products.Where(p => p.ProductID == ProductID).FirstOrDefaultAsync(cancellationToken);
+
                 if (product == null)
                     return NotFound();
                 product.ProductDescription = request.ProductDescription;
@@ -173,13 +183,19 @@ namespace FIT_Api_Example.Endpoints
 
         [HttpDelete("{ProductID}")]
         [Authorize(Roles = "Admin")]
-        public async Task<ActionResult<string>> DeleteProduct(int ProductID, CancellationToken cancellationToken)
+        public async Task<ActionResult<bool>> DeleteProduct(int ProductID, CancellationToken cancellationToken)
         {
             try
             {
+                if( ProductID ==0)
+                {
+                    return BadRequest("Object doesn't exist with that ID");
+                }
 
-                var product = await _db.Products.Where(p => p.ProductID == ProductID).FirstAsync(cancellationToken) ?? throw new KeyNotFoundException("Product not found");
+                var product = await _db.Products.Where(p => p.ProductID == ProductID)
+                    .FirstAsync(cancellationToken) ?? throw new KeyNotFoundException("Product not found");
                 var productImages = await _db.ProductImages.Where(p => p.ProductID == ProductID).ToArrayAsync(cancellationToken);
+
 
                 foreach (var productImage in productImages)
                 {
@@ -189,7 +205,7 @@ namespace FIT_Api_Example.Endpoints
                 _db.Products.Remove(product);
                 await _db.SaveChangesAsync(cancellationToken);
 
-                return Ok(product);
+                return Ok(true);
             }
             catch (OperationCanceledException)
             {

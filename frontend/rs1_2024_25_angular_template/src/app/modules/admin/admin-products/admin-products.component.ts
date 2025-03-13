@@ -1,4 +1,4 @@
-import {Component, HostListener, OnInit} from '@angular/core';
+import {Component, HostListener, inject, OnInit} from '@angular/core';
 import {User} from '../../../models/user.model';
 import {AuthService} from '../../../services/auth-services/auth.service';
 import {ToastrService} from 'ngx-toastr';
@@ -13,6 +13,8 @@ import {Material} from '../../../models/MaterialDto';
 import {HttpClient} from '@angular/common/http';
 import {Facility, Machine} from '../../../endpoints/facility-endpoint/facility-endpoint.service';
 import {ThemeService} from '../../../services/Theme-service/theme.service';
+import {MatDialog} from '@angular/material/dialog';
+import {ProductDescriptionDialogComponent} from '../../product-description-dialog/product-description-dialog.component';
 
 
 @Component({
@@ -34,6 +36,8 @@ import {ThemeService} from '../../../services/Theme-service/theme.service';
   ]
 })
 export class AdminProductsComponent implements OnInit {
+  readonly dialog = inject(MatDialog);
+
   products: Product[] = [];
   filterProducts: Product[] = [];
   suggestedProducts: string[] = [];
@@ -172,11 +176,12 @@ export class AdminProductsComponent implements OnInit {
   deleteProduct(productID: number): void {
     this.audioService.playClickAudio();
     this.productService.deleteProduct(productID).subscribe({
-      next: () => {
+      next: (data:boolean) => {
         this.products = this.products.filter(s => s.productID !== productID);
         this.filterProducts = this.filterProducts.filter(s => s.productID !== productID);
         this.audioService.playNotificationAudio();
         this.toastr.success('Product deleted successfully.', 'Success');
+        this.productClicked=false;
       },
       error: (err) => {
         this.audioService.playNotificationAudio();
@@ -243,12 +248,12 @@ export class AdminProductsComponent implements OnInit {
     this.productClickedObj =product;
       let images = product.productImages;
     for (let i = 0; i < images.length; i++) {
-      const image: ProductImages = {
-        src: 'data:image/png;base64,' + images[i],
+      let image: ProductImages = {
+        src: 'data:image;base64,' + images[i],
         title: product.productName,
         alt: product.productDescription,
         id: String(i+1),
-      }
+      };
       this.productImages.push(image);
     }
   }
@@ -260,7 +265,7 @@ export class AdminProductsComponent implements OnInit {
     pullDrag: true,
     dots: false,
     navSpeed: 700,
-    navText: ['Next', 'Previous'],
+    navText: ['<<', '>>'],
     responsive: {
       0: {
         items: 1
@@ -275,7 +280,7 @@ export class AdminProductsComponent implements OnInit {
         items: this.loadItems(940)
       }
     },
-    nav: false
+    nav: true
   }
 
   loadItems(pixels:number) : number
@@ -342,7 +347,17 @@ export class AdminProductsComponent implements OnInit {
     });
   }
 
-  protected readonly AudioService = AudioService;
+  openDialog(productImages: ProductImages[], productName:string, productDescription:string, darkMode:boolean) {
+    const dialogRef = this.dialog.open(ProductDescriptionDialogComponent, {
+      width: '600px',
+      data: { images: productImages, productName: productName, productDescription: productDescription,darkMode }, // Pass images as data
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      console.log('Dialog closed', result);
+    });
+  }
+
 }
 export interface ProductImages
 {
@@ -351,3 +366,4 @@ export interface ProductImages
   alt: string;
   title:string;
 }
+

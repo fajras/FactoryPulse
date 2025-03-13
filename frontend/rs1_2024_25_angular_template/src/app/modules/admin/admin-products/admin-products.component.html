@@ -81,7 +81,7 @@
         <tbody>
         <ng-container *ngFor="let product of filterProducts; let i = index">
           <!-- Product Row -->
-          <tr (click)="loadImages(product.productID); audioService.playClickAudio()">
+          <tr>
             <td>{{ i + 1 }}</td>
             <td>
               <input
@@ -156,7 +156,12 @@
               </select>
             </td>
             <td>
-
+              <button
+                class="btn btn-delete ms-2"
+                [ngClass]="{ 'dark-mode': isDarkMode }"
+                (click)="loadImages(product.productID);openDialog(this.productImages,product.productName,product.productDescription,isDarkMode);audioService.playClickAudio()">
+                View
+              </button>
             </td>
             <td>
               <button
@@ -170,32 +175,6 @@
         </ng-container>
         </tbody>
       </table>
-      <div class="product-details" *ngIf="productClicked" @fadeInOut>
-        <div class="slideshow" [ngClass]="{ 'dark-mode': isDarkMode }">
-         <owl-carousel-o [options]="customOptions" >
-            <ng-template *ngFor="let image of productImages" carouselSlide >
-             <img src="{{image.src}}" alt="{{image.alt}}" style="max-width: 100%; height: 200px" />
-            </ng-template>
-          </owl-carousel-o>
-        </div>
-        <div class="product-description-container">
-            <div class="product-description-header" [ngClass]="{ 'dark-mode': isDarkMode }">
-              <h2>
-                {{ 'AdminProducts.ProductDescription' | translate }}
-              </h2>
-            </div>
-            <input
-              [(ngModel)]="productClickedObj.productDescription"
-              class="form-control-product-description"
-              [ngClass]="{ 'dark-mode': isDarkMode }"
-              (blur)="updateProduct(productClickedObj)" />
-            <button class="close-description-btn"
-                    (click)="productClicked=false; audioService.playClickAudio()"
-                    [ngClass]="{ 'dark-mode': isDarkMode }">
-              {{ 'AdminProducts.CloseDescription' | translate }}
-            </button>
-        </div>
-      </div>
     </main>
   </div>
 </div>

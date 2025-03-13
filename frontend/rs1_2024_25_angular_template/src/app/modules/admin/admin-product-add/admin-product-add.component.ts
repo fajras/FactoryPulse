@@ -26,6 +26,7 @@ export class AdminProductAddComponent implements OnInit {
   facilites?: Facility[] = [];
   materials?: Material[] = [];
   productImages: string[] = [];
+  selectedFileName: string = '';
 
   private machineApi = 'http://localhost:7000/machines';
   private facilityApi = 'http://localhost:7000/Facilities';
@@ -74,14 +75,14 @@ export class AdminProductAddComponent implements OnInit {
       productID: 0,
       machineName: null,
       materialName: null,
-      facilityID:0
+      facilityID: 0
     };
     console.log(this.product);
 
     this.productService.createProduct(this.product).subscribe({
       next: (next: Product) => {
         this.audioService.playNotificationAudio();
-        this.toastr.success('Product Added: '+ this.product?.productName);
+        this.toastr.success('Product Added: ' + this.product?.productName);
       },
       error: error => {
         this.audioService.playNotificationAudio();
@@ -92,10 +93,9 @@ export class AdminProductAddComponent implements OnInit {
     this.router.navigate(['admin/admin-products']);
   }
 
-  async ConvertImagesForUpload(event:Event)
-  {
+  async ConvertImagesForUpload(event: Event) {
 
-    this.productImages= await this.base64Handler.ConvertArrayToBase64(event);
+    this.productImages = await this.base64Handler.ConvertArrayToBase64(event);
     console.log(this.productImages);
   }
 
@@ -128,9 +128,8 @@ export class AdminProductAddComponent implements OnInit {
     this.loadMachines();
   }
 
-  loadMachines()
-  {
-    if(this.productForm.get('facilityID')?.value != '')
+  loadMachines() {
+    if (this.productForm.get('facilityID')?.value != '')
       this.http.get<Machine[]>(this.machineApi + `/${this.productForm.get('facilityID')?.value}?AddAuth=true'`).subscribe({
         next: (data) => {
           // Check if `data` is a single object and convert it to an array
@@ -141,11 +140,23 @@ export class AdminProductAddComponent implements OnInit {
           }
         },
         error: (error: any): void => {
-          this.machines=[];
+          this.machines = [];
         }
       });
   }
-}
 
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0) {
+      if(input.files.length > 1)
+      {
+        this.selectedFileName="Multiple files";
+      }
+      else
+        this.selectedFileName = input.files[0].name;
+    }
+
+  }
+}
 
 

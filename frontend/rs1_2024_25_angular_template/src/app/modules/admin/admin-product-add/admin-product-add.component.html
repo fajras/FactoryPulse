@@ -43,8 +43,13 @@
 
       <div class="form-group">
         <label for="productImages">{{'AdminProductsAdd.ProductImages' | translate}}</label>
-        <input (input)="ConvertImagesForUpload($event)" [multiple]="true" type="file" id="productImages" name="productImages" class="form-control" required
-               formControlName="productImages" />
+
+        <label class="file-upload-container">
+          <span class="file-upload-text">{{ selectedFileName || "Choose a file..." }}</span>
+          <input (input)="ConvertImagesForUpload($event)" [multiple]="true" type="file" id="productImages"
+                 name="productImages" (change)="onFileSelected($event)" formControlName="productImages" />
+        </label>
+
         <div *ngIf="productForm.get('productImages')?.invalid && productForm.get('productImages')?.touched" class="error-message">
           {{'AdminProductsAdd.ProductImagesError' | translate}}
         </div>
