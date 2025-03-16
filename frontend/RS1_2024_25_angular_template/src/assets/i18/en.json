@@ -168,7 +168,8 @@
     "MachineName": "Machine Name",
     "Delete": "Delete",
     "ProductDescription": "Product Description",
-    "CloseDescription": "Close Description"
+    "CloseDescription": "Close Description",
+    "View": "View"
   },
   "AdminProductsAdd": {
     "AddProduct": "Add Product",

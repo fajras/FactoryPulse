@@ -10,5 +10,7 @@
   </owl-carousel-o>
 </mat-dialog-content>
 <mat-dialog-actions align="end">
-  <button mat-button mat-dialog-close>Close</button>
+  <button mat-button mat-dialog-close [ngClass]="{'dark-mode': isDarkMode }"
+          (click)="audioService.playClickAudio()">
+    {{'AdminProducts.CloseDescription' | translate}}</button>
 </mat-dialog-actions>
