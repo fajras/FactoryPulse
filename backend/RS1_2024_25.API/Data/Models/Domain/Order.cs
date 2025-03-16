@@ -10,6 +10,7 @@ namespace RS1_2024_25.API.Data.Models.Domain
 
         [ForeignKey(nameof(Customer))]
         public int CustomerID { get; set; } // FK
+        public Customer? Customer { get; set; }
 
         public DateTime OrderDate { get; set; }
         public DateTime? DeliveryDate { get; set; }

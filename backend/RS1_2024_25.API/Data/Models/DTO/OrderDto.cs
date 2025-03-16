@@ -1,12 +1,38 @@
-﻿namespace RS1_2024_25.API.Data.Models.DTO
+﻿using RS1_2024_25.API.Data.Models.Domain;
+using System.ComponentModel.DataAnnotations;
+
+namespace RS1_2024_25.API.Data.Models.DTO
 {
     public class OrderDto
     {
-        public int OrderID { get; set; }
-        public int CustomerID { get; set; }
-        public DateTime OrderDate { get; set; }
-        public DateTime? DeliveryDate { get; set; }
-        public decimal TotalAmount { get; set; }
-        public string Status { get; set; }
+        public class OrderRequest
+        {
+            [Required]
+            public int OrderID { get; set; }
+            [Required]
+            public int CustomerID { get; set; }
+            [Required]
+            public DateTime OrderDate { get; set; }
+            public DateTime? DeliveryDate { get; set; }
+            [Required]
+            public OrderStatus Status { get; set; }
+            [Required]
+            public decimal TotalAmount { get; set; }
+            public bool IsAssignedToCooperator { get; set; }
+            public int? AssignedToCooperatorId { get; set; }
+        }
+        public class OrderResponse
+        {
+            public int OrderID { get; set; }
+            public int CustomerID { get; set; }
+            public Customer? Customer { get; set; }
+            public string CustomerName { get; set; }
+            public DateTime OrderDate { get; set; }
+            public DateTime? DeliveryDate { get; set; }
+            public OrderStatus Status { get; set; }
+            public decimal TotalAmount { get; set; }
+            public bool IsAssignedToCooperator { get; set; }
+            public int? AssignedToCooperatorId { get; set; }
+        }
     }
 }
