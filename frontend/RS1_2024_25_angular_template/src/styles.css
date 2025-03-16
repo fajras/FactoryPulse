@@ -93,7 +93,8 @@
 .mat-mdc-raised-button.dark-mode:hover,
 .mat-mdc-outlined-button.dark-mode:hover,
 .mat-mdc-unelevated-button.dark-mode:hover {
-  background-color: darkgray !important;
+  background-color: whitesmoke !important;
+  color:black !important;
   transform: scale(1.05);
 }
 

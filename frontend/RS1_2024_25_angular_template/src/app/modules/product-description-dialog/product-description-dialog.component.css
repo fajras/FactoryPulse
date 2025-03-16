@@ -2,6 +2,12 @@
 h2{
   text-align: center;
 }
+
+p
+{
+  margin-right:30px;
+  text-align:justify;
+}
 ::ng-deep mat-dialog-container {
   padding: 20px;
   background: #ffffff;
@@ -89,6 +95,8 @@ h2{
 ::ng-deep .owl-dot.active {
   background: #600808 !important;
 }
+
+
 
 /* For responsive design */
 @media (max-width: 600px) {

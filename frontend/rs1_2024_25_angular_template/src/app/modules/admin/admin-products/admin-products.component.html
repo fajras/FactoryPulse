@@ -105,6 +105,8 @@
               <input
                 [(ngModel)]="product.unitPrice"
                 type="number"
+                min="1"
+                max="999999"
                 class="form-control-worker"
                 [ngClass]="{ 'dark-mode': isDarkMode }"
                 (change)="updateProduct(product)"
@@ -160,7 +162,7 @@
                 class="btn btn-delete ms-2"
                 [ngClass]="{ 'dark-mode': isDarkMode }"
                 (click)="loadImages(product.productID);openDialog(this.productImages,product.productName,product.productDescription,isDarkMode);audioService.playClickAudio()">
-                View
+                {{ 'AdminProducts.View' | translate }}
               </button>
             </td>
             <td>
