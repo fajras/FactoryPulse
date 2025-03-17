@@ -37,6 +37,7 @@ import {CarouselModule} from 'ngx-owl-carousel-o';
 import {TranslateModule} from '@ngx-translate/core';
 import {MatDialogActions, MatDialogClose, MatDialogContent, MatDialogTitle} from "@angular/material/dialog";
 import {MatButton} from '@angular/material/button';
+import { OrdersListComponent } from './orders-list/orders-list.component';
 
 
 @NgModule({
@@ -64,7 +65,8 @@ import {MatButton} from '@angular/material/button';
     AdminLayoutComponent,
     AdminProductsComponent,
     AdminProductAddComponent,
-    CarouselHolderComponent ,
+    CarouselHolderComponent,
+    OrdersListComponent ,
   ],
   imports: [
     CommonModule,
