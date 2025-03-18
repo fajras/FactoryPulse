@@ -82,7 +82,7 @@ export class DocumentEditComponent implements OnInit {
       error: (err: any) => {
         console.error('Failed to load document data:', err);
         this.toastr.error('Failed to load document data.', 'Error'); // Error notification
-        this.router.navigate(['/document-management']);
+        this.router.navigate(['admin/document-management']);
       }
     });
   }
@@ -114,7 +114,7 @@ export class DocumentEditComponent implements OnInit {
            next: () => {
              console.log(newDocument);
             this.toastr.success('Document updated successfully!', 'Success');
-             setTimeout(() => this.router.navigate(['/document-management']), 1500);
+             setTimeout(() => this.router.navigate(['admin/document-management']), 1500);
            },
             error: (err: any) => {
              console.error('Failed to save changes:', err);
@@ -125,6 +125,6 @@ export class DocumentEditComponent implements OnInit {
     }
 
   goBack(): void {
-    this.router.navigate(['/document-management']);
+    this.router.navigate(['admin/document-management']);
   }
 }

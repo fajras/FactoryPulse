@@ -580,3 +580,7 @@ table.dark-mode .machine-table td {
   background-color: #600808;
   color: white;
 }
+.invalid-field {
+  border: 2px solid red !important;
+  background-color: rgba(255, 0, 0, 0.1);
+}

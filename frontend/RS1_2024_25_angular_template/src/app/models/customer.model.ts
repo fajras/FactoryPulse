@@ -1,6 +1,5 @@
-import { User } from './user.model';
-
 export interface Customer  {
+  id:number;
   companyName: string;
   customerIdNumber: string;
   userID: number;
@@ -13,3 +12,4 @@ export interface Customer  {
   status: boolean;
   locationID: number;
 }
+

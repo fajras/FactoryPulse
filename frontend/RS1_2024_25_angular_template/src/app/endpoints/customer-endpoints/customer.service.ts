@@ -15,11 +15,11 @@ export class CustomerService {
   constructor(private http: HttpClient) {}
 
   getCustomers(): Observable<Customer[]> {
-    return this.http.get<Customer[]>(`${this.baseUrl}`);
+    return this.http.get<Customer[]>(`${this.baseUrl}?AddAuth=true`);
   }
 
-  getCustomer(id: number): Observable<Customer> {
-    return this.http.get<Customer>(`${this.baseUrl}/${id}`);
+  getCustomerById(id: number): Observable<Customer> {
+    return this.http.get<Customer>(`${this.baseUrl}/${id}?AddAuth=true`);
   }
 
   createCustomer(data: CreateCustomerDto): Observable<Customer> {
@@ -27,10 +27,10 @@ export class CustomerService {
   }
 
   updateCustomer(id: number, data: Customer): Observable<Customer> {
-    return this.http.put<Customer>(`${this.baseUrl}/${id}`, data);
+    return this.http.put<Customer>(`${this.baseUrl}/${id}?AddAuth=true`, data);
   }
 
   deleteCustomer(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/${id}`);
+    return this.http.delete<void>(`${this.baseUrl}/${id}?AddAuth=true`);
   }
 }

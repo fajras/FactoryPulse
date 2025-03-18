@@ -10,7 +10,7 @@
     <!-- LOGOUT -->
     <div class="user-actions">
       <span class="user-email">{{ user?.email }}</span>
-      <button class="btn btn-primary logout-btn ms-3" (click)="onLogout()">Logout</button>
+      <button class="btn btn-primary logout-btn ms-3" (click)="onLogout()">{{'DocumentManagement.Logout' | translate}}</button>
     </div>
 
     <!-- SEARCH BAR -->
@@ -19,7 +19,7 @@
         <input
           #searchInput
           type="text"
-          placeholder="Search by Document Name..."
+          placeholder="{{'DocumentManagement.SearchPlaceholder' | translate}}"
           [(ngModel)]="searchQuery"
           (input)="filterDocuments()"
           class="search-input"
@@ -40,16 +40,16 @@
       <thead>
       <tr>
         <th>#</th>
-        <th>Document Name</th>
-        <th>Document Type</th>
-        <th>Upload Date</th>
-        <th>Uploaded By</th>
-        <th>Status</th>
-        <th>Page:</th>
+        <th>{{'DocumentManagement.DocumentName' | translate}}</th>
+        <th>{{'DocumentManagement.DocumentType' | translate}}</th>
+        <th>{{'DocumentManagement.UploadDate' | translate}}</th>
+        <th>{{'DocumentManagement.UploadedBy' | translate}}</th>
+        <th>{{'DocumentManagement.Status' | translate}}</th>
+        <th>{{'DocumentManagement.Page:' | translate}}</th>
 
         <th>
           <div class="combo-container">
-          <select id="PageSelect" style="width: 50px;"  (change)="loadPage($event)">
+          <select id="PageSelect"  style="width: 50px;"  (change)="loadPage($event)">
           <option value="{{i}}" *ngFor="let i of pages">{{i}}</option>
         </select>
           </div>
@@ -63,20 +63,20 @@
       </tr>
       </thead>
       <tbody>
-      <tr *ngFor="let document of filteredDocuments; let i = index" (onclick)="DownloadSelectedFile(document.documentName)">
+      <tr *ngFor="let document of filteredDocuments; let i = index" (click)="DownloadSelectedFile(document.documentName)">
         <td>{{i+1}}</td>
         <td> {{document.documentName}}</td>
         <td> {{document.documentType}}</td>
         <td> {{document.createdDate | date:'dd-MM-yyyy HH:mm'}}</td>
         <td> {{document.userID}}</td>
-        <td> {{document.status ? 'Aktivan' : 'Neakitavn'}}</td>
+        <td> {{document.status ? ('DocumentManagement.DocumentActiveTrue' | translate)  : ('DocumentManagement.DocumentActiveFalse' | translate) }}</td>
         <td>
-          <button class="btn btn-edit" [ngClass]="{ 'dark-mode': isDarkMode }" (click)="DownloadSelectedFile(document.documentName)"> Download</button>
+          <button class="btn btn-edit" [ngClass]="{ 'dark-mode': isDarkMode }" (click)="DownloadSelectedFile(document.documentName)"> {{'DocumentManagement.Download' | translate}}</button>
         </td>
         <td>
-        <button class="btn btn-edit" [ngClass]="{ 'dark-mode': isDarkMode }" (click)="editDocument(document.id)"> Edit </button>
+        <button class="btn btn-edit" [ngClass]="{ 'dark-mode': isDarkMode }" (click)="editDocument(document.id)"> {{'DocumentManagement.Edit' | translate}} </button>
       </td>
-      <td> <button class="btn btn-delete ms-2" [ngClass]="{ 'dark-mode': isDarkMode }" (click)="DeleteDocument(document.documentName)"> Delete </button>
+      <td> <button class="btn btn-delete ms-2" [ngClass]="{ 'dark-mode': isDarkMode }" (click)="DeleteDocument(document.documentName)"> {{'DocumentManagement.Delete' | translate}} </button>
       </td>
       </tr>
       </tbody>
@@ -84,26 +84,26 @@
     <div class="upload-section" [ngClass]="{ 'dark-mode': isDarkMode }" *ngIf="dragActivated==true">
       <div class="combo-container">
       <select id="comboBox" style="width: 200px;" (change)="OnFileType($event)">
-        <option value="" disabled selected>Select an option</option>
-        <option value="Invoice">Invoice</option>
-        <option value="Report">Report</option>
-        <option value="Administration document">Administration document</option>
+        <option value="" disabled selected>{{'DocumentManagement.SelectOption' | translate}}</option>
+        <option value="Invoice">{{'DocumentManagement.InvoiceOption' | translate}}</option>
+        <option value="Report">{{'DocumentManagement.ReportOption' | translate}}</option>
+        <option value="Administration document">{{'DocumentManagement.AdministrationDocument' | translate}}</option>
       </select>
         </div>
       <div id="drop-area" *ngIf="dragAndDropBox==true">
-        <label for="fileInput" class="custom-buttton">Choose File</label>
+        <label for="fileInput" class="custom-buttton">{{'DocumentManagement.ChoseFile' | translate}}</label>
         <input type="file" id="fileInput" multiple/>
       </div>
         <div class="fileListAndUplaod">
           <div id="divFileList">
-            <div id="fileList">File is not chosen</div>
+            <div id="fileList">{{'DocumentManagement.FileNotChosen' | translate}}</div>
           </div>
           <div class="upload-btn" *ngIf="fileuploded==true" (click)="uploadFile()">
 
           </div>
           <div class="loader" *ngIf="isUploading==true"></div>
         </div>
-      <button class="exit-button" [ngClass]="{ 'dark-mode': isDarkMode }" (click)="closeDropUpload()">Exit</button>
+      <button class="exit-button" [ngClass]="{ 'dark-mode': isDarkMode }" (click)="closeDropUpload()">{{'DocumentManagement.Exit' | translate}}</button>
     </div>
   </div>
 </div>

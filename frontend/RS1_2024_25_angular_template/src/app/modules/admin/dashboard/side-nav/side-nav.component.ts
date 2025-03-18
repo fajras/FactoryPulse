@@ -1,5 +1,6 @@
 import {Component, HostListener} from '@angular/core';
 import { Router } from '@angular/router';
+import {LanguageService} from '../../../../services/language.service';
 @Component({
     selector: 'app-side-nav',
     templateUrl: './side-nav.component.html',
@@ -8,42 +9,46 @@ import { Router } from '@angular/router';
 })
 export class SideNavComponent {
 
-  constructor(private router: Router) {}
+  constructor(private router: Router,
+              public languageService: LanguageService) {}
 
   goToPage(pageNumber: number): void {
     switch (pageNumber) {
       case 1:
-        this.router.navigateByUrl('/dashboard');
+        this.router.navigateByUrl('admin/dashboard');
         break;
       case 2:
-        this.router.navigateByUrl('/worker-list');
+        this.router.navigateByUrl('admin/worker-list');
         break;
       case 3:
-        this.router.navigateByUrl('/admin-tasks');
+        this.router.navigateByUrl('admin/admin-tasks');
         break;
       case 4:
-        this.router.navigateByUrl('/cooperator-list');
+        this.router.navigateByUrl('admin/cooperator-list');
         break;
       case 5:
-        this.router.navigateByUrl('/customer-list');
+        this.router.navigateByUrl('admin/customer-list');
         break;
       case 6:
-        this.router.navigateByUrl('/admin-orders');
+        this.router.navigateByUrl('admin/admin-orders');
         break;
       case 7:
-        this.router.navigateByUrl('/supplier-list');
+        this.router.navigateByUrl('admin/supplier-list');
         break;
       case 8:
-        this.router.navigateByUrl('/admin-purchases');
+        this.router.navigateByUrl('admin/admin-purchases');
         break;
       case 9:
-        this.router.navigateByUrl('/admin-storage');
+        this.router.navigateByUrl('admin/admin-storage');
         break;
       case 10:
-        this.router.navigateByUrl('/document-management');
+        this.router.navigateByUrl('admin/document-management');
         break;
       case 11:
-        this.router.navigateByUrl('/facility');
+        this.router.navigateByUrl('admin/facility');
+        break;
+      case 12:
+        this.router.navigateByUrl('admin/admin-products');
         break;
       default:
         console.error(`Invalid page number: ${pageNumber}`);
@@ -55,37 +60,40 @@ export class SideNavComponent {
     if (event.ctrlKey) {
       switch (event.key) {
         case '1':
-          this.router.navigate(['/dashboard']);
+          this.router.navigate(['admin/dashboard']);
           break;
         case '2':
-          this.router.navigate(['/worker-list']);
+          this.router.navigate(['admin/worker-list']);
           break;
         case '3':
-          this.router.navigate(['/admin-tasks']);
+          this.router.navigate(['admin/admin-tasks']);
           break;
         case '4':
-          this.router.navigate(['/cooperator-list']);
+          this.router.navigate(['admin/cooperator-list']);
           break;
         case '5':
-          this.router.navigate(['/customer-list']);
+          this.router.navigate(['admin/customer-list']);
           break;
         case '6':
-          this.router.navigate(['/admin-orders']);
+          this.router.navigate(['admin/admin-orders']);
           break;
         case '7':
-          this.router.navigate(['/supplier-list']);
+          this.router.navigate(['admin/supplier-list']);
           break;
         case '8':
-          this.router.navigate(['/admin-purchases']);
+          this.router.navigate(['admin/admin-purchases']);
           break;
         case '9':
-          this.router.navigate(['/admin-storage']);
+          this.router.navigate(['admin/admin-storage']);
           break;
         case '0':
-          this.router.navigate(['/document-management']);
+          this.router.navigate(['admin/document-management']);
           break;
         case "'":
-          this.router.navigate(['/facility']);
+          this.router.navigate(['admin/facility']);
+          break;
+        case "+":
+          this.router.navigate(['admin/admin-products']);
           break;
         default:
           break;
@@ -93,6 +101,10 @@ export class SideNavComponent {
     }
   }
   isActive(route: string): boolean {
-    return this.router.url === route;
+    return this.router.url.includes(route);
+  }
+
+  changeLanguage(lang: string) {
+    this.languageService.changeLanguage(lang);
   }
 }

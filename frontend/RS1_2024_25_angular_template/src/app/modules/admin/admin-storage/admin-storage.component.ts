@@ -1,11 +1,22 @@
 import {Component, HostListener, OnInit} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {ToastrService} from 'ngx-toastr';
-import {Location} from '../facility/facilityVM';
 import {User} from '../../../models/user.model';
 import {AuthService} from '../../../services/auth-services/auth.service';
 import {Router} from '@angular/router';
-import {ThemeService} from '../../../services/theme.service';
+import {StorageEndpointService} from '../../../endpoints/storage-endpoints/storage-endpoint.service';
+import {ThemeService} from '../../../services/Theme-service/theme.service';
+
+
+export interface Material {
+  materialID: number;
+  materialName: string;
+  unitOfMeasure: string;
+  quantityAvailable: number;
+  reorderLevel:number;
+  status: boolean;
+
+}
 
 @Component({
     selector: 'app-admin-storage',
@@ -23,13 +34,22 @@ export class AdminStorageComponent  implements OnInit {
   selectedSuggestionIndex: number = -1;
   user?: User;
   currentStep = 1;
-  constructor(private http: HttpClient, private toastr: ToastrService,  private authService: AuthService,  private router: Router,
-              public themeService: ThemeService) {}
+  showAddMaterialForm: boolean = false;
+
+
+
+  constructor(private http: HttpClient,
+              private toastr: ToastrService,
+              private authService: AuthService,
+              private router: Router,
+              public themeService: ThemeService,
+              private storeageService: StorageEndpointService) {}
 
   ngOnInit(): void {
     this.themeService.darkMode$.subscribe((mode) => {
       this.isDarkMode = mode;
     });
+
     this.loadMaterials();
     this.authService.user().subscribe({
       next: (response) => {
@@ -37,23 +57,22 @@ export class AdminStorageComponent  implements OnInit {
       },
     });
     this.user = this.authService.getuser();
-
-
-
   }
+
   applySuggestion(suggestion: string): void {
     this.searchQuery = suggestion;
     this.filterMaterials();
     this.suggestedMaterials = [];
     this.selectedSuggestionIndex = -1;
   }
+
   toggleTheme(): void {
     this.isDarkMode = !this.isDarkMode;
   }
 
 
   loadMaterials(): void {
-    this.http.get<Material[]>(this.apiUrl).subscribe({
+    this.storeageService.getMaterials().subscribe({
       next: (data) => {
         this.materials = data;
         this.filteredMaterials = [...this.materials];
@@ -65,14 +84,15 @@ export class AdminStorageComponent  implements OnInit {
       },
     });
   }
+
   onLogout(): void {
     this.authService.logout();
-    this.router.navigateByUrl('/');
+    this.router.navigateByUrl('/landing-page');
   }
 
   goBack(): void {
     if (this.currentStep === 1) {
-      this.router.navigate(['/landing-page']);
+      this.router.navigate(['admin/dashboard']);
     }
   }
 
@@ -124,17 +144,8 @@ export class AdminStorageComponent  implements OnInit {
     }
   }
 
-
-
-
-
   updateQuantity(material: Material): void {
-    const url = `${this.apiUrl}/${material.materialID}/quantity`;
-    const payload = { quantityAvailable: material.quantityAvailable };
-
-    console.log('Updating Quantity:', { url, payload });
-
-    this.http.put(url, payload).subscribe({
+    this.storeageService.updateMaterialQuantity(material.materialID, material.quantityAvailable).subscribe({
       next: () => {
         this.toastr.success('Quantity updated successfully!', 'Success');
       },
@@ -145,14 +156,11 @@ export class AdminStorageComponent  implements OnInit {
     });
   }
 
-
   deleteMaterial(materialID: number): void {
-    this.http.delete(`${this.apiUrl}/${materialID}`).subscribe({
+    this.storeageService.deleteMaterial(materialID).subscribe({
       next: () => {
         this.materials = this.materials.filter((m) => m.materialID !== materialID);
-        this.filteredMaterials = this.filteredMaterials.filter(
-          (m) => m.materialID !== materialID
-        );
+        this.filteredMaterials = this.filteredMaterials.filter((m) => m.materialID !== materialID);
         this.toastr.success('Material deleted successfully!', 'Success');
       },
       error: (err) => {
@@ -162,11 +170,6 @@ export class AdminStorageComponent  implements OnInit {
     });
   }
 
-  openAddMaterialForm(): void {
-    // Add logic to open a modal or redirect to add material form
-    console.log('Open add material form');
-  }
-
   getQuantityClass(quantity: number, reorderLevel: number): string {
     if (quantity <= reorderLevel) return 'critical'; // Red
     if (quantity <= reorderLevel + 50) return 'low'; // Orange
@@ -174,8 +177,10 @@ export class AdminStorageComponent  implements OnInit {
     return 'normal'; // Green
   }
 
+  toggleAddMaterialForm(): void {
+    this.showAddMaterialForm = !this.showAddMaterialForm;
+  }
 
-  showAddMaterialForm: boolean = false;
   newMaterial: Material = {
     materialID: 0,
     materialName: '',
@@ -185,18 +190,14 @@ export class AdminStorageComponent  implements OnInit {
     status: false,
   };
 
-  toggleAddMaterialForm(): void {
-    this.showAddMaterialForm = !this.showAddMaterialForm;
-  }
-
   addMaterial(): void {
-    this.http.post<Material>(this.apiUrl, this.newMaterial).subscribe({
+    this.storeageService.createMaterial(this.newMaterial).subscribe({
       next: (data) => {
         this.materials.push(data);
         this.filteredMaterials.push(data);
         this.toastr.success('Material added successfully!', 'Success');
-        this.showAddMaterialForm = false; // Hide form after submission
-        this.newMaterial = { materialID: 0, materialName: '', unitOfMeasure: '', quantityAvailable: 0, reorderLevel:0, status: false }; // Reset form
+        this.showAddMaterialForm = false;
+        this.newMaterial = { materialID: 0, materialName: '', unitOfMeasure: '', quantityAvailable: 0, reorderLevel: 0, status: false };
       },
       error: (err) => {
         console.error('Failed to add material:', err);
@@ -204,16 +205,11 @@ export class AdminStorageComponent  implements OnInit {
       },
     });
   }
-
-
 }
 
-interface Material {
-  materialID: number;
-  materialName: string;
-  unitOfMeasure: string;
-  quantityAvailable: number;
-  reorderLevel:number;
-  status: boolean;
-}
+
+
+
+
+
 

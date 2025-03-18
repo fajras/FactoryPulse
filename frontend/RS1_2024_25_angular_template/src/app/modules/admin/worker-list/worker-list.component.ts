@@ -1,12 +1,10 @@
 import {Component, HostListener} from '@angular/core';
 import {User} from '../../../models/user.model';
-import {Supplier} from '../supplier-list/SupplierVM';
 import {AuthService} from '../../../services/auth-services/auth.service';
-import {Router} from '@angular/router';
-import {HttpClient} from '@angular/common/http';
+import { Router} from '@angular/router';
 import {ToastrService} from 'ngx-toastr';
-import {Worker} from './WorkerVM';
-import {ThemeService} from '../../../services/theme.service';
+import {Worker, WorkerService} from '../../../endpoints/worker-endpoint/worker-endpoint.service';
+import {ThemeService} from '../../../services/Theme-service/theme.service';
 
 @Component({
     selector: 'app-worker-list',
@@ -23,16 +21,17 @@ export class WorkerListComponent {
   currentStep = 1;
   isDarkMode: boolean = false;
   selectedSuggestionIndex: number = -1;
-  private apiUrl = 'http://localhost:7000/worker';
 
   constructor(
     private authService: AuthService,
     private router: Router,
-    private http: HttpClient,
     private toastr: ToastrService,
-    public themeService : ThemeService
+    public themeService : ThemeService,
+    private workerService: WorkerService
   ) {}
+
   ngOnInit(): void {
+
     this.themeService.darkMode$.subscribe((mode) => {
       this.isDarkMode = mode;
     });
@@ -57,19 +56,20 @@ export class WorkerListComponent {
   }
 
   loadSWorkers(): void {
-    this.http.get<Worker[]>(this.apiUrl).subscribe({
+    this.workerService.getAllWorkers().subscribe({
       next: (data) => {
         this.workers = data.sort((a, b) =>
           a.firstName.localeCompare(b.firstName)
-        );
+      );
         this.filteredWorkers = [...this.workers];
         this.selectedSuggestionIndex = -1;
       },
       error: (err) => {
-        console.error('Failed to load suppliers:', err);
+        console.error('Failed to load workers:', err);
       },
     });
   }
+
   toggleTheme(): void {
     this.isDarkMode = !this.isDarkMode;
   }
@@ -108,10 +108,10 @@ export class WorkerListComponent {
 
 
   deleteWorker(workerId: number): void {
-    this.http.delete(`${this.apiUrl}/${workerId}`).subscribe({
+    this.workerService.deleteWorker(workerId).subscribe({
       next: () => {
-        this.workers = this.workers.filter(worker => worker.id !== workerId);
-        this.filteredWorkers = this.filteredWorkers.filter(worker => worker.id !== workerId);
+        this.workers = this.workers.filter(worker => worker.workerID !== workerId);
+        this.filteredWorkers = this.filteredWorkers.filter(worker => worker.workerID !== workerId);
 
         this.toastr.success('Worker deleted successfully!', 'Success');
       },
@@ -124,9 +124,22 @@ export class WorkerListComponent {
 
 
   updateWorker(worker: Worker): void {
-    this.http.put(`${this.apiUrl}/${worker.id}`, worker).subscribe({
+    if (
+      !worker.firstName?.trim() ||
+      !worker.lastName?.trim() ||
+      !worker.email?.trim() ||
+      !worker.phoneNumber?.trim() ||
+      !worker.position?.trim()
+    ) {
+      this.toastr.error('All fields must be filled out before updating!', 'Validation Error');
+      worker.invalid = true;
+      return;
+    }
+
+    this.workerService.updateWorker(worker.userID, worker).subscribe({
       next: () => {
         this.toastr.success('Worker updated successfully!', 'Success');
+        worker.invalid = false;
       },
       error: (err) => {
         console.error('Failed to update worker:', err);
@@ -134,6 +147,7 @@ export class WorkerListComponent {
       },
     });
   }
+
 
   @HostListener('keydown', ['$event'])
   handleKeydown(event: KeyboardEvent): void {

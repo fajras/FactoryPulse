@@ -1,5 +1,6 @@
 import {Component, HostListener} from '@angular/core';
 import {Router} from '@angular/router';
+import {LanguageService} from '../../../../services/language.service';
 
 @Component({
     selector: 'app-side-nav-worker',
@@ -8,15 +9,16 @@ import {Router} from '@angular/router';
     standalone: false
 })
 export class SideNavWorkerComponent {
-  constructor(private router: Router) {}
+  constructor(private router: Router,
+              public languageService: LanguageService) {}
 
   goToPage(pageNumber: number): void {
     switch (pageNumber) {
       case 1:
-        this.router.navigateByUrl('/dashboard-worker');
+        this.router.navigateByUrl('worker/dashboard-worker');
         break;
       case 2:
-        this.router.navigateByUrl('/worker-tasks');
+        this.router.navigateByUrl('worker/worker-tasks');
         break;
 
       default:
@@ -29,10 +31,10 @@ export class SideNavWorkerComponent {
     if (event.ctrlKey) {
       switch (event.key) {
         case '1':
-          this.router.navigate(['/dashboard-worker']);
+          this.router.navigate(['worker/dashboard-worker']);
           break;
         case '2':
-          this.router.navigate(['/worker-tasks']);
+          this.router.navigate(['worker/worker-tasks']);
           break;
 
 
@@ -42,5 +44,9 @@ export class SideNavWorkerComponent {
   }
   isActive(route: string): boolean {
     return this.router.url === route;
+  }
+
+  changeLanguage(lang: string) {
+    this.languageService.changeLanguage(lang);
   }
 }

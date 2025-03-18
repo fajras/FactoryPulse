@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Data.Models.DTO;
@@ -11,7 +12,7 @@ using System.Threading.Tasks;
 namespace RS1_2024_25.API.Endpoints
 {
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("[controller]")]
     public class SupplierController : ControllerBase
     {
         private readonly ISupplierRepository supplierRepository;
@@ -31,6 +32,8 @@ namespace RS1_2024_25.API.Endpoints
 
 
         [HttpGet]
+        [Authorize(Roles = "Admin")]
+
         public async Task<ActionResult<IEnumerable<SupplierDto>>> GetAllSuppliers()
         {
             try
@@ -70,6 +73,8 @@ namespace RS1_2024_25.API.Endpoints
 
 
         [HttpGet("{id}")]
+        [Authorize(Roles = "Admin")]
+
         public async Task<ActionResult<SupplierDto>> GetSupplierById(int id)
         {
             try
@@ -89,7 +94,7 @@ namespace RS1_2024_25.API.Endpoints
                     UserID = supplier.UserID,
                     SupplierName = supplier.SupplierName,
                     SupplierIdNumber = supplier.SupplierIdNumber,
-                    FirstName = supplier.User?.FirstName ?? string.Empty, // Fallback to empty string if null
+                    FirstName = supplier.User?.FirstName ?? string.Empty, 
                     LastName = supplier.User?.LastName ?? string.Empty,
                     Email = supplier.User?.Email ?? string.Empty,
                     PhoneNumber = supplier.User?.PhoneNumber ?? string.Empty,
@@ -101,16 +106,18 @@ namespace RS1_2024_25.API.Endpoints
             }
             catch (Exception ex)
             {
-                // Log the error for debugging purposes
+                
                 Console.WriteLine($"Error in GetSupplierById: {ex.Message}");
 
-                // Return an appropriate error response
+              
                 return StatusCode(500, new { message = "An error occurred while fetching the supplier details." });
             }
         }
 
 
         [HttpPut("{id}")]
+        [Authorize(Roles = "Admin")]
+
         public async Task<IActionResult> UpdateSupplier(int id, [FromBody] EditSupplierDto supplierDto)
         {
             try
@@ -121,11 +128,10 @@ namespace RS1_2024_25.API.Endpoints
                     return NotFound();
                 }
 
-                // Update supplier fields
+                
                 existingSupplier.SupplierName = supplierDto.SupplierName;
                 existingSupplier.SupplierIdNumber = supplierDto.SupplierIdNumber;
 
-                // Update associated user fields
                 if (existingSupplier.User != null)
                 {
                     existingSupplier.User.FirstName = supplierDto.FirstName;
@@ -145,15 +151,18 @@ namespace RS1_2024_25.API.Endpoints
         }
 
         [HttpPost]
+
         public async Task<ActionResult> CreateSupplier([FromBody] CreateSupplierDto supplierDto)
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            // Postavi TenantID na 'supplier' direktno
+
+            Console.WriteLine($"First name: {supplierDto.FirstName}, Last name: {supplierDto.LastName}, Email: {supplierDto.Email}");
+
+
             string tenantId = "supplier";
 
-            // Step 1: Create User (for identity and password hashing)
             var user = new IdentityUser
             {
                 UserName = $"{supplierDto.FirstName}.{supplierDto.LastName}",
@@ -163,17 +172,19 @@ namespace RS1_2024_25.API.Endpoints
 
             if (!identityResult.Succeeded)
             {
+               
+
                 return BadRequest(identityResult.Errors);
             }
+     
 
-            // Step 2: Assign Role
             identityResult = await userManager.AddToRoleAsync(user, "Supplier");
             if (!identityResult.Succeeded)
             {
+            
                 return BadRequest(identityResult.Errors);
             }
-
-            // Step 3: Save Supplier data including User as a navigation property
+            
             var supplier = new Supplier
             {
                 User = new User
@@ -190,16 +201,20 @@ namespace RS1_2024_25.API.Endpoints
                 SupplierName = supplierDto.SupplierName,
                 SupplierIdNumber = supplierDto.SupplierIdNumber,
             };
-
+           
             await supplierRepository.CreateSupplierAsync(supplier);
+           
 
-            return CreatedAtAction(nameof(GetSupplierById), new { id = supplier.SupplierID }, supplier);
+            return Ok(new { message = "Supplier successfully created", supplier });
+
         }
 
 
-       
+
 
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Admin")]
+
         public async Task<IActionResult> DeleteSupplier(int id)
         {
             

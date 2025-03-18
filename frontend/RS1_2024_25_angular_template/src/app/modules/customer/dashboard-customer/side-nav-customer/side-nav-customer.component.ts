@@ -14,13 +14,13 @@ export class SideNavCustomerComponent {
   goToPage(pageNumber: number): void {
     switch (pageNumber) {
       case 1:
-        this.router.navigateByUrl('/dashboard-customer');
+        this.router.navigateByUrl('customer/dashboard-customer');
         break;
       case 2:
-        this.router.navigateByUrl('/create-order');
+        this.router.navigateByUrl('customer/create-order');
         break;
       case 3:
-        this.router.navigateByUrl('/customer-order-list');
+        this.router.navigateByUrl('customer/customer-order-list');
         break;
       case 4:
         this.router.navigateByUrl('/');
@@ -36,13 +36,13 @@ export class SideNavCustomerComponent {
     if (event.ctrlKey) {
       switch (event.key) {
         case '1':
-          this.router.navigate(['/dashboard-customer']);
+          this.router.navigate(['customer/dashboard-customer']);
           break;
         case '2':
-          this.router.navigate(['/create-order']);
+          this.router.navigate(['customer/create-order']);
           break;
         case '3':
-          this.router.navigate(['/customer-order-list']);
+          this.router.navigate(['customer/customer-order-list']);
           break;
         case '4':
           this.router.navigate(['/']);

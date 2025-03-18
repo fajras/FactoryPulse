@@ -4,8 +4,9 @@ import {AuthService} from '../../../services/auth-services/auth.service';
 import {Router} from '@angular/router';
 import {HttpClient} from '@angular/common/http';
 import {ToastrService} from 'ngx-toastr';
-import {Cooperator} from './CooperatorsVM';
-import {ThemeService} from '../../../services/theme.service';
+import {ThemeService} from '../../../services/Theme-service/theme.service';
+import {CooperatorService} from '../../../endpoints/cooperator-endpoints/cooperator.service';
+import {Cooperator} from '../../../models/cooperator.model';
 @Component({
     selector: 'app-cooperator-list',
     templateUrl: './cooperator-list.component.html',
@@ -22,18 +23,19 @@ export class CooperatorListComponent {
   isDarkMode: boolean = false;
   selectedSuggestionIndex: number = -1;
 
-  private apiUrl = 'http://localhost:7000/cooperator';
 
   constructor(
     private authService: AuthService,
     private router: Router,
     private http: HttpClient,
     private toastr: ToastrService,
-    public themeService: ThemeService
+    public themeService: ThemeService,
+    private cooperatorService: CooperatorService,
+
   ) {}
 
   ngOnInit(): void {
-    this.themeService.darkMode$.subscribe((mode) => {
+    this.themeService.darkMode$.subscribe((mode:boolean) => {
       this.isDarkMode = mode;
     });
 
@@ -51,17 +53,17 @@ export class CooperatorListComponent {
   }
   onLogout(): void {
     this.authService.logout();
-    this.router.navigateByUrl('/');
+    this.router.navigateByUrl('/landing-page');
   }
 
   goBack(): void {
     if (this.currentStep === 1) {
-      this.router.navigate(['/landing-page']);
+      this.router.navigate(['admin/dashboard']);
     }
   }
 
   loadCooperators(): void {
-    this.http.get<Cooperator[]>(this.apiUrl).subscribe({
+    this.cooperatorService.getCooperators().subscribe({
       next: (data) => {
         this.cooperators = data.sort((a, b) =>
           a.cooperatorName.localeCompare(b.cooperatorName)
@@ -78,10 +80,8 @@ export class CooperatorListComponent {
 
   editCooperator(cooperatorId: number): void {
     console.log(cooperatorId);
-    this.router.navigate(['/cooperator-edit', cooperatorId]);
+    this.router.navigate(['admin/cooperator-edit', cooperatorId]);
   }
-
-
 
   filterCooperators(): void {
     const query = this.searchQuery.toLowerCase();
@@ -116,7 +116,7 @@ export class CooperatorListComponent {
 
 
   deleteCooperator(cooperatorId: number): void {
-    this.http.delete(`${this.apiUrl}/${cooperatorId}`).subscribe({
+    this.cooperatorService.deleteCooperator(cooperatorId).subscribe({
       next: () => {
         this.cooperators = this.cooperators.filter(s => s.id !== cooperatorId);
         this.filteredCooperator = this.filteredCooperator.filter(s => s.id !== cooperatorId);

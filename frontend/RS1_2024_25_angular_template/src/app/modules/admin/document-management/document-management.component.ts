@@ -2,7 +2,7 @@ import {Component, ElementRef, HostListener, OnInit} from '@angular/core';
 import { Router } from '@angular/router';
 import { DocumentService} from '../../../endpoints/document-endpoints/document.service';
 import { DocumentDto} from '../../../models/documentDto';
-import {ThemeService} from '../../../services/theme.service';
+import {ThemeService} from '../../../services/Theme-service/theme.service';
 import {User} from '../../../models/user.model';
 import {AuthService} from '../../../services/auth-services/auth.service';
 import {ToastrService} from 'ngx-toastr';
@@ -11,6 +11,8 @@ import CryptoJS from 'crypto-js';
 import {HttpClient} from '@angular/common/http';
 import {AESDto} from '../../../models/AESDto';
 import {MyConfig} from '../../../my-config';
+import {finalize, tap} from 'rxjs/operators';
+import {AudioService} from '../../../services/Audio-service/audio-service.service';
 
 @Component({
     selector: 'app-document-management',
@@ -61,7 +63,8 @@ export class DocumentManagementComponent implements OnInit {
               private authService: AuthService,
               private toastr: ToastrService,
               private snackBar: MatSnackBar,
-              private http: HttpClient) {
+              private http: HttpClient,
+              private audioService: AudioService) {
   }
 
   ngOnInit() {
@@ -95,7 +98,7 @@ export class DocumentManagementComponent implements OnInit {
               this.fileContentResponse = response.content;
               this.isUploading = false;
               this.toastr.success('Document uploded!', 'SUCCESS');
-              this.playNotificationAudio();
+              this.audioService.playNotificationAudio();
               this.getDocuments();
               this.closeDropUpload();
             },
@@ -107,7 +110,7 @@ export class DocumentManagementComponent implements OnInit {
                 horizontalPosition: 'left', // Može biti 'start', 'center', 'end', ili 'left'/'right'
                 panelClass: ['mat-snack-bar-container'],
               });
-              this.playErrorAudio();
+              this.audioService.playErrorAudio();
               this.closeDropUpload();
             }
           });
@@ -119,7 +122,7 @@ export class DocumentManagementComponent implements OnInit {
           horizontalPosition: 'left', // Može biti 'start', 'center', 'end', ili 'left'/'right'
           panelClass: ['mat-snack-bar-container'],
         });
-        this.playErrorAudio();
+        this.audioService.playErrorAudio();
       }
     }
   }
@@ -216,8 +219,13 @@ export class DocumentManagementComponent implements OnInit {
   }
 
   //Getovanje fajlova iz baze podataka
-  getDocuments(filter: string | null = "ALL"): void {
-    this.documentService.getDocuments(this.pageNumber, this.pageSize,this.UserRole).subscribe(
+  getDocuments(): void {
+    this.documentService.getDocuments(this.pageNumber, this.pageSize,this.UserRole)
+      .pipe(
+        tap(response => console.log('Documents fetched:',response)),
+        finalize(() => console.log('getDocuments() execution complete'))
+      )
+      .subscribe(
       {
         next: (response: any) => {
           // Safeguard: Ensure response.documents is an array
@@ -389,13 +397,13 @@ export class DocumentManagementComponent implements OnInit {
   }
 
   onLogout(): void {
-    this.playClickAudio();
+    this.audioService.playClickAudio();
     this.authService.logout();
     this.router.navigateByUrl('/');
   }
 
   DownloadSelectedFile(documentname: string): void {
-    this.playClickAudio();
+    this.audioService.playClickAudio();
     let base64Text: string="";
     this.documentToDownload = this.documents.filter((document: DocumentDto) =>
       document.documentName.toLowerCase().includes(documentname.toLowerCase()));
@@ -434,7 +442,7 @@ export class DocumentManagementComponent implements OnInit {
   }
 
   DeleteDocument(documentname: string) {
-    this.playClickAudio();
+    this.audioService.playClickAudio();
     let document: DocumentDto[] = this.documents.filter((document: DocumentDto) =>
       document.documentName.toLowerCase().includes(documentname.toLowerCase()));
 
@@ -443,13 +451,13 @@ export class DocumentManagementComponent implements OnInit {
         next: (response: any) => {
           console.log("Document Deleted:", response);
           this.toastr.success('Document deleted successfully - ' + response.documentName, 'SUCCESS');
-          this.playNotificationAudio();
+          this.audioService.playNotificationAudio();
           this.getDocuments();
         },
         error: (err) => {
           console.error(err);
           this.toastr.error('Error while deleting a document - ' + err, 'ERROR')
-          this.playErrorAudio()
+          this.audioService.playErrorAudio()
         }
       }
     )
@@ -485,14 +493,14 @@ export class DocumentManagementComponent implements OnInit {
       horizontalPosition: 'left', // Može biti 'start', 'center', 'end', ili 'left'/'right'
       panelClass: ['mat-snack-bar-container'],
     });
-    this.playNotificationAudio();
+    this.audioService.playErrorAudio();
     this.closeDropUpload();
   }
 
   editDocument(documentId: number): void {
     console.log(documentId);
-    this.playClickAudio();
-    this.router.navigate(['/document-edit', documentId]);
+    this.audioService.playClickAudio();
+    this.router.navigate(['admin/document-edit/', documentId]);
   }
 
   deleteDocumentFromList(divID: string) {
@@ -529,19 +537,4 @@ export class DocumentManagementComponent implements OnInit {
       return bytes.toString(CryptoJS.enc.Base64);
   }
 
-  playNotificationAudio()
-  {
-    const audio= new Audio('../../../assets/Audio/notification.mp3');
-    audio.play();
-  }
-  playErrorAudio()
-  {
-    const audio=new Audio('../../../assets/Audio/error.mp3');
-    audio.play();
-  }
-  playClickAudio()
-  {
-    const audio=new Audio('../../../assets/Audio/click.mp3');
-    audio.play();
-  }
 }

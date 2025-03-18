@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using RS1_2024_25.API.Data.Models.Domain;
@@ -29,6 +30,8 @@ namespace RS1_2024_25.API.Endpoints
         }
 
         [HttpGet]
+        [Authorize(Roles = "Admin")]
+
         public async Task<ActionResult<IEnumerable<CustomerDto>>> GetAllCustomers()
         {
             var customers = await customerRepository.GetAllCustomersAsync();
@@ -48,6 +51,8 @@ namespace RS1_2024_25.API.Endpoints
         }
 
         [HttpGet("{id}")]
+        [Authorize(Roles = "Admin")]
+
         public async Task<ActionResult<CustomerDto>> GetCustomerById(int id)
         {
             var customer = await customerRepository.GetCustomerByIdAsync(id );
@@ -123,6 +128,8 @@ namespace RS1_2024_25.API.Endpoints
         }
 
         [HttpPut("{id}")]
+        [Authorize(Roles = "Admin")]
+
         public async Task<IActionResult> UpdateCustomer(int id, EditCustomerDto customerDto )
         {
             var existingCustomer = await customerRepository.GetCustomerByIdAsync(id);
@@ -148,6 +155,8 @@ namespace RS1_2024_25.API.Endpoints
         }
 
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Admin")]
+
         public async Task<IActionResult> DeleteCustomer(int id)
         {
             var customer = await customerRepository.GetCustomerByIdAsync(id);

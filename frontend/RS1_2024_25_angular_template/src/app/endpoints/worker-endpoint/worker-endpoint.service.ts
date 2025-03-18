@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import {MyConfig} from '../../my-config';
+import {CreateWorkerDto} from '../../models/CreateUserDto';
 
 export interface Worker {
   workerID: number;
@@ -13,19 +14,9 @@ export interface Worker {
   status: boolean;
   locationID: number;
   position: string;
+  invalid?: boolean;
 }
 
-export interface CreateWorkerDto {
-  firstName: string;
-  lastName: string;
-  email: string;
-  password: string;
-  roleID: number;
-  phoneNumber: string;
-  status: boolean;
-  locationID: number;
-  position: string;
-}
 
 @Injectable({
   providedIn: 'root',
@@ -36,25 +27,24 @@ export class WorkerService {
   constructor(private http: HttpClient) {}
 
   getAllWorkers(): Observable<Worker[]> {
-    return this.http.get<Worker[]>(`${this.apiUrl}`);
+    return this.http.get<Worker[]>(`${this.apiUrl}?AddAuth=true`);
   }
 
   getWorkerById(id: number): Observable<Worker> {
-    return this.http.get<Worker>(`${this.apiUrl}/${id}`);
+    return this.http.get<Worker>(`${this.apiUrl}/${id}?AddAuth=true`);
   }
 
   createWorker(worker: CreateWorkerDto): Observable<Worker> {
     return this.http.post<Worker>(`${this.apiUrl}`, worker);
   }
 
-  updateWorker(
-    id: number,
-    worker: CreateWorkerDto,
-  ): Observable<void> {
-    return this.http.put<void>(`${this.apiUrl}/${id}`, worker);
+  updateWorker(id: number, worker: Worker,): Observable<void> {
+    return this.http.put<void>(`${this.apiUrl}/${id}?AddAuth=true`, worker);
   }
 
   deleteWorker(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+    console.log("Brisem worker s id: ", id);
+
+    return this.http.delete<void>(`${this.apiUrl}/${id}?AddAuth=true`);
   }
 }

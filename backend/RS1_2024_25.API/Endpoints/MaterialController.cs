@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using RS1_2024_25.API.Data.Models.DTO;
 using static RS1_2024_25.API.Repositories.Interface.IMaterialRepository;
 using RS1_2024_25.API.Repositories.Interface;
+using Microsoft.AspNetCore.Authorization;
 
 namespace RS1_2024_25.API.Controllers
 {
@@ -21,6 +22,8 @@ namespace RS1_2024_25.API.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = "Admin")]
+
         public async Task<ActionResult<IEnumerable<MaterialReadDTO>>> GetAll()
         {
             var materials = await _repository.GetAllAsync();
@@ -39,6 +42,8 @@ namespace RS1_2024_25.API.Controllers
         }
 
         [HttpGet("{id}")]
+        [Authorize(Roles = "Admin")]
+
         public async Task<ActionResult<MaterialReadDTO>> GetById(int id)
         {
             var material = await _repository.GetByIdAsync(id);
@@ -56,6 +61,8 @@ namespace RS1_2024_25.API.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin")]
+
         public async Task<ActionResult<MaterialReadDTO>> Add(MaterialCreateDTO dto)
         {
             var material = new Material
@@ -81,6 +88,8 @@ namespace RS1_2024_25.API.Controllers
         }
 
         [HttpPut("{id}/quantity")]
+        [Authorize(Roles = "Admin")]
+
         public async Task<ActionResult<MaterialReadDTO>> UpdateQuantity(int id, MaterialUpdateDTO dto)
         {
             var updatedMaterial = await _repository.UpdateQuantityAsync(id, dto.QuantityAvailable);
@@ -98,6 +107,8 @@ namespace RS1_2024_25.API.Controllers
         }
 
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Admin")]
+
         public async Task<IActionResult> Delete(int id)
         {
             var result = await _repository.DeleteAsync(id);

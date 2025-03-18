@@ -1,11 +1,13 @@
 import {Component, OnInit} from '@angular/core';
-import {ThemeService} from './services/theme.service';
+import {ThemeService} from './services/Theme-service/theme.service';
 import { environment } from "../environments/environment";
 import { getMessaging, getToken, onMessage } from "firebase/messaging";
 import {ToastrService} from 'ngx-toastr';
 import {UserService} from './endpoints/user-endpoints/user.service';
 import {AuthService} from './services/auth-services/auth.service';
 import {User} from  './models/user.model';
+import {OwlOptions} from 'ngx-owl-carousel-o';
+import {TranslateService} from '@ngx-translate/core';
 
 @Component({
     selector: 'app-root',
@@ -20,8 +22,16 @@ export class AppComponent implements OnInit {
   message:any = null;
   constructor(public themeService: ThemeService,
               private toastr: ToastrService,
-              private authService: AuthService)
-  {}
+              private authService: AuthService,
+              private translate:TranslateService)
+  {
+    const savedLang = localStorage.getItem('lang') || 'en';
+    translate.setDefaultLang(savedLang);
+    translate.use(savedLang);
+  }
+
+
+
   ngOnInit(): void {
     this.themeService.darkMode$.subscribe((mode) => {
       this.isDarkMode = mode;
@@ -133,4 +143,7 @@ export class AppComponent implements OnInit {
       });
     }
   }
+
+
+
 }

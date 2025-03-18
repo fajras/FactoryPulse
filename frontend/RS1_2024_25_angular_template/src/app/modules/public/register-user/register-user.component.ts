@@ -3,16 +3,13 @@ import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/
 import { CooperatorService } from '../../../endpoints/cooperator-endpoints/cooperator.service';
 import { SupplierService } from '../../../endpoints/supplier-endpoints/supplier.service';
 import { CustomerService } from '../../../endpoints/customer-endpoints/customer.service';
-import { UserService } from '../../../endpoints/user-endpoints/user.service';
-import { CreateUserDto } from '../../../models/CreateUserDto';
-import { CreateCustomerDto } from '../../../models/CreateUserDto';
+import {CreateCustomerDto, CreateWorkerDto} from '../../../models/CreateUserDto';
 import { CreateCooperatorDto } from '../../../models/CreateUserDto';
 import { CreateSupplierDto } from '../../../models/CreateUserDto';
 import {LocationService} from '../../../endpoints/location-endpoints/location.service';
-import { HttpClient } from '@angular/common/http';
 import {Router} from '@angular/router';
 import {LocationDto} from '../../../models/LocationDto';
-import {CreateWorkerDto, WorkerService} from '../../../endpoints/worker-endpoint/worker-endpoint.service';
+import { WorkerService} from '../../../endpoints/worker-endpoint/worker-endpoint.service';
 import { AbstractControl, ValidationErrors } from '@angular/forms';
 import {NgClass, NgForOf, NgIf} from '@angular/common';
 
@@ -23,6 +20,7 @@ export function noWhitespaceValidator(control: AbstractControl): ValidationError
 
 @Component({
   selector: 'app-register-user',
+  standalone: true,
   templateUrl: './register-user.component.html',
   imports: [
     NgClass,
@@ -37,10 +35,7 @@ export class RegisterUserComponent implements OnInit {
   roles: string[] = ['Worker', 'Supplier', 'Cooperator', 'Customer'];
   currentStep = 1;
   submitted = false;
-
-
   locationId: number = 0;
-
   isSupplier = false;
   isCooperator = false;
   isCustomer = false;
@@ -52,12 +47,8 @@ export class RegisterUserComponent implements OnInit {
     private supplierService: SupplierService,
     private customerService: CustomerService,
     private workerService:WorkerService,
-    private userService: UserService,
-    private httpClient:HttpClient,
     private locationService : LocationService,
     private router: Router
-
-
   ) {}
 
 
@@ -90,7 +81,6 @@ export class RegisterUserComponent implements OnInit {
 
   }
 
-
   onRoleChange(): void {
     const role = this.registerForm.get('role')?.value;
     this.isWorker = role === 'Worker';
@@ -102,7 +92,7 @@ export class RegisterUserComponent implements OnInit {
   goToNextStep() {
     if (this.currentStep === 1 && this.validateStepOneFields()) {
       this.currentStep = 2;
-      this.submitted = false; // Reset validation state for step 2
+      this.submitted = false;
     } else {
       this.submitted = true;
     }
@@ -119,16 +109,6 @@ export class RegisterUserComponent implements OnInit {
     );
   }
 
-  validateStepTwoFields(): boolean {
-    return (
-      !!this.registerForm.get('country')?.valid &&
-      !!this.registerForm.get('city')?.valid &&
-      !!this.registerForm.get('postalCode')?.valid &&
-      !!this.registerForm.get('stateOrProvince')?.valid &&
-      !!this.registerForm.get('address')?.valid
-    );
-  }
-
 
   goBack() {
     if (this.currentStep > 1) {
@@ -141,12 +121,12 @@ export class RegisterUserComponent implements OnInit {
   }
 
   onSubmit(): void {
-    console.log('Registracija..')
+    console.log('Registration...')
     this.submitted = true;
 
     if(this.validateStepOneFields())
     {
-      console.log('Validan unos lokacije..')
+      console.log('Valid location..')
 
       const locationData: LocationDto = {
         locationID: 0,
@@ -157,13 +137,12 @@ export class RegisterUserComponent implements OnInit {
         address: this.registerForm.get('address')?.value
       };
 
-      // Create location first
+      // Create location
       this.locationService.createLocation(locationData).subscribe({
         next: (response: LocationDto) => {
           console.log('Location created:', response);
           this.locationId = response.locationID;
 
-          // Now create the user based on the role
           this.createUser();
         },
         error: (error) => {
@@ -192,7 +171,8 @@ export class RegisterUserComponent implements OnInit {
       this.workerService.createWorker(workerData).subscribe({
         next: (response) => {
           console.log('Worker created:', response);
-          this.router.navigateByUrl('/dashboard-worker');
+          this.router.navigateByUrl('/login');
+
         },
         error: (error) => {
           console.error('Error creating Worker:', error);
@@ -214,7 +194,8 @@ export class RegisterUserComponent implements OnInit {
       this.supplierService.createSupplier(supplierData).subscribe({
         next: (response) => {
           console.log('Supplier created:', response);
-          this.router.navigateByUrl('/dashboard-supplier');
+          this.router.navigateByUrl('/login');
+
         },
         error: (error) => {
           console.error('Error creating Supplier:', error);
@@ -236,7 +217,8 @@ export class RegisterUserComponent implements OnInit {
       this.customerService.createCustomer(customerData).subscribe({
         next: (response) => {
           console.log('Customer created:', response);
-          this.router.navigateByUrl('/dashboard-customer');
+          this.router.navigateByUrl('/login');
+
         },
         error: (error) => {
           console.error('Error creating Customer:', error);
@@ -258,7 +240,7 @@ export class RegisterUserComponent implements OnInit {
       this.cooperatorService.createCooperator(cooperatorData).subscribe({
         next: (response) => {
           console.log('Cooperator created:', response);
-          this.router.navigateByUrl('/dashboard-cooperator');
+          this.router.navigateByUrl('/login');
         },
         error: (error) => {
           console.error('Error creating Cooperator:', error);
@@ -266,8 +248,4 @@ export class RegisterUserComponent implements OnInit {
       });
     }
   }
-
-
-
-
 }

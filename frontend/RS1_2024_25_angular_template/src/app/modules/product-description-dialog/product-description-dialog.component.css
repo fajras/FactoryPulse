@@ -1,0 +1,111 @@
+/* Style for mat-dialog-container to add padding and a rounded border */
+h2{
+  text-align: center;
+}
+
+p
+{
+  margin-right:30px;
+  text-align:justify;
+}
+::ng-deep mat-dialog-container {
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 10px;
+  max-width: 800px; /* Limit max-width for better appearance */
+}
+
+/* Carousel Container */
+::ng-deep .owl-carousel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 10px;
+}
+
+/* Ensuring each image has the same size */
+::ng-deep .owl-carousel .owl-item img {
+  width: 100%;
+  height: 400px; /* Make all images the same height */
+  object-fit: cover; /* Ensures images are cropped to fit the box */
+  border-radius: 10px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+  transition: transform 0.3s ease-in-out; /* Smooth hover transition */
+}
+
+/* Hover Effect for the images */
+::ng-deep .owl-carousel .owl-item img:hover {
+  transform: scale(1.05); /* Slight zoom effect */
+}
+
+/* Title under each image */
+::ng-deep .owl-carousel p {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #333;
+  margin-top: 10px;
+  margin-bottom: 0;
+}
+
+/* Style for navigation buttons (left & right arrows) */
+::ng-deep .owl-nav {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  z-index: 1000;
+}
+
+::ng-deep .owl-nav button {
+  background-color: rgba(0, 0, 0, 0.6) !important;
+  color: white !important;
+  border-radius: 50% !important;
+  width: 40px !important;
+  height: 40px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem !important;
+  transition: background 0.3s ease-in-out;
+}
+
+::ng-deep .owl-nav button:hover {
+  background-color: rgba(0, 0, 0, 0.8) !important;
+}
+
+/* Style for Pagination Dots */
+::ng-deep .owl-dots {
+  text-align: center;
+  margin-top: 15px;
+}
+
+::ng-deep .owl-dot {
+  width: 12px;
+  height: 12px;
+  margin: 0 6px;
+  background: #bbb !important;
+  border-radius: 50%;
+  transition: background 0.3s ease-in-out;
+}
+
+::ng-deep .owl-dot.active {
+  background: #600808 !important;
+}
+
+
+
+/* For responsive design */
+@media (max-width: 600px) {
+  ::ng-deep .owl-carousel .owl-item img {
+    height: 250px; /* Shorter height for smaller screens */
+  }
+
+  ::ng-deep mat-dialog-container {
+    padding: 10px;
+    max-width: 100%;
+  }
+}

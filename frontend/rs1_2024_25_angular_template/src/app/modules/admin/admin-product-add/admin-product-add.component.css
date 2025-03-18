@@ -1,0 +1,111 @@
+body, h1, h2, h3, label, button,input,select {
+  font-family: 'Poppins', sans-serif;
+  letter-spacing: 1px;
+  font-size: large !important;
+
+}
+h2 {
+  color: #A10000;
+  font-size: xx-large !important;
+  margin-bottom: 1.5rem;
+  letter-spacing: 1px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+
+.btn-primary, .btn-secondary {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 0.5rem;
+}
+.registration-container
+{
+  margin:auto;
+  padding:0;
+}
+.registration-form {
+  margin-top: 0;
+}
+.btn-primary {
+  background-color: #A10000;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #820000;
+}
+
+.btn-secondary {
+  background-color: gray;
+  color: white;
+}
+
+label {
+  text-transform: uppercase;
+  color: #A10000;
+}
+input.form-control {
+  color: white;
+  width: 100%;
+  box-sizing: border-box;
+  text-align:center;
+}
+select.form-control
+{
+  color: white;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  text-transform: uppercase;
+}
+.btn-secondary:hover {
+  background-color: darkgray;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+}
+
+.error-message {
+  color: #A10000;
+  font-size: 0.9rem;
+  margin-top: 5px;
+  font-weight: bold;
+}
+
+
+/* Style the input field */
+.file-upload-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 2px dashed #600808;
+  border-radius: 8px;
+  padding: 12px;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.file-upload-container:hover {
+  border-color: #820000;
+}
+
+.file-upload-container input[type="file"] {
+  display: none;
+}
+
+.file-upload-text {
+  font-size: 16px;
+  color: #333;
+  flex-grow: 1;
+  text-align: center;
+}
+
+
+
+
