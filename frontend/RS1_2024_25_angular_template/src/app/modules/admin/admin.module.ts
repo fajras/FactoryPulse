@@ -28,7 +28,6 @@ import { AdminLayoutComponent } from './admin-layout/admin-layout.component';
 import {AdminProductsComponent} from './admin-products/admin-products.component';
 import {AdminProductAddComponent} from './admin-product-add/admin-product-add.component';
 import { NgFor } from '@angular/common';
-import { Component} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
   CarouselHolderComponent,
@@ -37,8 +36,6 @@ import {CarouselModule} from 'ngx-owl-carousel-o';
 import {TranslateModule} from '@ngx-translate/core';
 import {MatDialogActions, MatDialogClose, MatDialogContent, MatDialogTitle} from "@angular/material/dialog";
 import {MatButton} from '@angular/material/button';
-import { OrdersListComponent } from './orders-list/orders-list.component';
-
 
 @NgModule({
   declarations: [
@@ -66,7 +63,6 @@ import { OrdersListComponent } from './orders-list/orders-list.component';
     AdminProductsComponent,
     AdminProductAddComponent,
     CarouselHolderComponent,
-    OrdersListComponent ,
   ],
   imports: [
     CommonModule,

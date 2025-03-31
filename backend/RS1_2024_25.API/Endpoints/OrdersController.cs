@@ -13,7 +13,7 @@ namespace RS1_2024_25.API.Endpoints
     {
         [HttpPost]
         [Authorize(Roles = "Admin,Customer")]
-        public async Task<ActionResult> CreateOrder(OrderRequest request, CancellationToken cancellationToken)
+        public async Task<ActionResult> CreateOrder([FromBody] OrderRequest request, CancellationToken cancellationToken)
         {
             try
             {
@@ -23,7 +23,6 @@ namespace RS1_2024_25.API.Endpoints
                 }
                 Order order = new Order()
                 {
-                    OrderID = request.OrderID,
                     CustomerID = request.CustomerID,
                     OrderDate = request.OrderDate,
                     DeliveryDate = request.DeliveryDate,

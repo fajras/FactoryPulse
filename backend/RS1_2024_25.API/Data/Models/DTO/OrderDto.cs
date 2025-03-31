@@ -8,7 +8,7 @@ namespace RS1_2024_25.API.Data.Models.DTO
         public class OrderRequest
         {
             [Required]
-            public int OrderID { get; set; }
+            public Guid OrderID { get; set; }
             [Required]
             public int CustomerID { get; set; }
             [Required]
@@ -23,7 +23,7 @@ namespace RS1_2024_25.API.Data.Models.DTO
         }
         public class OrderResponse
         {
-            public int OrderID { get; set; }
+            public Guid OrderID { get; set; }
             public int CustomerID { get; set; }
             public Customer? Customer { get; set; }
             public string CustomerName { get; set; }
