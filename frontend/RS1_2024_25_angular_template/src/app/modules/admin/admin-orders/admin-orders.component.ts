@@ -89,18 +89,31 @@ export class AdminOrdersComponent implements OnInit {
         this.filteredOrders = this.orders.filter(order => {
           order.customerName.toLowerCase().includes(query);
         });
+        this.suggestedOrders = this.filteredOrders
+          .map((order) => order.customerName)
+          .slice(0, 5);
+        this.selectedSuggestionIndex = -1;
         break;
       case OrderFilterOption.OrderID:
         this.filteredOrders = this.orders.filter(order => {
           order.orderID.toLowerCase().includes(query);
         });
+        this.suggestedOrders = this.filteredOrders
+          .map((order) => order.orderID)
+          .slice(0, 5);
+        this.selectedSuggestionIndex = -1;
         break;
       case OrderFilterOption.Status:
         this.filteredOrders = this.orders.filter(order => {
           order.status.toLowerCase().includes(query);
         });
+        this.suggestedOrders = this.filteredOrders
+          .map((order) => order.status)
+          .slice(0, 5);
+        this.selectedSuggestionIndex = -1;
         break;
     }
+
   }
 
   applySuggestion(suggestion: string) {
