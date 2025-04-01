@@ -1,7 +1,8 @@
 * {
   box-sizing: border-box;
 }
-body{
+
+body {
   font-family: 'Poppins', sans-serif;
   margin: 0;
   padding: 0;
@@ -24,6 +25,8 @@ body{
   flex-direction: column;
   align-items: center;
   padding: 20px 0;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.6);
+  animation: glow 1.5s infinite alternate;
 }
 
 table {
@@ -32,7 +35,8 @@ table {
   margin: 20px 0;
   border-radius: 15px;
   overflow: hidden;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.6);
+  animation: glow 1.5s infinite alternate;
 }
 
 th, td {
@@ -187,6 +191,7 @@ h2 {
   cursor: pointer;
   transition: background-color 0.3s ease, transform 0.2s ease;
 }
+
 .btn-delete-machines {
   padding: 0.5rem 1rem;
   background-color: #600808;
@@ -196,6 +201,7 @@ h2 {
   cursor: pointer;
   transition: background-color 0.3s ease, transform 0.2s ease;
 }
+
 .btn-edit:hover {
   background-color: #A10000;
   color: #ffffff;
@@ -207,11 +213,13 @@ h2 {
   color: #ffffff;
   transform: scale(1.05);
 }
+
 .btn-delete-machines:hover {
   background-color: #A10000;
   color: #ffffff;
   transform: scale(1.05);
 }
+
 .search-bar {
   margin-top: 100px;
   display: flex;
@@ -276,6 +284,8 @@ table.dark-mode {
   background-color: #333333;
   color: #ffffff;
   border: 1px solid #444444;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+  animation: dark-glow 1.5s infinite alternate;
 }
 
 table.dark-mode th {
@@ -290,13 +300,16 @@ table.dark-mode tr:nth-child(even) {
 table.dark-mode tr:nth-child(odd) {
   background-color: #838383;
 }
+
 table.dark-mode tr:hover td {
   color: #ffffff;
 }
+
 table.dark-mode tr:hover {
   background-color: #777777;
   color: white;
 }
+
 .btn-edit.dark-mode {
   padding: 0.5rem 1rem;
   background-color: #000000;
@@ -306,8 +319,8 @@ table.dark-mode tr:hover {
   cursor: pointer;
   transition: background-color 0.3s ease, transform 0.2s ease;
 }
-.form-control-worker
-{
+
+.form-control-worker {
   width: 90%;
   padding: 0.75rem;
   color: #A10000;
@@ -329,6 +342,7 @@ table.dark-mode tr:hover {
   cursor: pointer;
   transition: background-color 0.3s ease, transform 0.2s ease;
 }
+
 .btn-delete-machines.dark-mode {
   padding: 0.5rem 1rem;
   background-color: #000000;
@@ -338,6 +352,7 @@ table.dark-mode tr:hover {
   cursor: pointer;
   transition: background-color 0.3s ease, transform 0.2s ease;
 }
+
 .btn-edit.dark-mode:hover {
   background-color: #ffffff;
   color: #000000;
@@ -349,13 +364,14 @@ table.dark-mode tr:hover {
   color: #000000;
   transform: scale(1.05);
 }
+
 .btn-delete-machines.dark-mode:hover {
   background-color: #ffffff;
   color: #000000;
   transform: scale(1.05);
 }
-.form-control-worker.dark-mode
-{
+
+.form-control-worker.dark-mode {
   width: 90%;
   padding: 0.75rem;
   color: #ffffff;
@@ -397,8 +413,86 @@ label {
 .dark-mode-label {
   color: #ffffff;
 }
+
 .suggestions li.active {
   background-color: #600808;
   color: white;
 }
 
+.combo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 10px;
+  font-family: Arial, sans-serif;
+}
+
+.combo-container option:hover {
+  box-shadow: 0 0 10px 100px #A10000 inset;
+}
+
+/* Style for the select element */
+.combo-container select {
+  width: 250px;
+  padding: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: #333;
+  background: linear-gradient(145deg, #ffffff, #f0f0f0);
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1), -2px -2px 6px rgba(255, 255, 255, 0.5);
+  transition: all 0.3s ease-in-out;
+  appearance: none;
+  cursor: pointer;
+  text-align: center;
+}
+
+/* Add hover effect */
+.combo-container select:hover {
+  background: linear-gradient(145deg, #e9e9e9, #f4f4f4);
+  border-color: #ccc;
+}
+
+/* Add focus effect */
+.combo-container select:focus {
+  outline: none;
+  border: 2px solid #A10000;
+  box-shadow: 0 0 5px rgba(161, 0, 0, 0.5);
+}
+
+.filter-label {
+  color: white;
+  border-radius: 8px;
+  text-align: center;
+  padding: 0.5rem;
+  background-color: #600808;
+  margin-right: 10px;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.6);
+  animation: glow 1.5s infinite alternate;
+}
+
+.filter-label.dark-mode {
+  background-color: #777777;
+  border: 1px solid #000000;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+  animation: dark-glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.6), 0 0 10px rgba(255, 0, 0, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.9), 0 0 30px rgba(255, 0, 0, 0.9);
+  }
+}
+
+@keyframes dark-glow {
+  0% {
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.6), 0 0 10px rgba(255, 255, 255, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.9), 0 0 30px rgba(255, 255, 255, 0.9);
+  }
+}

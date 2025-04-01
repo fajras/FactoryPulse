@@ -26,11 +26,20 @@
 
       <!-- Search Bar -->
       <div class="search-bar">
+        <label class="filter-label" [ngClass]="{ 'dark-mode': isDarkMode }" for="orderFilter">Filter</label>
+        <div class="combo-container">
+          <select id="orderFilter" [(ngModel)]="orderFilterOption" style="width: 100px; margin-right:10px">
+            <option *ngFor="let filter of filters" [value]="filter">
+              {{ filter }}
+            </option>
+          </select>
+        </div>
+
         <div class="search-container">
           <input
             #searchInput
             [(ngModel)]="searchQuery"
-            (input)="filterOrders()"
+            (keyup)="filterOrders()"
             class="search-input"
             placeholder="{{'AdminProducts.SearchPlaceholder' | translate }}"
             type="text"
@@ -78,19 +87,19 @@
             Total Amount
           </th>
           <th>
+            Currency
+          </th>
+          <th>
             <i
               (click)="themeService.toggleTheme()" [ngClass]="{ 'dark-icon': isDarkMode, 'light-icon': !isDarkMode }"
               class="bi bi-lightbulb-fill toggle-theme"
               style="margin-left: 50px">
             </i>
           </th>
-          <th>
-
-          </th>
         </tr>
         </thead>
         <tbody>
-        <ng-container *ngFor="let order of orders; let i = index">
+        <ng-container *ngFor="let order of filteredOrders; let i = index">
           <tr>
             <td>
               {{ i + 1 }}
@@ -127,10 +136,12 @@
               />
             </td>
             <td>
-
+              KM
             </td>
             <td>
-              
+              <button [ngClass]="{ 'dark-mode': isDarkMode }"
+                      class="btn btn-delete ms-2"> {{ 'DocumentManagement.Delete' | translate }}
+              </button>
             </td>
           </tr>
         </ng-container>

@@ -1,6 +1,6 @@
-<div id="main-container" class="document-management-main">
+<div class="document-management-main" id="main-container">
   <div class="side-nav">
-    <img class="logo" src="/assets/img/loogooo-removebg-preview.png" alt="Logo">
+    <img alt="Logo" class="logo" src="/assets/img/loogooo-removebg-preview.png">
     <app-side-nav></app-side-nav>
   </div>
 
@@ -10,7 +10,9 @@
     <!-- LOGOUT -->
     <div class="user-actions">
       <span class="user-email">{{ user?.email }}</span>
-      <button class="btn btn-primary logout-btn ms-3" (click)="onLogout()">{{'DocumentManagement.Logout' | translate}}</button>
+      <button (click)="onLogout()"
+              class="btn btn-primary logout-btn ms-3">{{ 'DocumentManagement.Logout' | translate }}
+      </button>
     </div>
 
     <!-- SEARCH BAR -->
@@ -18,17 +20,17 @@
       <div class="search-container">
         <input
           #searchInput
-          type="text"
-          placeholder="{{'DocumentManagement.SearchPlaceholder' | translate}}"
-          [(ngModel)]="searchQuery"
           (input)="filterDocuments()"
+          [(ngModel)]="searchQuery"
           class="search-input"
+          placeholder="{{'DocumentManagement.SearchPlaceholder' | translate}}"
+          type="text"
         />
-        <ul class="suggestions" *ngIf="suggestedDocument.length > 0">
+        <ul *ngIf="suggestedDocument.length > 0" class="suggestions">
           <li
+            (click)="applySuggestion(suggestion)"
             *ngFor="let suggestion of suggestedDocument; let i = index"
-            [class.active]="i === selectedSuggestionIndex"
-            (click)="applySuggestion(suggestion)">
+            [class.active]="i === selectedSuggestionIndex">
             {{ suggestion }}
           </li>
         </ul>
@@ -36,74 +38,84 @@
     </div>
 
     <!-- TABLE DOCUMENTS -->
-    <table id="documents" class="table table-striped" [ngClass]="{ 'dark-mode': isDarkMode }">
+    <table [ngClass]="{ 'dark-mode': isDarkMode }" class="table table-striped" id="documents">
       <thead>
       <tr>
         <th>#</th>
-        <th>{{'DocumentManagement.DocumentName' | translate}}</th>
-        <th>{{'DocumentManagement.DocumentType' | translate}}</th>
-        <th>{{'DocumentManagement.UploadDate' | translate}}</th>
-        <th>{{'DocumentManagement.UploadedBy' | translate}}</th>
-        <th>{{'DocumentManagement.Status' | translate}}</th>
-        <th>{{'DocumentManagement.Page:' | translate}}</th>
+        <th>{{ 'DocumentManagement.DocumentName' | translate }}</th>
+        <th>{{ 'DocumentManagement.DocumentType' | translate }}</th>
+        <th>{{ 'DocumentManagement.UploadDate' | translate }}</th>
+        <th>{{ 'DocumentManagement.UploadedBy' | translate }}</th>
+        <th>{{ 'DocumentManagement.Status' | translate }}</th>
+        <th>{{ 'DocumentManagement.Page:' | translate }}</th>
 
         <th>
           <div class="combo-container">
-          <select id="PageSelect"  style="width: 50px;"  (change)="loadPage($event)">
-          <option value="{{i}}" *ngFor="let i of pages">{{i}}</option>
-        </select>
+            <select (change)="loadPage($event)" id="PageSelect" style="width: 50px;">
+              <option *ngFor="let i of pages" value="{{i}}">{{ i }}</option>
+            </select>
           </div>
         </th>
         <th>
           <i
-            class="bi bi-lightbulb-fill toggle-theme" style="margin-left: 50px"
-            [ngClass]="{ 'dark-icon': isDarkMode, 'light-icon': !isDarkMode }"
-            (click)="themeService.toggleTheme()"></i>
+            (click)="themeService.toggleTheme()" [ngClass]="{ 'dark-icon': isDarkMode, 'light-icon': !isDarkMode }"
+            class="bi bi-lightbulb-fill toggle-theme"
+            style="margin-left: 50px"></i>
         </th>
       </tr>
       </thead>
       <tbody>
-      <tr *ngFor="let document of filteredDocuments; let i = index" (click)="DownloadSelectedFile(document.documentName)">
-        <td>{{i+1}}</td>
-        <td> {{document.documentName}}</td>
-        <td> {{document.documentType}}</td>
-        <td> {{document.createdDate | date:'dd-MM-yyyy HH:mm'}}</td>
-        <td> {{document.userID}}</td>
-        <td> {{document.status ? ('DocumentManagement.DocumentActiveTrue' | translate)  : ('DocumentManagement.DocumentActiveFalse' | translate) }}</td>
+      <tr (click)="DownloadSelectedFile(document.documentName)"
+          *ngFor="let document of filteredDocuments; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td> {{ document.documentName }}</td>
+        <td> {{ document.documentType }}</td>
+        <td> {{ document.createdDate | date:'dd-MM-yyyy HH:mm' }}</td>
+        <td> {{ document.userID }}</td>
+        <td> {{ document.status ? ('DocumentManagement.DocumentActiveTrue' | translate) : ('DocumentManagement.DocumentActiveFalse' | translate) }}</td>
         <td>
-          <button class="btn btn-edit" [ngClass]="{ 'dark-mode': isDarkMode }" (click)="DownloadSelectedFile(document.documentName)"> {{'DocumentManagement.Download' | translate}}</button>
+          <button (click)="DownloadSelectedFile(document.documentName)" [ngClass]="{ 'dark-mode': isDarkMode }"
+                  class="btn btn-edit"> {{ 'DocumentManagement.Download' | translate }}
+          </button>
         </td>
         <td>
-        <button class="btn btn-edit" [ngClass]="{ 'dark-mode': isDarkMode }" (click)="editDocument(document.id)"> {{'DocumentManagement.Edit' | translate}} </button>
-      </td>
-      <td> <button class="btn btn-delete ms-2" [ngClass]="{ 'dark-mode': isDarkMode }" (click)="DeleteDocument(document.documentName)"> {{'DocumentManagement.Delete' | translate}} </button>
-      </td>
+          <button (click)="editDocument(document.id)" [ngClass]="{ 'dark-mode': isDarkMode }"
+                  class="btn btn-edit"> {{ 'DocumentManagement.Edit' | translate }}
+          </button>
+        </td>
+        <td>
+          <button (click)="DeleteDocument(document.documentName)" [ngClass]="{ 'dark-mode': isDarkMode }"
+                  class="btn btn-delete ms-2"> {{ 'DocumentManagement.Delete' | translate }}
+          </button>
+        </td>
       </tr>
       </tbody>
     </table>
-    <div class="upload-section" [ngClass]="{ 'dark-mode': isDarkMode }" *ngIf="dragActivated==true">
+    <div *ngIf="dragActivated==true" [ngClass]="{ 'dark-mode': isDarkMode }" class="upload-section">
       <div class="combo-container">
-      <select id="comboBox" style="width: 200px;" (change)="OnFileType($event)">
-        <option value="" disabled selected>{{'DocumentManagement.SelectOption' | translate}}</option>
-        <option value="Invoice">{{'DocumentManagement.InvoiceOption' | translate}}</option>
-        <option value="Report">{{'DocumentManagement.ReportOption' | translate}}</option>
-        <option value="Administration document">{{'DocumentManagement.AdministrationDocument' | translate}}</option>
-      </select>
-        </div>
-      <div id="drop-area" *ngIf="dragAndDropBox==true">
-        <label for="fileInput" class="custom-buttton">{{'DocumentManagement.ChoseFile' | translate}}</label>
-        <input type="file" id="fileInput" multiple/>
+        <select (change)="OnFileType($event)" id="comboBox" style="width: 200px;">
+          <option disabled selected value="">{{ 'DocumentManagement.SelectOption' | translate }}</option>
+          <option value="Invoice">{{ 'DocumentManagement.InvoiceOption' | translate }}</option>
+          <option value="Report">{{ 'DocumentManagement.ReportOption' | translate }}</option>
+          <option value="Administration document">{{ 'DocumentManagement.AdministrationDocument' | translate }}</option>
+        </select>
       </div>
-        <div class="fileListAndUplaod">
-          <div id="divFileList">
-            <div id="fileList">{{'DocumentManagement.FileNotChosen' | translate}}</div>
-          </div>
-          <div class="upload-btn" *ngIf="fileuploded==true" (click)="uploadFile()">
-
-          </div>
-          <div class="loader" *ngIf="isUploading==true"></div>
+      <div *ngIf="dragAndDropBox==true" id="drop-area">
+        <label class="custom-buttton" for="fileInput">{{ 'DocumentManagement.ChoseFile' | translate }}</label>
+        <input id="fileInput" multiple type="file"/>
+      </div>
+      <div class="fileListAndUplaod">
+        <div id="divFileList">
+          <div id="fileList">{{ 'DocumentManagement.FileNotChosen' | translate }}</div>
         </div>
-      <button class="exit-button" [ngClass]="{ 'dark-mode': isDarkMode }" (click)="closeDropUpload()">{{'DocumentManagement.Exit' | translate}}</button>
+        <div (click)="uploadFile()" *ngIf="fileuploded==true" class="upload-btn">
+
+        </div>
+        <div *ngIf="isUploading==true" class="loader"></div>
+      </div>
+      <button (click)="closeDropUpload()" [ngClass]="{ 'dark-mode': isDarkMode }"
+              class="exit-button">{{ 'DocumentManagement.Exit' | translate }}
+      </button>
     </div>
   </div>
 </div>

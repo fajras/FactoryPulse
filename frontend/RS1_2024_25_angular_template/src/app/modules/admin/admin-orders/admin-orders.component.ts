@@ -27,7 +27,8 @@ export class AdminOrdersComponent implements OnInit {
   filteredOrders: Order[] = [];
   suggestedOrders: string[] = [];
   selectedSuggestionIndex: number = -1;
-  orderFilterOption: OrderFilterOption = 0; // def:CustomerName
+  orderFilterOption: OrderFilterOption = OrderFilterOption.Customer; // def:CustomerName
+  filters = Object.keys(OrderFilterOption).filter(key => isNaN(Number(key)));
 
   //<--
 
@@ -60,7 +61,7 @@ export class AdminOrdersComponent implements OnInit {
     this.orderEndpointService.getOrders().subscribe({
       next: (response: Order[]) => {
         this.orders = response;
-        console.log(response);
+        this.filteredOrders = response;
       },
       error: (err) => {
         this.toastr.error(err.message, "ERROR:");
