@@ -28,21 +28,27 @@
       <div class="search-bar">
         <label class="filter-label" [ngClass]="{ 'dark-mode': isDarkMode }" for="orderFilter">Filter</label>
         <div class="combo-container">
-          <select id="orderFilter" [(ngModel)]="orderFilterOption" style="width: 100px; margin-right:10px">
+          <select id="orderFilter" [(ngModel)]="orderFilterOption" style="width: 100px; margin-right:10px"
+                  (change)="IsFilterSelected=true">
             <option *ngFor="let filter of filters" [value]="filter">
               {{ filter }}
             </option>
           </select>
         </div>
 
-        <div class="search-container">
+        <div class="combo-container" *ngIf="orderFilterOption.toString() == 'Status'">
+          <mat-slide-toggle [aria-label]="StatusFilter">yaaaaaaa</mat-slide-toggle>
+        </div>
+
+        <div class="search-container" *ngIf="orderFilterOption.toString() != 'Status'">
           <input
             #searchInput
             [(ngModel)]="searchQuery"
-            (keyup)="filterOrders()"
+            (input)="filterOrders()"
             class="search-input"
             placeholder="{{'AdminProducts.SearchPlaceholder' | translate }}"
             type="text"
+            [disabled]="!IsFilterSelected"
           />
 
 

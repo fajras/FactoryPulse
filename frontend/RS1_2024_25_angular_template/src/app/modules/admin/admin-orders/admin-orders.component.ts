@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, HostListener, OnInit} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {AuthService} from '../../../services/auth-services/auth.service';
 import {Router} from '@angular/router';
@@ -29,6 +29,8 @@ export class AdminOrdersComponent implements OnInit {
   selectedSuggestionIndex: number = -1;
   orderFilterOption: OrderFilterOption = OrderFilterOption.Customer; // def:CustomerName
   filters = Object.keys(OrderFilterOption).filter(key => isNaN(Number(key)));
+  IsFilterSelected: boolean = false;
+  StatusFilter: string | null = '';
 
   //<--
 
@@ -62,6 +64,8 @@ export class AdminOrdersComponent implements OnInit {
       next: (response: Order[]) => {
         this.orders = response;
         this.filteredOrders = response;
+        this.suggestedOrders = [];
+        this.selectedSuggestionIndex = -1;
       },
       error: (err) => {
         this.toastr.error(err.message, "ERROR:");
@@ -85,36 +89,33 @@ export class AdminOrdersComponent implements OnInit {
 
   filterOrders() {
     const query: string = this.searchQuery.toLowerCase();
-    switch (this.orderFilterOption) {
-      case OrderFilterOption.Customer:
-        this.filteredOrders = this.orders.filter(order => {
-          order.customerName.toLowerCase().includes(query);
-        });
-        this.suggestedOrders = this.filteredOrders
-          .map((order) => order.customerName)
-          .slice(0, 5);
-        this.selectedSuggestionIndex = -1;
-        break;
-      case OrderFilterOption.OrderID:
-        this.filteredOrders = this.orders.filter(order => {
-          order.orderID.toLowerCase().includes(query);
-        });
-        this.suggestedOrders = this.filteredOrders
-          .map((order) => order.orderID)
-          .slice(0, 5);
-        this.selectedSuggestionIndex = -1;
-        break;
-      case OrderFilterOption.Status:
-        this.filteredOrders = this.orders.filter(order => {
-          order.status.toLowerCase().includes(query);
-        });
-        this.suggestedOrders = this.filteredOrders
-          .map((order) => order.status)
-          .slice(0, 5);
-        this.selectedSuggestionIndex = -1;
-        break;
+    if (this.orderFilterOption.toString() == "Customer") {
+      this.filteredOrders = this.orders.filter(order =>
+        order.customerName.toLowerCase().includes(query)
+      );
+      this.suggestedOrders = this.filteredOrders
+        .map((order) => order.customerName)
+        .slice(0, 5);
+      this.selectedSuggestionIndex = -1;
     }
-
+    if (this.orderFilterOption.toString() == 'OrderID') {
+      this.filteredOrders = this.orders.filter((order) =>
+        order.orderID.toLowerCase().includes(query)
+      );
+      this.suggestedOrders = this.filteredOrders
+        .map((order) => order.orderID)
+        .slice(0, 5);
+      this.selectedSuggestionIndex = -1;
+    }
+    if (this.orderFilterOption.toString() == "Status") {
+      this.filteredOrders = this.orders.filter(order =>
+        order.status.includes(query)
+      );
+      this.suggestedOrders = this.filteredOrders
+        .map((order) => order.status)
+        .slice(0, 5);
+      this.selectedSuggestionIndex = -1;
+    }
   }
 
   applySuggestion(suggestion: string) {
@@ -122,5 +123,40 @@ export class AdminOrdersComponent implements OnInit {
     this.filterOrders();
     this.suggestedOrders = [];
     this.selectedSuggestionIndex = -1;
+  }
+
+  @HostListener('document:click', ['$event'])
+  onClickOutside(event: MouseEvent): void {
+    const target = event.target as HTMLElement;
+
+    if (
+      !target.closest('.search-container')
+    ) {
+      this.suggestedOrders = [];
+      this.selectedSuggestionIndex = -1;
+    }
+  }
+
+  @HostListener('keydown', ['$event'])
+  handleKeydown(event: KeyboardEvent): void {
+    if (this.suggestedOrders.length > 0) {
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        this.selectedSuggestionIndex =
+          (this.selectedSuggestionIndex + 1) % this.suggestedOrders.length;
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        this.selectedSuggestionIndex =
+          (this.selectedSuggestionIndex - 1 + this.suggestedOrders.length) %
+          this.suggestedOrders.length;
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        if (this.selectedSuggestionIndex >= 0) {
+          this.applySuggestion(
+            this.suggestedOrders[this.selectedSuggestionIndex]
+          );
+        }
+      }
+    }
   }
 }
