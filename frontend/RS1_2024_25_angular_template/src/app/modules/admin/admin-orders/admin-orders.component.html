@@ -37,7 +37,9 @@
         </div>
 
         <div class="combo-container" *ngIf="orderFilterOption.toString() == 'Status'">
-          <mat-slide-toggle [aria-label]="StatusFilter">yaaaaaaa</mat-slide-toggle>
+          <mat-checkbox [(ngModel)]="isChecked">
+            <span style="color: white;">Active</span>
+          </mat-checkbox>
         </div>
 
         <div class="search-container" *ngIf="orderFilterOption.toString() != 'Status'">

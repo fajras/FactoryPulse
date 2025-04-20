@@ -30,8 +30,7 @@ export class AdminOrdersComponent implements OnInit {
   orderFilterOption: OrderFilterOption = OrderFilterOption.Customer; // def:CustomerName
   filters = Object.keys(OrderFilterOption).filter(key => isNaN(Number(key)));
   IsFilterSelected: boolean = false;
-  StatusFilter: string | null = '';
-
+  isChecked: boolean=false;
   //<--
 
   constructor(
@@ -109,7 +108,7 @@ export class AdminOrdersComponent implements OnInit {
     }
     if (this.orderFilterOption.toString() == "Status") {
       this.filteredOrders = this.orders.filter(order =>
-        order.status.includes(query)
+        order.status == this.isChecked;
       );
       this.suggestedOrders = this.filteredOrders
         .map((order) => order.status)

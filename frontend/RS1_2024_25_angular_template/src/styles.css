@@ -136,6 +136,24 @@
   background-color: #cfd8dc; /* Light gray bar background */
 }
 
+.mat-mdc-checkbox .mdc-checkbox {
+  border-radius: 4px;
+  color: white;
+}
 
+/* Unchecked: white outline */
+.mat-mdc-checkbox .mdc-checkbox__background {
+  border: 2px solid white !important;
+  background-color: transparent !important;
+}
 
+/* Checked: #600808 background */
+.mat-mdc-checkbox.mat-mdc-checkbox-checked .mdc-checkbox__background {
+  background-color: #600808 !important;
+  border-color: #600808 !important;
+}
 
+/* Checkmark: white */
+.mat-mdc-checkbox.mat-mdc-checkbox-checked .mdc-checkbox__checkmark-path {
+  stroke: white !important;
+}

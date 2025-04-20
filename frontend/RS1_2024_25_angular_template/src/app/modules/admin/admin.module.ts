@@ -33,7 +33,7 @@ import {CarouselModule} from 'ngx-owl-carousel-o';
 import {TranslateModule} from '@ngx-translate/core';
 import {MatDialogActions, MatDialogClose, MatDialogContent, MatDialogTitle} from "@angular/material/dialog";
 import {MatButton} from '@angular/material/button';
-import {MatSlideToggle} from '@angular/material/slide-toggle';
+import {MatCheckbox} from '@angular/material/checkbox';
 
 @NgModule({
   declarations: [
@@ -80,7 +80,7 @@ import {MatSlideToggle} from '@angular/material/slide-toggle';
     MatDialogClose,
     MatButton,
     MatDialogTitle,
-    MatSlideToggle
+    MatCheckbox,
   ],
   exports: [
     SideNavComponent,

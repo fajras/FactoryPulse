@@ -479,6 +479,28 @@ label {
   animation: dark-glow 1.5s infinite alternate;
 }
 
+::ng-deep .mat-checkbox-checked .mat-checkbox-background,
+::ng-deep .mat-accent .mat-checkbox-checked .mat-checkbox-background {
+  background-color: #600808 !important; /* Checked box color */
+  border-color: #600808 !important;
+}
+
+::ng-deep .mat-checkbox .mat-checkbox-frame {
+  border-color: white !important; /* Unchecked border color */
+}
+
+::ng-deep .mat-checkbox .mat-checkbox-checkmark-path {
+  stroke: white !important; /* Checkmark color */
+}
+
+::ng-deep .mat-checkbox-checked.mat-checkbox-disabled .mat-checkbox-background {
+  background-color: #600808 !important; /* Disabled + checked state */
+}
+
+::ng-deep .mat-checkbox .mat-checkbox-background {
+  background-color: white !important; /* Base background */
+}
+
 @keyframes glow {
   0% {
     box-shadow: 0 0 5px rgba(255, 0, 0, 0.6), 0 0 10px rgba(255, 0, 0, 0.6);
@@ -496,7 +518,3 @@ label {
     box-shadow: 0 0 20px rgba(255, 255, 255, 0.9), 0 0 30px rgba(255, 255, 255, 0.9);
   }
 }
-
-
-
-
