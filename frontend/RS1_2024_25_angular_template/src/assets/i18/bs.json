@@ -169,7 +169,8 @@
     "MachineName": "Naziv Mašine",
     "Delete": "Obriši",
     "ProductDescription": "Opis Proizvoda",
-    "CloseDescription": "Zatvori Opis"
+    "CloseDescription": "Zatvori Opis",
+    "View": "Pogledaj"
   },
   "AdminProductsAdd": {
     "AddProduct": "Dodaj Proizvod",

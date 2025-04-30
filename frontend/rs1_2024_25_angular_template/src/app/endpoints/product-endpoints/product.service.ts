@@ -24,8 +24,8 @@ export class ProductService {
   createProduct(data: Product): Observable<Product> {
     return this.http.post<Product>(`${this.baseUrl}`+'?AddAuth=true', data);
   }
-  deleteProduct(productID:number):Observable<Product> {
-    return this.http.delete<Product>(`${this.baseUrl}/${productID}`+'?AddAuth=true');
+  deleteProduct(productID:number):Observable<boolean> {
+    return this.http.delete<boolean>(`${this.baseUrl}/${productID}`+'?AddAuth=true');
   }
   getProducts(request : ProductGetAllRequest):Observable<MyPagedList<Product>> {
     const params = buildHttpParams(request);

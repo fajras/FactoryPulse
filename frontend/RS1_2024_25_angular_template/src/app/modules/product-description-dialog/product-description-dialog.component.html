@@ -1,0 +1,16 @@
+<h2 mat-dialog-title>{{ data.productName }}</h2>
+<mat-dialog-content>
+  <owl-carousel-o [options]="customOptions">
+    <ng-container *ngFor="let img of images">
+      <ng-template carouselSlide>
+        <img [src]="img.src" [alt]="img.alt" width="100%" height="auto">
+        <p>{{ data.productDescription }}</p>
+      </ng-template>
+    </ng-container>
+  </owl-carousel-o>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close [ngClass]="{'dark-mode': isDarkMode }"
+          (click)="audioService.playClickAudio()">
+    {{'AdminProducts.CloseDescription' | translate}}</button>
+</mat-dialog-actions>

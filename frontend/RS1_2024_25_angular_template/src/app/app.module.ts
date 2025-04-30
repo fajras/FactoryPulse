@@ -27,6 +27,9 @@ import {CarouselModule} from 'ngx-owl-carousel-o';
 import {TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {TranslateHttpLoader} from '@ngx-translate/http-loader';
 import {LanguageService} from './services/language.service';
+import { ProductDescriptionDialogComponent } from './modules/product-description-dialog/product-description-dialog.component';
+import {MatButton} from '@angular/material/button';
+import {MatDialogActions, MatDialogClose, MatDialogContent, MatDialogTitle} from '@angular/material/dialog';
 initializeApp(environment.firebase);
 
 export function HttpLoaderFactory(http: HttpClient) {
@@ -37,6 +40,7 @@ export function HttpLoaderFactory(http: HttpClient) {
   declarations: [
     AppComponent,
     LandingPageComponent,
+
   ],
   imports: [
     BrowserModule,
@@ -65,7 +69,13 @@ export function HttpLoaderFactory(http: HttpClient) {
     }),
     MatSnackBarModule,
     BrowserModule,
-    CarouselModule
+    CarouselModule,
+    MatButton,
+    MatDialogActions,
+    MatDialogClose,
+    MatDialogContent,
+    MatDialogTitle,
+    ProductDescriptionDialogComponent
   ],
   providers: [LanguageService,
     {

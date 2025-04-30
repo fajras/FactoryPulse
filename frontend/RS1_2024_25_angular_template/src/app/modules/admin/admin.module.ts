@@ -35,6 +35,8 @@ import {
 } from './carousel-holder-component/carousel-holder-component.component';
 import {CarouselModule} from 'ngx-owl-carousel-o';
 import {TranslateModule} from '@ngx-translate/core';
+import {MatDialogActions, MatDialogClose, MatDialogContent, MatDialogTitle} from "@angular/material/dialog";
+import {MatButton} from '@angular/material/button';
 import {WidgetComponent} from "../../../components/widget.component";
 import {MatButton} from '@angular/material/button';
 import {MatMenu, MatMenuItem, MatMenuTrigger} from '@angular/material/menu';
@@ -80,8 +82,12 @@ import {MatMenu, MatMenuItem, MatMenuTrigger} from '@angular/material/menu';
     NgOptimizedImage,
     CarouselModule,
     TranslateModule.forChild(),
-    WidgetComponent,
+    MatDialogContent,
+    MatDialogActions,
+    MatDialogClose,
     MatButton,
+    MatDialogTitle
+    WidgetComponent,
     MatMenu,
     MatMenuItem,
     MatMenuTrigger

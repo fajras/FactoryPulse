@@ -169,7 +169,8 @@
     "MachineName": "Nom de la machine",
     "Delete": "Supprimer",
     "ProductDescription": "Description du produit",
-    "CloseDescription": "Fermer la description"
+    "CloseDescription": "Fermer la description",
+    "View": "Vue"
   },
   "AdminProductsAdd": {
     "AddProduct": "Ajouter un produit",
