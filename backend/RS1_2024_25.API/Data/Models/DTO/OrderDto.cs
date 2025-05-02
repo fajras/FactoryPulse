@@ -1,4 +1,5 @@
 ﻿using RS1_2024_25.API.Data.Models.Domain;
+using RS1_2024_25.API.Helper;
 using System.ComponentModel.DataAnnotations;
 
 namespace RS1_2024_25.API.Data.Models.DTO
@@ -34,5 +35,15 @@ namespace RS1_2024_25.API.Data.Models.DTO
             public bool IsAssignedToCooperator { get; set; }
             public int? AssignedToCooperatorId { get; set; }
         }
+    }
+    public enum OrderFilter
+    {
+        Customer,
+        OrderID,
+        Status
+    }
+    public class OrderGetAllRequest : MyPagedRequest
+    {
+        public OrderFilter Filter { get; set; }
     }
 }

@@ -4,6 +4,13 @@ import {HttpClient} from '@angular/common/http';
 import {CookieService} from 'ngx-cookie-service';
 import {Observable} from 'rxjs';
 import {Order} from '../models/OrderDto';
+import {MyPagedList} from '../helper/My-Paged-List';
+import {MyPagedRequest} from '../helper/my-paged-request';
+import {OrderFilterOption} from '../Enums/OrderFilterEnum';
+
+export interface OrderGetAllRequest extends MyPagedRequest {
+  Filter?: OrderFilterOption
+}
 
 @Injectable({
   providedIn: 'root'
@@ -14,8 +21,8 @@ export class OrderEndpointsService {
   constructor(private http: HttpClient, private cookieService: CookieService) {
   }
 
-  getOrders(): Observable<Order[]> {
-    return this.http.get<Order[]>(`${this.baseUrl}?AddAuth=true`);
+  getOrders(): Observable<MyPagedList<Order>> {
+    return this.http.get<MyPagedList<Order>>(`${this.baseUrl}?AddAuth=true`);
   }
 
   createOrder(data: Order): Observable<Order> {

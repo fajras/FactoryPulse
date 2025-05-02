@@ -30,7 +30,8 @@ export class AdminOrdersComponent implements OnInit {
   orderFilterOption: OrderFilterOption = OrderFilterOption.Customer; // def:CustomerName
   filters = Object.keys(OrderFilterOption).filter(key => isNaN(Number(key)));
   IsFilterSelected: boolean = false;
-  isChecked: boolean=false;
+  isChecked: boolean = false;
+
   //<--
 
   constructor(
@@ -108,11 +109,11 @@ export class AdminOrdersComponent implements OnInit {
     }
     if (this.orderFilterOption.toString() == "Status") {
       this.filteredOrders = this.orders.filter(order =>
-        order.status == this.isChecked;
-      );
-      this.suggestedOrders = this.filteredOrders
-        .map((order) => order.status)
-        .slice(0, 5);
+        // order.status == this.isChecked
+        //  );
+        this.suggestedOrders = this.filteredOrders
+          .map((order) => order.status)
+          .slice(0, 5));
       this.selectedSuggestionIndex = -1;
     }
   }

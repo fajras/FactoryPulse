@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using RS1_2024_25.API.Data;
 using RS1_2024_25.API.Data.Models.Domain;
+using RS1_2024_25.API.Data.Models.DTO;
+using RS1_2024_25.API.Helper;
 using static RS1_2024_25.API.Data.Models.DTO.OrderDto;
 
 namespace RS1_2024_25.API.Endpoints
@@ -47,28 +49,26 @@ namespace RS1_2024_25.API.Endpoints
 
         [HttpGet]
         [Authorize(Roles="Admin,Customer")]
-        public async Task<ActionResult<OrderResponse[]>> GetOrders(CancellationToken cancellationToken)
+        public async Task<ActionResult<MyPagedList<OrderResponse>>> GetOrders([FromQuery] OrderGetAllRequest request,CancellationToken cancellationToken)
         {
             try
             {
-                var orders = await _db.Orders.ToArrayAsync(cancellationToken);
-                List<OrderResponse> response = new List<OrderResponse>();
-                foreach (var order in orders)
+                var ordersQuery = _db.Orders.AsQueryable();
+                var orders = ordersQuery.Select(o=> new OrderResponse()
                 {
-                    response.Add(new OrderResponse()
-                    {
-                        OrderID = order.OrderID,
-                        CustomerID = order.CustomerID,
-                        CustomerName = order.Customer?.CompanyName,
-                        OrderDate = order.OrderDate,
-                        DeliveryDate = order.DeliveryDate,
-                        Status = order.Status,
-                        TotalAmount = order.TotalAmount,
-                        IsAssignedToCooperator = order.IsAssignedToCooperator,
-                        AssignedToCooperatorId = order.AssignedToCooperatorId
-                    });
-                }
-                return Ok(response);
+                    OrderID = o.OrderID,
+                    CustomerID = o.CustomerID,
+                    CustomerName = o.Customer.CompanyName,
+                    OrderDate = o.OrderDate,
+                    DeliveryDate = o.DeliveryDate,
+                    Status = o.Status,
+                    TotalAmount = o.TotalAmount,
+                    IsAssignedToCooperator = o.IsAssignedToCooperator,
+                    AssignedToCooperatorId = o.AssignedToCooperatorId
+                });
+
+                var result = await MyPagedList<OrderResponse>.CreateAsync(orders, Request, cancellationToken);
+                return Ok(result);
             }
             catch (OperationCanceledException)
             {
