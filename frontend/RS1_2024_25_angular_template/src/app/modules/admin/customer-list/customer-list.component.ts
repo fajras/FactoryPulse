@@ -1,21 +1,21 @@
-import {Component, HostListener} from '@angular/core';
-import {User} from '../../../models/user.model';
-import {AuthService} from '../../../services/auth-services/auth.service';
-import {Router} from '@angular/router';
-import {HttpClient} from '@angular/common/http';
-import {ToastrService} from 'ngx-toastr';
+import { Component, HostListener } from '@angular/core';
+import { User } from '../../../models/user.model';
+import { AuthService } from '../../../services/auth-services/auth.service';
+import { Router } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
+import { ToastrService } from 'ngx-toastr';
 import { FormsModule } from '@angular/forms';
-import {ThemeService} from '../../../services/Theme-service/theme.service';
-import {CustomerService} from '../../../endpoints/customer-endpoints/customer.service';
-import {Customer} from '../../../models/customer.model';
-import {MyPagedRequest} from '../../../helper/my-paged-request';
-import {AudioService} from '../../../services/Audio-service/audio-service.service';
+import { ThemeService } from '../../../services/Theme-service/theme.service';
+import { CustomerService } from '../../../endpoints/customer-endpoints/customer.service';
+import { Customer } from '../../../models/customer.model';
+import { MyPagedRequest } from '../../../helper/my-paged-request';
+import { AudioService } from '../../../services/Audio-service/audio-service.service';
 
 @Component({
-    selector: 'app-customer-list',
-    templateUrl: './customer-list.component.html',
-    styleUrl: './customer-list.component.css',
-    standalone: false
+  selector: 'app-customer-list',
+  templateUrl: './customer-list.component.html',
+  styleUrl: './customer-list.component.css',
+  standalone: false,
 })
 export class CustomerListComponent {
   user?: User;
@@ -42,7 +42,7 @@ export class CustomerListComponent {
   ) {}
   isDarkMode: boolean = false;
   ngOnInit(): void {
-    this.themeService.darkMode$.subscribe((mode:boolean) => {
+    this.themeService.darkMode$.subscribe((mode: boolean) => {
       this.isDarkMode = mode;
     });
 
@@ -59,7 +59,6 @@ export class CustomerListComponent {
     this.audioService.playClickAudio();
     this.authService.logout();
     this.router.navigateByUrl('/landing-page');
-
   }
 
   goBack(): void {
@@ -81,7 +80,8 @@ export class CustomerListComponent {
         this.pages = Array.from({ length: this.totalPages }, (_, i) => i + 1);
         this.selectedSuggestionIndex = -1;
       },
-      error: (err) => {        this.audioService.playErrorAudio();
+      error: (err) => {
+        this.audioService.playErrorAudio();
 
         console.error('Failed to load customers:', err);
       },
@@ -89,7 +89,7 @@ export class CustomerListComponent {
   }
   loadPage(event: Event) {
     console.log((event.target as HTMLSelectElement).value);
-    this.pageNumber = parseInt(((event.target as HTMLSelectElement).value), 10);
+    this.pageNumber = parseInt((event.target as HTMLSelectElement).value, 10);
     this.loadCustomers();
   }
   toggleTheme(): void {
@@ -122,29 +122,28 @@ export class CustomerListComponent {
   onClickOutside(event: MouseEvent): void {
     const target = event.target as HTMLElement;
 
-    if (
-      !target.closest('.search-container')
-    ) {
+    if (!target.closest('.search-container')) {
       this.suggestedCustomers = [];
       this.selectedSuggestionIndex = -1;
     }
   }
 
-
   deleteCustomer(customerId: number): void {
     this.customerService.deleteCustomer(customerId).subscribe({
       next: () => {
-        this.customers = this.customers.filter(s => s.id !== customerId);
-        this.filteredCustomers = this.filteredCustomers.filter(s => s.id !== customerId);
+        this.customers = this.customers.filter((s) => s.id !== customerId);
+        this.filteredCustomers = this.filteredCustomers.filter(
+          (s) => s.id !== customerId
+        );
         this.toastr.success('Customer deleted successfully.', 'Success');
       },
-      error: (err) => {        this.audioService.playErrorAudio();
+      error: (err) => {
+        this.audioService.playErrorAudio();
 
         this.toastr.error('Failed to delete customer:', 'Error');
         alert('Failed to delete customer. Please try again later.');
-      }
+      },
     });
-
   }
 
   @HostListener('keydown', ['$event'])

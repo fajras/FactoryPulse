@@ -1,19 +1,18 @@
 import { Component } from '@angular/core';
-import {ActivatedRoute, Router} from '@angular/router';
-import {HttpClient} from '@angular/common/http';
-import {ToastrService} from 'ngx-toastr';
-import {CustomerService} from '../../../endpoints/customer-endpoints/customer.service';
-import {AudioService} from '../../../services/Audio-service/audio-service.service';
+import { ActivatedRoute, Router } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
+import { ToastrService } from 'ngx-toastr';
+import { CustomerService } from '../../../endpoints/customer-endpoints/customer.service';
+import { AudioService } from '../../../services/Audio-service/audio-service.service';
 
 @Component({
-    selector: 'app-customer-edit',
-    templateUrl: './customer-edit.component.html',
-    styleUrl: './customer-edit.component.css',
-    standalone: false
+  selector: 'app-customer-edit',
+  templateUrl: './customer-edit.component.html',
+  styleUrl: './customer-edit.component.css',
+  standalone: false,
 })
 export class CustomerEditComponent {
-  customer: any ;
-
+  customer: any;
 
   constructor(
     private route: ActivatedRoute,
@@ -22,8 +21,6 @@ export class CustomerEditComponent {
     private toastr: ToastrService,
     private customerService: CustomerService,
     private audioService: AudioService
-
-
   ) {}
 
   ngOnInit(): void {
@@ -47,7 +44,6 @@ export class CustomerEditComponent {
     });
   }
 
-
   saveChanges(): void {
     const id = this.route.snapshot.params['id'];
     this.customerService.updateCustomer(id, this.customer).subscribe({
@@ -70,6 +66,5 @@ export class CustomerEditComponent {
 
   goBackOnce() {
     this.router.navigate(['admin/customer-list']);
-
   }
 }

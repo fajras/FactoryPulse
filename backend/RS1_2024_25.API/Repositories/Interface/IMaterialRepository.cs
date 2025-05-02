@@ -10,6 +10,7 @@ namespace RS1_2024_25.API.Repositories.Interface
             Task<Material> AddAsync(Material material);
             Task<Material> UpdateQuantityAsync(int id, decimal quantityAvailable);
             Task<bool> DeleteAsync(int id);
-        }
+        Task<List<Material>> GetLowStockMaterialsAsync();
+    }
     
 }

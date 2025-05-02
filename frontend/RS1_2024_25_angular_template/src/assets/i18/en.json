@@ -18,6 +18,22 @@
     "Facility": "Facilities",
     "Product": "Products"
   },
+  "Dashboard": {
+    "CustomerCount": "Number of customers",
+    "CooperatorCount": "Number of cooperators",
+    "SupplierCount": "Number of suppliers",
+    "MachineStatus": "Machine status",
+    "LowStockMaterials": "Materials below minimum",
+    "TextWidget": "Text widget",
+    "ChartWidget": "Chart",
+    "TableWidget": "Table",
+    "Remove": "Remove",
+    "Material": "Material",
+    "Quantity": "Quantity",
+    "MinLevel": "Min. level",
+    "AddWidget": "Add widget"
+  },
+
   "Common": {
     "Logout": "Logout",
     "Delete": "Delete",
@@ -217,5 +233,4 @@
     "FileNotChosen": "No document(s) chosen!",
     "Exit": "Exit"
   }
-
 }

@@ -222,5 +222,13 @@ namespace RS1_2024_25.API.Endpoints
             await supplierRepository.DeleteSupplierAsync(id);
             return NoContent();
         }
+
+        [HttpGet("count")]
+        [Authorize(Roles = "Admin")]
+        public async Task<ActionResult<int>> GetSupplierCount()
+        {
+            var count = await supplierRepository.GetSupplierCountAsync();
+            return Ok(count);
+        }
     }
 }

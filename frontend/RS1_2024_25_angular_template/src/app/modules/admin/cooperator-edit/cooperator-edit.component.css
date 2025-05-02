@@ -1,11 +1,16 @@
-body, h1, h2, h3, label, button,input {
-  font-family: 'Poppins', sans-serif;
+body,
+h1,
+h2,
+h3,
+label,
+button,
+input {
+  font-family: "Poppins", sans-serif;
   letter-spacing: 1px;
   font-size: large !important;
-
 }
 h2 {
-  color: #A10000;
+  color: #a10000;
   font-size: xx-large !important;
   margin-bottom: 1.5rem;
   letter-spacing: 1px;
@@ -13,8 +18,8 @@ h2 {
   text-transform: uppercase;
 }
 
-
-.btn-primary, .btn-secondary {
+.btn-primary,
+.btn-secondary {
   padding: 0.75rem 1.5rem;
   font-size: 1rem;
   border: none;
@@ -22,16 +27,15 @@ h2 {
   cursor: pointer;
   margin: 0.5rem;
 }
-.registration-container
-{
-  margin:auto;
-  padding:0;
+.registration-container {
+  margin: auto;
+  padding: 0;
 }
 .registration-form {
   margin-top: 0;
 }
 .btn-primary {
-  background-color: #A10000;
+  background-color: #a10000;
   color: white;
 }
 
@@ -46,7 +50,7 @@ h2 {
 
 label {
   text-transform: uppercase;
-  color: #A10000;
+  color: #a10000;
 }
 input.form-control {
   color: white;
@@ -63,9 +67,8 @@ input.form-control {
 }
 
 .error-message {
-  color: #A10000;
+  color: #a10000;
   font-size: 0.9rem;
   margin-top: 5px;
   font-weight: bold;
 }
-

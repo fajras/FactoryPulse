@@ -1,1 +1,83 @@
-<p>main works!</p>
+<div
+  style="
+    margin-bottom: 10px;
+    position: relative;
+    display: inline-block;
+    margin-top: 50px;
+  "
+>
+  <button (click)="showDropdown = !showDropdown">
+    {{ "Dashboard.AddWidget" | translate }}
+  </button>
+
+  <ul
+    *ngIf="showDropdown"
+    style="
+      position: absolute;
+      z-index: 100;
+      background: white;
+      border: 1px solid #ccc;
+      padding: 0;
+      margin: 5px 0 0;
+      list-style: none;
+      width: 220px;
+    "
+  >
+    <li
+      *ngFor="let w of getAvailableWidgets()"
+      (click)="addWidgetById(w.id)"
+      style="padding: 8px 12px; cursor: pointer; border-bottom: 1px solid #eee"
+      (mouseenter)="hovered = w.id"
+      (mouseleave)="hovered = null"
+      [style.backgroundColor]="hovered === w.id ? '#f0f0f0' : 'white'"
+    >
+      {{ w.name | translate }}
+    </li>
+  </ul>
+</div>
+
+<gridster [options]="options">
+  <gridster-item *ngFor="let item of dashboard" [item]="item">
+    <div class="widget-card">
+      <button
+        type="button"
+        class="widget-remove-btn"
+        (click)="removeWidget(item)"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          fill="currentColor"
+          class="bi bi-tools"
+          viewBox="0 0 16 16"
+        >
+          <path
+            d="M1 0 0 1l2.2 3.081a1 1 0 0 0 .815.419h.07a1 1 0 0 1 .708.293l2.675 2.675-2.617 2.654A3.003 3.003 0 0 0 0 13a3 3 0 1 0 5.878-.851l2.654-2.617.968.968-.305.914a1 1 0 0 0 .242 1.023l3.27 3.27a.997.997 0 0 0 1.414 0l1.586-1.586a.997.997 0 0 0 0-1.414l-3.27-3.27a1 1 0 0 0-1.023-.242L10.5 9.5l-.96-.96 2.68-2.643A3.005 3.005 0 0 0 16 3q0-.405-.102-.777l-2.14 2.141L12 4l-.364-1.757L13.777.102a3 3 0 0 0-3.675 3.68L7.462 6.46 4.793 3.793a1 1 0 0 1-.293-.707v-.071a1 1 0 0 0-.419-.814z"
+          />
+        </svg>
+      </button>
+
+      <p class="widget-title">
+        {{ item.name }}
+      </p>
+
+      <div *ngIf="item.type === 'text'"></div>
+
+      <div *ngIf="item.type === 'table' && item.materials?.length">
+        <table class="table table-sm table-bordered mt-2 bg-white text-dark">
+          <tr>
+            <th>{{ "Dashboard.Material" | translate }}</th>
+            <th>{{ "Dashboard.Quantity" | translate }}</th>
+            <th>{{ "Dashboard.MinLevel" | translate }}</th>
+          </tr>
+          <tr *ngFor="let mat of item.materials">
+            <td>{{ mat.materialName }}</td>
+            <td>{{ mat.quantityAvailable }}</td>
+            <td>{{ mat.reorderLevel }}</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </gridster-item>
+</gridster>

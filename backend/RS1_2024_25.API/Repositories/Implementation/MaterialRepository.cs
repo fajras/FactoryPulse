@@ -56,5 +56,12 @@ namespace RS1_2024_25.API.Data.Repositories
             await _context.SaveChangesAsync();
             return true;
         }
+
+        public async Task<List<Material>> GetLowStockMaterialsAsync()
+        {
+            return await _context.Materials
+                .Where(m => m.QuantityAvailable <= m.ReorderLevel)
+                .ToListAsync();
+        }
     }
 }

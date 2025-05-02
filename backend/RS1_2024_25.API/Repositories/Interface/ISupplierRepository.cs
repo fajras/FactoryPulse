@@ -11,5 +11,6 @@ namespace RS1_2024_25.API.Repositories.Interface
         IQueryable<Supplier> GetAllSuppliersAsync(); 
         Task UpdateSupplierAsync(Supplier supplier);
         Task DeleteSupplierAsync(int id);
+        Task<int> GetSupplierCountAsync();
     }
 }

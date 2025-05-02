@@ -13,11 +13,11 @@ using static RS1_2024_25.API.Data.Models.DTO.MachineDto;
 [Route("[controller]")]
 public class MachinesController : ControllerBase
 {
-    private readonly IMachineRepository _repository;
+    private readonly IMachineRepository machineRepository;
 
     public MachinesController(IMachineRepository repository)
     {
-        _repository = repository;
+        machineRepository = repository;
     }
 
     [HttpGet("facility/{facilityId}")]
@@ -25,7 +25,7 @@ public class MachinesController : ControllerBase
 
     public async Task<ActionResult<IEnumerable<MachineDto>>> GetMachinesByFacility(int facilityId)
     {
-        var machines = await _repository.GetAllByFacilityAsync(facilityId);
+        var machines = await machineRepository.GetAllByFacilityAsync(facilityId);
         var result = machines.Select(m => new GetMachineDto
         {
             MachineID=m.MachineID,
@@ -42,7 +42,7 @@ public class MachinesController : ControllerBase
 
     public async Task<ActionResult<MachineDto>> GetById(int id)
     {
-        var machine = await _repository.GetByIdAsync(id);
+        var machine = await machineRepository.GetByIdAsync(id);
         if (machine == null) return NotFound();
 
         return Ok(new GetMachineDto
@@ -66,10 +66,10 @@ public class MachinesController : ControllerBase
             MachineName = dto.MachineName,
             MachineType = dto.MachineType,
             FacilityID = dto.FacilityID,
-            Status = true // Default active status
+            Status = true 
         };
 
-        var created = await _repository.CreateAsync(machine);
+        var created = await machineRepository.CreateAsync(machine);
         return CreatedAtAction(nameof(GetMachinesByFacility), new { facilityId = created.FacilityID }, created);
     }
 
@@ -78,7 +78,7 @@ public class MachinesController : ControllerBase
 
     public async Task<ActionResult> Delete(int id)
     {
-        var deleted = await _repository.DeleteAsync(id);
+        var deleted = await machineRepository.DeleteAsync(id);
         if (!deleted) return NotFound();
 
         return NoContent();

@@ -1,16 +1,17 @@
-import {Component, HostListener} from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { Router } from '@angular/router';
-import {LanguageService} from '../../../../services/language.service';
+import { LanguageService } from '../../../../services/language.service';
 @Component({
-    selector: 'app-side-nav',
-    templateUrl: './side-nav.component.html',
-    styleUrls: ['./side-nav.component.css'],
-    standalone: false
+  selector: 'app-side-nav',
+  templateUrl: './side-nav.component.html',
+  styleUrls: ['./side-nav.component.css'],
+  standalone: false,
 })
 export class SideNavComponent {
-
-  constructor(private router: Router,
-              public languageService: LanguageService) {}
+  constructor(
+    private router: Router,
+    public languageService: LanguageService
+  ) {}
 
   goToPage(pageNumber: number): void {
     switch (pageNumber) {
@@ -92,7 +93,7 @@ export class SideNavComponent {
         case "'":
           this.router.navigate(['admin/facility']);
           break;
-        case "+":
+        case '+':
           this.router.navigate(['admin/admin-products']);
           break;
         default:

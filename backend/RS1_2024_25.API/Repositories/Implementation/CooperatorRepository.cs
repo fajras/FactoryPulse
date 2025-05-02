@@ -53,7 +53,8 @@ namespace RS1_2024_25.API.Repositories.Implementation
             await dbContext.SaveChangesAsync();
             return true;
         }
+        public async Task<int> GetCooperatorCountAsync() => await dbContext.Cooperators.CountAsync();
 
-        
+
     }
 }

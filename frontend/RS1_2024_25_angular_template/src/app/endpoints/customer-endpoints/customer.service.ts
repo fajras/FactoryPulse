@@ -5,22 +5,25 @@ import { MyConfig } from '../../my-config';
 import { Customer } from '../../models/customer.model';
 import { CreateCustomerDto } from '../../models/CreateUserDto';
 import { EditCustomerDto } from '../../models/edit-customer.dto';
-import {MyPagedRequest} from '../../helper/my-paged-request';
-import {buildHttpParams} from '../../helper/http-params.helper';
-import {MyPagedList} from '../../helper/My-Paged-List';
-import {Cooperator} from '../../models/cooperator.model';
+import { MyPagedRequest } from '../../helper/my-paged-request';
+import { buildHttpParams } from '../../helper/http-params.helper';
+import { MyPagedList } from '../../helper/My-Paged-List';
+import { Cooperator } from '../../models/cooperator.model';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class CustomerService {
   private baseUrl = `${MyConfig.api_address}/customer`;
 
   constructor(private http: HttpClient) {}
 
-  getCustomers(request:MyPagedRequest){
+  getCustomers(request: MyPagedRequest) {
     const params = buildHttpParams(request);
-    return this.http.get<MyPagedList<Customer>>(`${this.baseUrl}?AddAuth=true`,{params});
+    return this.http.get<MyPagedList<Customer>>(
+      `${this.baseUrl}?AddAuth=true`,
+      { params }
+    );
   }
   getCustomerById(id: number): Observable<Customer> {
     return this.http.get<Customer>(`${this.baseUrl}/${id}?AddAuth=true`);
@@ -36,5 +39,8 @@ export class CustomerService {
 
   deleteCustomer(id: number): Observable<void> {
     return this.http.delete<void>(`${this.baseUrl}/${id}?AddAuth=true`);
+  }
+  getCustomerCount() {
+    return this.http.get<number>(`${this.baseUrl}/count?AddAuth=true`);
   }
 }

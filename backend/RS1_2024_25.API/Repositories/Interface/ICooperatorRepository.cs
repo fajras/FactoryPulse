@@ -11,5 +11,6 @@ namespace RS1_2024_25.API.Repositories.Interface
         IQueryable<Cooperator> GetAllCooperatorsAsync();
         Task UpdateCooperatorAsync(Cooperator cooperator);
         Task<bool> DeleteCooperatorAsync(int id);
+        Task<int> GetCooperatorCountAsync();
     }
 }

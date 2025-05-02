@@ -18,6 +18,21 @@
     "Facility": "Installation",
     "Products": "Produits"
   },
+  "Dashboard": {
+    "CustomerCount": "Nombre de clients",
+    "CooperatorCount": "Nombre de coopérants",
+    "SupplierCount": "Nombre de fournisseurs",
+    "MachineStatus": "Statut des machines",
+    "LowStockMaterials": "Matériaux en dessous du minimum",
+    "TextWidget": "Affichage texte",
+    "ChartWidget": "Graphique",
+    "TableWidget": "Tableau",
+    "Remove": "Supprimer",
+    "Material": "Matériau",
+    "Quantity": "Quantité",
+    "MinLevel": "Niveau min.",
+    "AddWidget": "Ajouter un widget"
+  },
   "Common": {
     "Logout": "Déconnexion",
     "Delete": "Supprimer",

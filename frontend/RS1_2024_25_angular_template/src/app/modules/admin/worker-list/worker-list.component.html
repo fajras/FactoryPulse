@@ -1,7 +1,11 @@
 <div class="landing-container">
   <!-- Sidebar -->
   <aside class="side-nav">
-    <img class="logo" src="/assets/img/loogooo-removebg-preview.png" alt="Logo">
+    <img
+      class="logo"
+      src="/assets/img/loogooo-removebg-preview.png"
+      alt="Logo"
+    />
     <app-side-nav></app-side-nav>
   </aside>
 
@@ -11,16 +15,24 @@
     <div class="user-actions">
       <span class="user-email">{{ user?.email }}</span>
       <button class="btn btn-primary logout-btn ms-3" (click)="onLogout()">
-        {{ 'WorkerList.Logout' | translate }}
+        {{ "WorkerList.Logout" | translate }}
       </button>
     </div>
 
     <!-- Main Section -->
     <main class="main">
       <button type="button" (click)="goBack()" class="btn-back">
-        <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="currentColor" class="bi bi-tools" viewBox="0 0 16 16">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="35"
+          height="35"
+          fill="currentColor"
+          class="bi bi-tools"
+          viewBox="0 0 16 16"
+        >
           <path
-            d="M1 0 0 1l2.2 3.081a1 1 0 0 0 .815.419h.07a1 1 0 0 1 .708.293l2.675 2.675-2.617 2.654A3.003 3.003 0 0 0 0 13a3 3 0 1 0 5.878-.851l2.654-2.617.968.968-.305.914a1 1 0 0 0 .242 1.023l3.27 3.27a.997.997 0 0 0 1.414 0l1.586-1.586a.997.997 0 0 0 0-1.414l-3.27-3.27a1 1 0 0 0-1.023-.242L10.5 9.5l-.96-.96 2.68-2.643A3.005 3.005 0 0 0 16 3q0-.405-.102-.777l-2.14 2.141L12 4l-.364-1.757L13.777.102a3 3 0 0 0-3.675 3.68L7.462 6.46 4.793 3.793a1 1 0 0 1-.293-.707v-.071a1 1 0 0 0-.419-.814z" />
+            d="M1 0 0 1l2.2 3.081a1 1 0 0 0 .815.419h.07a1 1 0 0 1 .708.293l2.675 2.675-2.617 2.654A3.003 3.003 0 0 0 0 13a3 3 0 1 0 5.878-.851l2.654-2.617.968.968-.305.914a1 1 0 0 0 .242 1.023l3.27 3.27a.997.997 0 0 0 1.414 0l1.586-1.586a.997.997 0 0 0 0-1.414l-3.27-3.27a1 1 0 0 0-1.023-.242L10.5 9.5l-.96-.96 2.68-2.643A3.005 3.005 0 0 0 16 3q0-.405-.102-.777l-2.14 2.141L12 4l-.364-1.757L13.777.102a3 3 0 0 0-3.675 3.68L7.462 6.46 4.793 3.793a1 1 0 0 1-.293-.707v-.071a1 1 0 0 0-.419-.814z"
+          />
         </svg>
       </button>
 
@@ -39,7 +51,8 @@
             <li
               *ngFor="let suggestion of suggestedWorkers; let i = index"
               [class.active]="i === selectedSuggestionIndex"
-              (click)="applySuggestion(suggestion)">
+              (click)="applySuggestion(suggestion)"
+            >
               {{ suggestion }}
             </li>
           </ul>
@@ -47,85 +60,119 @@
       </div>
 
       <!-- Table -->
-      <table class="table table-striped" [ngClass]="{ 'dark-mode': isDarkMode }">
+      <table
+        class="table table-striped"
+        [ngClass]="{ 'dark-mode': isDarkMode }"
+      >
         <thead>
-        <tr style="background-color: #600808; color: #ffffff;">
-          <th>#</th>
-          <th>{{ 'WorkerList.FirstName' | translate }}</th>
-          <th>{{ 'WorkerList.LastName' | translate }}</th>
-          <th>{{ 'WorkerList.Position' | translate }}</th>
-          <th>{{ 'WorkerList.Email' | translate }}</th>
-          <th>{{ 'WorkerList.PhoneNumber' | translate }}</th>
-          <th>
-            <div class="combo-container">
-            <select id="PageSelect"  style="width: 50px;"  (change)="loadPage($event)">
-              <option value="{{i}}" *ngFor="let i of pages">{{i}}</option>
-            </select>
-          </div>
-          </th>
-          <th>
-            <i
-              class="bi bi-lightbulb-fill toggle-theme"
-              style="margin-left: 50px"
-              [ngClass]="{ 'dark-icon': isDarkMode, 'light-icon': !isDarkMode }"
-              (click)="themeService.toggleTheme()">
-            </i>
-          </th>
-        </tr>
+          <tr style="background-color: #600808; color: #ffffff">
+            <th>#</th>
+            <th>{{ "WorkerList.FirstName" | translate }}</th>
+            <th>{{ "WorkerList.LastName" | translate }}</th>
+            <th>{{ "WorkerList.Position" | translate }}</th>
+            <th>{{ "WorkerList.Email" | translate }}</th>
+            <th>{{ "WorkerList.PhoneNumber" | translate }}</th>
+            <th>
+              <div class="combo-container">
+                <select
+                  id="PageSelect"
+                  style="width: 50px"
+                  (change)="loadPage($event)"
+                >
+                  <option value="{{ i }}" *ngFor="let i of pages">
+                    {{ i }}
+                  </option>
+                </select>
+              </div>
+            </th>
+            <th>
+              <i
+                class="bi bi-lightbulb-fill toggle-theme"
+                style="margin-left: 50px"
+                [ngClass]="{
+                  'dark-icon': isDarkMode,
+                  'light-icon': !isDarkMode
+                }"
+                (click)="themeService.toggleTheme()"
+              >
+              </i>
+            </th>
+          </tr>
         </thead>
         <tbody>
-        <tr *ngFor="let worker of filteredWorkers; let i = index">
-          <td>{{ i + 1 }}</td>
-          <td>
-            <input
-              [(ngModel)]="worker.firstName"
-              class="form-control-worker"
-              [ngClass]="{ 'dark-mode': isDarkMode, 'invalid-input': worker.invalid && !worker.firstName }"
-              (blur)="updateWorker(worker)" />
-          </td>
+          <tr *ngFor="let worker of filteredWorkers; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>
+              <input
+                [(ngModel)]="worker.firstName"
+                class="form-control-worker"
+                [ngClass]="{
+                  'dark-mode': isDarkMode,
+                  'invalid-input': worker.invalid && !worker.firstName
+                }"
+                (blur)="updateWorker(worker)"
+              />
+            </td>
 
-          <td>
-            <input
-              [(ngModel)]="worker.lastName"
-              class="form-control-worker"
-              [ngClass]="{ 'dark-mode': isDarkMode, 'invalid-input': worker.invalid && !worker.lastName }"
-              (blur)="updateWorker(worker)" />
-          </td>
+            <td>
+              <input
+                [(ngModel)]="worker.lastName"
+                class="form-control-worker"
+                [ngClass]="{
+                  'dark-mode': isDarkMode,
+                  'invalid-input': worker.invalid && !worker.lastName
+                }"
+                (blur)="updateWorker(worker)"
+              />
+            </td>
 
-          <td>
-            <input
-              [(ngModel)]="worker.email"
-              class="form-control-worker"
-              [ngClass]="{ 'dark-mode': isDarkMode, 'invalid-input': worker.invalid && !worker.email }"
-              (blur)="updateWorker(worker)" />
-          </td>
+            <td>
+              <input
+                [(ngModel)]="worker.email"
+                class="form-control-worker"
+                [ngClass]="{
+                  'dark-mode': isDarkMode,
+                  'invalid-input': worker.invalid && !worker.email
+                }"
+                (blur)="updateWorker(worker)"
+              />
+            </td>
 
-          <td>
-            <input
-              [(ngModel)]="worker.phoneNumber"
-              class="form-control-worker"
-              [ngClass]="{ 'dark-mode': isDarkMode, 'invalid-input': worker.invalid && !worker.phoneNumber }"
-              (blur)="updateWorker(worker)" />
-          </td>
+            <td>
+              <input
+                [(ngModel)]="worker.phoneNumber"
+                class="form-control-worker"
+                [ngClass]="{
+                  'dark-mode': isDarkMode,
+                  'invalid-input': worker.invalid && !worker.phoneNumber
+                }"
+                (blur)="updateWorker(worker)"
+              />
+            </td>
 
-          <td>
-            <input
-              [(ngModel)]="worker.position"
-              class="form-control-worker"
-              [ngClass]="{ 'dark-mode': isDarkMode, 'invalid-input': worker.invalid && !worker.position }"
-              (blur)="updateWorker(worker)" />
-          </td>
+            <td>
+              <input
+                [(ngModel)]="worker.position"
+                class="form-control-worker"
+                [ngClass]="{
+                  'dark-mode': isDarkMode,
+                  'invalid-input': worker.invalid && !worker.position
+                }"
+                (blur)="updateWorker(worker)"
+              />
+            </td>
 
-          <td>
-
-          </td>
-          <td>
-            <button class="btn btn-delete ms-2"  [ngClass]="{ 'dark-mode': isDarkMode }" (click)="deleteWorker(worker.workerID)">
-              {{ 'WorkerList.Delete' | translate }}
-            </button>
-
-          </td>
-        </tr>
+            <td></td>
+            <td>
+              <button
+                class="btn btn-delete ms-2"
+                [ngClass]="{ 'dark-mode': isDarkMode }"
+                (click)="deleteWorker(worker.workerID)"
+              >
+                {{ "WorkerList.Delete" | translate }}
+              </button>
+            </td>
+          </tr>
         </tbody>
       </table>
     </main>

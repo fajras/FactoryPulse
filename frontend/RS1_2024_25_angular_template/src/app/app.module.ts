@@ -1,35 +1,38 @@
-import {NgModule} from '@angular/core';
-import {BrowserModule} from '@angular/platform-browser';
-import {AppRoutingModule} from './app-routing.module';
-import {AppComponent} from './app.component';
-import {HTTP_INTERCEPTORS, HttpClient} from '@angular/common/http';
-import {MyAuthInterceptor} from './services/auth-services/my-auth-interceptor.service';
-import {MyAuthService} from './services/auth-services/my-auth.service';
-import {SharedModule} from './modules/shared/shared.module';
+import { NgModule } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+import { AppRoutingModule } from './app-routing.module';
+import { AppComponent } from './app.component';
+import { HTTP_INTERCEPTORS, HttpClient } from '@angular/common/http';
+import { MyAuthInterceptor } from './services/auth-services/my-auth-interceptor.service';
+import { MyAuthService } from './services/auth-services/my-auth.service';
+import { SharedModule } from './modules/shared/shared.module';
 import { HttpClientModule } from '@angular/common/http';
-import { AuthModule} from './modules/auth/auth.module';
+import { AuthModule } from './modules/auth/auth.module';
 import { LandingPageComponent } from './modules/landing-page/landing-page/landing-page.component';
-import {AdminModule} from './modules/admin/admin.module';
-import {RouterModule} from '@angular/router';
-import {WorkerModule} from './modules/worker/worker.module';
-import {SupplierModule} from './modules/supplier/supplier.module';
-import {CustomerModule} from './modules/customer/customer.module';
-import {CooperatorModule} from './modules/cooperator/cooperator.module';
+import { AdminModule } from './modules/admin/admin.module';
+import { RouterModule } from '@angular/router';
+import { WorkerModule } from './modules/worker/worker.module';
+import { SupplierModule } from './modules/supplier/supplier.module';
+import { CustomerModule } from './modules/customer/customer.module';
+import { CooperatorModule } from './modules/cooperator/cooperator.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ToastrModule } from 'ngx-toastr';
-import {MatSnackBarModule} from '@angular/material/snack-bar';
-import { environment } from "../environments/environment";
-import { initializeApp } from "firebase/app";
-import {AuthInterceptor} from './interceptors/auth.interceptor';
-import {CarouselModule} from 'ngx-owl-carousel-o';
-
-
-import {TranslateLoader, TranslateModule} from '@ngx-translate/core';
-import {TranslateHttpLoader} from '@ngx-translate/http-loader';
-import {LanguageService} from './services/language.service';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { environment } from '../environments/environment';
+import { initializeApp } from 'firebase/app';
+import { AuthInterceptor } from './interceptors/auth.interceptor';
+import { CarouselModule } from 'ngx-owl-carousel-o';
+import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { LanguageService } from './services/language.service';
 import { ProductDescriptionDialogComponent } from './modules/product-description-dialog/product-description-dialog.component';
-import {MatButton} from '@angular/material/button';
-import {MatDialogActions, MatDialogClose, MatDialogContent, MatDialogTitle} from '@angular/material/dialog';
+import { MatButton } from '@angular/material/button';
+import {
+  MatDialogActions,
+  MatDialogClose,
+  MatDialogContent,
+  MatDialogTitle,
+} from '@angular/material/dialog';
 initializeApp(environment.firebase);
 
 export function HttpLoaderFactory(http: HttpClient) {
@@ -37,11 +40,7 @@ export function HttpLoaderFactory(http: HttpClient) {
 }
 
 @NgModule({
-  declarations: [
-    AppComponent,
-    LandingPageComponent,
-
-  ],
+  declarations: [AppComponent, LandingPageComponent],
   imports: [
     BrowserModule,
     AppRoutingModule,
@@ -64,8 +63,8 @@ export function HttpLoaderFactory(http: HttpClient) {
       loader: {
         provide: TranslateLoader,
         useFactory: HttpLoaderFactory,
-        deps: [HttpClient]
-      }
+        deps: [HttpClient],
+      },
     }),
     MatSnackBarModule,
     BrowserModule,
@@ -75,16 +74,17 @@ export function HttpLoaderFactory(http: HttpClient) {
     MatDialogClose,
     MatDialogContent,
     MatDialogTitle,
-    ProductDescriptionDialogComponent
+    ProductDescriptionDialogComponent,
   ],
-  providers: [LanguageService,
+  providers: [
+    LanguageService,
     {
       provide: HTTP_INTERCEPTORS,
       useClass: AuthInterceptor,
-      multi:true
+      multi: true,
     },
-    MyAuthService
+    MyAuthService,
   ],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
 })
-export class AppModule { }
+export class AppModule {}

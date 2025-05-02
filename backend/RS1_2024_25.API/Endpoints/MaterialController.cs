@@ -7,6 +7,7 @@ using static RS1_2024_25.API.Repositories.Interface.IMaterialRepository;
 using RS1_2024_25.API.Repositories.Interface;
 using Microsoft.AspNetCore.Authorization;
 using RS1_2024_25.API.Helper;
+using RS1_2024_25.API.Data.Repositories;
 
 namespace RS1_2024_25.API.Controllers
 {
@@ -15,18 +16,18 @@ namespace RS1_2024_25.API.Controllers
     public class MaterialController : ControllerBase
     {
 
-        private readonly IMaterialRepository _repository;
+        private readonly IMaterialRepository materialRepository;
 
         public MaterialController(IMaterialRepository repository)
         {
-            _repository = repository;
+            materialRepository = repository;
         }
 
         [HttpGet]
         [Authorize(Roles = "Admin")]
         public async Task<ActionResult<IEnumerable<MaterialReadDTO>>> GetAll([FromQuery] MyPagedRequest request, CancellationToken cancellationToken = default)
         {
-            var query = _repository.GetAllAsync()
+            var query = materialRepository.GetAllAsync()
                .Select(m => new MaterialReadDTO
                {
                    MaterialID = m.MaterialID,
@@ -41,13 +42,11 @@ namespace RS1_2024_25.API.Controllers
             return Ok(result);
         }
 
-
         [HttpGet("{id}")]
         [Authorize(Roles = "Admin")]
-
         public async Task<ActionResult<MaterialReadDTO>> GetById(int id)
         {
-            var material = await _repository.GetByIdAsync(id);
+            var material = await materialRepository.GetByIdAsync(id);
             if (material == null) return NotFound();
 
             return Ok(new MaterialReadDTO
@@ -63,7 +62,6 @@ namespace RS1_2024_25.API.Controllers
 
         [HttpPost]
         [Authorize(Roles = "Admin")]
-
         public async Task<ActionResult<MaterialReadDTO>> Add(MaterialCreateDTO dto)
         {
             var material = new Material
@@ -75,7 +73,7 @@ namespace RS1_2024_25.API.Controllers
                 Status = dto.QuantityAvailable > 0
             };
 
-            var createdMaterial = await _repository.AddAsync(material);
+            var createdMaterial = await materialRepository.AddAsync(material);
 
             return CreatedAtAction(nameof(GetById), new { id = createdMaterial.MaterialID }, new MaterialReadDTO
             {
@@ -93,7 +91,7 @@ namespace RS1_2024_25.API.Controllers
 
         public async Task<ActionResult<MaterialReadDTO>> UpdateQuantity(int id, MaterialUpdateDTO dto)
         {
-            var updatedMaterial = await _repository.UpdateQuantityAsync(id, dto.QuantityAvailable);
+            var updatedMaterial = await materialRepository.UpdateQuantityAsync(id, dto.QuantityAvailable);
             if (updatedMaterial == null) return NotFound();
 
             return Ok(new MaterialReadDTO
@@ -112,10 +110,18 @@ namespace RS1_2024_25.API.Controllers
 
         public async Task<IActionResult> Delete(int id)
         {
-            var result = await _repository.DeleteAsync(id);
+            var result = await materialRepository.DeleteAsync(id);
             if (!result) return NotFound();
 
             return NoContent();
+        }
+
+        [HttpGet("low-stock")]
+        [Authorize(Roles = "Admin")]
+        public async Task<ActionResult<List<Material>>> GetLowStockMaterials()
+        {
+            var list = await materialRepository.GetLowStockMaterialsAsync();
+            return Ok(list);
         }
     }
 }

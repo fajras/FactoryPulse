@@ -45,7 +45,6 @@ namespace RS1_2024_25.API.Endpoints
                    Email = c.User.Email,
                    PhoneNumber = c.User.PhoneNumber
                });
-
             var result = await MyPagedList<GetAllCooperatorsDto>.CreateAsync(query, request, cancellationToken);
             return Ok(result);
         }
@@ -55,7 +54,6 @@ namespace RS1_2024_25.API.Endpoints
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
-
             var cooperator = new Cooperator
             {
                 User = new User
@@ -73,23 +71,18 @@ namespace RS1_2024_25.API.Endpoints
                 CooperatorIdNumber = cooperatorDto.CooperatorIdNumber,
           
             };
-
             var user = new IdentityUser
             {
                 UserName = $"{cooperatorDto.FirstName}.{cooperatorDto.LastName}",
                 Email = cooperatorDto.Email?.Trim()
             };
-
             var identityResult = await userManager.CreateAsync(user, cooperatorDto.Password);
             if (!identityResult.Succeeded)
             {
                 return BadRequest(identityResult.Errors);
             }
-
             await userManager.AddToRoleAsync(user, "Cooperator");
-
             await cooperatorRepository.CreateCooperatorAsync(cooperator);
-
             return CreatedAtAction(nameof(GetCooperatorById), new { id = cooperator.CooperatorID }, cooperator);
         }
 
@@ -102,7 +95,6 @@ namespace RS1_2024_25.API.Endpoints
             {
                 return NotFound();
             }
-
             var cooperatorDto = new CooperatorDto
             {
                 CooperatorID = cooperator.CooperatorID,
@@ -148,19 +140,22 @@ namespace RS1_2024_25.API.Endpoints
 
         [HttpDelete("{id}")]
         [Authorize(Roles = "Admin")]
-
         public async Task<IActionResult> DeleteCooperator(int id)
         {
             var cooperator  = await cooperatorRepository.GetCooperatorByIdAsync(id);
-
             if (cooperator == null)
             {
                 return NotFound();
             }
-
             await cooperatorRepository.DeleteCooperatorAsync(id);
             return NoContent();
-          
+        }
+        [HttpGet("count")]
+        [Authorize(Roles = "Admin")]
+        public async Task<ActionResult<int>> GetCooperatorCount()
+        {
+            var count = await cooperatorRepository.GetCooperatorCountAsync();
+            return Ok(count);
         }
     }
   

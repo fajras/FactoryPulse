@@ -1,7 +1,7 @@
 {
   "WORKER": {
-  "TASKS": "Zadaci",
-  "DASHBOARD": "Kontrolna ploča"
+    "TASKS": "Zadaci",
+    "DASHBOARD": "Kontrolna ploča"
   },
   "LOGOUT": "Odjava",
   "Admin": {
@@ -39,6 +39,22 @@
     "ReorderLevel": "Nivo naručivanja",
     "AddButton": "Dodaj materijal"
   },
+  "Dashboard": {
+    "CustomerCount": "Broj kupaca",
+    "CooperatorCount": "Broj kooperanata",
+    "SupplierCount": "Broj dobavljača",
+    "MachineStatus": "Status mašina",
+    "LowStockMaterials": "Materijali ispod minimuma",
+    "TextWidget": "Tekstualni prikaz",
+    "ChartWidget": "Grafikon",
+    "TableWidget": "Tabela",
+    "Remove": "Ukloni",
+    "Material": "Materijal",
+    "Quantity": "Količina",
+    "MinLevel": "Min. nivo",
+    "AddWidget": "Dodaj widget"
+  },
+
   "CooperatorEdit": {
     "EditCooperator": "Uredi kooperanta",
     "Name": "Naziv kooperanta",
@@ -182,7 +198,7 @@
     "FacilityName": "Naziv Pogona",
     "MachineName": "Naziv Mašine",
     "ProductDescription": "Opis Proizvoda",
-    "ProductImages" : "Slike Proizvoda",
+    "ProductImages": "Slike Proizvoda",
     "Close": "Zatvori",
     "MaterialError": "Odabir materijala je obavezan!",
     "ProductNameError": "Naziv proizvoda je obavezan!",
@@ -190,7 +206,7 @@
     "ProductImagesError": "Slike proizvoda su obavezne!",
     "UnitPriceError": "Cijena proizvoda je obavezna!",
     "ProcessError": "Definisanje procesa proizvodnje je obavezno!",
-    "CategoryError" : "Unos kategorije je obavezno!",
+    "CategoryError": "Unos kategorije je obavezno!",
     "FacilityError": "Odabir pogona je obavezan!",
     "MachineError": "Odabir mašine za proizvodnju je obavezno!",
     "ProductFormError": "Forma nije validna. Molimo vas popunite sva polja!"

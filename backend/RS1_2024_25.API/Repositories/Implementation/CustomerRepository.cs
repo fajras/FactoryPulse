@@ -56,5 +56,10 @@ namespace RS1_2024_25.API.Repositories.Implementation
 
           
         }
+        public async Task<int> GetCustomerCountAsync()
+        {
+            return await dbContext.Customers.CountAsync();
+        }
+
     }
 }

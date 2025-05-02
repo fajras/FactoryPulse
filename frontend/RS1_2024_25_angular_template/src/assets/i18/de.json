@@ -18,6 +18,21 @@
     "Facility": "Einrichtung",
     "Products": "Produkte"
   },
+  "Dashboard": {
+    "CustomerCount": "Anzahl der Kunden",
+    "CooperatorCount": "Anzahl der Kooperationspartner",
+    "SupplierCount": "Anzahl der Lieferanten",
+    "MachineStatus": "Maschinenstatus",
+    "LowStockMaterials": "Materialien unter Mindestbestand",
+    "TextWidget": "Textanzeige",
+    "ChartWidget": "Diagramm",
+    "TableWidget": "Tabelle",
+    "Remove": "Entfernen",
+    "Material": "Material",
+    "Quantity": "Menge",
+    "MinLevel": "Mindestbestand",
+    "AddWidget": "Widget hinzufügen"
+  },
   "Common": {
     "Logout": "Abmelden",
     "Delete": "Löschen",
@@ -41,22 +56,22 @@
   },
 
   "CooperatorEdit": {
-  "EditCooperator": "Kooperationspartner bearbeiten",
-  "Name": "Name des Kooperationspartners",
-  "NameRequired": "Name des Kooperationspartners ist erforderlich.",
-  "IDNumber": "ID",
-  "IDNumberRequired": "Identifikationsnummer ist erforderlich.",
-  "FirstName": "Vorname",
-  "FirstNameRequired": "Vorname ist erforderlich.",
-  "LastName": "Nachname",
-  "LastNameRequired": "Nachname ist erforderlich.",
-  "Email": "E-Mail",
-  "EmailRequired": "Eine gültige E-Mail-Adresse ist erforderlich.",
-  "PhoneNumber": "Telefonnummer",
-  "PhoneNumberRequired": "Telefonnummer ist erforderlich.",
-  "SaveChanges": "Änderungen speichern",
-  "Close": "Schließen"
-},
+    "EditCooperator": "Kooperationspartner bearbeiten",
+    "Name": "Name des Kooperationspartners",
+    "NameRequired": "Name des Kooperationspartners ist erforderlich.",
+    "IDNumber": "ID",
+    "IDNumberRequired": "Identifikationsnummer ist erforderlich.",
+    "FirstName": "Vorname",
+    "FirstNameRequired": "Vorname ist erforderlich.",
+    "LastName": "Nachname",
+    "LastNameRequired": "Nachname ist erforderlich.",
+    "Email": "E-Mail",
+    "EmailRequired": "Eine gültige E-Mail-Adresse ist erforderlich.",
+    "PhoneNumber": "Telefonnummer",
+    "PhoneNumberRequired": "Telefonnummer ist erforderlich.",
+    "SaveChanges": "Änderungen speichern",
+    "Close": "Schließen"
+  },
   "CooperatorList": {
     "SearchPlaceholder": "Nach Kooperationspartner suchen...",
     "CooperatorName": "Name des Kooperationspartners",
@@ -171,7 +186,7 @@
     "Delete": "Löschen",
     "ProductDescription": "Produktbeschreibung",
     "CloseDescription": "Beschreibung schließen",
-    "View":"Ansicht"
+    "View": "Ansicht"
   },
   "AdminProductsAdd": {
     "AddProduct": "Produkt hinzufügen",
@@ -218,6 +233,4 @@
     "FileNotChosen": "Kein Dokument ausgewählt!",
     "Exit": "Beenden"
   }
-
 }
-

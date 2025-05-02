@@ -51,5 +51,7 @@ namespace RS1_2024_25.API.Repositories.Implementation
                 await dbContext.SaveChangesAsync();
             }
         }
+
+        public async Task<int> GetSupplierCountAsync() => await dbContext.Suppliers.CountAsync();
     }
 }

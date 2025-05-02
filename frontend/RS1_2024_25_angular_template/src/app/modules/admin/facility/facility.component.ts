@@ -3,17 +3,22 @@ import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { AuthService } from '../../../services/auth-services/auth.service';
 import { User } from '../../../models/user.model';
-import {ToastrService} from 'ngx-toastr';
-import {ThemeService} from '../../../services/Theme-service/theme.service';
-import {Facility, FacilityEndpointService, Machine,Location} from '../../../endpoints/facility-endpoint/facility-endpoint.service';
-import {MyPagedRequest} from '../../../helper/my-paged-request';
-import {AudioService} from '../../../services/Audio-service/audio-service.service';
+import { ToastrService } from 'ngx-toastr';
+import { ThemeService } from '../../../services/Theme-service/theme.service';
+import {
+  Facility,
+  FacilityEndpointService,
+  Machine,
+  Location,
+} from '../../../endpoints/facility-endpoint/facility-endpoint.service';
+import { MyPagedRequest } from '../../../helper/my-paged-request';
+import { AudioService } from '../../../services/Audio-service/audio-service.service';
 
 @Component({
-    selector: 'app-facility',
-    templateUrl: './facility.component.html',
-    styleUrls: ['./facility.component.css'],
-    standalone: false
+  selector: 'app-facility',
+  templateUrl: './facility.component.html',
+  styleUrls: ['./facility.component.css'],
+  standalone: false,
 })
 export class FacilityListComponent {
   facilities: Facility[] = [];
@@ -33,18 +38,17 @@ export class FacilityListComponent {
   totalItems: number = 0;
   pages: number[] = [];
 
-
   constructor(
     private authService: AuthService,
     private router: Router,
     private http: HttpClient,
     private toastr: ToastrService,
-    public  themeService: ThemeService,
+    public themeService: ThemeService,
     private facilityService: FacilityEndpointService,
     private audioService: AudioService
   ) {}
   ngOnInit(): void {
-    this.themeService.darkMode$.subscribe((mode:boolean) => {
+    this.themeService.darkMode$.subscribe((mode: boolean) => {
       this.isDarkMode = mode;
     });
 
@@ -103,7 +107,7 @@ export class FacilityListComponent {
 
   loadPage(event: Event) {
     console.log((event.target as HTMLSelectElement).value);
-    this.pageNumber = parseInt(((event.target as HTMLSelectElement).value), 10);
+    this.pageNumber = parseInt((event.target as HTMLSelectElement).value, 10);
     this.loadFacilities();
   }
 
@@ -111,10 +115,11 @@ export class FacilityListComponent {
     this.isDarkMode = !this.isDarkMode;
   }
   getLocationDetails(locationID: number): string {
-    const location = this.locations.find(loc => loc.locationID === locationID);
+    const location = this.locations.find(
+      (loc) => loc.locationID === locationID
+    );
     return location ? `${location.country}, ${location.city}` : 'Unknown';
   }
-
 
   filterFacilities(): void {
     const query = this.searchQuery.toLowerCase();
@@ -139,21 +144,22 @@ export class FacilityListComponent {
   onClickOutside(event: MouseEvent): void {
     const target = event.target as HTMLElement;
 
-    if (
-      !target.closest('.search-container')
-    ) {
+    if (!target.closest('.search-container')) {
       this.suggestedFacilities = [];
       this.selectedSuggestionIndex = -1;
     }
   }
 
-
   deleteFacility(facilityID: number): void {
-    console.log(facilityID)
+    console.log(facilityID);
     this.facilityService.deleteFacility(facilityID).subscribe({
       next: () => {
-        this.facilities = this.facilities.filter(s => s.facilityID !== facilityID);
-        this.filterFacility = this.filterFacility.filter(s => s.facilityID !== facilityID);
+        this.facilities = this.facilities.filter(
+          (s) => s.facilityID !== facilityID
+        );
+        this.filterFacility = this.filterFacility.filter(
+          (s) => s.facilityID !== facilityID
+        );
 
         this.toastr.success('Facility deleted successfully.', 'Success');
       },
@@ -166,7 +172,6 @@ export class FacilityListComponent {
     });
   }
 
-
   updateFacility(facility: Facility): void {
     if (
       !facility.facilityName?.trim() ||
@@ -176,42 +181,47 @@ export class FacilityListComponent {
       facility.invalid = true;
       this.audioService.playErrorAudio();
 
-      this.toastr.error('All fields are required before updating!', 'Validation Error');
+      this.toastr.error(
+        'All fields are required before updating!',
+        'Validation Error'
+      );
       return;
     }
 
     facility.invalid = false;
-    this.facilityService.updateFacility(facility.facilityID, facility).subscribe({
-      next: () => {
-        this.toastr.success('Facility updated successfully!', 'Success');
-      },
-      error: (err) => {
-        this.audioService.playErrorAudio();
+    this.facilityService
+      .updateFacility(facility.facilityID, facility)
+      .subscribe({
+        next: () => {
+          this.toastr.success('Facility updated successfully!', 'Success');
+        },
+        error: (err) => {
+          this.audioService.playErrorAudio();
 
-        console.error('Failed to update facility:', err);
-        this.toastr.error('Failed to update facility.', 'Error');
-      },
-    });
+          console.error('Failed to update facility:', err);
+          this.toastr.error('Failed to update facility.', 'Error');
+        },
+      });
   }
-
-
 
   toggleMachinesDropdown(index: number): void {
     const facility = this.facilities[index];
     console.log('Fetching machines for facility:', facility);
     if (!facility.showMachines) {
       // If machines are not loaded yet, fetch them
-      this.facilityService.getMachinesByFacility(facility.facilityID).subscribe({
-        next: (data) => {
-          facility.machines = data;
-          facility.showMachines = true;
-        },
-        error: (err) => {
-          this.audioService.playErrorAudio();
+      this.facilityService
+        .getMachinesByFacility(facility.facilityID)
+        .subscribe({
+          next: (data) => {
+            facility.machines = data;
+            facility.showMachines = true;
+          },
+          error: (err) => {
+            this.audioService.playErrorAudio();
 
-          console.error('Failed to load machines:', err);
-        },
-      });
+            console.error('Failed to load machines:', err);
+          },
+        });
     } else {
       facility.showMachines = !facility.showMachines;
     }
@@ -220,7 +230,6 @@ export class FacilityListComponent {
   addNewFacility(): void {
     this.router.navigate(['admin/facility-add']);
   }
-
 
   newMachine = { machineName: '', machineType: '' };
 
@@ -255,16 +264,18 @@ export class FacilityListComponent {
     });
   }
 
-
   deleteMachine(machineID: number | undefined, facility: Facility): void {
     if (!machineID) return;
 
     this.facilityService.deleteMachine(machineID).subscribe({
       next: () => {
-        facility.machines = facility.machines?.filter(machine => machine.machineID !== machineID);
+        facility.machines = facility.machines?.filter(
+          (machine) => machine.machineID !== machineID
+        );
         this.toastr.success('Machine deleted successfully.', 'Success');
       },
-      error: (err) => {        this.audioService.playErrorAudio();
+      error: (err) => {
+        this.audioService.playErrorAudio();
 
         console.error('Failed to delete machine:', err);
         this.toastr.error('Failed to delete machine.', 'Error');

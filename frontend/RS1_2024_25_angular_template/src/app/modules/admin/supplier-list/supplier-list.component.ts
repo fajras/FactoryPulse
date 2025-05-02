@@ -2,18 +2,18 @@ import { Component, HostListener } from '@angular/core';
 import { User } from '../../../models/user.model';
 import { AuthService } from '../../../services/auth-services/auth.service';
 import { Router } from '@angular/router';
-import {ToastrService} from 'ngx-toastr';
-import {ThemeService} from '../../../services/Theme-service/theme.service';
-import {SupplierService} from '../../../endpoints/supplier-endpoints/supplier.service';
-import {Supplier} from '../../../models/supplier.model';
-import {MyPagedRequest} from '../../../helper/my-paged-request';
-import {AudioService} from '../../../services/Audio-service/audio-service.service';
+import { ToastrService } from 'ngx-toastr';
+import { ThemeService } from '../../../services/Theme-service/theme.service';
+import { SupplierService } from '../../../endpoints/supplier-endpoints/supplier.service';
+import { Supplier } from '../../../models/supplier.model';
+import { MyPagedRequest } from '../../../helper/my-paged-request';
+import { AudioService } from '../../../services/Audio-service/audio-service.service';
 
 @Component({
-    selector: 'app-supplier-list',
-    templateUrl: './supplier-list.component.html',
-    styleUrls: ['./supplier-list.component.css'],
-    standalone: false
+  selector: 'app-supplier-list',
+  templateUrl: './supplier-list.component.html',
+  styleUrls: ['./supplier-list.component.css'],
+  standalone: false,
 })
 export class SupplierListComponent {
   user?: User;
@@ -29,19 +29,17 @@ export class SupplierListComponent {
   totalItems: number = 0;
   pages: number[] = [];
 
-
   constructor(
     private authService: AuthService,
     private router: Router,
     private toastr: ToastrService,
-    public themeService:ThemeService,
-    private supplierService:SupplierService,
+    public themeService: ThemeService,
+    private supplierService: SupplierService,
     private audioService: AudioService
-
   ) {}
   isDarkMode: boolean = false;
   ngOnInit(): void {
-    this.themeService.darkMode$.subscribe((mode:boolean) => {
+    this.themeService.darkMode$.subscribe((mode: boolean) => {
       this.isDarkMode = mode;
     });
     this.loadSuppliers();
@@ -57,7 +55,6 @@ export class SupplierListComponent {
     this.audioService.playClickAudio();
     this.authService.logout();
     this.router.navigateByUrl('/landing-page');
-
   }
 
   goBack(): void {
@@ -87,7 +84,7 @@ export class SupplierListComponent {
   }
   loadPage(event: Event) {
     console.log((event.target as HTMLSelectElement).value);
-    this.pageNumber = parseInt(((event.target as HTMLSelectElement).value), 10);
+    this.pageNumber = parseInt((event.target as HTMLSelectElement).value, 10);
     this.loadSuppliers();
   }
 
@@ -121,30 +118,28 @@ export class SupplierListComponent {
   onClickOutside(event: MouseEvent): void {
     const target = event.target as HTMLElement;
 
-    if (
-      !target.closest('.search-container')
-    ) {
+    if (!target.closest('.search-container')) {
       this.suggestedSuppliers = [];
       this.selectedSuggestionIndex = -1;
     }
   }
 
-
   deleteSupplier(supplierId: number): void {
     this.supplierService.deleteSupplier(supplierId).subscribe({
-        next: () => {
-          this.suppliers = this.suppliers.filter(s => s.id !== supplierId);
-          this.filteredSuppliers = this.filteredSuppliers.filter(s => s.id !== supplierId);
-          this.toastr.success('Supplier deleted successfully.', 'Success');
-        },
-        error: (err) => {
-          this.audioService.playErrorAudio();
+      next: () => {
+        this.suppliers = this.suppliers.filter((s) => s.id !== supplierId);
+        this.filteredSuppliers = this.filteredSuppliers.filter(
+          (s) => s.id !== supplierId
+        );
+        this.toastr.success('Supplier deleted successfully.', 'Success');
+      },
+      error: (err) => {
+        this.audioService.playErrorAudio();
 
-          this.toastr.error('Failed to delete supplier:', 'Error');
-          alert('Failed to delete supplier. Please try again later.');
-        }
-      });
-
+        this.toastr.error('Failed to delete supplier:', 'Error');
+        alert('Failed to delete supplier. Please try again later.');
+      },
+    });
   }
   @HostListener('keydown', ['$event'])
   handleKeydown(event: KeyboardEvent): void {
@@ -168,6 +163,4 @@ export class SupplierListComponent {
       }
     }
   }
-
-
 }
