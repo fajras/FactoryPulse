@@ -7,7 +7,7 @@ import { CreateSupplierDto } from '../../models/CreateUserDto';
 import { MyPagedRequest } from '../../helper/my-paged-request';
 import { buildHttpParams } from '../../helper/http-params.helper';
 import { MyPagedList } from '../../helper/My-Paged-List';
-import { Facility } from '../facility-endpoint/facility-endpoint.service';
+
 @Injectable({
   providedIn: 'root',
 })

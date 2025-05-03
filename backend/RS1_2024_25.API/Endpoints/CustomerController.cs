@@ -85,9 +85,26 @@ namespace RS1_2024_25.API.Endpoints
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
+
+            var existingUser = await userManager.FindByEmailAsync(customerDto.Email.Trim());
+            if (existingUser != null)
+            {
+                return BadRequest(new { message = "Email already exists." });
+            }
+
+            var baseUsername = $"{customerDto.FirstName}.{customerDto.LastName}".ToLower().Replace(" ", "");
+            string uniqueUsername = baseUsername;
+            int counter = 1;
+
+            while (await userManager.FindByNameAsync(uniqueUsername) != null)
+            {
+                uniqueUsername = $"{baseUsername}{counter}";
+                counter++;
+            }
+
             var user = new IdentityUser
             {
-                UserName = $"{customerDto.FirstName}.{customerDto.LastName}",
+                UserName = uniqueUsername,
                 Email = customerDto.Email?.Trim()
             };
             var identityResult = await userManager.CreateAsync(user, customerDto.Password);

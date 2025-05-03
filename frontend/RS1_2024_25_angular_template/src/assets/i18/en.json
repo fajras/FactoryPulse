@@ -21,6 +21,7 @@
   "Dashboard": {
     "CustomerCount": "Number of customers",
     "CooperatorCount": "Number of cooperators",
+    "MachinesPerFacility": "Machines per Facility",
     "SupplierCount": "Number of suppliers",
     "MachineStatus": "Machine status",
     "LowStockMaterials": "Materials below minimum",
@@ -136,6 +137,8 @@
   },
   "SupplierList": {
     "Logout": "Logout",
+    "NoResults": "No results found.",
+    "ResultCount": "Number of results",
     "SearchPlaceholder": "Search by Supplier Name...",
     "SupplierName": "Supplier Name",
     "IDNumber": "ID Number",
@@ -144,7 +147,11 @@
     "Email": "Email",
     "PhoneNumber": "Phone Number",
     "Edit": "Edit",
-    "Delete": "Delete"
+    "Delete": "Delete",
+    "AllLocations": "All locations",
+    "AllStatuses": "All statuses",
+    "Active": "Active",
+    "Inactive": "Inactive"
   },
   "SupplierEdit": {
     "EditSupplier": "Edit Supplier",

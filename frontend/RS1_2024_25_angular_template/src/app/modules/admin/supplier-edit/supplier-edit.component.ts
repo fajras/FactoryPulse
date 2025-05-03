@@ -3,6 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { SupplierService } from '../../../endpoints/supplier-endpoints/supplier.service';
 import { AudioService } from '../../../services/Audio-service/audio-service.service';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-supplier-edit',

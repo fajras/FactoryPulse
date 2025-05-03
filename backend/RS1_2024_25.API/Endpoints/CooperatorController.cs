@@ -54,6 +54,22 @@ namespace RS1_2024_25.API.Endpoints
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
+            var existingUser = await userManager.FindByEmailAsync(cooperatorDto.Email.Trim());
+            if (existingUser != null)
+            {
+                return BadRequest(new { message = "Email already exists." });
+            }
+
+            var baseUsername = $"{cooperatorDto.FirstName}.{cooperatorDto.LastName}".ToLower().Replace(" ", "");
+            string uniqueUsername = baseUsername;
+            int counter = 1;
+
+            while (await userManager.FindByNameAsync(uniqueUsername) != null)
+            {
+                uniqueUsername = $"{baseUsername}{counter}";
+                counter++;
+            }
+
             var cooperator = new Cooperator
             {
                 User = new User
@@ -73,7 +89,7 @@ namespace RS1_2024_25.API.Endpoints
             };
             var user = new IdentityUser
             {
-                UserName = $"{cooperatorDto.FirstName}.{cooperatorDto.LastName}",
+                UserName = uniqueUsername,
                 Email = cooperatorDto.Email?.Trim()
             };
             var identityResult = await userManager.CreateAsync(user, cooperatorDto.Password);

@@ -8,7 +8,14 @@ import { SupplierService } from '../../../endpoints/supplier-endpoints/supplier.
 import { Supplier } from '../../../models/supplier.model';
 import { MyPagedRequest } from '../../../helper/my-paged-request';
 import { AudioService } from '../../../services/Audio-service/audio-service.service';
-
+import { Subject } from 'rxjs';
+import { debounceTime, map } from 'rxjs/operators';
+import { HttpClient } from '@angular/common/http';
+export interface Location {
+  locationID: number;
+  country: string;
+  city: string;
+}
 @Component({
   selector: 'app-supplier-list',
   templateUrl: './supplier-list.component.html',
@@ -23,6 +30,7 @@ export class SupplierListComponent {
   searchQuery: string = '';
   currentStep = 1;
   selectedSuggestionIndex: number = -1;
+  searchSubject = new Subject<string>();
 
   pageNumber: number = 1;
   totalPages: number = 0;
@@ -35,13 +43,22 @@ export class SupplierListComponent {
     private toastr: ToastrService,
     public themeService: ThemeService,
     private supplierService: SupplierService,
-    private audioService: AudioService
+    private audioService: AudioService,
+    private http: HttpClient
   ) {}
   isDarkMode: boolean = false;
   ngOnInit(): void {
     this.themeService.darkMode$.subscribe((mode: boolean) => {
       this.isDarkMode = mode;
     });
+    this.searchSubject
+      .pipe(
+        debounceTime(300),
+        map((text) => text.toLowerCase())
+      )
+      .subscribe((query) => {
+        this.applyFilters(query);
+      });
     this.loadSuppliers();
     this.authService.user().subscribe({
       next: (response) => {
@@ -95,22 +112,26 @@ export class SupplierListComponent {
     this.router.navigate(['admin/supplier-edit', supplierId]);
   }
 
-  filterSuppliers(): void {
-    const query = this.searchQuery.toLowerCase();
-    this.filteredSuppliers = this.suppliers.filter((supplier) =>
-      supplier.supplierName.toLowerCase().includes(query)
-    );
-
-    this.suggestedSuppliers = this.filteredSuppliers
-      .map((supplier) => supplier.supplierName)
-      .slice(0, 5);
-    this.selectedSuggestionIndex = -1;
+  onSearchChange(): void {
+    this.searchSubject.next(this.searchQuery);
   }
 
-  applySuggestion(suggestion: string): void {
-    this.searchQuery = suggestion;
-    this.filterSuppliers();
-    this.suggestedSuppliers = [];
+  applyFilters(query: string): void {
+    const normalizedQuery = query.toLowerCase();
+
+    this.filteredSuppliers = this.suppliers.filter((supplier) => {
+      const matchesText =
+        !normalizedQuery ||
+        supplier.supplierName.toLowerCase().includes(normalizedQuery) ||
+        supplier.firstName.toLowerCase().includes(normalizedQuery);
+
+      return matchesText;
+    });
+
+    this.suggestedSuppliers = this.filteredSuppliers
+      .map((s) => s.supplierName)
+      .slice(0, 5);
+
     this.selectedSuggestionIndex = -1;
   }
 
@@ -156,7 +177,7 @@ export class SupplierListComponent {
       } else if (event.key === 'Enter') {
         event.preventDefault();
         if (this.selectedSuggestionIndex >= 0) {
-          this.applySuggestion(
+          this.applyFilters(
             this.suggestedSuppliers[this.selectedSuggestionIndex]
           );
         }

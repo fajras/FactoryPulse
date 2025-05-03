@@ -86,10 +86,28 @@ namespace RS1_2024_25.API.Endpoints
 
         public async Task<ActionResult<Worker>> CreateWorker([FromBody] CreateWorkerDto workerDto)
         {
-           
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            var existingUser = await userManager.FindByEmailAsync(workerDto.Email.Trim());
+            if (existingUser != null)
+            {
+                return BadRequest(new { message = "Email already exists." });
+            }
+
+            var baseUsername = $"{workerDto.FirstName}.{workerDto.LastName}".ToLower().Replace(" ", "");
+            string uniqueUsername = baseUsername;
+            int counter = 1;
+
+            while (await userManager.FindByNameAsync(uniqueUsername) != null)
+            {
+                uniqueUsername = $"{baseUsername}{counter}";
+                counter++;
+            }
+ 
             var user = new IdentityUser
             {
-                UserName = $"{workerDto.FirstName}.{workerDto.LastName}",
+                UserName = uniqueUsername,
                 Email = workerDto.Email?.Trim()
             };
             var identityResult = await userManager.CreateAsync(user, workerDto.Password);

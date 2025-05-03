@@ -42,6 +42,12 @@ export interface Facility {
   invalid?: boolean;
 }
 
+export interface FacilityMachineStat {
+  facilityID: number;
+  facilityName: string;
+  machineCount: number;
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -85,6 +91,12 @@ export class FacilityEndpointService {
   deleteMachine(machineID: number): Observable<void> {
     return this.http.delete<void>(
       `${this.machineUrl}/${machineID}?AddAuth=true`
+    );
+  }
+
+  getMachineCountsPerFacility(): Observable<FacilityMachineStat[]> {
+    return this.http.get<FacilityMachineStat[]>(
+      `${this.machineUrl}/machine-count-by-facility?AddAuth=true`
     );
   }
 }

@@ -1,15 +1,30 @@
-import { Component, inject, OnInit } from '@angular/core';
+import {
+  AfterViewChecked,
+  ChangeDetectorRef,
+  Component,
+  ElementRef,
+  inject,
+  OnInit,
+  ViewChild,
+} from '@angular/core';
 import { GridsterConfig, GridsterItem } from 'angular-gridster2';
 import { GridType, DisplayGrid } from 'angular-gridster2';
 import { TranslateService } from '@ngx-translate/core';
 import { CooperatorService } from '../../../../endpoints/cooperator-endpoints/cooperator.service';
 import { CustomerService } from '../../../../endpoints/customer-endpoints/customer.service';
 import { SupplierService } from '../../../../endpoints/supplier-endpoints/supplier.service';
-import { FacilityEndpointService } from '../../../../endpoints/facility-endpoint/facility-endpoint.service';
+import {
+  FacilityEndpointService,
+  FacilityMachineStat,
+} from '../../../../endpoints/facility-endpoint/facility-endpoint.service';
 import { StorageEndpointService } from '../../../../endpoints/storage-endpoints/storage-endpoint.service';
 import { provideCharts } from 'ng2-charts';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { AppComponent } from '../../../../app.component';
+import { Chart, registerables } from 'chart.js';
+
+Chart.register(...registerables);
+
 type WidgetType = 'text' | 'chart' | 'table';
 bootstrapApplication(AppComponent, {
   providers: [provideCharts()],
@@ -31,19 +46,21 @@ interface CustomWidget extends GridsterItem {
   styleUrl: './main.component.css',
   standalone: false,
 })
-export class MainComponent implements OnInit {
+export class MainComponent implements OnInit, AfterViewChecked {
   constructor(
     private customerService: CustomerService,
     private cooperatorService: CooperatorService,
     private supplierService: SupplierService,
     private machineService: FacilityEndpointService,
     private materialService: StorageEndpointService,
-    private translate: TranslateService
+    private translate: TranslateService,
+    private cdRef: ChangeDetectorRef
   ) {
     this.translate.onLangChange.subscribe(() => {
       this.updateTranslatedNames();
     });
   }
+  drawnCharts: Set<string> = new Set();
   options!: GridsterConfig;
   showDropdown = false;
   selectedWidgetId: string | null = null;
@@ -53,6 +70,48 @@ export class MainComponent implements OnInit {
   > = [];
 
   availableWidgets: WidgetType[] = ['text', 'chart', 'table'];
+  ngAfterViewChecked(): void {
+    for (let item of this.dashboard) {
+      if (
+        item.type === 'chart' &&
+        item.labels &&
+        item.data &&
+        !this.drawnCharts.has(item.id)
+      ) {
+        const canvas = document.getElementById(
+          'chart-' + item.id
+        ) as HTMLCanvasElement;
+        if (canvas) {
+          new Chart(canvas.getContext('2d')!, {
+            type: 'bar',
+            data: {
+              labels: item.labels,
+              datasets: [
+                {
+                  label: 'Machines per Facility',
+                  data: item.data,
+                  backgroundColor: ' #600808',
+                  borderColor: ' #600808',
+                  borderWidth: 1,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              scales: {
+                y: {
+                  beginAtZero: true,
+                  ticks: { precision: 0 },
+                },
+              },
+            },
+          });
+
+          this.drawnCharts.add(item.id);
+        }
+      }
+    }
+  }
 
   updateTranslatedNames(): void {
     for (let widget of this.dashboard) {
@@ -75,6 +134,9 @@ export class MainComponent implements OnInit {
         case 'w4':
           widget.name = this.translate.instant('Dashboard.LowStockMaterials');
           break;
+        case 'w5':
+          widget.name = this.translate.instant('Dashboard.MachinesPerFacility');
+          break;
       }
     }
     this.allWidgets = this.allWidgets.map((widget) => ({
@@ -87,7 +149,9 @@ export class MainComponent implements OnInit {
             ? 'CooperatorCount'
             : widget.id === 'w3'
             ? 'SupplierCount'
-            : 'LowStockMaterials'
+            : widget.id === 'w4'
+            ? 'LowStockMaterials'
+            : 'MachinesPerFacility'
         }`
       ),
     }));
@@ -114,6 +178,11 @@ export class MainComponent implements OnInit {
         id: 'w4',
         name: this.translate.instant('Dashboard.LowStockMaterials'),
         type: 'text',
+      },
+      {
+        id: 'w5',
+        name: this.translate.instant('Dashboard.MachinesPerFacility'),
+        type: 'chart',
       },
     ];
 
@@ -162,6 +231,13 @@ export class MainComponent implements OnInit {
         this.updateOrAddWidget('w4', materials);
       });
     }
+    if (this.dashboard.find((w) => w.id === 'w5')) {
+      this.machineService
+        .getMachineCountsPerFacility()
+        .subscribe((materials) => {
+          this.updateOrAddWidget('w5', materials);
+        });
+    }
   }
   updateOrAddWidget(id: string, value: any): void {
     const index = this.dashboard.findIndex((w) => w.id === id);
@@ -170,31 +246,79 @@ export class MainComponent implements OnInit {
       w2: 'Dashboard.CooperatorCount',
       w3: 'Dashboard.SupplierCount',
       w4: 'Dashboard.LowStockMaterials',
+      w5: 'Dashboard.MachinesPerFacility',
     };
+
+    const translatedName = this.translate.instant(nameMap[id]);
 
     if (index > -1) {
       const existing = this.dashboard[index];
       existing.name =
-        this.translate.instant(nameMap[id]) +
-        (typeof value === 'number' ? ': ' + value : '');
+        translatedName + (typeof value === 'number' ? ': ' + value : '');
+
       if (id === 'w4') {
         existing.materials = value;
       }
+
+      if (id === 'w5') {
+        existing.labels = value.labels;
+        existing.data = value.data;
+      }
     } else {
-      const widget: CustomWidget = {
+      const widget: CustomWidget & {
+        data?: number[];
+        labels?: string[];
+        materials?: any[];
+      } = {
         id,
-        name:
-          this.translate.instant(nameMap[id]) +
-          (typeof value === 'number' ? ': ' + value : ''),
-        type: id === 'w4' ? 'table' : 'text',
-        materials: value,
-        cols: id === 'w4' ? 2 : 1,
-        rows: 1,
+        name: translatedName + (typeof value === 'number' ? ': ' + value : ''),
+        type: id === 'w4' ? 'table' : id === 'w5' ? 'chart' : 'text',
+        materials: id === 'w4' ? value : undefined,
+        labels: id === 'w5' ? value.labels : undefined,
+        data: id === 'w5' ? value.data : undefined,
+        cols: id === 'w4' || id === 'w5' ? 2 : 1,
+        rows: id === 'w4' || id === 'w5' ? 2 : 1,
         x: 0,
         y: 0,
       };
 
       this.dashboard.push(widget);
+      this.cdRef.detectChanges();
+
+      if (id === 'w5') {
+        setTimeout(() => {
+          const canvas = document.getElementById(
+            'chart-' + id
+          ) as HTMLCanvasElement;
+          if (canvas) {
+            new Chart(canvas.getContext('2d')!, {
+              type: 'bar',
+              data: {
+                labels: value.labels,
+                datasets: [
+                  {
+                    label: translatedName,
+                    data: value.data,
+                    backgroundColor: '#600808',
+                    borderColor: '#600808',
+                    borderWidth: 1,
+                  },
+                ],
+              },
+              options: {
+                responsive: true,
+                scales: {
+                  y: {
+                    beginAtZero: true,
+                    ticks: { precision: 0 },
+                  },
+                },
+              },
+            });
+            this.drawnCharts.add(id);
+          }
+        }, 0);
+      }
     }
 
     localStorage.setItem('dashboard', JSON.stringify(this.dashboard));
@@ -228,6 +352,17 @@ export class MainComponent implements OnInit {
         this.materialService
           .getLowStockMaterials()
           .subscribe((materials) => this.updateOrAddWidget('w4', materials));
+        break;
+      case 'w5':
+        this.machineService
+          .getMachineCountsPerFacility()
+          .subscribe((stats: FacilityMachineStat[]) => {
+            const labels = stats.map(
+              (s: FacilityMachineStat) => s.facilityName
+            );
+            const data = stats.map((s: FacilityMachineStat) => s.machineCount);
+            this.updateOrAddWidget('w5', { labels, data });
+          });
         break;
     }
     this.showDropdown = false;

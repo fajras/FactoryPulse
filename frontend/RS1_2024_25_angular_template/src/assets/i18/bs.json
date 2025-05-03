@@ -41,6 +41,7 @@
   },
   "Dashboard": {
     "CustomerCount": "Broj kupaca",
+    "MachinesPerFacility": "Mašine po objektima",
     "CooperatorCount": "Broj kooperanata",
     "SupplierCount": "Broj dobavljača",
     "MachineStatus": "Status mašina",
@@ -139,12 +140,18 @@
     "SearchPlaceholder": "Pretraži po nazivu dobavljača...",
     "SupplierName": "Naziv dobavljača",
     "IDNumber": "Identifikacioni broj",
+    "NoResults": "Nema rezultata.",
+    "ResultCount": "Broj rezultata",
     "FirstName": "Ime",
     "LastName": "Prezime",
     "Email": "Email",
     "PhoneNumber": "Broj telefona",
     "Edit": "Uredi",
-    "Delete": "Obriši"
+    "Delete": "Obriši",
+    "AllLocations": "Sve lokacije",
+    "AllStatuses": "Svi statusi",
+    "Active": "Aktivan",
+    "Inactive": "Neaktivan"
   },
   "SupplierEdit": {
     "EditSupplier": "Uredi dobavljača",

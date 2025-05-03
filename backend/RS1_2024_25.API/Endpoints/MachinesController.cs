@@ -83,4 +83,13 @@ public class MachinesController : ControllerBase
 
         return NoContent();
     }
+
+    [HttpGet("machine-count-by-facility")]
+    [Authorize(Roles = "Admin")]
+    public async Task<ActionResult<IEnumerable<FacilityMachineStatDto>>> GetMachineCountByFacility()
+    {
+        var result = await machineRepository.GetMachineCountPerFacilityAsync();
+        return Ok(result);
+    }
+
 }

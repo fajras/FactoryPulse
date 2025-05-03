@@ -151,31 +151,39 @@ namespace RS1_2024_25.API.Endpoints
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-
             Console.WriteLine($"First name: {supplierDto.FirstName}, Last name: {supplierDto.LastName}, Email: {supplierDto.Email}");
 
-
-            string tenantId = "supplier";
-
-            var user = new IdentityUser
+            var existingUser = await userManager.FindByEmailAsync(supplierDto.Email.Trim());
+            if (existingUser != null)
             {
-                UserName = $"{supplierDto.FirstName}.{supplierDto.LastName}",
+                return BadRequest(new { message = "Email already exists." });
+            }
+
+            var baseUsername = $"{supplierDto.FirstName}.{supplierDto.LastName}".ToLower().Replace(" ", "");
+            string uniqueUsername = baseUsername;
+            int counter = 1;
+
+            while (await userManager.FindByNameAsync(uniqueUsername) != null)
+            {
+                uniqueUsername = $"{baseUsername}{counter}";
+                counter++;
+            }
+
+            var identityUser = new IdentityUser
+            {
+                UserName = uniqueUsername,
                 Email = supplierDto.Email?.Trim()
             };
-            var identityResult = await userManager.CreateAsync(user, supplierDto.Password);
+            var identityResult = await userManager.CreateAsync(identityUser, supplierDto.Password);
 
             if (!identityResult.Succeeded)
             {
-               
-
                 return BadRequest(identityResult.Errors);
             }
-     
 
-            identityResult = await userManager.AddToRoleAsync(user, "Supplier");
+            identityResult = await userManager.AddToRoleAsync(identityUser, "Supplier");
             if (!identityResult.Succeeded)
             {
-            
                 return BadRequest(identityResult.Errors);
             }
             

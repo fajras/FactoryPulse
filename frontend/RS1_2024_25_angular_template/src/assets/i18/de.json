@@ -21,6 +21,7 @@
   "Dashboard": {
     "CustomerCount": "Anzahl der Kunden",
     "CooperatorCount": "Anzahl der Kooperationspartner",
+    "MachinesPerFacility": "Maschinen pro Einrichtung",
     "SupplierCount": "Anzahl der Lieferanten",
     "MachineStatus": "Maschinenstatus",
     "LowStockMaterials": "Materialien unter Mindestbestand",
@@ -136,6 +137,8 @@
   },
   "SupplierList": {
     "Logout": "Abmelden",
+    "NoResults": "Keine Ergebnisse gefunden.",
+    "ResultCount": "Anzahl der Ergebnisse",
     "SearchPlaceholder": "Nach Lieferantenname suchen...",
     "SupplierName": "Lieferantenname",
     "IDNumber": "Identifikationsnummer",
@@ -144,7 +147,11 @@
     "Email": "E-Mail",
     "PhoneNumber": "Telefonnummer",
     "Edit": "Bearbeiten",
-    "Delete": "Löschen"
+    "Delete": "Löschen",
+    "AllLocations": "Alle Standorte",
+    "AllStatuses": "Alle Status",
+    "Active": "Aktiv",
+    "Inactive": "Inaktiv"
   },
   "SupplierEdit": {
     "EditSupplier": "Lieferanten bearbeiten",
