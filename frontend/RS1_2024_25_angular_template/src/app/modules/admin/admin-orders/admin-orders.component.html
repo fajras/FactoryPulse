@@ -98,10 +98,18 @@
             Currency
           </th>
           <th>
+            <div class="combo-container">
+              <select id="PageSelect" [(ngModel)]="currentPage" style="width: 50px;"
+                      (change)="loadOrders(currentPage)">
+                <option value="{{i+1}}" *ngFor="let item of [].constructor(pages); let i = index">{{ i + 1 }}</option>
+              </select>
+            </div>
+          </th>
+          <th>
             <i
               (click)="themeService.toggleTheme()" [ngClass]="{ 'dark-icon': isDarkMode, 'light-icon': !isDarkMode }"
               class="bi bi-lightbulb-fill toggle-theme"
-              style="margin-left: 50px">
+              style="margin-left: 50px; cursor:pointer">
             </i>
           </th>
         </tr>

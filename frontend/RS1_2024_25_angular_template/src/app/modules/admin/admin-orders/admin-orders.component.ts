@@ -31,6 +31,8 @@ export class AdminOrdersComponent implements OnInit {
   filters = Object.keys(OrderFilterOption).filter(key => isNaN(Number(key)));
   IsFilterSelected: boolean = false;
   isChecked: boolean = false;
+  currentPage: number = 1;
+  pages: number = 0;
 
   //<--
 
@@ -59,13 +61,18 @@ export class AdminOrdersComponent implements OnInit {
     this.user = this.authService.getuser();
   }
 
-  loadOrders(): void {
-    this.orderEndpointService.getOrders().subscribe({
-      next: (response: Order[]) => {
-        this.orders = response;
-        this.filteredOrders = response;
+  loadOrders(_pageNumber: number = 1, _pageSize: number = 5, _filterOption: OrderFilterOption = OrderFilterOption.NoFilter): void {
+    this.orderEndpointService.getOrders({
+      Filter: _filterOption,
+      pageNumber: _pageNumber,
+      pageSize: _pageSize
+    }).subscribe({
+      next: (response) => {
+        this.orders = response.dataItems;
+        this.filteredOrders = response.dataItems;
         this.suggestedOrders = [];
         this.selectedSuggestionIndex = -1;
+        this.pages = response.totalPages;
       },
       error: (err) => {
         this.toastr.error(err.message, "ERROR:");

@@ -21,7 +21,7 @@ export class OrderEndpointsService {
   constructor(private http: HttpClient, private cookieService: CookieService) {
   }
 
-  getOrders(): Observable<MyPagedList<Order>> {
+  getOrders(request: OrderGetAllRequest): Observable<MyPagedList<Order>> {
     return this.http.get<MyPagedList<Order>>(`${this.baseUrl}?AddAuth=true`);
   }
 
