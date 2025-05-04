@@ -53,8 +53,8 @@ namespace RS1_2024_25.API.Endpoints
         {
             try
             {
-                var ordersQuery = _db.Orders.Include(o => o.Customer).AsQueryable();
-                var orders = ordersQuery.Select(o=> new OrderResponse()
+                var ordersQuery = _db.Orders.Include(o=> o.Customer).AsQueryable();
+                var orders = ordersQuery.Select(o=> new OrderResponse
                 {
                     OrderID = o.OrderID,
                     CustomerID = o.CustomerID,

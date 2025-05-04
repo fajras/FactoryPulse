@@ -7,6 +7,7 @@ import {Order} from '../models/OrderDto';
 import {MyPagedList} from '../helper/My-Paged-List';
 import {MyPagedRequest} from '../helper/my-paged-request';
 import {OrderFilterOption} from '../Enums/OrderFilterEnum';
+import {buildHttpParams} from '../helper/http-params.helper';
 
 export interface OrderGetAllRequest extends MyPagedRequest {
   Filter?: OrderFilterOption
@@ -22,7 +23,8 @@ export class OrderEndpointsService {
   }
 
   getOrders(request: OrderGetAllRequest): Observable<MyPagedList<Order>> {
-    return this.http.get<MyPagedList<Order>>(`${this.baseUrl}?AddAuth=true`);
+    const params = buildHttpParams(request);
+    return this.http.get<MyPagedList<Order>>(`${this.baseUrl}?AddAuth=true`, {params});
   }
 
   createOrder(data: Order): Observable<Order> {
