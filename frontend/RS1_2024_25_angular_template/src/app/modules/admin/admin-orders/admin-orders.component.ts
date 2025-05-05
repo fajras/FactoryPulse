@@ -9,6 +9,7 @@ import {User} from '../../../models/user.model';
 import {OrderEndpointsService} from '../../../endpoints/order-endpoints.service';
 import {Order} from '../../../models/OrderDto';
 import {OrderFilterOption} from '../../../Enums/OrderFilterEnum';
+import {OrderStatus} from '../../../Enums/OrderStatusEnum';
 
 @Component({
   selector: 'app-admin-orders',
@@ -33,7 +34,6 @@ export class AdminOrdersComponent implements OnInit {
   isChecked: boolean = false;
   currentPage: number = 1;
   pages: number = 0;
-
   //<--
 
   constructor(
@@ -62,8 +62,14 @@ export class AdminOrdersComponent implements OnInit {
   }
 
   loadOrders(_pageNumber: number = 1, _pageSize: number = 5, _filterOption: OrderFilterOption = OrderFilterOption.NoFilter): void {
+    let filterText=this.searchQuery;
+    if (this.searchQuery == '')
+      filterText = 'empty'
+
     this.orderEndpointService.getOrders({
       Filter: _filterOption,
+      FilterText: filterText,
+      Status: OrderStatus.InProgress,
       pageNumber: _pageNumber,
       pageSize: _pageSize
     }).subscribe({

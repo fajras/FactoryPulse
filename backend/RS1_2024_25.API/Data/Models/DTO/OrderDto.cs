@@ -45,5 +45,7 @@ namespace RS1_2024_25.API.Data.Models.DTO
     public class OrderGetAllRequest : MyPagedRequest
     {
         public OrderFilter Filter { get; set; }
+        public string FilterText { get; set; }
+        public OrderStatus Status { get; set; }
     }
 }
