@@ -9,7 +9,7 @@ import {Product} from '../../../models/productDto';
 import {Facility, Machine} from '../../../endpoints/facility-endpoint/facility-endpoint.service';
 import {Base64HandlerService} from '../../../services/Base64Handler-service/base64-handler.service';
 import {Material} from '../../../models/MaterialDto';
-import {AudioService} from '../../../services/Audio-service/audio-service.service';
+import {AudioService} from '../../../services/Audio-service/audio.service';
 
 
 @Component({
@@ -148,15 +148,11 @@ export class AdminProductAddComponent implements OnInit {
   onFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
     if (input.files && input.files.length > 0) {
-      if(input.files.length > 1)
-      {
-        this.selectedFileName="Multiple files";
-      }
-      else
+      if (input.files.length > 1) {
+        this.selectedFileName = "Multiple files";
+      } else
         this.selectedFileName = input.files[0].name;
     }
 
   }
 }
-
-

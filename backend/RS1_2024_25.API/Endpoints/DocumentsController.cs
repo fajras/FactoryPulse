@@ -200,19 +200,35 @@ namespace FIT_Api_Example.Endpoints
   
         [HttpDelete("{id}")]
         [Authorize(Roles = "Admin")]
-        public async Task<ActionResult<string>> DeleteDocument(int id)
+        public async Task<ActionResult<string>> DeleteDocument([FromRoute] int id)
         {
             if (id == 0)
             {
                 throw new ArgumentException("Invalid ID for Document");
             }
 
-            var document = await _db.Documents.FindAsync(id) ?? throw new KeyNotFoundException("Document not found");
+
+            var document = await _db.Documents.FindAsync(id);
+            if (document == null) 
+                throw new KeyNotFoundException("Document not found");
+
+            var response = new DocumentResponse()
+            {
+                ID = document.ID,
+                content = DocumentEncryption.EncryptContent(Convert.ToBase64String(document.Content)),
+                createdDate = document.CreatedDate,
+                documentType = document.DocumentType,
+                status = document.Status,
+                userID = document.UserID,
+                documentName = document.DocumentName,
+                role = document.Role,
+                userName = document.UserName,
+            };
 
             _db.Documents.Remove(document);
             _db.SaveChanges();
 
-            return Ok(document);
+            return Ok(response);
         }
     }
 }

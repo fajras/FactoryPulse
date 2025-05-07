@@ -10,7 +10,7 @@
     <!-- LOGOUT -->
     <div class="user-actions">
       <span class="user-email">{{ user?.email }}</span>
-      <button (click)="onLogout()"
+      <button (click)="OnLogout()"
               class="btn btn-primary logout-btn ms-3">{{ 'DocumentManagement.Logout' | translate }}
       </button>
     </div>
@@ -20,7 +20,7 @@
       <div class="search-container">
         <input
           #searchInput
-          (input)="filterDocuments()"
+          (input)="FilterDocuments()"
           [(ngModel)]="searchQuery"
           class="search-input"
           placeholder="{{'DocumentManagement.SearchPlaceholder' | translate}}"
@@ -28,7 +28,7 @@
         />
         <ul *ngIf="suggestedDocument.length > 0" class="suggestions">
           <li
-            (click)="applySuggestion(suggestion)"
+            (click)="ApplySuggestion(suggestion)"
             *ngFor="let suggestion of suggestedDocument; let i = index"
             [class.active]="i === selectedSuggestionIndex">
             {{ suggestion }}
@@ -65,8 +65,7 @@
       </tr>
       </thead>
       <tbody>
-      <tr (click)="DownloadSelectedFile(document.documentName)"
-          *ngFor="let document of filteredDocuments; let i = index">
+      <tr *ngFor="let document of filteredDocuments; let i = index">
         <td>{{ i + 1 }}</td>
         <td> {{ document.documentName }}</td>
         <td> {{ document.documentType }}</td>
@@ -79,7 +78,7 @@
           </button>
         </td>
         <td>
-          <button (click)="editDocument(document.id)" [ngClass]="{ 'dark-mode': isDarkMode }"
+          <button (click)="EditDocument(document.id)" [ngClass]="{ 'dark-mode': isDarkMode }"
                   class="btn btn-edit"> {{ 'DocumentManagement.Edit' | translate }}
           </button>
         </td>
@@ -100,23 +99,33 @@
           <option value="Administration document">{{ 'DocumentManagement.AdministrationDocument' | translate }}</option>
         </select>
       </div>
+      <div *ngIf="imagePreviews.length > 0" class="gallery-container">
+        <div class="image-display">
+          <img [src]="imagePreviews[currentIndex]" alt="Preview Image"/>
+        </div>
+
+        <div class="navigation-buttons">
+          <button (click)="PrevImage()">⟨ Prev</button>
+          <span>{{ currentIndex + 1 }} / {{ imagePreviews.length }}</span>
+          <button (click)="NextImage()">Next ⟩</button>
+        </div>
+      </div>
       <div *ngIf="dragAndDropBox==true" id="drop-area">
         <label class="custom-buttton" for="fileInput">{{ 'DocumentManagement.ChoseFile' | translate }}</label>
-        <input id="fileInput" multiple type="file"/>
+        <input id="fileInput" multiple type="file" (change)="OnFileSelected($event)"/>
       </div>
       <div class="fileListAndUplaod">
         <div id="divFileList">
           <div id="fileList">{{ 'DocumentManagement.FileNotChosen' | translate }}</div>
         </div>
-        <div (click)="uploadFile()" *ngIf="fileuploded==true" class="upload-btn">
+        <div (click)="UploadFile()" *ngIf="fileuploded==true" class="upload-btn">
 
         </div>
         <div *ngIf="isUploading==true" class="loader"></div>
       </div>
-      <button (click)="closeDropUpload()" [ngClass]="{ 'dark-mode': isDarkMode }"
+      <button (click)="CloseDropUpload()" [ngClass]="{ 'dark-mode': isDarkMode }"
               class="exit-button">{{ 'DocumentManagement.Exit' | translate }}
       </button>
     </div>
   </div>
 </div>
-

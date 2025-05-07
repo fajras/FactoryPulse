@@ -4,7 +4,7 @@ import {AuthService} from '../../../services/auth-services/auth.service';
 import {Router} from '@angular/router';
 import {ToastrService} from 'ngx-toastr';
 import {ThemeService} from '../../../services/Theme-service/theme.service';
-import {AudioService} from '../../../services/Audio-service/audio-service.service';
+import {AudioService} from '../../../services/Audio-service/audio.service';
 import {User} from '../../../models/user.model';
 import {OrderEndpointsService} from '../../../endpoints/order-endpoints.service';
 import {Order} from '../../../models/OrderDto';
@@ -34,6 +34,7 @@ export class AdminOrdersComponent implements OnInit {
   isChecked: boolean = false;
   currentPage: number = 1;
   pages: number = 0;
+
   //<--
 
   constructor(
@@ -62,7 +63,7 @@ export class AdminOrdersComponent implements OnInit {
   }
 
   loadOrders(_pageNumber: number = 1, _pageSize: number = 5, _filterOption: OrderFilterOption = OrderFilterOption.NoFilter): void {
-    let filterText=this.searchQuery;
+    let filterText = this.searchQuery;
     if (this.searchQuery == '')
       filterText = 'empty'
 
