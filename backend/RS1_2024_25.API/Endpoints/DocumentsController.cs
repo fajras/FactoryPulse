@@ -14,6 +14,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Reflection.Metadata;
 using System.Xml.Linq;
 using static RS1_2024_25.API.Data.Models.DTO.DocumentDto;
+using static RS1_2024_25.API.Data.Models.DTO.ProductDto;
 
 
 namespace FIT_Api_Example.Endpoints
@@ -22,213 +23,242 @@ namespace FIT_Api_Example.Endpoints
     [ApiController]
     public class DocumentController(ApplicationDbContext _db) : ControllerBase
     {
-        [HttpGet("{pageNumber}/{pageSize}/{role}")]
+        [HttpGet]
         [Authorize(Roles = "Admin")]
-        public async Task<ActionResult<DocumentResponse[]>> GetDocuments(int pageNumber=1,int pageSize=10, string role="")
+        public async Task<ActionResult<MyPagedList<DocumentResponse>>> GetDocuments([FromQuery]DocumentGetAllRequest request, CancellationToken cancellationToken)
         {
-            if (String.IsNullOrEmpty(role))
-                throw new ArgumentException("Role not set!");
-
-            int totalDocuments = 0;
-            RS1_2024_25.API.Data.Models.Domain.Document[] documents = { };
-
-            var query=_db.Documents.AsQueryable();
-
-            if (role != "Admin")
+            try
             {
-                 totalDocuments = await query.Where(doc => doc.Role == role).CountAsync();
-
-                 documents = await query
-                    .Where(doc => doc.Role == role)
-                    .Skip((pageNumber - 1) * pageSize)
-                    .Take(pageSize)
-                    .ToArrayAsync();
-            }
-            else
-            {
-                 totalDocuments = await query.CountAsync();
-
-                 documents = await query
-                    .Skip((pageNumber - 1) * pageSize)
-                    .Take(pageSize)
-                    .ToArrayAsync();
-            }
-
-            DocumentResponse[] documentArray = new DocumentResponse[documents.Length];
-           for(int i=0;i<documents.Length;i++)
-            {
-                documentArray[i] = new DocumentResponse
+                if (!ModelState.IsValid)
                 {
-                    ID = documents[i].ID,
-                    content = DocumentEncryption.EncryptContent(Convert.ToBase64String(documents[i].Content)),
-                    createdDate = documents[i].CreatedDate,
-                    documentType = documents[i].DocumentType,
-                    status = documents[i].Status,
-                    userID = documents[i].UserID,
-                    documentName = documents[i].DocumentName,
-                    role = documents[i].Role,
-                    userName = documents[i].UserName,
-                };
-            }
-
-            return Ok(new {
-                documentArray,
-                totalDocuments
+                    return BadRequest("Request is invalid, field validation failed!");
                 }
-                );
+
+                var query = _db.Documents.AsQueryable();
+
+                var documents = query.Select(d => new DocumentResponse
+                 {
+                  ID = d.ID,
+                  content = DocumentEncryption.EncryptContent(Convert.ToBase64String(d.Content)),
+                  createdDate = d.CreatedDate,
+                  documentType = d.DocumentType,
+                  status = d.Status,
+                  userID = d.UserID,
+                  documentName = d.DocumentName,
+                  role = d.Role,
+                  userName = d.UserName,
+                });
+
+                documents = request.Role != "Admin" ? documents.Where(d => d.role == request.Role) : documents;
+                var response = await MyPagedList<DocumentResponse>.CreateAsync(documents,request,cancellationToken);
+
+                return Ok(response);
+            }
+            catch (OperationCanceledException)
+            {
+                return StatusCode(499, "Request was cancelled by the client");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
         }
 
         [HttpPost]
         [Authorize(Roles = "Admin")]
-        public async Task<ActionResult<DocumentResponse>> PostDocument(DocumentRequest request)
+        public async Task<ActionResult<DocumentResponse>> PostDocument([FromBody]DocumentRequest request,CancellationToken cancellationToken)
         {
-            var document = new RS1_2024_25.API.Data.Models.Domain.Document
+            try
             {
-                Content = Convert.FromBase64String(request.Content.ToString()),
-                CreatedDate = request.CreatedDate,
-                Status = request.Status,
-                DocumentName = request.DocumentName,
-                UserID = request.UserID,
-                UserName = request.UserName,
-                DocumentType = request.DocumentType,
-                Role = request.Role
-            };
-            
-            var duplicated = await _db.Documents.Where(doc => doc.DocumentName==request.DocumentName).ToArrayAsync();
-            if(duplicated.Length > 0)
-            {
-                string errText="";
-                foreach (var doc in duplicated)
+                var document = new RS1_2024_25.API.Data.Models.Domain.Document
                 {
-                    errText += doc.DocumentName + "\n";
-                }
-                return BadRequest(errText);
-            }
-
-             var validExtensions = new[] { ".pdf", ".docx", ".jpg", ".jpeg", ".png", ".xlsx" };
-            if (validExtensions.Any(ext => document.DocumentName.EndsWith(ext, StringComparison.OrdinalIgnoreCase)))
-            {
-                await _db.Documents.AddAsync(document);
-                _db.SaveChanges();
-
-                var response = new DocumentResponse
-                {
-                    ID = document.ID,
-                    content = Convert.ToBase64String(document.Content),
-                    createdDate = document.CreatedDate,
-                    documentType = document.DocumentType,
-                    status = document.Status,
-                    userID = document.UserID,
-                    userName = document.UserName,
-                    documentName = document.DocumentName,
-                    role=document.Role
+                    Content = Convert.FromBase64String(request.Content.ToString()),
+                    CreatedDate = request.CreatedDate,
+                    Status = request.Status,
+                    DocumentName = request.DocumentName,
+                    UserID = request.UserID,
+                    UserName = request.UserName,
+                    DocumentType = request.DocumentType,
+                    Role = request.Role
                 };
-                string title = "New document has been uploaded ->" + response.documentName;
-                string body = "User: " + response.userName + " created new document on the system!\nDocument name: " + response.documentName + "\nDocument Type: " + response.documentType;
-               
-                FirebaseNotificationSender.topic = response.role;
-              await FirebaseNotificationSender.SendNotificationAsync(title, body);
 
-                if (response.role != "Admin")
+                var duplicated = await _db.Documents.Where(doc => doc.DocumentName == request.DocumentName).ToArrayAsync(cancellationToken);
+                if (duplicated.Length > 0)
                 {
-                    FirebaseNotificationSender.topic = "Admin";
-                    await FirebaseNotificationSender.SendNotificationAsync(title, body);
+                    string errText = "";
+                    foreach (var doc in duplicated)
+                    {
+                        errText += doc.DocumentName + "\n";
+                    }
+                    return BadRequest(errText);
                 }
-                return Ok(response);
+
+                var validExtensions = new[] { ".pdf", ".docx", ".jpg", ".jpeg", ".png", ".xlsx" };
+                if (validExtensions.Any(ext => document.DocumentName.EndsWith(ext, StringComparison.OrdinalIgnoreCase)))
+                {
+                    await _db.Documents.AddAsync(document,cancellationToken);
+                    await _db.SaveChangesAsync(cancellationToken);
+
+                    var response = new DocumentResponse
+                    {
+                        ID = document.ID,
+                        content = Convert.ToBase64String(document.Content),
+                        createdDate = document.CreatedDate,
+                        documentType = document.DocumentType,
+                        status = document.Status,
+                        userID = document.UserID,
+                        userName = document.UserName,
+                        documentName = document.DocumentName,
+                        role = document.Role
+                    };
+                    string title = "New document has been uploaded ->" + response.documentName;
+                    string body = "User: " + response.userName + " created new document on the system!\nDocument name: " + response.documentName + "\nDocument Type: " + response.documentType;
+
+                    FirebaseNotificationSender.topic = response.role;
+                    await FirebaseNotificationSender.SendNotificationAsync(title, body);
+
+                    if (response.role != "Admin")
+                    {
+                        FirebaseNotificationSender.topic = "Admin";
+                        await FirebaseNotificationSender.SendNotificationAsync(title, body);
+                    }
+                    return Ok(response);
+                }
+                else
+                {
+                    throw new ArgumentException("The file extension is not supported.");
+                }
             }
-            else
+            catch (OperationCanceledException)
             {
-                throw new ArgumentException("The file extension is not supported.");
+                return StatusCode(499, "Request was cancelled by the client");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
             }
         }
 
         [HttpGet("{id}")]
         [Authorize(Roles = "Admin")]
-        public async Task<ActionResult<string>> GetDocumentById(int id)
+        public async Task<ActionResult<string>> GetDocumentById([FromRoute] int id,CancellationToken cancellationToken)
         {
-            var document = await _db.Documents.FindAsync(id) ?? throw new KeyNotFoundException("Document not found");
-
-            var response = new DocumentResponse
+            try
             {
-                ID = document.ID,
-                content = DocumentEncryption.EncryptContent(Convert.ToBase64String(document.Content)),
-                createdDate = document.CreatedDate,
-                documentType = document.DocumentType,
-                status = document.Status,
-                userID = document.UserID,
-                documentName = document.DocumentName,
-                role = document.Role,
-                userName = document.UserName,
-            };
-            return Ok(response);
+                var document = await _db.Documents.FindAsync(id,cancellationToken) ?? throw new KeyNotFoundException("Document not found");
+
+                var response = new DocumentResponse
+                {
+                    ID = document.ID,
+                    content = DocumentEncryption.EncryptContent(Convert.ToBase64String(document.Content)),
+                    createdDate = document.CreatedDate,
+                    documentType = document.DocumentType,
+                    status = document.Status,
+                    userID = document.UserID,
+                    documentName = document.DocumentName,
+                    role = document.Role,
+                    userName = document.UserName,
+                };
+                return Ok(response);
+            }
+            catch (OperationCanceledException)
+            {
+                return StatusCode(499, "Request was cancelled by the client");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
         }
 
         
         [HttpPut("{id}")]
         [Authorize(Roles = "Admin")]
-        public async Task<ActionResult<string>> PutDocument(int id ,DocumentRequest request)
+        public async Task<ActionResult<string>> PutDocument([FromRoute] int id ,[FromBody] DocumentRequest request,CancellationToken cancellationToken)
         {
-            if(id==0) 
-            {
-                throw new ArgumentException("Invalid ID for Document");
-            }
-            var document = await _db.Documents.FindAsync(id) ?? throw new KeyNotFoundException("Document not found");
+            try 
+            { 
+                if(id==0) 
+                {
+                    throw new ArgumentException("Invalid ID for Document");
+                }
+                var document = await _db.Documents.FindAsync(id,cancellationToken) ?? throw new KeyNotFoundException("Document not found");
 
-            document.Status = request.Status;
-            document.UserID = request.UserID;   
-            document.DocumentName = request.DocumentName;
-            document.DocumentType = request.DocumentType;
-            document.Status = request.Status;
-            document.UserName=request.UserName;
-            document.Role = request.Role;
-            _db.SaveChanges();
+                document.Status = request.Status;
+                document.UserID = request.UserID;   
+                document.DocumentName = request.DocumentName;
+                document.DocumentType = request.DocumentType;
+                document.Status = request.Status;
+                document.UserName=request.UserName;
+                document.Role = request.Role;
+                _db.SaveChanges();
 
-            string title = "New document has been uploaded ->" + document.DocumentName;
-            string body = "User: " + document.UserName + " created new document on the system!\nDocument name: " + document.DocumentName + "\nDocument Type: " + document.DocumentType;
-            FirebaseNotificationSender.topic = document.Role;
-            await FirebaseNotificationSender.SendNotificationAsync(title, body);
-
-            if (document.Role != "Admin")
-            {
-                FirebaseNotificationSender.topic = "Admin";
+                string title = "New document has been uploaded ->" + document.DocumentName;
+                string body = "User: " + document.UserName + " created new document on the system!\nDocument name: " + document.DocumentName + "\nDocument Type: " + document.DocumentType;
+                FirebaseNotificationSender.topic = document.Role;
                 await FirebaseNotificationSender.SendNotificationAsync(title, body);
-            }
 
-            return Ok(document);
+                if (document.Role != "Admin")
+                {
+                    FirebaseNotificationSender.topic = "Admin";
+                    await FirebaseNotificationSender.SendNotificationAsync(title, body);
+                }
+
+                return Ok(document);
+            }
+            catch (OperationCanceledException)
+            {
+                return StatusCode(499, "Request was cancelled by the client");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
         }
 
   
         [HttpDelete("{id}")]
         [Authorize(Roles = "Admin")]
-        public async Task<ActionResult<string>> DeleteDocument([FromRoute] int id)
+        public async Task<ActionResult<string>> DeleteDocument([FromRoute] int id,CancellationToken cancellationToken)
         {
-            if (id == 0)
-            {
-                throw new ArgumentException("Invalid ID for Document");
+            try
+            { 
+                if (id == 0)
+                {
+                    throw new ArgumentException("Invalid ID for Document");
+                }
+
+
+                var document = await _db.Documents.FindAsync(id,cancellationToken);
+                if (document == null) 
+                    throw new KeyNotFoundException("Document not found");
+
+                var response = new DocumentResponse()
+                {
+                    ID = document.ID,
+                    content = DocumentEncryption.EncryptContent(Convert.ToBase64String(document.Content)),
+                    createdDate = document.CreatedDate,
+                    documentType = document.DocumentType,
+                    status = document.Status,
+                    userID = document.UserID,
+                    documentName = document.DocumentName,
+                    role = document.Role,
+                    userName = document.UserName,
+                };
+
+                _db.Documents.Remove(document);
+                await _db.SaveChangesAsync(cancellationToken);
+
+                return Ok(response);
             }
-
-
-            var document = await _db.Documents.FindAsync(id);
-            if (document == null) 
-                throw new KeyNotFoundException("Document not found");
-
-            var response = new DocumentResponse()
+            catch (OperationCanceledException)
             {
-                ID = document.ID,
-                content = DocumentEncryption.EncryptContent(Convert.ToBase64String(document.Content)),
-                createdDate = document.CreatedDate,
-                documentType = document.DocumentType,
-                status = document.Status,
-                userID = document.UserID,
-                documentName = document.DocumentName,
-                role = document.Role,
-                userName = document.UserName,
-            };
-
-            _db.Documents.Remove(document);
-            _db.SaveChanges();
-
-            return Ok(response);
+                return StatusCode(499, "Request was cancelled by the client");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
         }
     }
 }

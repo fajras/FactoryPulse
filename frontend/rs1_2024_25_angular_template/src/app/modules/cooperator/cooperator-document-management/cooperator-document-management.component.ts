@@ -1,7 +1,7 @@
-import {Component, ElementRef, HostListener, OnInit} from '@angular/core';
-import { Router } from '@angular/router';
-import { DocumentService} from '../../../endpoints/document-endpoints/document.service';
-import { DocumentDto} from '../../../models/documentDto';
+import {Component, HostListener, OnInit} from '@angular/core';
+import {Router} from '@angular/router';
+import {DocumentService} from '../../../endpoints/document-endpoints/document.service';
+import {DocumentDto} from '../../../models/documentDto';
 import {ThemeService} from '../../../services/Theme-service/theme.service';
 import {User} from '../../../models/user.model';
 import {AuthService} from '../../../services/auth-services/auth.service';
@@ -34,7 +34,7 @@ export class CooperatorDocumentManagementComponent implements OnInit {
 
   //LoginVar
   user?: User;
-  UserRole: string="";
+  UserRole: string = "";
 
   //TABLE VARS / FILTERS ------>
   isDarkMode: boolean = false;
@@ -78,7 +78,7 @@ export class CooperatorDocumentManagementComponent implements OnInit {
       },
     });
     this.user = this.authService.getuser();
-      this.UserRole = this.user ? this.user?.role : '';
+    this.UserRole = this.user ? this.user?.role : '';
     console.log(this.UserRole);
     this.getDocuments();
   }
@@ -218,12 +218,16 @@ export class CooperatorDocumentManagementComponent implements OnInit {
 
   //Getovanje fajlova iz baze podataka
   getDocuments(): void {
-    this.documentService.getDocuments(this.pageNumber, this.pageSize,this.UserRole).subscribe(
+    this.documentService.getDocuments({
+      pageNumber: this.pageNumber,
+      pageSize: this.pageSize,
+      Role: this.UserRole
+    }).subscribe(
       {
-        next: (response: any) => {
+        next: (response) => {
           // Safeguard: Ensure response.documents is an array
-          if (Array.isArray(response.documentArray)) {
-            this.documents = response.documentArray.sort((a: DocumentDto, b: DocumentDto) =>
+          if (Array.isArray(response.dataItems)) {
+            this.documents = response.dataItems.sort((a: DocumentDto, b: DocumentDto) =>
               a.documentName.localeCompare(b.documentName)
             );
             this.filteredDocuments = [...this.documents];
@@ -232,8 +236,8 @@ export class CooperatorDocumentManagementComponent implements OnInit {
             this.documents = [];  // Set an empty array in case of error
           }
 
-          this.totalItems = response.totalDocuments;
-          this.totalPages = Math.ceil(this.totalItems / 10);
+          this.totalItems = response.totalCount;
+          this.totalPages = response.totalPages;
           this.pages = Array.from({length: this.totalPages}, (_, i) => i + 1);
 
           this.suggestedDocument = [];
@@ -397,7 +401,7 @@ export class CooperatorDocumentManagementComponent implements OnInit {
 
   DownloadSelectedFile(documentname: string): void {
     this.playClickAudio();
-    let base64Text: string="";
+    let base64Text: string = "";
     this.documentToDownload = this.documents.filter((document: DocumentDto) =>
       document.documentName.toLowerCase().includes(documentname.toLowerCase()));
 
@@ -530,19 +534,18 @@ export class CooperatorDocumentManagementComponent implements OnInit {
     return bytes.toString(CryptoJS.enc.Base64);
   }
 
-  playNotificationAudio()
-  {
-    const audio= new Audio('../../../assets/Audio/notification.mp3');
+  playNotificationAudio() {
+    const audio = new Audio('../../../assets/Audio/notification.mp3');
     audio.play();
   }
-  playErrorAudio()
-  {
-    const audio=new Audio('../../../assets/Audio/error.mp3');
+
+  playErrorAudio() {
+    const audio = new Audio('../../../assets/Audio/error.mp3');
     audio.play();
   }
-  playClickAudio()
-  {
-    const audio=new Audio('../../../assets/Audio/click.mp3');
+
+  playClickAudio() {
+    const audio = new Audio('../../../assets/Audio/click.mp3');
     audio.play();
   }
 }

@@ -10,7 +10,6 @@ import CryptoJS from 'crypto-js';
 import {HttpClient} from '@angular/common/http';
 import {AESDto} from '../../../models/AESDto';
 import {MyConfig} from '../../../my-config';
-import {finalize, tap} from 'rxjs/operators';
 import {AudioService} from '../../../services/Audio-service/audio.service';
 import {SnackBarService} from '../../../services/SnackBar-service/snack-bar.service';
 import {Base64HandlerService} from '../../../services/Base64Handler-service/base64-handler.service';
@@ -168,19 +167,15 @@ export class DocumentManagementComponent implements OnInit {
     // Use the download logic
   }
 
-  //Getovanje fajlova iz baze podataka
+  //Getovanje fajlova iz baze podataka this.pageNumber, this.pageSize, this.UserRole
   GetDocuments(): void {
-    this.documentService.getDocuments(this.pageNumber, this.pageSize, this.UserRole)
-      .pipe(
-        tap(response => console.log('Documents fetched:', response)),
-        finalize(() => console.log('getDocuments() execution complete'))
-      )
+    this.documentService.getDocuments({pageNumber: this.pageNumber, pageSize: this.pageSize, Role: this.UserRole})
       .subscribe(
         {
-          next: (response: any) => {
+          next: (response) => {
             // Safeguard: Ensure response.documents is an array
-            if (Array.isArray(response.documentArray)) {
-              this.documents = response.documentArray.sort((a: DocumentDto, b: DocumentDto) =>
+            if (Array.isArray(response.dataItems)) {
+              this.documents = response.dataItems.sort((a: DocumentDto, b: DocumentDto) =>
                 a.documentName.localeCompare(b.documentName)
               );
               this.filteredDocuments = [...this.documents];
@@ -189,8 +184,8 @@ export class DocumentManagementComponent implements OnInit {
               this.documents = [];  // Set an empty array in case of error
             }
 
-            this.totalItems = response.totalDocuments;
-            this.totalPages = Math.ceil(this.totalItems / 10);
+            this.totalItems = response.totalCount;
+            this.totalPages = response.totalPages;
             this.pages = Array.from({length: this.totalPages}, (_, i) => i + 1);
 
             this.suggestedDocument = [];

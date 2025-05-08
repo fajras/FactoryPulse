@@ -3,6 +3,13 @@ import {MyConfig} from '../../my-config';
 import {HttpClient} from '@angular/common/http';
 import {Observable} from 'rxjs';
 import {DocumentDto} from '../../models/documentDto';
+import {MyPagedRequest} from '../../helper/my-paged-request';
+import {buildHttpParams} from '../../helper/http-params.helper';
+import {MyPagedList} from '../../helper/My-Paged-List';
+
+export interface DocumentGetAllRequest extends MyPagedRequest {
+  Role: string
+}
 
 @Injectable({
   providedIn: 'root'
@@ -14,8 +21,9 @@ export class DocumentService {
   constructor(private http: HttpClient) {
   }
 
-  getDocuments(pageNumber: number, pageSize: number, role: string): Observable<DocumentDto[]> {
-    return this.http.get<DocumentDto[]>(`${this.baseUrl}/${pageNumber}/${pageSize}/${role}` + '?AddAuth=true');
+  getDocuments(request: DocumentGetAllRequest): Observable<MyPagedList<DocumentDto>> {
+    const params = buildHttpParams(request);
+    return this.http.get<MyPagedList<DocumentDto>>(`${this.baseUrl}` + '?AddAuth=true', {params});
   }
 
   getDocument(id: number): Observable<DocumentDto> {

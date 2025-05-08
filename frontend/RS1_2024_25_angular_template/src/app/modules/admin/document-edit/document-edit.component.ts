@@ -92,7 +92,7 @@ export class DocumentEditComponent implements OnInit {
           id: this.selectedDocument.id,
           documentType: this.document.documentType,
           documentName: (this.document.documentName + this.documentExtension),
-          status: this.document.status,
+          status: Boolean(this.document.status),
           content: this.selectedDocument.content,
           userID: this.selectedDocument.userID,
           createdDate: date.toISOString(),
@@ -102,7 +102,6 @@ export class DocumentEditComponent implements OnInit {
 
       this.documentService.updateDocument(id, newDocument).subscribe({
         next: (response: DocumentDto) => {
-          console.log(newDocument);
           this.toastr.success('Document updated successfully!', 'Success');
           setTimeout(() => this.router.navigate(['admin/document-management']), 1500);
         },
