@@ -48,7 +48,7 @@ export class DocumentManagementComponent implements OnInit {
 
   //Paggin variabls
   pageNumber: number = 1;
-  pageSize: number = 10;
+  pageSize: number = 5;
   totalPages: number = 0;
   totalItems: number = 0;
   pages: number[] = [];
@@ -167,7 +167,7 @@ export class DocumentManagementComponent implements OnInit {
     // Use the download logic
   }
 
-  //Getovanje fajlova iz baze podataka this.pageNumber, this.pageSize, this.UserRole
+  //Getovanje fajlova iz baze podataka
   GetDocuments(): void {
     this.documentService.getDocuments({pageNumber: this.pageNumber, pageSize: this.pageSize, Role: this.UserRole})
       .subscribe(
@@ -175,6 +175,12 @@ export class DocumentManagementComponent implements OnInit {
           next: (response) => {
             // Safeguard: Ensure response.documents is an array
             if (Array.isArray(response.dataItems)) {
+              if (response.dataItems.length == 0) {
+                if (this.pageNumber > 1)
+                  this.pageNumber = this.pageNumber - 1;
+                this.GetDocuments();
+              }
+
               this.documents = response.dataItems.sort((a: DocumentDto, b: DocumentDto) =>
                 a.documentName.localeCompare(b.documentName)
               );
@@ -419,7 +425,6 @@ export class DocumentManagementComponent implements OnInit {
   }
 
   loadPage(event: Event) {
-    console.log((event.target as HTMLSelectElement).value);
     this.pageNumber = parseInt(((event.target as HTMLSelectElement).value), 10);
     this.GetDocuments();
   }

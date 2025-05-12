@@ -93,7 +93,7 @@ namespace FIT_Api_Example.Endpoints
                     return BadRequest(errText);
                 }
 
-                var validExtensions = new[] { ".pdf", ".docx", ".jpg", ".jpeg", ".png", ".xlsx" };
+                var validExtensions = new[] { ".pdf", ".docx", ".jpg", ".jpeg", ".png", ".xlsx", ".doc",".xls" };
                 if (validExtensions.Any(ext => document.DocumentName.EndsWith(ext, StringComparison.OrdinalIgnoreCase)))
                 {
                     await _db.Documents.AddAsync(document,cancellationToken);
@@ -114,13 +114,11 @@ namespace FIT_Api_Example.Endpoints
                     string title = "New document has been uploaded ->" + response.documentName;
                     string body = "User: " + response.userName + " created new document on the system!\nDocument name: " + response.documentName + "\nDocument Type: " + response.documentType;
 
-                    FirebaseNotificationSender.topic = response.role;
-                    await FirebaseNotificationSender.SendNotificationAsync(title, body);
+                    await FirebaseNotificationSender.SendNotificationAsync(document.Role,title, body);
 
                     if (response.role != "Admin")
                     {
-                        FirebaseNotificationSender.topic = "Admin";
-                        await FirebaseNotificationSender.SendNotificationAsync(title, body);
+                        await FirebaseNotificationSender.SendNotificationAsync("Admin",title, body);
                     }
                     return Ok(response);
                 }
@@ -191,20 +189,32 @@ namespace FIT_Api_Example.Endpoints
                 document.Status = request.Status;
                 document.UserName=request.UserName;
                 document.Role = request.Role;
-                _db.SaveChanges();
 
-                string title = "New document has been uploaded ->" + document.DocumentName;
-                string body = "User: " + document.UserName + " created new document on the system!\nDocument name: " + document.DocumentName + "\nDocument Type: " + document.DocumentType;
-                FirebaseNotificationSender.topic = document.Role;
-                await FirebaseNotificationSender.SendNotificationAsync(title, body);
+                await _db.SaveChangesAsync(cancellationToken);
+
+                string title = "Document has beeen modified ->" + document.DocumentName;
+                string body = "User: " + document.UserName + " modified document on the system!\nDocument name: " + document.DocumentName + "\nDocument Type: " + document.DocumentType;
+                await FirebaseNotificationSender.SendNotificationAsync(document.Role,title, body);
 
                 if (document.Role != "Admin")
                 {
-                    FirebaseNotificationSender.topic = "Admin";
-                    await FirebaseNotificationSender.SendNotificationAsync(title, body);
+                    await FirebaseNotificationSender.SendNotificationAsync("Admin",title, body);
                 }
 
-                return Ok(document);
+                var response = new DocumentResponse()
+                {
+                    ID = document.ID,
+                    content = DocumentEncryption.EncryptContent(Convert.ToBase64String(document.Content)),
+                    createdDate = document.CreatedDate,
+                    documentType = document.DocumentType,
+                    status = document.Status,
+                    userID = document.UserID,
+                    userName = document.UserName,
+                    documentName = document.DocumentName,
+                    role = document.Role
+                };
+
+                return Ok(response);
             }
             catch (OperationCanceledException)
             {
