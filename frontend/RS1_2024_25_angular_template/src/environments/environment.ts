@@ -2,13 +2,13 @@ export const environment = {
   production: false,
   apiUrl: 'http://localhost:7000/api',
   firebase: {
-    apiKey: "AIzaSyDoq7bEnhdBJr2Z-_cCHx-eDNBChbFZJeg",
-    authDomain: "factorypulse-edec8.firebaseapp.com",
-    projectId: "factorypulse-edec8",
-    storageBucket: "factorypulse-edec8.firebasestorage.app",
-    messagingSenderId: "793767055898",
-    appId: "1:793767055898:web:53ac3962044964444837a3",
-    measurementId: "G-WR9TZWF9TJ",
-    vapidKey: 'BG_kbZYFonQGr66FTpVHomMgQdyn8U2P5pPMOQQhvfmvFL4mdKCLR1-M4YbfPcFjqzq6SVH_pDzypyBsKYG49TU'
+    apiKey: "AIzaSyBptAayHnucorcoyalUJtd48IlxlMus-iA",
+    authDomain: "factorypulse-38a2e.firebaseapp.com",
+    projectId: "factorypulse-38a2e",
+    storageBucket: "factorypulse-38a2e.firebasestorage.app",
+    messagingSenderId: "4685598860",
+    appId: "1:4685598860:web:61a2c5c609c01c32e5eba9",
+    measurementId: "G-DVHE4HDR1L",
+    vapidKey: 'BJnJ3N8KqRJvldaai9Q05fghZoV-5fkaDRbAAWv-unnVuUqNTJk0IUQZK-fthcBPU48SlRNcD_E-bWyMUPGxsss'
   }
 };
