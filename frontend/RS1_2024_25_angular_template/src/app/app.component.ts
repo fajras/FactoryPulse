@@ -46,22 +46,35 @@ export class AppComponent implements OnInit {
   }
 
   requestPermission() {
-    const messaging = getMessaging();
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/firebase-messaging-sw.js')
+        .then((registration) => {
+          console.log('Service Worker registered:', registration);
 
-    getToken(messaging, {vapidKey: environment.firebase.vapidKey}) //Dobivanje Tokena sa Firebase-a, kako bi odredio koja je App
-      .then((currentToken) => {
-        if (currentToken) {
-          console.log("Token:", currentToken);
+          const messaging = getMessaging();
 
-          // Ovdje taj token šaljemo na backend
-          this.sendTokenToBackend(currentToken);
-        } else {
-          console.log('No registration token available. Request permission to generate one.');
-        }
-      })
-      .catch((err) => {
-        console.log('An error occurred while retrieving token.', err);
-      });
+          getToken(messaging, {
+            vapidKey: environment.firebase.vapidKey,
+            serviceWorkerRegistration: registration // <-- Pass registration
+          })
+            .then((currentToken) => {
+              if (currentToken) {
+                console.log("Token:", currentToken);
+                this.sendTokenToBackend(currentToken);
+              } else {
+                console.log('No registration token available. Request permission to generate one.');
+              }
+            })
+            .catch((err) => {
+              console.log('An error occurred while retrieving token.', err);
+            });
+        })
+        .catch((err) => {
+          console.error('Service Worker registration failed:', err);
+        });
+    } else {
+      console.warn('Service workers are not supported.');
+    }
   }
 
   sendTokenToBackend(token: string) {
@@ -135,4 +148,5 @@ export class AppComponent implements OnInit {
       });
     }
   }
+
 }
