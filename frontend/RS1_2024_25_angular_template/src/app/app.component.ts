@@ -46,35 +46,22 @@ export class AppComponent implements OnInit {
   }
 
   requestPermission() {
-    if (environment.production && 'serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/firebase-messaging-sw.js')
-        .then((registration) => {
-          console.log('Service Worker registered:', registration);
+    const messaging = getMessaging();
 
-          const messaging = getMessaging();
-
-          getToken(messaging, {
-            vapidKey: environment.firebase.vapidKey,
-            serviceWorkerRegistration: registration
-          })
-            .then((currentToken) => {
-              if (currentToken) {
-                console.log("Token:", currentToken);
-                this.sendTokenToBackend(currentToken);
-              } else {
-                console.log('No registration token available.');
-              }
-            })
-            .catch((err) => {
-              console.log('An error occurred while retrieving token.', err);
-            });
-        })
-        .catch((err) => {
-          console.error('Service Worker registration failed:', err);
-        });
-    } else {
-      console.warn('Service Worker registration skipped (not in production or not supported).');
-    }
+    getToken(messaging, {
+      vapidKey: environment.firebase.vapidKey
+    })
+      .then((currentToken) => {
+        if (currentToken) {
+          console.log("Token:", currentToken);
+          this.sendTokenToBackend(currentToken);
+        } else {
+          console.log('No registration token available.');
+        }
+      })
+      .catch((err) => {
+        console.log('An error occurred while retrieving token.', err);
+      });
   }
 
   sendTokenToBackend(token: string) {
@@ -87,7 +74,7 @@ export class AppComponent implements OnInit {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({token, topic: 'FactoryPulse'}),
+        body: JSON.stringify({token, topic: this.user?.role}),
       })
         .then((response) => {
           if (response.ok) {
