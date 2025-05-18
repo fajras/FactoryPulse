@@ -11,9 +11,11 @@ namespace RS1_2024_25.API.Helper.FirebaseNotification
         {
             if (!_isInitialized)
             {
+                var jsonPath = Path.Combine("Helper", "FirebaseNotification", "factorypulse-edec8-firebase-adminsdk-5p9v1-a5db666708.json");
+
                 FirebaseApp.Create(new AppOptions()
                 {
-                    Credential = GoogleCredential.FromFile(Path.Combine(AppContext.BaseDirectory, "Helper", "FirebaseNotification", "factorypulse-38a2e-firebase-adminsdk-fbsvc-3f2bf59006.json"))
+                    Credential = GoogleCredential.FromFile(jsonPath)
                 });
                 _isInitialized = true;
             }

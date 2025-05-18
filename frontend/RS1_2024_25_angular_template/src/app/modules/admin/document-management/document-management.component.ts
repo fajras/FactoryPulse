@@ -131,6 +131,7 @@ export class DocumentManagementComponent implements OnInit {
       document.body.removeChild(a);
       URL.revokeObjectURL(url); // Clean up
     }
+
     if (filename.endsWith('.pdf')) {
       const blob = new Blob([content], {type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
       const url = URL.createObjectURL(blob);

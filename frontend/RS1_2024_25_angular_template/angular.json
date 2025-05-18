@@ -87,8 +87,8 @@
           "defaultConfiguration": "development",
           "options": {
             "ssl": true,
-            "sslKey": "ssl/key.pem",
-            "sslCert": "ssl/cert.pem",
+            "sslKey": "ssl/server.key",
+            "sslCert": "ssl/server.crt",
             "port": 4200
           }
         },
