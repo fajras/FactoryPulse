@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using RS1_2024_25.API.Data.Models.Enums;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace RS1_2024_25.API.Data.Models.Domain
@@ -6,10 +7,11 @@ namespace RS1_2024_25.API.Data.Models.Domain
     public class Order
     {
         [Key]
-        public int OrderID { get; set; } // PK
+        public Guid OrderID { get; set; } // PK
 
         [ForeignKey(nameof(Customer))]
         public int CustomerID { get; set; } // FK
+        public Customer? Customer { get; set; }
 
         public DateTime OrderDate { get; set; }
         public DateTime? DeliveryDate { get; set; }

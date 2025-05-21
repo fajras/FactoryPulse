@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Data.Models.DTO;
+using RS1_2024_25.API.Data.Models.Enums;
 using RS1_2024_25.API.Repositories.Interface;
 using System.Collections.Generic;
 using System.Linq;

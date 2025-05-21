@@ -1,11 +1,153 @@
-import { Component } from '@angular/core';
+import {Component, HostListener, OnInit} from '@angular/core';
+import {HttpClient} from '@angular/common/http';
+import {AuthService} from '../../../services/auth-services/auth.service';
+import {Router} from '@angular/router';
+import {ToastrService} from 'ngx-toastr';
+import {ThemeService} from '../../../services/Theme-service/theme.service';
+import {AudioService} from '../../../services/Audio-service/audio.service';
+import {User} from '../../../models/user.model';
+import {OrderEndpointsService} from '../../../endpoints/order-endpoints.service';
+import {Order} from '../../../models/OrderDto';
+import {OrderFilterOption} from '../../../Enums/OrderFilterEnum';
+import {OrderStatus} from '../../../Enums/OrderStatusEnum';
 
 @Component({
-    selector: 'app-admin-orders',
-    templateUrl: './admin-orders.component.html',
-    styleUrl: './admin-orders.component.css',
-    standalone: false
+  selector: 'app-admin-orders',
+  templateUrl: './admin-orders.component.html',
+  styleUrl: './admin-orders.component.css',
+  standalone: false
 })
-export class AdminOrdersComponent {
+export class AdminOrdersComponent implements OnInit {
+  user?: User;
+  isDarkMode: boolean = false;
+  currentStep = 1;
+  searchQuery: string = '';
 
+  //TABLE VARS / FILTERS -->
+  orders: Order[] = [];
+  filteredOrders: Order[] = [];
+  suggestedOrders: string[] = [];
+  selectedSuggestionIndex: number = -1;
+  orderFilterOption: OrderFilterOption = OrderFilterOption["No Filter"];
+  filters = Object.keys(OrderFilterOption).filter(key => isNaN(Number(key)));
+  isFilterSelected: boolean = false;
+  isChecked: boolean = false;
+  currentPage: number = 1;
+  pages: number = 0;
+  selectedOrderStatus: OrderStatus = OrderStatus["No Status"];
+  orderStatusArray: string[] = Object.keys(OrderStatus).filter(key => isNaN(Number(key)));
+
+  //<--
+
+  constructor(
+    private http: HttpClient,
+    private authService: AuthService,
+    private router: Router,
+    private toastr: ToastrService,
+    public themeService: ThemeService,
+    public audioService: AudioService,
+    private orderEndpointService: OrderEndpointsService) {
+
+  }
+
+  ngOnInit() {
+    this.themeService.darkMode$.subscribe((mode: boolean) => {
+      this.isDarkMode = mode;
+      this.orderFilterOption = this.filters[0] as unknown as OrderFilterOption;
+      this.loadOrders();
+    });
+
+    this.authService.user().subscribe({
+      next: (response) => {
+        this.user = response;
+      },
+    });
+    this.user = this.authService.getuser();
+  }
+
+  loadOrders(_pageNumber: number = 1, _pageSize: number = 5, _filterOption: OrderFilterOption = OrderFilterOption["No Filter"]): void {
+    let filterText = this.searchQuery;
+    if (this.searchQuery == '')
+      filterText = "empty";
+
+    this.orderEndpointService.getOrders({
+      Filter: this.MapOrderFilter(),
+      FilterText: filterText,
+      Status: this.MapOrderStatus(),
+      pageNumber: _pageNumber,
+      pageSize: _pageSize
+    }).subscribe({
+      next: (response) => {
+        this.orders = response.dataItems;
+        this.filteredOrders = response.dataItems;
+        this.pages = response.totalPages;
+      },
+      error: (err) => {
+        this.toastr.error(err.message, "ERROR:");
+        this.audioService.playErrorAudio();
+      }
+    });
+  }
+
+  goBack(): void {
+    if (this.currentStep === 1) {
+      this.audioService.playClickAudio();
+      this.router.navigate(['/landing-page']);
+    }
+  }
+
+  onLogout(): void {
+    this.audioService.playClickAudio();
+    this.authService.logout();
+    this.router.navigateByUrl('/');
+  }
+
+  @HostListener('document:click', ['$event'])
+  onClickOutside(event: MouseEvent): void {
+    const target = event.target as HTMLElement;
+
+    if (
+      !target.closest('.search-container')
+    ) {
+      this.suggestedOrders = [];
+      this.selectedSuggestionIndex = -1;
+    }
+  }
+
+  MapOrderFilter(): string {
+    switch (this.orderFilterOption.toString()) {
+      case 'Customer':
+        return "Customer";
+      case 'OrderID':
+        return "OrderID";
+      case 'Status':
+        return 'Status';
+      case 'No Filter':
+        return "NoFilter";
+      default:
+        return "NoFilter";
+    }
+  }
+
+  MapOrderStatus(): string {
+    switch (this.selectedOrderStatus.toString()) {
+      case 'Approved':
+        return "Approved";
+      case 'Rejected':
+        return "Rejected";
+      case 'No Status':
+        return "NoStatus";
+      case 'Completed':
+        return "Completed";
+      case 'In Progress':
+        return "InProgress";
+      case 'Pending Approval':
+        return "PendingApproval";
+      default:
+        return "NoStatus";
+    }
+  }
+
+  protected readonly OrderStatus = OrderStatus;
+  protected readonly toString = toString;
 }

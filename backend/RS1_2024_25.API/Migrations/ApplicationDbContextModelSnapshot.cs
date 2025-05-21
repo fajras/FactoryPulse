@@ -305,11 +305,9 @@ namespace RS1_2024_25.API.Migrations
 
             modelBuilder.Entity("RS1_2024_25.API.Data.Models.Domain.Order", b =>
                 {
-                    b.Property<int>("OrderID")
+                    b.Property<Guid>("OrderID")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("OrderID"));
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<int?>("AssignedToCooperatorId")
                         .HasColumnType("int");
@@ -335,19 +333,21 @@ namespace RS1_2024_25.API.Migrations
 
                     b.HasKey("OrderID");
 
+                    b.HasIndex("CustomerID");
+
                     b.ToTable("Orders");
                 });
 
             modelBuilder.Entity("RS1_2024_25.API.Data.Models.Domain.OrderDetails", b =>
                 {
-                    b.Property<int>("OrderDetailID")
-                        .HasColumnType("int");
+                    b.Property<string>("OrderDetailID")
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<int>("ProductID")
                         .HasColumnType("int");
 
-                    b.Property<int>("OrderID")
-                        .HasColumnType("int");
+                    b.Property<Guid>("OrderID")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("Quantity")
                         .HasColumnType("int");
@@ -357,6 +357,10 @@ namespace RS1_2024_25.API.Migrations
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("OrderDetailID", "ProductID");
+
+                    b.HasIndex("OrderID");
+
+                    b.HasIndex("ProductID");
 
                     b.ToTable("OrderDetails");
                 });
@@ -684,6 +688,36 @@ namespace RS1_2024_25.API.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("RS1_2024_25.API.Data.Models.Domain.Order", b =>
+                {
+                    b.HasOne("RS1_2024_25.API.Data.Models.Domain.Customer", "Customer")
+                        .WithMany()
+                        .HasForeignKey("CustomerID")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Customer");
+                });
+
+            modelBuilder.Entity("RS1_2024_25.API.Data.Models.Domain.OrderDetails", b =>
+                {
+                    b.HasOne("RS1_2024_25.API.Data.Models.Domain.Order", "Order")
+                        .WithMany()
+                        .HasForeignKey("OrderID")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("RS1_2024_25.API.Data.Models.Domain.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductID")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Order");
+
+                    b.Navigation("Product");
                 });
 
             modelBuilder.Entity("RS1_2024_25.API.Data.Models.Domain.Product", b =>

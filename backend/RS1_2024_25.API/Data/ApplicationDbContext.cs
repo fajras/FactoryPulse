@@ -25,7 +25,6 @@ public class ApplicationDbContext : DbContext
     public DbSet<Document> Documents { get; set; }
     public DbSet<ProductImage> ProductImages { get; set; }
 
-
     public DbSet<Worker> Workers { get; set; }
 
 

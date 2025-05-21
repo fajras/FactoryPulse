@@ -1,5 +1,5 @@
-importScripts("https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js");
-importScripts("https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js");
+importScripts("https://www.gstatic.com/firebasejs/11.7.3/firebase-app-compat.js");
+importScripts("https://www.gstatic.com/firebasejs/11.7.3/firebase-messaging-compat.js");
 firebase.initializeApp({
   apiKey: "AIzaSyDoq7bEnhdBJr2Z-_cCHx-eDNBChbFZJeg",
   authDomain: "factorypulse-edec8.firebaseapp.com",

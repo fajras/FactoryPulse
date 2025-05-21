@@ -1,6 +1,6 @@
-import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
-import {AudioService} from '../Audio-service/audio-service.service';
+import {Injectable} from '@angular/core';
+import {BehaviorSubject} from 'rxjs';
+import {AudioService} from '../Audio-service/audio.service';
 
 @Injectable({
   providedIn: 'root'
