@@ -1,4 +1,4 @@
-﻿using RS1_2024_25.API.Data.Models.Domain;
+﻿using RS1_2024_25.API.Data.Models.Enums;
 
 namespace RS1_2024_25.API.Data.Models.DTO
 {

@@ -6,14 +6,12 @@ import {Observable} from 'rxjs';
 import {Order} from '../models/OrderDto';
 import {MyPagedList} from '../helper/My-Paged-List';
 import {MyPagedRequest} from '../helper/my-paged-request';
-import {OrderFilterOption} from '../Enums/OrderFilterEnum';
 import {buildHttpParams} from '../helper/http-params.helper';
-import {OrderStatus} from '../Enums/OrderStatusEnum';
 
 export interface OrderGetAllRequest extends MyPagedRequest {
-  Filter?: OrderFilterOption,
-  FilterText :string,
-  Status: OrderStatus;
+  Filter?: string,
+  FilterText: string,
+  Status: string;
 }
 
 @Injectable({

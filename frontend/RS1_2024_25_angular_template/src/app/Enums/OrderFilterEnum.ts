@@ -1,5 +1,5 @@
 export enum OrderFilterOption {
-  NoFilter = 0,
+  "No Filter" = 0,
   Customer = 1,
   OrderID = 2,
   Status = 3

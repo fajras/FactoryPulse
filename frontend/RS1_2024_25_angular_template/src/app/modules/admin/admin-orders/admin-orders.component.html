@@ -28,40 +28,33 @@
       <div class="search-bar">
         <label class="filter-label" [ngClass]="{ 'dark-mode': isDarkMode }" for="orderFilter">Filter</label>
         <div class="combo-container">
-          <select id="orderFilter" [(ngModel)]="orderFilterOption" style="width: 100px; margin-right:10px"
-                  (change)="IsFilterSelected=true">
+          <select id="orderFilter" (change)="loadOrders(currentPage)" [(ngModel)]="orderFilterOption"
+                  style="width: 100px; margin-right:10px">
             <option *ngFor="let filter of filters" [value]="filter">
               {{ filter }}
             </option>
+            <option value="" disabled selected hidden [defaultSelected]="true">Select an option</option>
           </select>
         </div>
 
         <div class="combo-container" *ngIf="orderFilterOption.toString() == 'Status'">
-          <mat-checkbox [(ngModel)]="isChecked">
-            <span style="color: white;">Active</span>
-          </mat-checkbox>
+          <select (change)="loadOrders(currentPage)" [(ngModel)]="selectedOrderStatus">
+            <option *ngFor="let status of orderStatusArray" [value]="status">
+              {{ status }}
+            </option>
+          </select>
         </div>
 
         <div class="search-container" *ngIf="orderFilterOption.toString() != 'Status'">
           <input
             #searchInput
             [(ngModel)]="searchQuery"
-            (input)="filterOrders()"
+            (input)="loadOrders(currentPage)"
             class="search-input"
             placeholder="{{'AdminProducts.SearchPlaceholder' | translate }}"
             type="text"
-            [disabled]="!IsFilterSelected"
+            [disabled]="orderFilterOption.toString()=='No Filter'"
           />
-
-
-          <ul class="suggestions" *ngIf="suggestedOrders.length > 0">
-            <li
-              *ngFor="let suggestion of suggestedOrders; let i = index"
-              [class.active]="i === selectedSuggestionIndex"
-              (click)="applySuggestion(suggestion)">
-              {{ suggestion }}
-            </li>
-          </ul>
         </div>
       </div>
 
@@ -133,7 +126,7 @@
               {{ order.deliveryDate | date:'dd/MM/yyyy HH:mm' }}
             </td>
             <td>
-              {{ order.status }}
+              {{ OrderStatus[order.status] }}
             </td>
             <td>
               <input

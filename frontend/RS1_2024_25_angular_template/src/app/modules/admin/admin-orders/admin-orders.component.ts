@@ -28,12 +28,14 @@ export class AdminOrdersComponent implements OnInit {
   filteredOrders: Order[] = [];
   suggestedOrders: string[] = [];
   selectedSuggestionIndex: number = -1;
-  orderFilterOption: OrderFilterOption = OrderFilterOption.Customer; // def:CustomerName
+  orderFilterOption: OrderFilterOption = OrderFilterOption["No Filter"];
   filters = Object.keys(OrderFilterOption).filter(key => isNaN(Number(key)));
-  IsFilterSelected: boolean = false;
+  isFilterSelected: boolean = false;
   isChecked: boolean = false;
   currentPage: number = 1;
   pages: number = 0;
+  selectedOrderStatus: OrderStatus = OrderStatus["No Status"];
+  orderStatusArray: string[] = Object.keys(OrderStatus).filter(key => isNaN(Number(key)));
 
   //<--
 
@@ -51,6 +53,7 @@ export class AdminOrdersComponent implements OnInit {
   ngOnInit() {
     this.themeService.darkMode$.subscribe((mode: boolean) => {
       this.isDarkMode = mode;
+      this.orderFilterOption = this.filters[0] as unknown as OrderFilterOption;
       this.loadOrders();
     });
 
@@ -62,23 +65,21 @@ export class AdminOrdersComponent implements OnInit {
     this.user = this.authService.getuser();
   }
 
-  loadOrders(_pageNumber: number = 1, _pageSize: number = 5, _filterOption: OrderFilterOption = OrderFilterOption.NoFilter): void {
+  loadOrders(_pageNumber: number = 1, _pageSize: number = 5, _filterOption: OrderFilterOption = OrderFilterOption["No Filter"]): void {
     let filterText = this.searchQuery;
     if (this.searchQuery == '')
-      filterText = 'empty'
+      filterText = "empty";
 
     this.orderEndpointService.getOrders({
-      Filter: _filterOption,
+      Filter: this.MapOrderFilter(),
       FilterText: filterText,
-      Status: OrderStatus.InProgress,
+      Status: this.MapOrderStatus(),
       pageNumber: _pageNumber,
       pageSize: _pageSize
     }).subscribe({
       next: (response) => {
         this.orders = response.dataItems;
         this.filteredOrders = response.dataItems;
-        this.suggestedOrders = [];
-        this.selectedSuggestionIndex = -1;
         this.pages = response.totalPages;
       },
       error: (err) => {
@@ -101,44 +102,6 @@ export class AdminOrdersComponent implements OnInit {
     this.router.navigateByUrl('/');
   }
 
-  filterOrders() {
-    const query: string = this.searchQuery.toLowerCase();
-    if (this.orderFilterOption.toString() == "Customer") {
-      this.filteredOrders = this.orders.filter(order =>
-        order.customerName.toLowerCase().includes(query)
-      );
-      this.suggestedOrders = this.filteredOrders
-        .map((order) => order.customerName)
-        .slice(0, 5);
-      this.selectedSuggestionIndex = -1;
-    }
-    if (this.orderFilterOption.toString() == 'OrderID') {
-      this.filteredOrders = this.orders.filter((order) =>
-        order.orderID.toLowerCase().includes(query)
-      );
-      this.suggestedOrders = this.filteredOrders
-        .map((order) => order.orderID)
-        .slice(0, 5);
-      this.selectedSuggestionIndex = -1;
-    }
-    if (this.orderFilterOption.toString() == "Status") {
-      this.filteredOrders = this.orders.filter(order =>
-        // order.status == this.isChecked
-        //  );
-        this.suggestedOrders = this.filteredOrders
-          .map((order) => order.status)
-          .slice(0, 5));
-      this.selectedSuggestionIndex = -1;
-    }
-  }
-
-  applySuggestion(suggestion: string) {
-    this.searchQuery = suggestion;
-    this.filterOrders();
-    this.suggestedOrders = [];
-    this.selectedSuggestionIndex = -1;
-  }
-
   @HostListener('document:click', ['$event'])
   onClickOutside(event: MouseEvent): void {
     const target = event.target as HTMLElement;
@@ -151,26 +114,40 @@ export class AdminOrdersComponent implements OnInit {
     }
   }
 
-  @HostListener('keydown', ['$event'])
-  handleKeydown(event: KeyboardEvent): void {
-    if (this.suggestedOrders.length > 0) {
-      if (event.key === 'ArrowDown') {
-        event.preventDefault();
-        this.selectedSuggestionIndex =
-          (this.selectedSuggestionIndex + 1) % this.suggestedOrders.length;
-      } else if (event.key === 'ArrowUp') {
-        event.preventDefault();
-        this.selectedSuggestionIndex =
-          (this.selectedSuggestionIndex - 1 + this.suggestedOrders.length) %
-          this.suggestedOrders.length;
-      } else if (event.key === 'Enter') {
-        event.preventDefault();
-        if (this.selectedSuggestionIndex >= 0) {
-          this.applySuggestion(
-            this.suggestedOrders[this.selectedSuggestionIndex]
-          );
-        }
-      }
+  MapOrderFilter(): string {
+    switch (this.orderFilterOption.toString()) {
+      case 'Customer':
+        return "Customer";
+      case 'OrderID':
+        return "OrderID";
+      case 'Status':
+        return 'Status';
+      case 'No Filter':
+        return "NoFilter";
+      default:
+        return "NoFilter";
     }
   }
+
+  MapOrderStatus(): string {
+    switch (this.selectedOrderStatus.toString()) {
+      case 'Approved':
+        return "Approved";
+      case 'Rejected':
+        return "Rejected";
+      case 'No Status':
+        return "NoStatus";
+      case 'Completed':
+        return "Completed";
+      case 'In Progress':
+        return "InProgress";
+      case 'Pending Approval':
+        return "PendingApproval";
+      default:
+        return "NoStatus";
+    }
+  }
+
+  protected readonly OrderStatus = OrderStatus;
+  protected readonly toString = toString;
 }

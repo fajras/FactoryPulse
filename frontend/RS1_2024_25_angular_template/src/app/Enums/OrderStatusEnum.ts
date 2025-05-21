@@ -1,8 +1,8 @@
-export enum OrderStatus
-{
-  PendingApproval=0,
-  Approved=1,
-  Rejected=2,
-  InProgress=3,
-  Completed=4
+export enum OrderStatus {
+  "No Status" = 0,
+  "Pending Approval" = 1,
+  Approved = 2,
+  Rejected = 3,
+  "In Progress" = 4,
+  Completed = 5
 }
