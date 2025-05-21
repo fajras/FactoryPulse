@@ -30,8 +30,7 @@ export class AdminOrdersComponent implements OnInit {
   selectedSuggestionIndex: number = -1;
   orderFilterOption: OrderFilterOption = OrderFilterOption["No Filter"];
   filters = Object.keys(OrderFilterOption).filter(key => isNaN(Number(key)));
-  isFilterSelected: boolean = false;
-  isChecked: boolean = false;
+  isEditActive: boolean = false;
   currentPage: number = 1;
   pages: number = 0;
   selectedOrderStatus: OrderStatus = OrderStatus["No Status"];
@@ -71,9 +70,9 @@ export class AdminOrdersComponent implements OnInit {
       filterText = "empty";
 
     this.orderEndpointService.getOrders({
-      Filter: this.MapOrderFilter(),
+      Filter: this.mapOrderFilter(),
       FilterText: filterText,
-      Status: this.MapOrderStatus(),
+      Status: this.mapOrderStatus(),
       pageNumber: _pageNumber,
       pageSize: _pageSize
     }).subscribe({
@@ -114,7 +113,7 @@ export class AdminOrdersComponent implements OnInit {
     }
   }
 
-  MapOrderFilter(): string {
+  mapOrderFilter(): string {
     switch (this.orderFilterOption.toString()) {
       case 'Customer':
         return "Customer";
@@ -129,7 +128,7 @@ export class AdminOrdersComponent implements OnInit {
     }
   }
 
-  MapOrderStatus(): string {
+  mapOrderStatus(): string {
     switch (this.selectedOrderStatus.toString()) {
       case 'Approved':
         return "Approved";
@@ -146,6 +145,10 @@ export class AdminOrdersComponent implements OnInit {
       default:
         return "NoStatus";
     }
+  }
+
+  updateOrder(OrderID: string, order: Order) {
+
   }
 
   protected readonly OrderStatus = OrderStatus;

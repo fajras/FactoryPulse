@@ -90,6 +90,7 @@
           <th>
             Currency
           </th>
+          <th></th>
           <th>
             <div class="combo-container">
               <select id="PageSelect" [(ngModel)]="currentPage" style="width: 50px;"
@@ -126,7 +127,14 @@
               {{ order.deliveryDate | date:'dd/MM/yyyy HH:mm' }}
             </td>
             <td>
-              {{ OrderStatus[order.status] }}
+              <p *ngIf="isEditActive==false">{{ OrderStatus[order.status] }}</p>
+              <div class="combo-container" *ngIf="isEditActive">
+                <select [(ngModel)]="order.status">
+                  <option *ngFor="let status of orderStatusArray" [value]="status">
+                    {{ status }}
+                  </option>
+                </select>
+              </div>
             </td>
             <td>
               <input
@@ -153,6 +161,13 @@
                 [ngClass]="{ 'dark-mode': isDarkMode }"
                 (click)="audioService.playClickAudio()">
                 {{ 'AdminProducts.View' | translate }}
+              </button>
+            </td>
+            <td>
+              <button [ngClass]="{ 'dark-mode': isDarkMode }"
+                      class="btn btn-delete ms-2"
+                      (click)="audioService.playClickAudio(); isEditActive=!isEditActive;">
+                {{ 'DocumentManagement.Edit' | translate }}
               </button>
             </td>
             <td>
