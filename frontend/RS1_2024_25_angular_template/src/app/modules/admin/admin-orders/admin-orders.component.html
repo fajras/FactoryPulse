@@ -90,6 +90,7 @@
           <th>
             Currency
           </th>
+          <th></th>
           <th>
             <div class="combo-container">
               <select id="PageSelect" [(ngModel)]="currentPage" style="width: 50px;"
@@ -126,22 +127,29 @@
               {{ order.deliveryDate | date:'dd/MM/yyyy HH:mm' }}
             </td>
             <td>
-              {{ OrderStatus[order.status] }}
+              <p *ngIf="isEditActive==false">{{ OrderStatus[order.status] }}</p>
+              <div class="combo-container" *ngIf="isEditActive">
+                <select [(ngModel)]="order.status">
+                  <option *ngFor="let status of orderStatusArray" [value]="stringToEnum(status)">
+                    {{ status }}
+                  </option>
+                </select>
+              </div>
             </td>
             <td>
-              <input
-                class="form-control-worker"
+              <mat-checkbox
                 [(ngModel)]="order.isAssignedToCooperator"
+                [disabled]="!isEditActive"
                 [ngClass]="{ 'dark-mode': isDarkMode }"
-                disabled
-              />
+              >
+              </mat-checkbox>
             </td>
             <td>
               <input
                 class="form-control-worker"
                 [(ngModel)]="order.totalAmount"
                 [ngClass]="{ 'dark-mode': isDarkMode }"
-                disabled
+                [disabled]="!isEditActive"
               />
             </td>
             <td>
@@ -155,9 +163,31 @@
                 {{ 'AdminProducts.View' | translate }}
               </button>
             </td>
-            <td>
+            <td *ngIf="!isEditActive">
               <button [ngClass]="{ 'dark-mode': isDarkMode }"
-                      class="btn btn-delete ms-2"> {{ 'DocumentManagement.Delete' | translate }}
+                      class="btn btn-delete ms-2"
+                      (click)="audioService.playClickAudio(); selectUpdateOrder(order.orderID,order);">
+                {{ 'DocumentManagement.Edit' | translate }}
+              </button>
+            </td>
+            <td *ngIf="isEditActive">
+              <button [ngClass]="{ 'dark-mode': isDarkMode }"
+                      class="btn btn-delete ms-2"
+                      (click)="audioService.playClickAudio(); isEditActive=!isEditActive; loadOrders(currentPage)">
+                Cancel
+              </button>
+            </td>
+            <td *ngIf="!isEditActive">
+              <button [ngClass]="{ 'dark-mode': isDarkMode }"
+                      class="btn btn-delete ms-2"
+                      (click)="audioService.playClickAudio()"> {{ 'DocumentManagement.Delete' | translate }}
+              </button>
+            </td>
+            <td *ngIf="isEditActive">
+              <button [ngClass]="{ 'dark-mode': isDarkMode }"
+                      class="btn btn-delete ms-2"
+                      (click)="audioService.playClickAudio(); updateOrder(order.orderID,order)">
+                Save
               </button>
             </td>
           </tr>

@@ -1,5 +1,4 @@
 import {Component, HostListener, OnInit} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
 import {AuthService} from '../../../services/auth-services/auth.service';
 import {Router} from '@angular/router';
 import {ToastrService} from 'ngx-toastr';
@@ -30,8 +29,7 @@ export class AdminOrdersComponent implements OnInit {
   selectedSuggestionIndex: number = -1;
   orderFilterOption: OrderFilterOption = OrderFilterOption["No Filter"];
   filters = Object.keys(OrderFilterOption).filter(key => isNaN(Number(key)));
-  isFilterSelected: boolean = false;
-  isChecked: boolean = false;
+  isEditActive: boolean = false;
   currentPage: number = 1;
   pages: number = 0;
   selectedOrderStatus: OrderStatus = OrderStatus["No Status"];
@@ -40,13 +38,12 @@ export class AdminOrdersComponent implements OnInit {
   //<--
 
   constructor(
-    private http: HttpClient,
     private authService: AuthService,
     private router: Router,
     private toastr: ToastrService,
     public themeService: ThemeService,
     public audioService: AudioService,
-    private orderEndpointService: OrderEndpointsService) {
+    protected orderEndpointService: OrderEndpointsService) {
 
   }
 
@@ -71,9 +68,9 @@ export class AdminOrdersComponent implements OnInit {
       filterText = "empty";
 
     this.orderEndpointService.getOrders({
-      Filter: this.MapOrderFilter(),
+      Filter: this.mapOrderFilter(),
       FilterText: filterText,
-      Status: this.MapOrderStatus(),
+      Status: this.mapOrderStatus(),
       pageNumber: _pageNumber,
       pageSize: _pageSize
     }).subscribe({
@@ -114,7 +111,7 @@ export class AdminOrdersComponent implements OnInit {
     }
   }
 
-  MapOrderFilter(): string {
+  mapOrderFilter(): string {
     switch (this.orderFilterOption.toString()) {
       case 'Customer':
         return "Customer";
@@ -129,7 +126,7 @@ export class AdminOrdersComponent implements OnInit {
     }
   }
 
-  MapOrderStatus(): string {
+  mapOrderStatus(): string {
     switch (this.selectedOrderStatus.toString()) {
       case 'Approved':
         return "Approved";
@@ -146,6 +143,44 @@ export class AdminOrdersComponent implements OnInit {
       default:
         return "NoStatus";
     }
+  }
+
+  selectUpdateOrder(OrderID: string, order: Order) {
+    this.filteredOrders = [];
+    this.filteredOrders.push(order);
+    this.isEditActive = true;
+  }
+
+  updateOrder(OrderID: string, order: Order) {
+    const orderRequest = {
+      orderID: order.orderID, // must match exactly
+      customerID: order.customerID,
+      orderDate: order.orderDate,
+      deliveryDate: order.deliveryDate,
+      status: Number(order.status),
+      totalAmount: order.totalAmount,
+      isAssignedToCooperator: order.isAssignedToCooperator,
+      assignedToCooperatorId: order.assignedToCooperatorId
+    };
+
+    this.orderEndpointService.updateOrder(OrderID, orderRequest).subscribe({
+      next: (response) => {
+        this.toastr.success(OrderID + "updated!", "SUCCESS:");
+        this.audioService.playNotificationAudio();
+        this.isEditActive = !this.isEditActive;
+        this.loadOrders(this.currentPage);
+      },
+      error: (err) => {
+        this.toastr.error(err.message, "ERROR:");
+        this.audioService.playErrorAudio();
+        this.isEditActive = !this.isEditActive;
+        this.loadOrders(this.currentPage);
+      }
+    })
+  }
+
+  stringToEnum(input: string) {
+    return OrderStatus[input as keyof typeof OrderStatus];
   }
 
   protected readonly OrderStatus = OrderStatus;
