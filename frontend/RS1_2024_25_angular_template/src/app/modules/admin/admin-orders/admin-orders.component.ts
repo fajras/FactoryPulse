@@ -1,5 +1,4 @@
 import {Component, HostListener, OnInit} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
 import {AuthService} from '../../../services/auth-services/auth.service';
 import {Router} from '@angular/router';
 import {ToastrService} from 'ngx-toastr';
@@ -39,13 +38,12 @@ export class AdminOrdersComponent implements OnInit {
   //<--
 
   constructor(
-    private http: HttpClient,
     private authService: AuthService,
     private router: Router,
     private toastr: ToastrService,
     public themeService: ThemeService,
     public audioService: AudioService,
-    private orderEndpointService: OrderEndpointsService) {
+    protected orderEndpointService: OrderEndpointsService) {
 
   }
 
@@ -147,8 +145,42 @@ export class AdminOrdersComponent implements OnInit {
     }
   }
 
-  updateOrder(OrderID: string, order: Order) {
+  selectUpdateOrder(OrderID: string, order: Order) {
+    this.filteredOrders = [];
+    this.filteredOrders.push(order);
+    this.isEditActive = true;
+  }
 
+  updateOrder(OrderID: string, order: Order) {
+    const orderRequest = {
+      orderID: order.orderID, // must match exactly
+      customerID: order.customerID,
+      orderDate: order.orderDate,
+      deliveryDate: order.deliveryDate,
+      status: Number(order.status),
+      totalAmount: order.totalAmount,
+      isAssignedToCooperator: order.isAssignedToCooperator,
+      assignedToCooperatorId: order.assignedToCooperatorId
+    };
+
+    this.orderEndpointService.updateOrder(OrderID, orderRequest).subscribe({
+      next: (response) => {
+        this.toastr.success(OrderID + "updated!", "SUCCESS:");
+        this.audioService.playNotificationAudio();
+        this.isEditActive = !this.isEditActive;
+        this.loadOrders(this.currentPage);
+      },
+      error: (err) => {
+        this.toastr.error(err.message, "ERROR:");
+        this.audioService.playErrorAudio();
+        this.isEditActive = !this.isEditActive;
+        this.loadOrders(this.currentPage);
+      }
+    })
+  }
+
+  stringToEnum(input: string) {
+    return OrderStatus[input as keyof typeof OrderStatus];
   }
 
   protected readonly OrderStatus = OrderStatus;
