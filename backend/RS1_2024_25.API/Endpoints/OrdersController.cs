@@ -134,8 +134,8 @@ namespace RS1_2024_25.API.Endpoints
         }
 
         [HttpPut("{OrderID}")]
-        [Authorize(Roles = "Admin,Cooperator")]
-        public async Task<ActionResult<string>> UpdateOrder(Guid OrderID, [FromBody] OrderRequest request, CancellationToken cancellationToken)
+        [Authorize(Roles = "Admin")]
+        public async Task<ActionResult<bool>> UpdateOrder([FromRoute]Guid OrderID, [FromBody] OrderRequest request, CancellationToken cancellationToken)
         {
             try
             {
@@ -155,7 +155,7 @@ namespace RS1_2024_25.API.Endpoints
                 order.AssignedToCooperatorId = request.AssignedToCooperatorId;
                 _db.Orders.Update(order);
                 await _db.SaveChangesAsync(cancellationToken);
-                return Ok("Order updated successfully!");
+                return Ok(true);
             }
             catch (OperationCanceledException)
             {
