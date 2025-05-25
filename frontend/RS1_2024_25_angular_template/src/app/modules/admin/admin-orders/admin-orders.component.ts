@@ -1,5 +1,4 @@
 import {Component, HostListener, inject, OnInit} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
 import {AuthService} from '../../../services/auth-services/auth.service';
 import {Router} from '@angular/router';
 import {ToastrService} from 'ngx-toastr';
@@ -186,17 +185,22 @@ export class AdminOrdersComponent implements OnInit {
     return OrderStatus[input as keyof typeof OrderStatus];
   }
 
-  openDialogDelete(orderName: string, orderDescription: string) {
+  openDialogDelete(orderName: string, orderDescription: string): void {
     const dialogRef = this.dialog.open(DeleteDialogComponent, {
       width: '600px',
-      data: {Name: orderName, Description: orderDescription, darkMode: this.isDarkMode},
+      data: {Title: orderName, Description: orderDescription, darkMode: this.isDarkMode},
     });
 
     dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        //TODO: Call the deletion endpoint service
+        this.toastr.success(`Order (${orderName}) deleted!`, 'SUCCESS');
+        this.audioService.playNotificationAudio();
+      }
     });
   }
 
   protected readonly OrderStatus = OrderStatus;
   protected readonly toString = toString;
-  protected readonly dialog = inject(MatDialog);
+  readonly dialog = inject(MatDialog);
 }

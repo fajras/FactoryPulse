@@ -30,6 +30,7 @@ import {
 } from './modules/shared/product-description-dialog/product-description-dialog.component';
 import {MatButton} from '@angular/material/button';
 import {MatDialogActions, MatDialogClose, MatDialogContent, MatDialogTitle} from '@angular/material/dialog';
+import {DeleteDialogComponent} from './modules/shared/delete-dialog/delete-dialog.component';
 
 initializeApp(environment.firebase);
 
@@ -76,7 +77,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     MatDialogClose,
     MatDialogContent,
     MatDialogTitle,
-    ProductDescriptionDialogComponent
+    ProductDescriptionDialogComponent,
+    DeleteDialogComponent
   ],
   providers: [LanguageService,
     {

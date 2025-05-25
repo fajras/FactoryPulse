@@ -1,8 +1,15 @@
-<h2 mat-dialog-title>Confirm Deletion</h2>
-<mat-dialog-content>
-  <p>Are you sure you want to delete this item?</p>
+<h2 mat-dialog-title align="center">Confirm Deletion</h2>
+<h3 align="center">{{ data.Title }}</h3>
+<mat-dialog-content align="center">
+  <img src="assets/img/delete-warning.png" alt="Delete warning">
+  <p>{{ data.Description }}</p>
 </mat-dialog-content>
-<mat-dialog-actions align="end">
-  <button mat-button mat-dialog-close>No</button>
-  <button mat-button color="warn" [mat-dialog-close]="true">Yes, Delete</button>
+<mat-dialog-actions align="center">
+  <button mat-button color="warn" [mat-dialog-close]="true" [ngClass]="{'dark-mode': isDarkMode }"
+          (click)="audioService.playClickAudio()">Yes, Delete
+  </button>
+  <button mat-button mat-dialog-close [ngClass]="{'dark-mode': isDarkMode }" [mat-dialog-close]="false"
+          (click)="audioService.playClickAudio()">
+    No
+  </button>
 </mat-dialog-actions>
