@@ -5,8 +5,6 @@ namespace RS1_2024_25.API.Data.Models.Domain
 {
     public class OrderDetails
     {
-        public string OrderDetailID { get; set; } // PK
-
         [ForeignKey(nameof(Product))]
         public int ProductID { get; set; } // FK
         public Product? Product { get; set; }

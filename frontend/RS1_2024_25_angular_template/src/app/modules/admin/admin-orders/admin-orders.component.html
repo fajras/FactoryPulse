@@ -157,7 +157,9 @@
             </td>
             <td>
               <button [ngClass]="{ 'dark-mode': isDarkMode }"
-                      class="btn btn-delete ms-2"> {{ 'DocumentManagement.Delete' | translate }}
+                      class="btn btn-delete ms-2"
+                      (click)="openDialogDelete(order.orderID,'Are you sure that you want to delete?');audioService.playClickAudio()">
+                {{ 'DocumentManagement.Delete' | translate }}
               </button>
             </td>
           </tr>

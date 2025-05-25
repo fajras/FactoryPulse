@@ -1,4 +1,4 @@
-import {Component, HostListener, OnInit} from '@angular/core';
+import {Component, HostListener, inject, OnInit} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {AuthService} from '../../../services/auth-services/auth.service';
 import {Router} from '@angular/router';
@@ -10,6 +10,8 @@ import {OrderEndpointsService} from '../../../endpoints/order-endpoints.service'
 import {Order} from '../../../models/OrderDto';
 import {OrderFilterOption} from '../../../Enums/OrderFilterEnum';
 import {OrderStatus} from '../../../Enums/OrderStatusEnum';
+import {DeleteDialogComponent} from '../../shared/delete-dialog/delete-dialog.component';
+import {MatDialog} from '@angular/material/dialog';
 
 @Component({
   selector: 'app-admin-orders',
@@ -148,6 +150,17 @@ export class AdminOrdersComponent implements OnInit {
     }
   }
 
+  openDialogDelete(orderName: string, orderDescription: string) {
+    const dialogRef = this.dialog.open(DeleteDialogComponent, {
+      width: '600px',
+      data: {Name: orderName, Description: orderDescription, darkMode: this.isDarkMode},
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+    });
+  }
+
   protected readonly OrderStatus = OrderStatus;
   protected readonly toString = toString;
+  protected readonly dialog = inject(MatDialog);
 }

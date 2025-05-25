@@ -28,7 +28,6 @@ import {AdminLayoutComponent} from './admin-layout/admin-layout.component';
 import {AdminProductsComponent} from './admin-products/admin-products.component';
 import {AdminProductAddComponent} from './admin-product-add/admin-product-add.component';
 import {RouterLink} from '@angular/router';
-import {CarouselHolderComponent,} from './carousel-holder-component/carousel-holder-component.component';
 import {CarouselModule} from 'ngx-owl-carousel-o';
 import {TranslateModule} from '@ngx-translate/core';
 import {MatDialogActions, MatDialogClose, MatDialogContent, MatDialogTitle} from "@angular/material/dialog";
@@ -60,7 +59,6 @@ import {MatCheckbox} from '@angular/material/checkbox';
     AdminLayoutComponent,
     AdminProductsComponent,
     AdminProductAddComponent,
-    CarouselHolderComponent,
   ],
   imports: [
     CommonModule,
