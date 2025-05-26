@@ -14,7 +14,9 @@ import {HttpClient} from '@angular/common/http';
 import {Facility, Machine} from '../../../endpoints/facility-endpoint/facility-endpoint.service';
 import {ThemeService} from '../../../services/Theme-service/theme.service';
 import {MatDialog} from '@angular/material/dialog';
-import {ProductDescriptionDialogComponent} from '../../product-description-dialog/product-description-dialog.component';
+import {
+  ProductDescriptionDialogComponent
+} from '../../shared/product-description-dialog/product-description-dialog.component';
 
 
 @Component({

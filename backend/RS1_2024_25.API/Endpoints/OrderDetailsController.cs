@@ -29,7 +29,6 @@ namespace RS1_2024_25.API.Endpoints
                 var orderDetails = orderDetailsQuery.Select(o => new OrderDetailsResponse()
                 {
                     Order = o.Order,
-                    OrderDetailID = o.OrderDetailID,
                     OrderID = o.OrderID,
                     UnitPrice = o.UnitPrice,
                     Product = o.Product,

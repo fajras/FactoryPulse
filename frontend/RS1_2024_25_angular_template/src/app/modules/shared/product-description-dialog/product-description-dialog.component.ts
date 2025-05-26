@@ -9,8 +9,8 @@ import {
 import {CarouselModule, OwlOptions} from 'ngx-owl-carousel-o';
 import {NgClass, NgForOf} from '@angular/common';
 import {MatButton} from '@angular/material/button';
-import {ThemeService} from '../../services/Theme-service/theme.service';
-import {AudioService} from '../../services/Audio-service/audio.service';
+import {ThemeService} from '../../../services/Theme-service/theme.service';
+import {AudioService} from '../../../services/Audio-service/audio.service';
 import {TranslatePipe} from '@ngx-translate/core';
 
 @Component({
@@ -42,7 +42,8 @@ export class ProductDescriptionDialogComponent implements OnInit {
   constructor(@Inject(MAT_DIALOG_DATA) public data: {
                 images: any[], productName: string,
                 productDescription: string, darkMode: boolean
-              }, public themeService: ThemeService,
+              },
+              public themeService: ThemeService,
               public audioService: AudioService) {
     this.images = data.images;
     this.isDarkMode = data.darkMode;

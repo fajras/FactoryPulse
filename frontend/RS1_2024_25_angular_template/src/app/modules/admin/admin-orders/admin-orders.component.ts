@@ -1,4 +1,4 @@
-import {Component, HostListener, OnInit} from '@angular/core';
+import {Component, HostListener, inject, OnInit} from '@angular/core';
 import {AuthService} from '../../../services/auth-services/auth.service';
 import {Router} from '@angular/router';
 import {ToastrService} from 'ngx-toastr';
@@ -9,6 +9,8 @@ import {OrderEndpointsService} from '../../../endpoints/order-endpoints.service'
 import {Order} from '../../../models/OrderDto';
 import {OrderFilterOption} from '../../../Enums/OrderFilterEnum';
 import {OrderStatus} from '../../../Enums/OrderStatusEnum';
+import {DeleteDialogComponent} from '../../shared/delete-dialog/delete-dialog.component';
+import {MatDialog} from '@angular/material/dialog';
 
 @Component({
   selector: 'app-admin-orders',
@@ -75,6 +77,11 @@ export class AdminOrdersComponent implements OnInit {
       pageSize: _pageSize
     }).subscribe({
       next: (response) => {
+        if (response.dataItems.length == 0) {
+          if (this.currentPage > 1)
+            this.currentPage = this.currentPage - 1;
+          this.loadOrders();
+        }
         this.orders = response.dataItems;
         this.filteredOrders = response.dataItems;
         this.pages = response.totalPages;
@@ -183,6 +190,30 @@ export class AdminOrdersComponent implements OnInit {
     return OrderStatus[input as keyof typeof OrderStatus];
   }
 
+  openDialogDelete(orderName: string, orderDescription: string): void {
+    const dialogRef = this.dialog.open(DeleteDialogComponent, {
+      width: '600px',
+      data: {Title: orderName, Description: orderDescription, darkMode: this.isDarkMode},
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.orderEndpointService.deleteOrder(orderName).subscribe({
+          next: (resault: boolean) => {
+            this.toastr.success(`Order (${orderName}) deleted!`, 'SUCCESS');
+            this.audioService.playNotificationAudio();
+            this.loadOrders(this.currentPage);
+          },
+          error: (err) => {
+            this.toastr.error(err.message, "ERROR:");
+            this.audioService.playErrorAudio();
+          }
+        });
+      }
+    });
+  }
+
   protected readonly OrderStatus = OrderStatus;
   protected readonly toString = toString;
+  readonly dialog = inject(MatDialog);
 }

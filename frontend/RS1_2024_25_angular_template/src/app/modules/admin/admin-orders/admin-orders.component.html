@@ -173,6 +173,13 @@
             <td *ngIf="isEditActive">
               <button [ngClass]="{ 'dark-mode': isDarkMode }"
                       class="btn btn-delete ms-2"
+                      (click)="updateOrder(order.orderID,order);audioService.playClickAudio()">
+                Save
+              </button>
+            </td>
+            <td *ngIf="isEditActive">
+              <button [ngClass]="{ 'dark-mode': isDarkMode }"
+                      class="btn btn-delete ms-2"
                       (click)="audioService.playClickAudio(); isEditActive=!isEditActive; loadOrders(currentPage)">
                 Cancel
               </button>
@@ -180,14 +187,7 @@
             <td *ngIf="!isEditActive">
               <button [ngClass]="{ 'dark-mode': isDarkMode }"
                       class="btn btn-delete ms-2"
-                      (click)="audioService.playClickAudio()"> {{ 'DocumentManagement.Delete' | translate }}
-              </button>
-            </td>
-            <td *ngIf="isEditActive">
-              <button [ngClass]="{ 'dark-mode': isDarkMode }"
-                      class="btn btn-delete ms-2"
-                      (click)="audioService.playClickAudio(); updateOrder(order.orderID,order)">
-                Save
+                      (click)="openDialogDelete(order.orderID,'Are you sure that you want to delete this item?');audioService.playClickAudio()"> {{ 'DocumentManagement.Delete' | translate }}
               </button>
             </td>
           </tr>
