@@ -5,6 +5,7 @@ using RS1_2024_25.API.Data;
 using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Data.Models.DTO;
 using RS1_2024_25.API.Helper;
+using RS1_2024_25.API.Migrations;
 using RS1_2024_25.API.Repositories.Interface;
 using System.Collections.Generic;
 using System.Linq;
@@ -25,7 +26,7 @@ namespace RS1_2024_25.API.Endpoints
         {
             try
             {
-                var orderDetailsQuery = _db.OrderDetails.Include(OD => OD.Product).Include(OD => OD.Order).Include(PI=> PI.Product.ProductImages).AsQueryable();
+                var orderDetailsQuery = _db.OrderDetails.Include(OD => OD.Product).Include(OD => OD.Order).AsQueryable();
                 var orderDetails = orderDetailsQuery.Select(o => new OrderDetailsResponse()
                 {
                     OrderID = o.OrderID,

@@ -35,4 +35,7 @@ export class ProductService {
     return this.http.put<Product>(`${this.baseUrl}/${productID}`+'?AddAuth=true', data);
   }
 
+  getProduct(ProductID:number):Observable<Product> {
+    return this.http.get<Product>(`${this.baseUrl}/${ProductID}`+'?AddAuth=true');
+  }
 }

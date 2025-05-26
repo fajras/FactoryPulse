@@ -25,16 +25,16 @@ namespace FIT_Api_Example.Endpoints
     public class ProductController(ApplicationDbContext _db) : ControllerBase
     {
         [HttpPost]
-        [Authorize(Roles = "Admin")]
-        public async Task<ActionResult<ProductResponse>> PostProduct(ProductRequest request,CancellationToken cancellationToken)
+        [Authorize(Roles = "Admin,Cooperator")]
+        public async Task<ActionResult<ProductResponse>> PostProduct(ProductRequest request, CancellationToken cancellationToken)
         {
             try
             {
-                if(!ModelState.IsValid)
+                if (!ModelState.IsValid)
                 {
                     return BadRequest("Request is invalid, field validation failed!");
                 }
-                    Product? lastProduct;
+                Product? lastProduct;
                 var numberOfRecords = await _db.Products.CountAsync(cancellationToken);
                 if (numberOfRecords == 0)
                     lastProduct = null;
@@ -60,9 +60,9 @@ namespace FIT_Api_Example.Endpoints
                 };
 
                 await _db.Products.AddAsync(product, cancellationToken);
-   
 
-                for(int i=0; i< request.ProductImages.Length; i++)
+
+                for (int i = 0; i < request.ProductImages.Length; i++)
                 {
                     var productImage = new ProductImage()
                     {
@@ -88,12 +88,12 @@ namespace FIT_Api_Example.Endpoints
 
 
         [HttpGet]
-        [Authorize(Roles = "Admin")]
-        public async Task<ActionResult<MyPagedList<ProductResponse>>> GetAll([FromQuery] ProductGetAllRequest request,CancellationToken cancellationToken)
+        [Authorize(Roles = "Admin,Cooperator,Customer")]
+        public async Task<ActionResult<MyPagedList<ProductResponse>>> GetAll([FromQuery] ProductGetAllRequest request, CancellationToken cancellationToken)
         {
             try
             {
-                var productsQuery=_db.Products.Include(p => p.ProductImages).AsQueryable();
+                var productsQuery = _db.Products.Include(p => p.ProductImages).AsQueryable();
 
                 var products = productsQuery.Select(p => new ProductResponse
                 {
@@ -124,8 +124,8 @@ namespace FIT_Api_Example.Endpoints
         }
 
         [HttpPut("{ProductID}")]
-        [Authorize(Roles = "Admin")]
-        public async Task<ActionResult<string>> PutProduct(int ProductID,ProductRequest request, CancellationToken cancellationToken)
+        [Authorize(Roles = "Admin,Cooperator")]
+        public async Task<ActionResult<string>> PutProduct(int ProductID, ProductRequest request, CancellationToken cancellationToken)
         {
             try
             {
@@ -182,12 +182,12 @@ namespace FIT_Api_Example.Endpoints
 
 
         [HttpDelete("{ProductID}")]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin,Cooperator")]
         public async Task<ActionResult<bool>> DeleteProduct(int ProductID, CancellationToken cancellationToken)
         {
             try
             {
-                if( ProductID ==0)
+                if (ProductID == 0)
                 {
                     return BadRequest("Object doesn't exist with that ID");
                 }
@@ -206,6 +206,52 @@ namespace FIT_Api_Example.Endpoints
                 await _db.SaveChangesAsync(cancellationToken);
 
                 return Ok(true);
+            }
+            catch (OperationCanceledException)
+            {
+                return StatusCode(499, "Request was cancelled by the client");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
+        }
+
+        [HttpGet("{ProductID}")]
+        [Authorize(Roles = "Admin,Cooperator,Customer")]
+        public async Task<ActionResult<ProductResponse>> GetProduct([FromRoute] int ProductID, CancellationToken cancellationToken)
+        {
+            try
+            {
+                if (ProductID == 0)
+                {
+                    return BadRequest("Invalid product ID");
+                }
+
+                var product = await _db.Products
+                    .Include(p => p.ProductImages)
+                    .FirstOrDefaultAsync(p => p.ProductID == ProductID, cancellationToken);
+
+                if (product == null)
+                    return NotFound("Product not found");
+
+                var response = new ProductResponse
+                {
+                    ProductID = product.ProductID,
+                    ProductName = product.ProductName,
+                    ProductDescription = product.ProductDescription,
+                    UnitPrice = product.UnitPrice,
+                    Process = product.Process,
+                    Category = product.Category,
+                    MaterialID = product.MaterialID,
+                    MachineID = product.MachineID,
+                    MaterialName = product.Material?.MaterialName,
+                    MachineName = product.Machine?.MachineName,
+                    FacilityID = product.Machine?.FacilityID ?? 0,
+                    ProductImages = product.ProductImages.Select(i => Convert.ToBase64String(i.Image)).ToArray()
+                };
+
+                return Ok(response);
             }
             catch (OperationCanceledException)
             {

@@ -18,6 +18,9 @@ import {CurrencyPipe, NgClass, NgIf} from '@angular/common';
 import {MatButton} from '@angular/material/button';
 import {ProductDescriptionDialogComponent} from '../product-description-dialog/product-description-dialog.component';
 import {ProductService} from '../../../endpoints/product-endpoints/product.service';
+import {ProductImages} from '../../../models/productImagesDto';
+import {Product} from '../../../models/productDto';
+import {dialog} from '@material-tailwind/react';
 
 @Component({
   selector: 'app-order-details-dialog',
@@ -46,6 +49,7 @@ export class OrderDetailsDialogComponent implements OnInit {
   isDarkMode: boolean = false;
   orderDetails: OrderDetails[] = [];
   displayedColumns: string[] = ['ProductID', 'Quantity', 'UnitPrice', 'Actions']
+  productImages: ProductImages[] = [];
 
   ngOnInit(): void {
     this.themeService.darkMode$.subscribe((mode: boolean) => {
@@ -82,19 +86,50 @@ export class OrderDetailsDialogComponent implements OnInit {
   }
 
   viewProduct(OrderDetail: OrderDetails) {
-    const dialogRef = this.dialog.open(ProductDescriptionDialogComponent, {
-      width: '600px',
-      data: {images: productImages, productName: productName, productDescription: productDescription, darkMode}, // Pass images as data
-    });
+    this.productEndpoint.getProduct(OrderDetail.productID).subscribe(
+      {
+        next: (product: Product) => {
+          this.loadImages(product);
+          const dialogRef = this.dialog.open(ProductDescriptionDialogComponent, {
+            width: '600px',
+            data: {images: this.productImages, productName: OrderDetail.product.productName, productDescription: OrderDetail.product.productDescription, darkMode: this.isDarkMode}, // Pass images as data
+          });
 
-    dialogRef.afterClosed().subscribe(result => {
-      console.log('Dialog closed', result);
-    });
+          dialogRef.afterClosed().subscribe(result => {
+            console.log('Dialog closed', result);
+          });
+        }
+      }
+    )
+
   }
 
   deleteOrderDetail(OrderDetail: OrderDetails) {
-
+    this.orderDetailsEndpoint.deleteOrderDetails(OrderDetail.orderID,OrderDetail.productID).subscribe({
+      next: (response) =>
+      {
+          this.toastr.success(OrderDetail.product.productName + 'deleted succesfully', 'SUCCESS');
+          this.audioService.playNotificationAudio();
+          this.loadOrderDetails();
+      },
+      error: (error) => {
+          this.toastr.error(error, "ERROR:");
+          this.audioService.playErrorAudio();
+      }
+    })
   }
 
-  protected readonly dialog = inject(MatDialog);
+  loadImages(Product: Product) {
+    let images = Product.productImages;
+    for (let i = 0; i < images.length; i++) {
+      let image: ProductImages = {
+        src: 'data:image;base64,' + images[i],
+        title: Product.productName,
+        alt: Product.productDescription,
+        id: String(i + 1),
+      };
+      this.productImages.push(image);
+    }
+  }
+   protected readonly dialog = inject(MatDialog);
 }

@@ -17,6 +17,7 @@ import {MatDialog} from '@angular/material/dialog';
 import {
   ProductDescriptionDialogComponent
 } from '../../shared/product-description-dialog/product-description-dialog.component';
+import {ProductImages} from '../../../models/productImagesDto';
 
 
 @Component({
@@ -244,8 +245,6 @@ export class AdminProductsComponent implements OnInit {
 
   loadImages(ProductID: number): void {
     this.productClicked = true;
-    console.log("Product Clicked: ", ProductID);
-    console.log("Product lenght", this.products.length);
     this.productImages = [];
     let product = this.products.filter(p => p.productID == ProductID)[0];
     this.productClickedObj = product;
@@ -261,48 +260,6 @@ export class AdminProductsComponent implements OnInit {
     }
   }
 
-  customOptions: OwlOptions
-    = {
-    loop: true,
-    mouseDrag: true,
-    touchDrag: true,
-    pullDrag: true,
-    dots: false,
-    navSpeed: 700,
-    navText: ['<<', '>>'],
-    responsive: {
-      0: {
-        items: 1
-      },
-      400: {
-        items: this.loadItems(400)
-      },
-      740: {
-        items: this.loadItems(740)
-      },
-      940: {
-        items: this.loadItems(940)
-      }
-    },
-    nav: true
-  }
-
-  loadItems(pixels: number): number {
-    if (this.productImages.length > 1) {
-      if (pixels == 400) {
-        return 2;
-      }
-      if (pixels == 740) {
-        if (this.productImages.length >= 3)
-          return 3;
-      }
-      if (pixels == 940) {
-        if (this.productImages.length >= 4)
-          return this.productImages.length;
-      }
-    }
-    return 1;
-  }
 
   loadMaterials() {
     this.http.get<Material[]>(this.materialApi + '?AddAuth=true').subscribe({
@@ -354,11 +311,4 @@ export class AdminProductsComponent implements OnInit {
     });
   }
 
-}
-
-export interface ProductImages {
-  src: string;
-  id: string;
-  alt: string;
-  title: string;
 }
