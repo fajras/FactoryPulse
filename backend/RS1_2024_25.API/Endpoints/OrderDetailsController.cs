@@ -25,18 +25,76 @@ namespace RS1_2024_25.API.Endpoints
         {
             try
             {
-                var orderDetailsQuery = _db.OrderDetails.Include(OD => OD.Product).Include(OD => OD.Order).AsQueryable();
+                var orderDetailsQuery = _db.OrderDetails.Include(OD => OD.Product).Include(OD => OD.Order).Include(PI=> PI.Product.ProductImages).AsQueryable();
                 var orderDetails = orderDetailsQuery.Select(o => new OrderDetailsResponse()
                 {
-                    Order = o.Order,
                     OrderID = o.OrderID,
                     UnitPrice = o.UnitPrice,
                     Product = o.Product,
                     ProductID = o.ProductID,
-                    Quantity= o.Quantity
-                }).Where(o=>o.OrderID==OrderID);
-                var result= await orderDetails.ToArrayAsync(cancellationToken);
+                    Quantity = o.Quantity
+                }).Where(o => o.OrderID == OrderID);
+                var result = await orderDetails.ToArrayAsync(cancellationToken);
                 return Ok(result);
+            }
+            catch (OperationCanceledException)
+            {
+                return StatusCode(499, "Request was cancelled by the client");
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpPut("{OrderID}/{ProductID}")]
+        [Authorize(Roles = "Admin,Customer")]
+        public async Task<ActionResult<bool>> CreateOrderDetail([FromRoute] Guid OrderID, [FromRoute] int ProductID, [FromBody] OrderDetailsRequest request, CancellationToken cancellationToken)
+        {
+            try
+            {
+                if (!ModelState.IsValid)
+                {
+                    return BadRequest("Request is invalid, field validation failed!");
+                }
+
+                var orderDetail = await _db.OrderDetails.FindAsync(OrderID, ProductID, cancellationToken);
+                if (orderDetail != null)
+                    return NotFound();
+
+                var unitPrice = await _db.Products.Where(p => p.ProductID == request.ProductID)
+                    .Select(p => p.UnitPrice)
+                    .FirstOrDefaultAsync(cancellationToken);
+
+                orderDetail.Quantity = request.Quantity;
+                orderDetail.UnitPrice = request.Quantity * unitPrice;
+
+                _db.OrderDetails.Update(orderDetail);
+                await _db.SaveChangesAsync(cancellationToken);
+                return Ok(true);
+            }
+            catch (OperationCanceledException)
+            {
+                return StatusCode(499, "Request was cancelled by the client");
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpDelete("{OrderID}/{ProductID}")]
+        [Authorize(Roles = "Admin,Customer")]
+        public async Task<ActionResult<bool>> DeleteOrderDetail([FromRoute] Guid OrderID, [FromRoute] int ProductID, CancellationToken cancellationToken)
+        {
+            try
+            {
+                var orderDetail = await _db.OrderDetails.FindAsync(OrderID, ProductID, cancellationToken);
+                if (orderDetail == null)
+                    return NotFound();
+                _db.OrderDetails.Remove(orderDetail);
+                await _db.SaveChangesAsync(cancellationToken);
+                return Ok(true);
             }
             catch (OperationCanceledException)
             {
@@ -50,7 +108,7 @@ namespace RS1_2024_25.API.Endpoints
 
         [HttpPost]
         [Authorize(Roles = "Admin,Customer")]
-        public async Task<ActionResult> CreateOrderDetail([FromBody] OrderDetailsRequest request, CancellationToken cancellationToken)
+        public async Task<ActionResult<bool>> CreateOrderDetail([FromBody] OrderDetailsRequest request, CancellationToken cancellationToken)
         {
             try
             {
@@ -58,16 +116,25 @@ namespace RS1_2024_25.API.Endpoints
                 {
                     return BadRequest("Request is invalid, field validation failed!");
                 }
-                OrderDetails orderDetails = new OrderDetails()
+                var orderDetail = new OrderDetails
                 {
-                     OrderID = request.OrderID,
-                     ProductID= request.ProductID,
-                     Quantity = request.Quantity,
-                     UnitPrice= request.UnitPrice,
+                    ProductID = request.ProductID,
+                    OrderID = request.OrderID,
+                    Quantity = request.Quantity,
+                    UnitPrice = await _db.Products.Where(p => p.ProductID == request.ProductID)
+                        .Select(p => p.UnitPrice)
+                        .FirstOrDefaultAsync(cancellationToken)
                 };
-                await _db.OrderDetails.AddAsync(orderDetails, cancellationToken);
+                _db.OrderDetails.Add(orderDetail);
                 await _db.SaveChangesAsync(cancellationToken);
-                return Ok("OrderDetail created successfully!");
+                var response = new OrderDetailsResponse
+                {
+                    ProductID = orderDetail.ProductID,
+                    OrderID = orderDetail.OrderID,
+                    Quantity = orderDetail.Quantity,
+                    UnitPrice = orderDetail.UnitPrice
+                };
+                return Ok(true);
             }
             catch (OperationCanceledException)
             {

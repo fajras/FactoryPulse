@@ -5,12 +5,13 @@ import {ToastrService} from 'ngx-toastr';
 import {ThemeService} from '../../../services/Theme-service/theme.service';
 import {AudioService} from '../../../services/Audio-service/audio.service';
 import {User} from '../../../models/user.model';
-import {OrderEndpointsService} from '../../../endpoints/order-endpoints.service';
+import {OrderEndpointsService} from '../../../endpoints/order-endpoints/order-endpoints.service';
 import {Order} from '../../../models/OrderDto';
 import {OrderFilterOption} from '../../../Enums/OrderFilterEnum';
 import {OrderStatus} from '../../../Enums/OrderStatusEnum';
 import {DeleteDialogComponent} from '../../shared/delete-dialog/delete-dialog.component';
 import {MatDialog} from '@angular/material/dialog';
+import {OrderDetailsDialogComponent} from '../../shared/order-details-dialog/order-details-dialog.component';
 
 @Component({
   selector: 'app-admin-orders',
@@ -213,7 +214,19 @@ export class AdminOrdersComponent implements OnInit {
     });
   }
 
+  openDialogView(OrderID: string): void {
+    const dialogRef = this.dialogView.open(OrderDetailsDialogComponent, {
+      width: '800px',       // or '90%' for responsive design
+      maxHeight: '90vh',
+      data: {OrderID: OrderID, darkMode: this.isDarkMode},
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+    });
+  }
+
   protected readonly OrderStatus = OrderStatus;
   protected readonly toString = toString;
   readonly dialog = inject(MatDialog);
+  readonly dialogView: MatDialog = inject(MatDialog);
 }
