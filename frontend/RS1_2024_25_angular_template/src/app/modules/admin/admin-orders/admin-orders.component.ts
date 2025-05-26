@@ -77,6 +77,11 @@ export class AdminOrdersComponent implements OnInit {
       pageSize: _pageSize
     }).subscribe({
       next: (response) => {
+        if (response.dataItems.length == 0) {
+          if (this.currentPage > 1)
+            this.currentPage = this.currentPage - 1;
+          this.loadOrders();
+        }
         this.orders = response.dataItems;
         this.filteredOrders = response.dataItems;
         this.pages = response.totalPages;
@@ -193,9 +198,17 @@ export class AdminOrdersComponent implements OnInit {
 
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-        //TODO: Call the deletion endpoint service
-        this.toastr.success(`Order (${orderName}) deleted!`, 'SUCCESS');
-        this.audioService.playNotificationAudio();
+        this.orderEndpointService.deleteOrder(orderName).subscribe({
+          next: (resault: boolean) => {
+            this.toastr.success(`Order (${orderName}) deleted!`, 'SUCCESS');
+            this.audioService.playNotificationAudio();
+            this.loadOrders(this.currentPage);
+          },
+          error: (err) => {
+            this.toastr.error(err.message, "ERROR:");
+            this.audioService.playErrorAudio();
+          }
+        });
       }
     });
   }
