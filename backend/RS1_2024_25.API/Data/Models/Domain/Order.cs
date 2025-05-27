@@ -1,6 +1,7 @@
 ﻿using RS1_2024_25.API.Data.Models.Enums;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using static RS1_2024_25.API.Data.Models.DTO.OrderDetailsDto;
 
 namespace RS1_2024_25.API.Data.Models.Domain
 {
@@ -22,7 +23,7 @@ namespace RS1_2024_25.API.Data.Models.Domain
         [ForeignKey(nameof(Cooperator))]//FK
         public int? AssignedToCooperatorId { get; set; }
 
-
+        public List<OrderDetails> OrderDetails { get; set; } = new List<OrderDetails>();
     }
 
 }

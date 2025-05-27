@@ -54,71 +54,50 @@ namespace RS1_2024_25.API.Endpoints
         {
             try
             {
-                var ordersQuery = _db.Orders.Include(o => o.Customer).AsQueryable();
-                IQueryable<OrderResponse>? orders;
-                switch (request.Filter)
+                var ordersQuery = _db.Orders
+             .Include(o => o.Customer)
+             .Include(o => o.OrderDetails)
+             .AsQueryable();
+
+                if (User.IsInRole("Customer"))
                 {
-                    case OrderFilter.Customer:
-                        if (request.FilterText == "empty")
-                            request.FilterText = "";
-                        orders = ordersQuery.Where(o => o.Customer.CompanyName.Contains(request.FilterText.ToLower()))
-                        .Select(o => new OrderResponse
-                        {
-                            OrderID = o.OrderID,
-                            CustomerID = o.CustomerID,
-                            CustomerName = o.Customer.CompanyName,
-                            OrderDate = o.OrderDate,
-                            DeliveryDate = o.DeliveryDate,
-                            Status = o.Status,
-                            TotalAmount = o.TotalAmount,
-                            IsAssignedToCooperator = o.IsAssignedToCooperator,
-                            AssignedToCooperatorId = o.AssignedToCooperatorId
-                        });
-                        break;
-                    case OrderFilter.Status:
-                        orders = ordersQuery.Select(o => new OrderResponse
-                        {
-                            OrderID = o.OrderID,
-                            CustomerID = o.CustomerID,
-                            CustomerName = o.Customer.CompanyName,
-                            OrderDate = o.OrderDate,
-                            DeliveryDate = o.DeliveryDate,
-                            Status = o.Status,
-                            TotalAmount = o.TotalAmount,
-                            IsAssignedToCooperator = o.IsAssignedToCooperator,
-                            AssignedToCooperatorId = o.AssignedToCooperatorId
-                        }).Where(o => o.Status == request.Status);
-                        break;
-                    case OrderFilter.OrderID:
-                        orders = ordersQuery.Select(o => new OrderResponse
-                        {
-                            OrderID = o.OrderID,
-                            CustomerID = o.CustomerID,
-                            CustomerName = o.Customer.CompanyName,
-                            OrderDate = o.OrderDate,
-                            DeliveryDate = o.DeliveryDate,
-                            Status = o.Status,
-                            TotalAmount = o.TotalAmount,
-                            IsAssignedToCooperator = o.IsAssignedToCooperator,
-                            AssignedToCooperatorId = o.AssignedToCooperatorId
-                        }).Where(o => o.OrderID.ToString().Contains(request.FilterText));
-                        break;
-                    default:
-                        orders = ordersQuery.Select(o => new OrderResponse
-                        {
-                            OrderID = o.OrderID,
-                            CustomerID = o.CustomerID,
-                            CustomerName = o.Customer.CompanyName,
-                            OrderDate = o.OrderDate,
-                            DeliveryDate = o.DeliveryDate,
-                            Status = o.Status,
-                            TotalAmount = o.TotalAmount,
-                            IsAssignedToCooperator = o.IsAssignedToCooperator,
-                            AssignedToCooperatorId = o.AssignedToCooperatorId
-                        });
-                        break;
+                    var customerIdClaim = User.FindFirst("CustomerID")?.Value;
+                    if (!string.IsNullOrEmpty(customerIdClaim) && int.TryParse(customerIdClaim, out var customerId))
+                    {
+                        ordersQuery = ordersQuery.Where(o => o.CustomerID == customerId);
+                    }
                 }
 
+                // Apply filters
+                if (request.Filter == OrderFilter.Customer)
+                {
+                    if (request.FilterText == "empty") 
+                        request.FilterText = "";
+                    var filterText = request.FilterText.ToLower();
+                    ordersQuery = ordersQuery.Where(o => o.Customer.CompanyName.ToLower().Contains(filterText));
+                }
+                else if (request.Filter == OrderFilter.Status && request.Status != OrderStatus.NoStatus)
+                {
+                    ordersQuery = ordersQuery.Where(o => o.Status == request.Status);
+                }
+                else if (request.Filter == OrderFilter.OrderID && request.FilterText!="empty")
+                {
+                    ordersQuery = ordersQuery.Where(o => o.OrderID.ToString().Contains(request.FilterText));
+                }
+
+                // Common projection
+                var orders = ordersQuery.Select(o => new OrderResponse
+                {
+                    OrderID = o.OrderID,
+                    CustomerID = o.CustomerID,
+                    CustomerName = o.Customer.CompanyName,
+                    OrderDate = o.OrderDate,
+                    DeliveryDate = o.DeliveryDate,
+                    Status = o.Status,
+                    TotalAmount = o.OrderDetails.Sum(d => d.Quantity * d.UnitPrice),
+                    IsAssignedToCooperator = o.IsAssignedToCooperator,
+                    AssignedToCooperatorId = o.AssignedToCooperatorId
+                });
 
                 var result = await MyPagedList<OrderResponse>.CreateAsync(orders, request, cancellationToken);
                 return Ok(result);
