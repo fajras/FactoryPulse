@@ -101,6 +101,12 @@
           </th>
           <th>
             <i
+              class="bi bi-plus-circle-fill add-icon"
+              style="margin-left: 50px; cursor: pointer"
+              [ngClass]="{ 'dark-icon': isDarkMode, 'light-icon': !isDarkMode }"
+            >
+            </i>
+            <i
               (click)="themeService.toggleTheme()" [ngClass]="{ 'dark-icon': isDarkMode, 'light-icon': !isDarkMode }"
               class="bi bi-lightbulb-fill toggle-theme"
               style="margin-left: 50px; cursor:pointer">
@@ -152,7 +158,7 @@
                 [disabled]="true"
               />
             </td>
-            <td>
+            <td style="font-size: larger">
               $
             </td>
             <td>
