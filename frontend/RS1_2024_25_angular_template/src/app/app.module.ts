@@ -20,8 +20,8 @@ import {environment} from "../environments/environment";
 import {initializeApp} from "firebase/app";
 import {AuthInterceptor} from './interceptors/auth.interceptor';
 import {CarouselModule} from 'ngx-owl-carousel-o';
-
-
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
 import {TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {TranslateHttpLoader} from '@ngx-translate/http-loader';
 import {LanguageService} from './services/language.service';
@@ -79,7 +79,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     MatDialogTitle,
     ProductDescriptionDialogComponent,
     DeleteDialogComponent,
-    OrderDetailsDialogComponent
+    OrderDetailsDialogComponent,
+    MatDatepickerModule,
+    MatNativeDateModule,
   ],
   providers: [LanguageService,
     {

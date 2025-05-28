@@ -7,13 +7,10 @@ export interface OrderDetails {
   quantity: number;
   product: Product;
   unitPrice: number;
-  location: LocationDto;
-  locationID: number;
 }
 
-export interface OrderRequest {
+export interface OrderDetailsRequest {
   orderID: string;
-  productID: string;
+  productID: number;
   quantity: number;
-  locationID: number;
 }

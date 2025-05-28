@@ -32,7 +32,8 @@ namespace RS1_2024_25.API.Endpoints
                     Status = request.Status,
                     TotalAmount = request.TotalAmount,
                     IsAssignedToCooperator = request.IsAssignedToCooperator,
-                    AssignedToCooperatorId = request.AssignedToCooperatorId
+                    AssignedToCooperatorId = request.AssignedToCooperatorId,
+                    LocationID = request.LocationID,
                 };
                 await _db.Orders.AddAsync(order, cancellationToken);
                 await _db.SaveChangesAsync(cancellationToken);
@@ -57,6 +58,7 @@ namespace RS1_2024_25.API.Endpoints
                 var ordersQuery = _db.Orders
              .Include(o => o.Customer)
              .Include(o => o.OrderDetails)
+             .Include(o => o.Location)
              .AsQueryable();
 
                 if (User.IsInRole("Customer"))
@@ -96,7 +98,9 @@ namespace RS1_2024_25.API.Endpoints
                     Status = o.Status,
                     TotalAmount = o.OrderDetails.Sum(d => d.Quantity * d.UnitPrice),
                     IsAssignedToCooperator = o.IsAssignedToCooperator,
-                    AssignedToCooperatorId = o.AssignedToCooperatorId
+                    AssignedToCooperatorId = o.AssignedToCooperatorId,
+                    Location = o.Location,
+                    LocationID = o.LocationID,
                 });
 
                 var result = await MyPagedList<OrderResponse>.CreateAsync(orders, request, cancellationToken);
@@ -132,6 +136,7 @@ namespace RS1_2024_25.API.Endpoints
                 order.TotalAmount = request.TotalAmount;
                 order.IsAssignedToCooperator = request.IsAssignedToCooperator;
                 order.AssignedToCooperatorId = request.AssignedToCooperatorId;
+                order.LocationID = request.LocationID;
                 _db.Orders.Update(order);
                 await _db.SaveChangesAsync(cancellationToken);
                 return Ok(true);

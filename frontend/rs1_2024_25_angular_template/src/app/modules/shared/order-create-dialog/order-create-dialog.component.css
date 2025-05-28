@@ -1,0 +1,7 @@
+.order-detail-item {
+  display: flex;
+  justify-content: left;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+}

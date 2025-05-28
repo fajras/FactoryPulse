@@ -39,6 +39,11 @@
     width="100%"
     [center]="center"
     [zoom]="zoom">
+
+    <map-marker
+      [position]="markerPosition"
+      [options]="{ animation: google.maps.Animation.DROP }">
+    </map-marker>
   </google-map>
 </mat-dialog-content>
 <mat-dialog-actions align="end">

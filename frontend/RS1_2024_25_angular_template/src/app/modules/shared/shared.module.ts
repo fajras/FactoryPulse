@@ -3,12 +3,10 @@ import {CommonModule} from '@angular/common';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {UnauthorizedComponent} from './unauthorized/unauthorized.component';
 import {RouterLink} from '@angular/router';
-import { OrderCreateDialogComponent } from './order-create-dialog/order-create-dialog.component';
 
 @NgModule({
   declarations: [
-    UnauthorizedComponent,
-    OrderCreateDialogComponent
+    UnauthorizedComponent
   ],
   imports: [
     CommonModule,

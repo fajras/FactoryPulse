@@ -26,7 +26,7 @@ namespace RS1_2024_25.API.Endpoints
         {
             try
             {
-                var orderDetailsQuery = _db.OrderDetails.Include(OD => OD.Product).Include(OD => OD.Order).Include(OD=>OD.Location).AsQueryable();
+                var orderDetailsQuery = _db.OrderDetails.Include(OD => OD.Product).Include(OD => OD.Order).AsQueryable();
                 var orderDetails = orderDetailsQuery.Select(o => new OrderDetailsResponse()
                 {
                     OrderID = o.OrderID,
@@ -34,8 +34,6 @@ namespace RS1_2024_25.API.Endpoints
                     Product = o.Product,
                     ProductID = o.ProductID,
                     Quantity = o.Quantity,
-                    LocationID = o.LocationID,
-                    Location = o.Location
                 }).Where(o => o.OrderID == OrderID);
                 var result = await orderDetails.ToArrayAsync(cancellationToken);
                 return Ok(result);
@@ -71,7 +69,6 @@ namespace RS1_2024_25.API.Endpoints
 
                 orderDetail.Quantity = request.Quantity;
                 orderDetail.UnitPrice = request.Quantity * unitPrice;
-                orderDetail.LocationID = request.LocationID;
 
                 _db.OrderDetails.Update(orderDetail);
                 await _db.SaveChangesAsync(cancellationToken);
@@ -125,7 +122,6 @@ namespace RS1_2024_25.API.Endpoints
                     ProductID = request.ProductID,
                     OrderID = request.OrderID,
                     Quantity = request.Quantity,
-                    LocationID = request.LocationID,
                     UnitPrice = await _db.Products.Where(p => p.ProductID == request.ProductID)
                         .Select(p => p.UnitPrice)
                         .FirstOrDefaultAsync(cancellationToken)

@@ -42,5 +42,12 @@ namespace RS1_2024_25.API.Data.Models.DTO
             public string MachineName { get; set; }
             public int FacilityID { get; set; }
         }
+
+        public class ProductGetAllResponse
+        {
+            public int ProductID { get; set; }
+            public decimal UnitPrice { get; set; }
+            public string ProductName { get; set; }
+        }
     }
 }

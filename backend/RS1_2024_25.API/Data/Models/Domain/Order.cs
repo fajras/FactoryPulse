@@ -22,6 +22,9 @@ namespace RS1_2024_25.API.Data.Models.Domain
 
         [ForeignKey(nameof(Cooperator))]//FK
         public int? AssignedToCooperatorId { get; set; }
+        [ForeignKey(nameof(Location))]
+        public int LocationID { get; set; } // FK
+        public Location? Location { get; set; }
 
         public List<OrderDetails> OrderDetails { get; set; } = new List<OrderDetails>();
     }

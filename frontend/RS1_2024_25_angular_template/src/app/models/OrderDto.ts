@@ -1,4 +1,5 @@
 import {OrderStatus} from '../Enums/OrderStatusEnum';
+import {LocationDto} from './LocationDto';
 
 export interface Order {
   orderID: string;
@@ -10,6 +11,8 @@ export interface Order {
   totalAmount: number;
   isAssignedToCooperator: boolean;
   assignedToCooperatorId?: number;
+  location: LocationDto;
+  locationID: number;
 }
 
 export interface OrderRequest {
@@ -21,4 +24,5 @@ export interface OrderRequest {
   totalAmount: number;
   isAssignedToCooperator: boolean;
   assignedToCooperatorId?: number;
+  locationID: number;
 }

@@ -20,7 +20,7 @@ import {ProductDescriptionDialogComponent} from '../product-description-dialog/p
 import {ProductService} from '../../../endpoints/product-endpoints/product.service';
 import {ProductImages} from '../../../models/productImagesDto';
 import {Product} from '../../../models/productDto';
-import {GoogleMap} from '@angular/google-maps';
+import {GoogleMap, MapMarker} from '@angular/google-maps';
 import {HttpClient} from '@angular/common/http';
 import {LocationDto} from '../../../models/LocationDto';
 
@@ -44,6 +44,7 @@ import {LocationDto} from '../../../models/LocationDto';
     NgClass,
     MatDialogContent,
     GoogleMap,
+    MapMarker,
 
   ],
   styleUrl: './order-details-dialog.component.css'
@@ -55,6 +56,7 @@ export class OrderDetailsDialogComponent implements OnInit {
   productImages: ProductImages[] = [];
   zoom: number = 12;
   center: google.maps.LatLngLiteral = {lat: 40.73061, lng: -73.935242};
+  markerPosition: google.maps.LatLngLiteral = {lat: 40.73061, lng: -73.935242};
 
   ngOnInit(): void {
     this.themeService.darkMode$.subscribe((mode: boolean) => {
@@ -62,14 +64,14 @@ export class OrderDetailsDialogComponent implements OnInit {
     });
     this.loadOrderDetails();
 
-    this.geocodeAddress(this.getFullAddress(dto)).subscribe((res: any) => {
+    this.geocodeAddress(this.getFullAddress(this.data.Location)).subscribe((res: any) => {
       if (res.status === 'OK') {
         const location = res.results[0].geometry.location;
-        this.mapCenter = {
+        this.center = {
           lat: location.lat,
           lng: location.lng
         };
-        this.markerPosition = this.mapCenter;
+        this.markerPosition = this.center;
         this.zoom = 14;
       } else {
         console.error('Geocoding failed:', res.status);
@@ -79,6 +81,7 @@ export class OrderDetailsDialogComponent implements OnInit {
 
   constructor(@Inject(MAT_DIALOG_DATA) public data: {
                 OrderID: string,
+                Location: LocationDto,
                 darkMode: boolean
               },
               private http: HttpClient,
@@ -157,14 +160,15 @@ export class OrderDetailsDialogComponent implements OnInit {
   }
 
   getFullAddress(dto: LocationDto): string {
-    return `${dto.address}, ${dto.city}, ${dto.stateOrProvince}, ${dto.postalCode}, ${dto.country}`;
+    return `${dto.address}, ${dto.city},${dto.stateOrProvince} ,${dto.postalCode}, ${dto.country}`;
   }
 
   geocodeAddress(address: string) {
-    const apiKey = 'YOUR_GOOGLE_API_KEY';
+    const apiKey = 'AIzaSyC8rcOnibb845KytlHvEBmO4hmnxCTHPm8';
     const url = `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(address)}&key=${apiKey}`;
     return this.http.get(url);
   }
 
   protected readonly dialog = inject(MatDialog);
+  protected readonly google = google;
 }

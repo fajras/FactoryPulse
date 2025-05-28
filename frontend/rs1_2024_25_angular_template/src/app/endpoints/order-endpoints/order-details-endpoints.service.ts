@@ -3,7 +3,7 @@ import {MyConfig} from '../../my-config';
 import {HttpClient} from '@angular/common/http';
 import {CookieService} from 'ngx-cookie-service';
 import {Observable} from 'rxjs';
-import {OrderDetails} from '../../models/OrderDetailsDto';
+import {OrderDetails, OrderDetailsRequest} from '../../models/OrderDetailsDto';
 
 @Injectable({
   providedIn: 'root'
@@ -22,11 +22,11 @@ export class OrderDetailsEndpointsService {
     return this.http.delete<boolean>(`${this.baseUrl}/${OrderID}/${ProductID}` + '?AddAuth=true');
   }
 
-  updateOrderDetails(OrderID: string, ProductID: string, request: OrderDetails): Observable<boolean> {
+  updateOrderDetails(OrderID: string, ProductID: string, request: OrderDetailsRequest): Observable<boolean> {
     return this.http.put<boolean>(`${this.baseUrl}/${OrderID}/${ProductID}` + '?AddAuth=true', request);
   }
 
-  createOrderDetails(request: OrderDetails): Observable<boolean> {
+  createOrderDetails(request: OrderDetailsRequest): Observable<boolean> {
     return this.http.post<boolean>(`${this.baseUrl}` + '?AddAuth=true', request);
   }
 }

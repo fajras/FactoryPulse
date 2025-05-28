@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import {MyConfig} from '../../my-config';
 import {HttpClient} from '@angular/common/http';
 import {Observable} from 'rxjs';
-import {Product} from '../../models/productDto';
+import {Product, ProductGetAll} from '../../models/productDto';
 import {MyPagedRequest} from '../../helper/my-paged-request';
 import {buildHttpParams} from '../../helper/http-params.helper';
 import {MyPagedList} from '../../helper/My-Paged-List';
@@ -37,5 +37,10 @@ export class ProductService {
 
   getProduct(ProductID:number):Observable<Product> {
     return this.http.get<Product>(`${this.baseUrl}/${ProductID}`+'?AddAuth=true');
+  }
+
+  getAllProducts():Observable<ProductGetAll[]>
+  {
+    return this.http.get<ProductGetAll[]>(`${this.baseUrl}/all`+'?AddAuth=true');
   }
 }

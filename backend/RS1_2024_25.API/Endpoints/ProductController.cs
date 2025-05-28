@@ -123,6 +123,33 @@ namespace FIT_Api_Example.Endpoints
             }
         }
 
+        [HttpGet("all")]
+        [Authorize(Roles = "Admin,Cooperator,Customer")]
+        public async Task<ActionResult<ProductGetAllResponse[]>> GetAllNoFilter([FromQuery] ProductGetAllRequest request, CancellationToken cancellationToken)
+        {
+            try
+            {
+                var productsQuery = _db.Products.Include(p => p.ProductImages).AsQueryable();
+
+                var products = productsQuery.Select(p => new ProductGetAllResponse
+                {
+                    ProductID = p.ProductID,
+                    ProductName = p.ProductName,
+                    UnitPrice = p.UnitPrice,
+                }).ToArray();
+                
+                return Ok(products);
+            }
+            catch (OperationCanceledException)
+            {
+                return StatusCode(499, "Request was cancelled by the client");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
+        }
+
         [HttpPut("{ProductID}")]
         [Authorize(Roles = "Admin,Cooperator")]
         public async Task<ActionResult<string>> PutProduct(int ProductID, ProductRequest request, CancellationToken cancellationToken)

@@ -23,6 +23,8 @@ namespace RS1_2024_25.API.Data.Models.DTO
             public decimal TotalAmount { get; set; }
             public bool IsAssignedToCooperator { get; set; }
             public int? AssignedToCooperatorId { get; set; }
+            [Required]
+            public int LocationID { get; set; }
         }
         public class OrderResponse
         {
@@ -38,6 +40,8 @@ namespace RS1_2024_25.API.Data.Models.DTO
             public bool IsAssignedToCooperator { get; set; }
             public int? AssignedToCooperatorId { get; set; }
 
+            public int LocationID { get; set; }
+            public Location? Location { get; set; }
             public List<OrderDetailsResponse> OrderDetails { get; set; } = new();
         }
     }

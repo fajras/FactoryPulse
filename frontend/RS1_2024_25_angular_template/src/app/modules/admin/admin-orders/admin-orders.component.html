@@ -104,6 +104,7 @@
               class="bi bi-plus-circle-fill add-icon"
               style="margin-left: 50px; cursor: pointer"
               [ngClass]="{ 'dark-icon': isDarkMode, 'light-icon': !isDarkMode }"
+              (click)="openDialogCreate();audioService.playClickAudio()"
             >
             </i>
             <i
@@ -165,7 +166,7 @@
               <button
                 class="btn btn-delete ms-2"
                 [ngClass]="{ 'dark-mode': isDarkMode }"
-                (click)="audioService.playClickAudio();openDialogView(order.orderID)">
+                (click)="audioService.playClickAudio();openDialogView(order.orderID,order.location)">
                 {{ 'AdminProducts.View' | translate }}
               </button>
             </td>
