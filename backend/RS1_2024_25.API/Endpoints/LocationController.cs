@@ -1,10 +1,12 @@
 ﻿
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using RS1_2024_25.API.Data;
 using RS1_2024_25.API.Data.Models.Domain;
 using System.Collections;
 using static FIT_Api_Example.Endpoints.LocationController;
+using static RS1_2024_25.API.Data.Models.DTO.LocationDto;
 
 namespace FIT_Api_Example.Endpoints
 {
@@ -12,232 +14,172 @@ namespace FIT_Api_Example.Endpoints
     [ApiController]
     public class LocationController(ApplicationDbContext _db) : ControllerBase
     {
-        public readonly ApplicationDbContext db = _db;
-
-        public class LocationRequest
-        {
-            public string Country { get; set; }
-            public string City { get; set; }
-            public string PostalCode { get; set; }
-            public string StateOrProvince { get; set; }
-            public string Address { get; set; }
-        }
-        public class LocationResponse
-        {
-            public int LocationID { get; set; }
-
-            public string Country { get; set; }
-            public string City { get; set; }
-            public string PostalCode { get; set; }
-            public string StateOrProvince { get; set; }
-            public string Address { get; set; }
-        }
-
         [HttpGet]
-        public ActionResult<LocationResponse[]> GetLocations()
+        [Authorize(Roles = "Admin,Cooperator,Customer,Supplier")]
+        public async Task<ActionResult<LocationResponse[]>> GetLocations(CancellationToken cancellationToken)
         {
-            var locations = _db.Locations
-                            .Select(c => new LocationResponse
-                            {
-                                LocationID = c.LocationID,
-                                Country = c.Country,
-                                City = c.City,
-                                PostalCode = c.PostalCode,
-                                StateOrProvince = c.StateOrProvince,
-                                Address = c.Address
-                            })
-                            .ToArray();
+            try
+            {
+                var locations = await _db.Locations
+                                .Select(c => new LocationResponse
+                                {
+                                    LocationID = c.LocationID,
+                                    Country = c.Country,
+                                    City = c.City,
+                                    PostalCode = c.PostalCode,
+                                    StateOrProvince = c.StateOrProvince,
+                                    Address = c.Address
+                                })
+                                .ToArrayAsync(cancellationToken);
 
-            return locations;
+                return Ok(locations);
+            }
+            catch (OperationCanceledException)
+            {
+                return StatusCode(499, "Request was cancelled by the client");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
         }
 
-        //// GET: api/City/5
-        //[HttpGet("{id}")]
-        //public ActionResult<CityResponse> GetCity(int id)
-        //{
-        //    var city = _db.Cities
-        //                  .Include(c => c.Country)
-        //                  .Where(c => c.ID == id)
-        //                  .Select(c => new CityResponse
-        //                  {
-        //                      ID = c.ID,
-        //                      Name = c.Name,
-        //                      CountryName = c.Country != null ? c.Country.Name : "Unknown"
-        //                  })
-        //                  .First(); // Ako grad nije pronađen, generira se izuzetak
+        [HttpGet("{id}")]
+        [Authorize(Roles = "Admin,Cooperator,Customer,Supplier")]
+        public async Task<ActionResult<LocationResponse>> GetLocation([FromRoute] int id, CancellationToken cancellationToken)
+        {
+            try
+            {
+                var location = await _db.Locations.FindAsync(id, cancellationToken) ?? throw new KeyNotFoundException("Location not found");
 
-        //    return city;
-        //}
+                var response = new LocationResponse()
+                {
+                    LocationID = location.LocationID,
+                    Country = location.Country,
+                    City = location.City,
+                    PostalCode = location.PostalCode,
+                    StateOrProvince = location.StateOrProvince,
+                    Address = location.Address
 
-        // POST: api/City
+                };
+
+                return Ok(response);
+            }
+            catch (OperationCanceledException)
+            {
+                return StatusCode(499, "Request was cancelled by the client");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
+        }
+
         [HttpPost]
-        public ActionResult<LocationResponse> PostLocation(LocationRequest request)
+        [Authorize(Roles = "Admin,Cooperator,Customer,Supplier")]
+        public async Task<ActionResult<LocationResponse>> PostLocation([FromBody] LocationRequest request, CancellationToken cancellationToken)
         {
-            var location = new Location
+            try
             {
-                City = request.City,
-                PostalCode = request.PostalCode,
-                Address = request.Address,
-                Country = request.Country,
-                StateOrProvince = request.StateOrProvince
-            };
+                if (!ModelState.IsValid)
+                {
+                    return BadRequest("Request is invalid, field validation failed!");
+                }
 
-            _db.Locations.Add(location);
-            _db.SaveChanges();
+                var location = new Location()
+                {
+                    City = request.City,
+                    PostalCode = request.PostalCode,
+                    Address = request.Address,
+                    Country = request.Country,
+                    StateOrProvince = request.StateOrProvince
+                };
 
-            var response = new LocationResponse
+                await _db.Locations.AddAsync(location);
+                await _db.SaveChangesAsync(cancellationToken);
+
+                var response = new LocationResponse()
+                {
+                    LocationID = location.LocationID,
+                    Country = location.Country,
+                    City = location.City,
+                    PostalCode = location.PostalCode,
+                    StateOrProvince = location.StateOrProvince,
+                    Address = location.Address
+
+                };
+
+                return Ok(response);
+            }
+            catch (OperationCanceledException)
             {
-                LocationID=location.LocationID,
-                Country = location.Country,
-                City = location.City,
-                PostalCode = location.PostalCode,
-                StateOrProvince = location.StateOrProvince,
-                Address = location.Address
-
-            };
-
-            return Ok(response);
+                return StatusCode(499, "Request was cancelled by the client");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
         }
 
-        //// PUT: api/City/5
         [HttpPut("{id}")]
-        public ActionResult<string> PutCity(int id, LocationRequest request)
+        [Authorize(Roles = "Admin,Cooperator,Customer,Supplier")]
+        public async Task<ActionResult<LocationResponse>> PutCity([FromRoute] int id, [FromBody] LocationRequest request, CancellationToken cancellationToken)
         {
-            var location = _db.Locations.Find(id) ?? throw new KeyNotFoundException("Location not found");
-
-            location.City = request.City;
-            location.PostalCode = request.PostalCode;
-            location.StateOrProvince = request.StateOrProvince;
-            location.Address = request.Address;
-            location.Country = request.Country;
-
-            var response = new LocationResponse
+            try
             {
-                LocationID = location.LocationID,
-                Country = location.Country,
-                City = location.City,
-                PostalCode = location.PostalCode,
-                StateOrProvince = location.StateOrProvince,
-                Address = location.Address
+                var location = await _db.Locations.FindAsync(id, cancellationToken) ?? throw new KeyNotFoundException("Location not found");
 
-            };
+                location.City = request.City;
+                location.PostalCode = request.PostalCode;
+                location.StateOrProvince = request.StateOrProvince;
+                location.Address = request.Address;
+                location.Country = request.Country;
 
-            _db.SaveChanges();
+                var response = new LocationResponse()
+                {
+                    LocationID = location.LocationID,
+                    Country = location.Country,
+                    City = location.City,
+                    PostalCode = location.PostalCode,
+                    StateOrProvince = location.StateOrProvince,
+                    Address = location.Address
 
-            return Ok(response);
+                };
+                _db.Locations.Update(location);
+                await _db.SaveChangesAsync(cancellationToken);
+
+                return Ok(response);
+            }
+            catch (OperationCanceledException)
+            {
+                return StatusCode(499, "Request was cancelled by the client");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
         }
 
-        // DELETE: api/City/5
         [HttpDelete("{id}")]
-        public ActionResult<string> DeleteCity(int id)
+        [Authorize(Roles = "Admin,Cooperator,Customer,Supplier")]
+        public async Task<ActionResult<string>> DeleteCity([FromRoute] int id, CancellationToken cancellationToken)
         {
-            var location = _db.Locations.Find(id) ?? throw new KeyNotFoundException("Location not found");
-
-            var response = new LocationResponse
+            try
             {
-                LocationID = location.LocationID,
-                Country = location.Country,
-                City = location.City,
-                PostalCode = location.PostalCode,
-                StateOrProvince = location.StateOrProvince,
-                Address = location.Address
+                var location = await _db.Locations.FindAsync(id, cancellationToken) ?? throw new KeyNotFoundException("Location not found");
 
-            };
-
-            _db.Locations.Remove(location);
-            _db.SaveChanges();
-
-
-
-            return Ok(response);
+                _db.Locations.Remove(location);
+                await _db.SaveChangesAsync(cancellationToken);
+                return Ok();
+            }
+            catch (OperationCanceledException)
+            {
+                return StatusCode(499, "Request was cancelled by the client");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Internal server error: {ex.Message}");
+            }
         }
-
-        ////}   [HttpGet]
-        //public ActionResult<LocationResponse[]> GetLocations()
-        //    {
-        //        {
-        //            var locations = _db.
-        //                            //.Include(c => c.Country)
-        //                            //.Select(c => new CityResponse
-        //                            //{
-        //                            //    ID = c.ID,
-        //                            //    Name = c.Name,
-        //                            //    CountryName = c.Country != null ? c.Country.Name : "Unknown"
-        //                            //})
-        //                            //.ToArray();
-
-        //            return locations;
-        //        }
-
-        //// GET: api/City/5
-        //[HttpGet("{id}")]
-        //public ActionResult<CityResponse> GetCity(int id)
-        //{
-        //    var city = _db.Cities
-        //                  .Include(c => c.Country)
-        //                  .Where(c => c.ID == id)
-        //                  .Select(c => new CityResponse
-        //                  {
-        //                      ID = c.ID,
-        //                      Name = c.Name,
-        //                      CountryName = c.Country != null ? c.Country.Name : "Unknown"
-        //                  })
-        //                  .First(); // Ako grad nije pronađen, generira se izuzetak
-
-        //    return city;
-        //}
-
-        //// POST: api/City
-        //[HttpPost]
-        //public ActionResult<CityResponse> PostCity(CityRequest request)
-        //{
-        //    var city = new City
-        //    {
-        //        Name = request.Name,
-        //        CountryId = request.CountryId
-        //    };
-
-        //    _db.Cities.Add(city);
-        //    _db.SaveChanges();
-
-        //    var response = new CityResponse
-        //    {
-        //        ID = city.ID,
-        //        Name = city.Name,
-        //        CountryName = _db.Countries.Find(city.CountryId)?.Name ?? "Unknown"
-        //    };
-
-        //    return Ok(response);
-        //}
-
-        //// PUT: api/City/5
-        //[HttpPut("{id}")]
-        //public ActionResult<string> PutCity(int id, CityRequest request)
-        //{
-        //    var city = _db.Cities.Find(id) ?? throw new KeyNotFoundException("City not found");
-
-        //    city.Name = request.Name;
-        //    city.CountryId = request.CountryId;
-
-        //    _db.SaveChanges();
-
-        //    return Ok("City updated successfully");
-        //}
-
-        //    // DELETE: api/City/5
-        //    [HttpDelete("{id}")]
-        //    public ActionResult<string> DeleteCity(int id)
-        //    {
-        //        var city = _db.Cities.Find(id) ?? throw new KeyNotFoundException("City not found");
-
-        //        _db.Cities.Remove(city);
-        //        _db.SaveChanges();
-
-        //        return Ok("City deleted successfully");
-        //    }
-        //}
     }
-
-
-
 }

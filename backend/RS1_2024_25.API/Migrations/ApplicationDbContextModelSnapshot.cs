@@ -340,14 +340,14 @@ namespace RS1_2024_25.API.Migrations
 
             modelBuilder.Entity("RS1_2024_25.API.Data.Models.Domain.OrderDetails", b =>
                 {
-                    b.Property<string>("OrderDetailID")
-                        .HasColumnType("nvarchar(450)");
+                    b.Property<Guid>("OrderID")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("ProductID")
                         .HasColumnType("int");
 
-                    b.Property<Guid>("OrderID")
-                        .HasColumnType("uniqueidentifier");
+                    b.Property<int>("LocationID")
+                        .HasColumnType("int");
 
                     b.Property<int>("Quantity")
                         .HasColumnType("int");
@@ -356,9 +356,9 @@ namespace RS1_2024_25.API.Migrations
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
-                    b.HasKey("OrderDetailID", "ProductID");
+                    b.HasKey("OrderID", "ProductID");
 
-                    b.HasIndex("OrderID");
+                    b.HasIndex("LocationID");
 
                     b.HasIndex("ProductID");
 
@@ -703,8 +703,14 @@ namespace RS1_2024_25.API.Migrations
 
             modelBuilder.Entity("RS1_2024_25.API.Data.Models.Domain.OrderDetails", b =>
                 {
-                    b.HasOne("RS1_2024_25.API.Data.Models.Domain.Order", "Order")
+                    b.HasOne("RS1_2024_25.API.Data.Models.Domain.Location", "Location")
                         .WithMany()
+                        .HasForeignKey("LocationID")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("RS1_2024_25.API.Data.Models.Domain.Order", "Order")
+                        .WithMany("OrderDetails")
                         .HasForeignKey("OrderID")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
@@ -714,6 +720,8 @@ namespace RS1_2024_25.API.Migrations
                         .HasForeignKey("ProductID")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
+
+                    b.Navigation("Location");
 
                     b.Navigation("Order");
 
@@ -770,6 +778,11 @@ namespace RS1_2024_25.API.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("RS1_2024_25.API.Data.Models.Domain.Order", b =>
+                {
+                    b.Navigation("OrderDetails");
                 });
 
             modelBuilder.Entity("RS1_2024_25.API.Data.Models.Domain.Product", b =>

@@ -20,7 +20,9 @@ import {ProductDescriptionDialogComponent} from '../product-description-dialog/p
 import {ProductService} from '../../../endpoints/product-endpoints/product.service';
 import {ProductImages} from '../../../models/productImagesDto';
 import {Product} from '../../../models/productDto';
-import {dialog} from '@material-tailwind/react';
+import {GoogleMap} from '@angular/google-maps';
+import {HttpClient} from '@angular/common/http';
+import {LocationDto} from '../../../models/LocationDto';
 
 @Component({
   selector: 'app-order-details-dialog',
@@ -41,6 +43,7 @@ import {dialog} from '@material-tailwind/react';
     MatDialogActions,
     NgClass,
     MatDialogContent,
+    GoogleMap,
 
   ],
   styleUrl: './order-details-dialog.component.css'
@@ -50,18 +53,35 @@ export class OrderDetailsDialogComponent implements OnInit {
   orderDetails: OrderDetails[] = [];
   displayedColumns: string[] = ['ProductID', 'Quantity', 'UnitPrice', 'Actions']
   productImages: ProductImages[] = [];
+  zoom: number = 12;
+  center: google.maps.LatLngLiteral = {lat: 40.73061, lng: -73.935242};
 
   ngOnInit(): void {
     this.themeService.darkMode$.subscribe((mode: boolean) => {
       this.isDarkMode = mode;
     });
     this.loadOrderDetails();
+
+    this.geocodeAddress(this.getFullAddress(dto)).subscribe((res: any) => {
+      if (res.status === 'OK') {
+        const location = res.results[0].geometry.location;
+        this.mapCenter = {
+          lat: location.lat,
+          lng: location.lng
+        };
+        this.markerPosition = this.mapCenter;
+        this.zoom = 14;
+      } else {
+        console.error('Geocoding failed:', res.status);
+      }
+    });
   }
 
   constructor(@Inject(MAT_DIALOG_DATA) public data: {
                 OrderID: string,
                 darkMode: boolean
               },
+              private http: HttpClient,
               private themeService: ThemeService,
               public audioService: AudioService,
               private toastr: ToastrService,
@@ -92,7 +112,12 @@ export class OrderDetailsDialogComponent implements OnInit {
           this.loadImages(product);
           const dialogRef = this.dialog.open(ProductDescriptionDialogComponent, {
             width: '600px',
-            data: {images: this.productImages, productName: OrderDetail.product.productName, productDescription: OrderDetail.product.productDescription, darkMode: this.isDarkMode}, // Pass images as data
+            data: {
+              images: this.productImages,
+              productName: OrderDetail.product.productName,
+              productDescription: OrderDetail.product.productDescription,
+              darkMode: this.isDarkMode
+            }, // Pass images as data
           });
 
           dialogRef.afterClosed().subscribe(result => {
@@ -105,16 +130,15 @@ export class OrderDetailsDialogComponent implements OnInit {
   }
 
   deleteOrderDetail(OrderDetail: OrderDetails) {
-    this.orderDetailsEndpoint.deleteOrderDetails(OrderDetail.orderID,OrderDetail.productID).subscribe({
-      next: (response) =>
-      {
-          this.toastr.success(OrderDetail.product.productName + 'deleted succesfully', 'SUCCESS');
-          this.audioService.playNotificationAudio();
-          this.loadOrderDetails();
+    this.orderDetailsEndpoint.deleteOrderDetails(OrderDetail.orderID, OrderDetail.productID).subscribe({
+      next: (response) => {
+        this.toastr.success(OrderDetail.product.productName + 'deleted succesfully', 'SUCCESS');
+        this.audioService.playNotificationAudio();
+        this.loadOrderDetails();
       },
       error: (error) => {
-          this.toastr.error(error, "ERROR:");
-          this.audioService.playErrorAudio();
+        this.toastr.error(error, "ERROR:");
+        this.audioService.playErrorAudio();
       }
     })
   }
@@ -131,5 +155,16 @@ export class OrderDetailsDialogComponent implements OnInit {
       this.productImages.push(image);
     }
   }
-   protected readonly dialog = inject(MatDialog);
+
+  getFullAddress(dto: LocationDto): string {
+    return `${dto.address}, ${dto.city}, ${dto.stateOrProvince}, ${dto.postalCode}, ${dto.country}`;
+  }
+
+  geocodeAddress(address: string) {
+    const apiKey = 'YOUR_GOOGLE_API_KEY';
+    const url = `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(address)}&key=${apiKey}`;
+    return this.http.get(url);
+  }
+
+  protected readonly dialog = inject(MatDialog);
 }
