@@ -16,10 +16,9 @@ namespace RS1_2024_25.API.Data.Repositories
         {
             _context = context;
         }
-
-        public async Task<IEnumerable<Material>> GetAllAsync()
+        public IQueryable<Material> GetAllAsync()
         {
-            return await _context.Materials.ToListAsync();
+            return _context.Materials.AsQueryable();
         }
 
         public async Task<Material> GetByIdAsync(int id)
@@ -56,6 +55,13 @@ namespace RS1_2024_25.API.Data.Repositories
             _context.Materials.Remove(material);
             await _context.SaveChangesAsync();
             return true;
+        }
+
+        public async Task<List<Material>> GetLowStockMaterialsAsync()
+        {
+            return await _context.Materials
+                .Where(m => m.QuantityAvailable <= m.ReorderLevel)
+                .ToListAsync();
         }
     }
 }

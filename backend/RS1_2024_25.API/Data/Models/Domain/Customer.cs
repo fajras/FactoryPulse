@@ -11,9 +11,6 @@ namespace RS1_2024_25.API.Data.Models.Domain
         public int UserID { get; set; }
         public string? CompanyName { get; set; }
         public string CustomerIdNumber { get; set; }
-
-
         public User User { get; set; }
-
     }
 }

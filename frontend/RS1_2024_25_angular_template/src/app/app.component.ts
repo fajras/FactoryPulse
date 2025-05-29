@@ -1,33 +1,35 @@
-import {Component, OnInit} from '@angular/core';
-import {ThemeService} from './services/Theme-service/theme.service';
-import {environment} from "../environments/environment";
-import {getMessaging, getToken, onMessage} from "firebase/messaging";
-import {ToastrService} from 'ngx-toastr';
-import {AuthService} from './services/auth-services/auth.service';
-import {User} from './models/user.model';
-import {TranslateService} from '@ngx-translate/core';
+import { Component, OnInit } from '@angular/core';
+import { ThemeService } from './services/Theme-service/theme.service';
+import { environment } from '../environments/environment';
+import { getMessaging, getToken, onMessage } from 'firebase/messaging';
+import { ToastrService } from 'ngx-toastr';
+import { UserService } from './endpoints/user-endpoints/user.service';
+import { AuthService } from './services/auth-services/auth.service';
+import { User } from './models/user.model';
+import { OwlOptions } from 'ngx-owl-carousel-o';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
-  standalone: false
+  standalone: false,
 })
 export class AppComponent implements OnInit {
   title = 'FactoryPulse';
   isDarkMode = false;
   user?: User;
   message: any = null;
-
-  constructor(public themeService: ThemeService,
-              private toastr: ToastrService,
-              private authService: AuthService,
-              private translate: TranslateService) {
+  constructor(
+    public themeService: ThemeService,
+    private toastr: ToastrService,
+    private authService: AuthService,
+    private translate: TranslateService
+  ) {
     const savedLang = localStorage.getItem('lang') || 'en';
     translate.setDefaultLang(savedLang);
     translate.use(savedLang);
   }
-
 
   ngOnInit(): void {
     this.themeService.darkMode$.subscribe((mode) => {
@@ -86,7 +88,9 @@ export class AppComponent implements OnInit {
         .catch((err) => {
           console.error('Error sending token to backend:', err);
         });
-    } else if (this.user?.role === 'Cooperator') {
+    }
+    else if (this.user?.role === 'Cooperator')
+    {
       fetch(topicSubscriptionUrl, {
         method: 'POST',
         headers: {
@@ -104,7 +108,9 @@ export class AppComponent implements OnInit {
         .catch((err) => {
           console.error('Error sending token to backend:', err);
         });
-    } else if (this.user?.role === 'Supplier') {
+    }
+    else if(this.user?.role === 'Supplier')
+    {
       fetch(topicSubscriptionUrl, {
         method: 'POST',
         headers: {
@@ -135,5 +141,4 @@ export class AppComponent implements OnInit {
       });
     }
   }
-
 }

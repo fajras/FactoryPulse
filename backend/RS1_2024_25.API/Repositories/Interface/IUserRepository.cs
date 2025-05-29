@@ -10,7 +10,8 @@ namespace RS1_2024_25.API.Repositories.Interface
             Task<User> CreateUserAsync(User user);
             Task UpdateUserAsync(User user);
             Task DeleteUserAsync(int userId);
-        
+            Task<User?> GetUserByIdentityUserIdAsync(string identityUserId);
+
 
     }
 }

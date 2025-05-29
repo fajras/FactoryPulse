@@ -6,7 +6,7 @@ namespace RS1_2024_25.API.Data.Models.Domain
     public class Product
     {
         [Key]
-        public int ProductID { get; set; } // PK
+        public int ProductID { get; set; } 
         [ForeignKey(nameof(Machine))]
         public int MachineID { get; set; }
         public Machine? Machine { get; set; }

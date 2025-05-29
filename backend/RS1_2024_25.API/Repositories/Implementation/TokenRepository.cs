@@ -19,7 +19,9 @@ namespace RS1_2024_25.API.Repositories.Implementation
             //create claims from roles that we have
             var claims = new List<Claim>
            {
-               new Claim(ClaimTypes.Email, user.Email)
+               new Claim(ClaimTypes.Email, user.Email),
+               new Claim(ClaimTypes.NameIdentifier, user.Id),
+
 
            };
             claims.AddRange(roles.Select(role => new Claim(ClaimTypes.Role, role)));

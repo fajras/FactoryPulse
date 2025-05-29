@@ -17,5 +17,12 @@
             public bool Status { get; set; }
             public int FacilityID { get; set; }
         }
+
+        public class FacilityMachineStatDto
+        {
+            public int FacilityID { get; set; }
+            public string FacilityName { get; set; }
+            public int MachineCount { get; set; }
+        }
     }
 }

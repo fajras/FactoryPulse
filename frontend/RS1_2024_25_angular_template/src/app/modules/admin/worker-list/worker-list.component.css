@@ -1,5 +1,5 @@
 body {
-  font-family: 'Poppins', sans-serif;
+  font-family: "Poppins", sans-serif;
   margin: 0;
   padding: 0;
   color: #ffffff;
@@ -11,7 +11,21 @@ body {
   background: url("/assets/img/bodyBack.jpg") center center no-repeat;
   background-size: cover;
 }
-
+.suggestions.dark-mode {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: rgb(0, 0, 0);
+  color: white;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  z-index: 1000;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
 .side-nav {
   width: 13%;
   min-width: 230px;
@@ -32,7 +46,8 @@ table {
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-th, td {
+th,
+td {
   padding: 15px;
   text-align: left;
   font-size: 1rem;
@@ -58,11 +73,11 @@ tr:nth-child(odd) {
 
 tr:hover {
   background-color: #fde1e1;
-  color: #A10000;
+  color: #a10000;
 }
 
 tr:hover td {
-  color: #A10000;
+  color: #a10000;
 }
 
 td {
@@ -115,7 +130,7 @@ h2 {
 .logout-btn {
   padding: 0.75rem 1.5rem;
   font-size: 1rem;
-  background-color: #A10000;
+  background-color: #a10000;
   color: #ffffff;
   border: none;
   border-radius: 5px;
@@ -141,7 +156,7 @@ h2 {
   background-color: transparent;
   border: none;
   cursor: pointer;
-  color: #A10000;
+  color: #a10000;
   font-size: 1.5rem;
   display: flex;
   align-items: center;
@@ -183,13 +198,13 @@ h2 {
 }
 
 .btn-edit:hover {
-  background-color: #A10000;
+  background-color: #a10000;
   color: #ffffff;
   transform: scale(1.05);
 }
 
 .btn-delete:hover {
-  background-color: #A10000;
+  background-color: #a10000;
   color: #ffffff;
   transform: scale(1.05);
 }
@@ -288,19 +303,17 @@ table.dark-mode tr:hover {
   cursor: pointer;
   transition: background-color 0.3s ease, transform 0.2s ease;
 }
-.form-control-worker
-{
+.form-control-worker {
   width: 90%;
   padding: 0.75rem;
-  color: #A10000;
+  color: #a10000;
   background-color: #fde1e1;
-  border: 1px solid #A10000;
+  border: 1px solid #a10000;
   border-radius: 5px;
   font-size: 1rem;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
-  font-family: 'Poppins', sans-serif;
+  font-family: "Poppins", sans-serif;
 }
-
 
 .btn-delete.dark-mode {
   padding: 0.5rem 1rem;
@@ -323,8 +336,7 @@ table.dark-mode tr:hover {
   color: #000000;
   transform: scale(1.05);
 }
-.form-control-worker.dark-mode
-{
+.form-control-worker.dark-mode {
   width: 90%;
   padding: 0.75rem;
   color: #ffffff;
@@ -333,13 +345,12 @@ table.dark-mode tr:hover {
   border-radius: 5px;
   font-size: 1rem;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
-  font-family: 'Poppins', sans-serif;
+  font-family: "Poppins", sans-serif;
 }
 .suggestions li.active {
   background-color: #600808;
   color: white;
 }
-
 
 .invalid-input {
   border: 2px solid red !important;
