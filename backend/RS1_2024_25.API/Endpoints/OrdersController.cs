@@ -24,6 +24,8 @@ namespace RS1_2024_25.API.Endpoints
                 {
                     return BadRequest("Request is invalid, field validation failed!");
                 }
+
+
                 Order order = new Order()
                 {
                     CustomerID = request.CustomerID,

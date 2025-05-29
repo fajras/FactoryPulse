@@ -1,21 +1,30 @@
-import { Component, OnInit } from '@angular/core';
-import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
-import { CooperatorService } from '../../../endpoints/cooperator-endpoints/cooperator.service';
-import { SupplierService } from '../../../endpoints/supplier-endpoints/supplier.service';
-import { CustomerService } from '../../../endpoints/customer-endpoints/customer.service';
-import {CreateCustomerDto, CreateWorkerDto} from '../../../models/CreateUserDto';
-import { CreateCooperatorDto } from '../../../models/CreateUserDto';
-import { CreateSupplierDto } from '../../../models/CreateUserDto';
+import {Component, OnInit} from '@angular/core';
+import {
+  AbstractControl,
+  FormBuilder,
+  FormGroup,
+  ReactiveFormsModule,
+  ValidationErrors,
+  Validators
+} from '@angular/forms';
+import {CooperatorService} from '../../../endpoints/cooperator-endpoints/cooperator.service';
+import {SupplierService} from '../../../endpoints/supplier-endpoints/supplier.service';
+import {CustomerService} from '../../../endpoints/customer-endpoints/customer.service';
+import {
+  CreateCooperatorDto,
+  CreateCustomerDto,
+  CreateSupplierDto,
+  CreateWorkerDto
+} from '../../../models/CreateUserDto';
 import {LocationService} from '../../../endpoints/location-endpoints/location.service';
 import {Router} from '@angular/router';
 import {LocationDto} from '../../../models/LocationDto';
-import { WorkerService} from '../../../endpoints/worker-endpoint/worker-endpoint.service';
-import { AbstractControl, ValidationErrors } from '@angular/forms';
+import {WorkerService} from '../../../endpoints/worker-endpoint/worker-endpoint.service';
 import {NgClass, NgForOf, NgIf} from '@angular/common';
 
 export function noWhitespaceValidator(control: AbstractControl): ValidationErrors | null {
   const isValid = control.value && control.value.trim().length >= 2;
-  return isValid ? null : { whitespace: true };
+  return isValid ? null : {whitespace: true};
 }
 
 @Component({
@@ -46,12 +55,11 @@ export class RegisterUserComponent implements OnInit {
     private cooperatorService: CooperatorService,
     private supplierService: SupplierService,
     private customerService: CustomerService,
-    private workerService:WorkerService,
-    private locationService : LocationService,
+    private workerService: WorkerService,
+    private locationService: LocationService,
     private router: Router
-  ) {}
-
-
+  ) {
+  }
 
 
   ngOnInit(): void {
@@ -113,9 +121,7 @@ export class RegisterUserComponent implements OnInit {
   goBack() {
     if (this.currentStep > 1) {
       this.currentStep--;
-    }
-    else if(this.currentStep == 1)
-    {
+    } else if (this.currentStep == 1) {
       this.router.navigate(['/landing-page']);
     }
   }
@@ -124,8 +130,7 @@ export class RegisterUserComponent implements OnInit {
     console.log('Registration...')
     this.submitted = true;
 
-    if(this.validateStepOneFields())
-    {
+    if (this.validateStepOneFields()) {
       console.log('Valid location..')
 
       const locationData: LocationDto = {
@@ -150,7 +155,8 @@ export class RegisterUserComponent implements OnInit {
         }
       });
 
-    }}
+    }
+  }
 
   private createUser(): void {
     const role = this.registerForm.get('role')?.value;
@@ -234,7 +240,7 @@ export class RegisterUserComponent implements OnInit {
         phoneNumber: this.registerForm.get('phoneNumber')?.value,
         status: true,
         locationID: this.locationId,
-        companyName: this.registerForm.get('companyName')?.value,
+        cooperatorName: this.registerForm.get('cooperatorName')?.value,
         cooperatorIdNumber: this.registerForm.get('cooperatorIdNumber')?.value
       };
       this.cooperatorService.createCooperator(cooperatorData).subscribe({

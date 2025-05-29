@@ -14,7 +14,6 @@ import {MatDialog} from '@angular/material/dialog';
 import {OrderDetailsDialogComponent} from '../../shared/order-details-dialog/order-details-dialog.component';
 import {LocationDto} from '../../../models/LocationDto';
 import {OrderCreateDialogComponent} from '../../shared/order-create-dialog/order-create-dialog.component';
-import {user} from '@angular/fire/auth';
 
 @Component({
   selector: 'app-admin-orders',
@@ -172,7 +171,7 @@ export class AdminOrdersComponent implements OnInit {
       totalAmount: order.totalAmount,
       isAssignedToCooperator: order.isAssignedToCooperator,
       assignedToCooperatorId: order.assignedToCooperatorId,
-      locationID:0
+      locationID: 0
     };
 
     this.orderEndpointService.updateOrder(OrderID, orderRequest).subscribe({
@@ -218,23 +217,22 @@ export class AdminOrdersComponent implements OnInit {
     });
   }
 
-  openDialogView(OrderID: string, Location:LocationDto): void {
+  openDialogView(OrderID: string, Location: LocationDto): void {
     const dialogRef = this.dialogView.open(OrderDetailsDialogComponent, {
       width: '800px',       // or '90%' for responsive design
       maxHeight: '90vh',
-      data: {OrderID: OrderID, darkMode: this.isDarkMode, Location:Location},
+      data: {OrderID: OrderID, darkMode: this.isDarkMode, Location: Location},
     });
 
     dialogRef.afterClosed().subscribe(result => {
     });
   }
 
-  openDialogCreate()
-  {
+  openDialogCreate() {
     const dialogRef = this.dialogCreate.open(OrderCreateDialogComponent, {
       width: '800px',       // or '90%' for responsive design
       maxHeight: '90vh',
-      data: {CustomerID: this.user?.id,Role:this.user?.role ,darkMode: this.isDarkMode},
+      data: {CustomerID: this.user?.id, Role: this.user?.role, darkMode: this.isDarkMode},
     });
 
     dialogRef.afterClosed().subscribe(result => {

@@ -63,7 +63,7 @@ namespace RS1_2024_25.API.Endpoints
                     Status = true,
                     LocationID = cooperatorDto.LocationID
                 },
-                CooperatorName = cooperatorDto.CompanyName,
+                CooperatorName = cooperatorDto.CooperatorName,
                 CooperatorIdNumber = cooperatorDto.CooperatorIdNumber,
           
             };

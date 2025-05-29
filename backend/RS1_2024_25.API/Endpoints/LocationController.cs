@@ -76,7 +76,6 @@ namespace FIT_Api_Example.Endpoints
         }
 
         [HttpPost]
-        [Authorize(Roles = "Admin,Cooperator,Customer,Supplier")]
         public async Task<ActionResult<LocationResponse>> PostLocation([FromBody] LocationRequest request, CancellationToken cancellationToken)
         {
             try

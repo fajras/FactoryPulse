@@ -86,7 +86,7 @@ namespace RS1_2024_25.API.Endpoints
                 var cooperator = new Cooperator
                 {
                     UserID = createdUser.UserID,
-                    CooperatorName = cooperatorDto.CompanyName,
+                    CooperatorName = cooperatorDto.CooperatorName,
                     CooperatorIdNumber = cooperatorDto.CooperatorIdNumber
                 };
                 await cooperatorRepository.CreateCooperatorAsync(cooperator);
