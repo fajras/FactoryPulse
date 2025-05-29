@@ -70,6 +70,18 @@ namespace RS1_2024_25.API.Endpoints
                 counter++;
             }
 
+            
+            var identityUser = new IdentityUser
+            {
+                UserName = uniqueUsername,
+                Email = cooperatorDto.Email?.Trim()
+            };
+            var identityResult = await userManager.CreateAsync(identityUser, cooperatorDto.Password);
+            if (!identityResult.Succeeded)
+            {
+                return BadRequest(identityResult.Errors);
+            }
+            await userManager.AddToRoleAsync(identityUser, "Cooperator");
             var cooperator = new Cooperator
             {
                 User = new User
@@ -81,23 +93,15 @@ namespace RS1_2024_25.API.Endpoints
                     RoleID = 3,
                     PhoneNumber = cooperatorDto.PhoneNumber,
                     Status = true,
-                    LocationID = cooperatorDto.LocationID
+                    LocationID = cooperatorDto.LocationID,
+                    IdentityUserId = identityUser.Id
+
                 },
                 CooperatorName = cooperatorDto.CompanyName,
                 CooperatorIdNumber = cooperatorDto.CooperatorIdNumber,
-          
+
             };
-            var user = new IdentityUser
-            {
-                UserName = uniqueUsername,
-                Email = cooperatorDto.Email?.Trim()
-            };
-            var identityResult = await userManager.CreateAsync(user, cooperatorDto.Password);
-            if (!identityResult.Succeeded)
-            {
-                return BadRequest(identityResult.Errors);
-            }
-            await userManager.AddToRoleAsync(user, "Cooperator");
+
             await cooperatorRepository.CreateCooperatorAsync(cooperator);
             return CreatedAtAction(nameof(GetCooperatorById), new { id = cooperator.CooperatorID }, cooperator);
         }

@@ -1,0 +1,117 @@
+<div class="registration-container">
+  <div class="registration-form">
+    <button type="button" (click)="goBack()" class="btn-back">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="32"
+        height="32"
+        fill="currentColor"
+        class="bi bi-tools"
+        viewBox="0 0 16 16"
+      >
+        <path d="..." />
+      </svg>
+    </button>
+    <h2>Add Purchase Order</h2>
+    <form #purchaseForm="ngForm" (ngSubmit)="addPurchaseOrder()">
+      <div class="form-group">
+        <label for="supplier">Supplier</label>
+        <select
+          id="supplier"
+          [(ngModel)]="purchaseOrder.supplierID"
+          name="supplierID"
+          class="form-control dropdown-white"
+          required
+        >
+          <option
+            *ngFor="let supplier of suppliers"
+            [value]="supplier.supplierID"
+          >
+            {{ supplier.supplierName }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="orderDate">Order Date</label>
+        <input
+          id="orderDate"
+          type="date"
+          [(ngModel)]="purchaseOrder.orderDate"
+          name="orderDate"
+          class="form-control"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="deliveryDate">Expected Delivery Date</label>
+        <input
+          id="deliveryDate"
+          type="date"
+          [(ngModel)]="purchaseOrder.expectedDeliveryDate"
+          name="expectedDeliveryDate"
+          class="form-control"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Order Details</label>
+        <div
+          *ngFor="let detail of purchaseOrder.orderDetails; let i = index"
+          class="order-detail"
+        >
+          <input
+            [(ngModel)]="detail.materialName"
+            name="materialName{{ i }}"
+            placeholder="Material Name"
+            class="form-control"
+            required
+          />
+          <input
+            [(ngModel)]="detail.quantity"
+            name="quantity{{ i }}"
+            placeholder="Quantity"
+            class="form-control"
+            required
+          />
+          <input
+            [(ngModel)]="detail.unitPrice"
+            name="unitPrice{{ i }}"
+            placeholder="Unit Price"
+            class="form-control"
+            required
+          />
+          <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="removeDetail(i)"
+          >
+            Remove
+          </button>
+        </div>
+        <button type="button" class="btn btn-primary" (click)="addDetail()">
+          Add Detail
+        </button>
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="submit"
+          class="btn-primary full-width"
+          [disabled]="purchaseForm.invalid"
+        >
+          Add Purchase Order
+        </button>
+        <button
+          type="button"
+          class="btn-secondary full-width"
+          (click)="goBackOnce()"
+        >
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

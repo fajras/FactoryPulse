@@ -102,17 +102,17 @@ namespace RS1_2024_25.API.Endpoints
                 counter++;
             }
 
-            var user = new IdentityUser
+            var identityUser = new IdentityUser
             {
                 UserName = uniqueUsername,
                 Email = customerDto.Email?.Trim()
             };
-            var identityResult = await userManager.CreateAsync(user, customerDto.Password);
+            var identityResult = await userManager.CreateAsync(identityUser, customerDto.Password);
             if (!identityResult.Succeeded)
             {
                 return BadRequest(identityResult.Errors);
             }
-            identityResult = await userManager.AddToRoleAsync(user, "Customer");
+            identityResult = await userManager.AddToRoleAsync(identityUser, "Customer");
             if (!identityResult.Succeeded)
             {
                 return BadRequest(identityResult.Errors);
@@ -128,7 +128,9 @@ namespace RS1_2024_25.API.Endpoints
                     RoleID = 4, // Customer RoleID
                     PhoneNumber = customerDto.PhoneNumber,
                     Status = true,
-                    LocationID = customerDto.LocationID
+                    LocationID = customerDto.LocationID,
+                    IdentityUserId = identityUser.Id
+
                 },
                 CompanyName = customerDto.CompanyName,
                 CustomerIdNumber = customerDto.CustomerIdNumber,

@@ -24,5 +24,7 @@ namespace RS1_2024_25.API.Data.Models.Domain
         public Cooperator? Cooperator { get; set; }
         [JsonIgnore]
         public Customer? Customer { get; set; }
+
+        public string IdentityUserId { get; set; }
     }
 }

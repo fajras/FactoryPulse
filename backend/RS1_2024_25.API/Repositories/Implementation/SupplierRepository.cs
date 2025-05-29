@@ -4,6 +4,7 @@ using RS1_2024_25.API.Repositories.Interface;
 using Microsoft.EntityFrameworkCore;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using RS1_2024_25.API.Data.Models.DTO;
 
 namespace RS1_2024_25.API.Repositories.Implementation
 {
@@ -53,5 +54,37 @@ namespace RS1_2024_25.API.Repositories.Implementation
         }
 
         public async Task<int> GetSupplierCountAsync() => await dbContext.Suppliers.CountAsync();
+
+        public async Task<SupplierNameDto?> GetByUserIdAsync(string userId)
+        {
+            if (!int.TryParse(userId, out int userIdInt))
+                return null;
+
+            var supplier = await dbContext.Suppliers
+                .FirstOrDefaultAsync(s => s.UserID == userIdInt);
+
+            if (supplier == null) return null;
+
+            return new SupplierNameDto
+            {
+                SupplierID = supplier.SupplierID,
+                SupplierName = supplier.SupplierName
+            };
+        }
+
+        public async Task<SupplierNameDto?> GetSupplierByIdentityUserIdAsync(string identityUserId)
+        {
+            return await dbContext.Suppliers
+                .Include(s => s.User)
+                .Where(s => s.User.IdentityUserId == identityUserId)
+                .Select(s => new SupplierNameDto
+                {
+                    SupplierID = s.SupplierID,
+                    SupplierName = s.SupplierName
+                })
+                .FirstOrDefaultAsync();
+        }
+
+
     }
 }

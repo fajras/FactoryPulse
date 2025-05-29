@@ -105,12 +105,12 @@ namespace RS1_2024_25.API.Endpoints
                 counter++;
             }
  
-            var user = new IdentityUser
+            var identityUser = new IdentityUser
             {
                 UserName = uniqueUsername,
                 Email = workerDto.Email?.Trim()
             };
-            var identityResult = await userManager.CreateAsync(user, workerDto.Password);
+            var identityResult = await userManager.CreateAsync(identityUser, workerDto.Password);
 
             if (!identityResult.Succeeded)
             {
@@ -118,7 +118,7 @@ namespace RS1_2024_25.API.Endpoints
             }
 
           
-            identityResult = await userManager.AddToRoleAsync(user, "Worker");
+            identityResult = await userManager.AddToRoleAsync(identityUser, "Worker");
             if (!identityResult.Succeeded)
             {
                 return BadRequest(identityResult.Errors);
@@ -135,7 +135,9 @@ namespace RS1_2024_25.API.Endpoints
                     RoleID = workerDto.RoleID,
                     PhoneNumber = workerDto.PhoneNumber,
                     Status = workerDto.Status,
-                    LocationID = workerDto.LocationID
+                    LocationID = workerDto.LocationID,
+                    IdentityUserId = identityUser.Id
+
                 },
                 Position = workerDto.Position,
                 

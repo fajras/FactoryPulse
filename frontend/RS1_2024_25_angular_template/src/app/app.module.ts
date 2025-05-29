@@ -33,6 +33,7 @@ import {
   MatDialogContent,
   MatDialogTitle,
 } from '@angular/material/dialog';
+import { FormsModule } from '@angular/forms';
 initializeApp(environment.firebase);
 
 export function HttpLoaderFactory(http: HttpClient) {
@@ -54,6 +55,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     CustomerModule,
     CooperatorModule,
     BrowserAnimationsModule,
+
     ToastrModule.forRoot({
       timeOut: 2000, // 3 seconds
       positionClass: 'toast-top-right',
@@ -75,6 +77,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     MatDialogContent,
     MatDialogTitle,
     ProductDescriptionDialogComponent,
+    FormsModule,
   ],
   providers: [
     LanguageService,

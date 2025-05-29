@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { MyConfig } from '../../my-config';
-import { Supplier } from '../../models/supplier.model';
+import { Supplier, SupplierName } from '../../models/supplier.model';
 import { CreateSupplierDto } from '../../models/CreateUserDto';
 import { MyPagedRequest } from '../../helper/my-paged-request';
 import { buildHttpParams } from '../../helper/http-params.helper';
@@ -22,6 +22,10 @@ export class SupplierService {
       { params }
     );
   }
+  getSupplierName(): Observable<SupplierName[]> {
+    return this.http.get<SupplierName[]>(`${this.baseUrl}/name?AddAuth=true`);
+  }
+
   getSupplierById(id: number): Observable<Supplier> {
     return this.http.get<Supplier>(`${this.baseUrl}/${id}?AddAuth=true`);
   }
@@ -40,5 +44,9 @@ export class SupplierService {
 
   getSupplierCount() {
     return this.http.get<number>(`${this.baseUrl}/count?AddAuth=true`);
+  }
+
+  getMySupplierInfo(): Observable<SupplierName> {
+    return this.http.get<SupplierName>(`${this.baseUrl}/me?AddAuth=true`);
   }
 }

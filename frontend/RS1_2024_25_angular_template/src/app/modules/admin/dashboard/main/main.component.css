@@ -36,6 +36,21 @@ gridster {
   color: #600808;
   transition: transform 0.2s ease;
 }
+.widget-card {
+  position: relative;
+  padding-top: 10px;
+  padding-right: 30px;
+}
+
+.widget-remove-btn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: transparent;
+  border: none;
+  z-index: 10;
+  cursor: pointer;
+}
 
 .widget-remove-btn:hover {
   color: #a10000;

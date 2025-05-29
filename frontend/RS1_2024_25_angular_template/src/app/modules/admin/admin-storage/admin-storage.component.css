@@ -4,7 +4,21 @@ body {
   padding: 0;
   color: #ffffff;
 }
-
+.suggestions.dark-mode {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: rgb(0, 0, 0);
+  color: white;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  z-index: 1000;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
 .landing-container {
   display: flex;
   height: 100vh;

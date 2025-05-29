@@ -47,7 +47,11 @@
             (input)="filterCustomer()"
             class="search-input"
           />
-          <ul class="suggestions" *ngIf="suggestedCustomers.length > 0">
+          <ul
+            class="suggestions"
+            [ngClass]="{ 'dark-mode': isDarkMode }"
+            *ngIf="suggestedCustomers.length > 0"
+          >
             <li
               *ngFor="let suggestion of suggestedCustomers; let i = index"
               [class.active]="i === selectedSuggestionIndex"

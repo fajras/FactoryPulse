@@ -4,28 +4,28 @@ import { AuthService } from '../../../services/auth-services/auth.service';
 import { CookieService } from 'ngx-cookie-service';
 import { LoginRequest } from '../../../models/login-request.model';
 import { LoginResponse } from '../../../models/login-response';
-import {AudioService} from '../../../services/Audio-service/audio-service.service';
+import { AudioService } from '../../../services/Audio-service/audio-service.service';
 
 // Role-specific routes mapping
 const RoleRoutes: { [key: string]: string } = {
   admin: 'admin/dashboard',
-  worker: 'worker/dashboard-worker',
-  cooperator: 'cooperator/dashboard-cooperator',
-  supplier: 'supplier/dashboard-supplier',
-  customer: 'customer/dashboard-customer',
+  worker: 'worker/worker-tasks',
+  cooperator: 'cooperator/cooperator-available-orders',
+  supplier: 'supplier/supplier-orders',
+  customer: 'customer/create-order',
 };
 
 @Component({
-    selector: 'app-login',
-    templateUrl: './login.component.html',
-    styleUrls: ['./login.component.css'],
-    standalone: false
+  selector: 'app-login',
+  templateUrl: './login.component.html',
+  styleUrls: ['./login.component.css'],
+  standalone: false,
 })
 export class LoginComponent {
   model: LoginRequest;
   errorMessage = {
     email: '',
-    password: ''
+    password: '',
   };
 
   constructor(
@@ -36,7 +36,7 @@ export class LoginComponent {
   ) {
     this.model = {
       email: '',
-      password: ''
+      password: '',
     };
   }
 
@@ -65,8 +65,8 @@ export class LoginComponent {
       next: (response: LoginResponse) => {
         console.log('Login response:', response);
         console.log('Role received:', response.role);
-        console.log('Id:',response.id);
-        console.log('Username:',response.userName);
+        console.log('Id:', response.id);
+        console.log('Username:', response.userName);
 
         // Set auth cookie
         this.cookieService.set(
@@ -83,8 +83,8 @@ export class LoginComponent {
         this.authService.setUser({
           email: response.email,
           role: response.role,
-          id:response.id,
-          userName:response.userName
+          id: response.id,
+          userName: response.userName,
         });
 
         // Redirect to role-specific dashboard
@@ -92,7 +92,7 @@ export class LoginComponent {
       },
       error: (err) => {
         this.handleLoginError(err);
-      }
+      },
     });
   }
 
@@ -116,7 +116,7 @@ export class LoginComponent {
   }
   private redirectToDashboard(role: string): void {
     // Split roles in case of multiple roles
-    const rolesArray = role.split(',').map(r => r.trim().toLowerCase());
+    const rolesArray = role.split(',').map((r) => r.trim().toLowerCase());
 
     // // Check if admin role exists
     if (rolesArray.includes('admin')) {
@@ -136,5 +136,4 @@ export class LoginComponent {
     console.error('No valid role found for redirection:', rolesArray);
     this.router.navigateByUrl('/unauthorized');
   }
-
 }

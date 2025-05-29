@@ -47,7 +47,11 @@
             (input)="filterCooperators()"
             class="search-input"
           />
-          <ul class="suggestions" *ngIf="suggestedCooperator.length > 0">
+          <ul
+            class="suggestions"
+            [ngClass]="{ 'dark-mode': isDarkMode }"
+            *ngIf="suggestedCooperator.length > 0"
+          >
             <li
               *ngFor="let suggestion of suggestedCooperator; let i = index"
               [class.active]="i === selectedSuggestionIndex"

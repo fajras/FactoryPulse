@@ -40,6 +40,7 @@ import {
 import { MatButton } from '@angular/material/button';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { GridsterModule } from 'angular-gridster2';
+import { PurchaseAddComponent } from './purchase-add/purchase-add.component';
 @NgModule({
   declarations: [
     DashboardComponent,
@@ -64,6 +65,7 @@ import { GridsterModule } from 'angular-gridster2';
     AdminProductsComponent,
     AdminProductAddComponent,
     CarouselHolderComponent,
+    PurchaseAddComponent,
   ],
   imports: [
     CommonModule,

@@ -1,1 +1,138 @@
-<p>admin-purchases works!</p>
+<div class="landing-container">
+  <!-- Sidebar -->
+  <aside class="side-nav">
+    <img
+      class="logo"
+      src="/assets/img/loogooo-removebg-preview.png"
+      alt="Logo"
+    />
+    <app-side-nav></app-side-nav>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-container">
+    <!-- User Actions -->
+    <div class="user-actions">
+      <span class="user-email">{{ user?.email }}</span>
+      <button class="btn btn-primary logout-btn ms-3" (click)="onLogout()">
+        {{ "Facility.Logout" | translate }}
+      </button>
+    </div>
+
+    <!-- Main Section -->
+    <main class="main">
+      <button type="button" (click)="goBack()" class="btn-back">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="35"
+          height="35"
+          fill="currentColor"
+          class="bi bi-tools"
+          viewBox="0 0 16 16"
+        >
+          <path
+            d="M1 0 0 1l2.2 3.081a1 1 0 0 0 .815.419h.07a1 1 0 0 1 .708.293l2.675 2.675-2.617 2.654A3.003 3.003 0 0 0 0 13a3 3 0 1 0 5.878-.851l2.654-2.617.968.968-.305.914a1 1 0 0 0 .242 1.023l3.27 3.27a.997.997 0 0 0 1.414 0l1.586-1.586a.997.997 0 0 0 0-1.414l-3.27-3.27a1 1 0 0 0-1.023-.242L10.5 9.5l-.96-.96 2.68-2.643A3.005 3.005 0 0 0 16 3q0-.405-.102-.777l-2.14 2.141L12 4l-.364-1.757L13.777.102a3 3 0 0 0-3.675 3.68L7.462 6.46 4.793 3.793a1 1 0 0 1-.293-.707v-.071a1 1 0 0 0-.419-.814z"
+          />
+        </svg>
+      </button>
+
+      <table
+        class="table table-striped"
+        [ngClass]="{ 'dark-mode': isDarkMode }"
+        style="margin-top: 150px"
+      >
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Supplier Name</th>
+            <th>Order Date</th>
+            <th>Expected Delivery</th>
+            <th>Status</th>
+            <th>
+              <i
+                class="bi bi-plus-circle-fill add-icon"
+                style="margin-left: 50px; cursor: pointer"
+                [ngClass]="{
+                  'dark-icon': isDarkMode,
+                  'light-icon': !isDarkMode
+                }"
+                (click)="addPurchase()"
+              >
+              </i>
+              <i
+                class="bi bi-lightbulb-fill toggle-theme"
+                style="margin-left: 50px"
+                [ngClass]="{
+                  'dark-icon': isDarkMode,
+                  'light-icon': !isDarkMode
+                }"
+                (click)="themeService.toggleTheme()"
+              >
+              </i>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-container *ngFor="let order of filteredOrders; let i = index">
+            <tr>
+              <td>{{ i + 1 }}</td>
+              <td>{{ order.supplierName }}</td>
+              <td>{{ order.orderDate | date : "shortDate" }}</td>
+              <td>{{ order.expectedDeliveryDate | date : "shortDate" }}</td>
+              <td
+                [ngClass]="{
+                  'text-primary': order.status === 'created',
+                  'text-success': order.status === 'approved',
+                  'text-danger': order.status === 'declined',
+                  'text-dark': order.status === 'done'
+                }"
+              >
+                {{ order.status | uppercase }}
+              </td>
+
+              <td>
+                <button
+                  class="btn btn-delete ms-2"
+                  [disabled]="order.status !== 'created'"
+                  (click)="deleteOrder(order.purchaseOrderID)"
+                >
+                  Delete
+                </button>
+                <button
+                  class="btn btn-secondary ms-2"
+                  (click)="toggleDetails(order.purchaseOrderID)"
+                >
+                  {{
+                    expandedOrders.includes(order.purchaseOrderID)
+                      ? "Hide"
+                      : "Details"
+                  }}
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="expandedOrders.includes(order.purchaseOrderID)">
+              <td colspan="6">
+                <table class="table table-sm">
+                  <thead class="table-light">
+                    <tr>
+                      <th>Material</th>
+                      <th>Quantity</th>
+                      <th>Unit Price</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let detail of order.orderDetails">
+                      <td>{{ detail.materialName }}</td>
+                      <td>{{ detail.quantity }}</td>
+                      <td>{{ detail.unitPrice | currency }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </td>
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+    </main>
+  </div>
+</div>

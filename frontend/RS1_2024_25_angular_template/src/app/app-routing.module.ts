@@ -5,25 +5,19 @@ import { AuthGuard } from './auth-guards/auth-guard.service';
 import { LandingPageComponent } from './modules/landing-page/landing-page/landing-page.component';
 import { RegisterUserComponent } from './modules/public/register-user/register-user.component';
 import { LoginComponent } from './modules/public/login/login.component';
-import {DocumentManagementComponent} from './modules/admin/document-management/document-management.component';
-import {DashboardWorkerComponent} from './modules/worker/dashboard-worker/dashboard-worker.component';
-import {DashboardCooperatorComponent} from './modules/cooperator/dashboard-cooperator/dashboard-cooperator.component';
-import {DashboardCustomerComponent} from './modules/customer/dashboard-customer/dashboard-customer.component';
-import {DashboardSupplierComponent} from './modules/supplier/dashboard-supplier/dashboard-supplier.component';
-import {CreateOrderComponent} from './modules/customer/create-order/create-order.component';
-import {CustomerOrderListComponent} from './modules/customer/customer-order-list/customer-order-list.component';
-import {CooperatorAvailableOrdersComponent} from './modules/cooperator/cooperator-available-orders/cooperator-available-orders.component';
-import {CooperatorMyOrdersComponent} from './modules/cooperator/cooperator-my-orders/cooperator-my-orders.component';
-import {WorkerTasksComponent} from './modules/worker/worker-tasks/worker-tasks.component';
-import {SupplierOrdersComponent} from './modules/supplier/supplier-orders/supplier-orders.component';
-import {SupplierOffersComponent} from './modules/supplier/supplier-offers/supplier-offers.component';
-import  {CooperatorModule} from './modules/cooperator/cooperator.module';
-import {
-  CooperatorDocumentManagementComponent
-} from './modules/cooperator/cooperator-document-management/cooperator-document-management.component';
-import {authGuard} from './modules/auth/guards/auth.guard';
-import {AdminProductAddComponent} from './modules/admin/admin-product-add/admin-product-add.component';
-import {AdminProductsComponent} from './modules/admin/admin-products/admin-products.component';
+import { DocumentManagementComponent } from './modules/admin/document-management/document-management.component';
+
+import { CreateOrderComponent } from './modules/customer/create-order/create-order.component';
+import { CustomerOrderListComponent } from './modules/customer/customer-order-list/customer-order-list.component';
+import { CooperatorAvailableOrdersComponent } from './modules/cooperator/cooperator-available-orders/cooperator-available-orders.component';
+import { CooperatorMyOrdersComponent } from './modules/cooperator/cooperator-my-orders/cooperator-my-orders.component';
+import { WorkerTasksComponent } from './modules/worker/worker-tasks/worker-tasks.component';
+import { SupplierOrdersComponent } from './modules/supplier/supplier-orders/supplier-orders.component';
+import { CooperatorModule } from './modules/cooperator/cooperator.module';
+import { CooperatorDocumentManagementComponent } from './modules/cooperator/cooperator-document-management/cooperator-document-management.component';
+import { authGuard } from './modules/auth/guards/auth.guard';
+import { AdminProductAddComponent } from './modules/admin/admin-product-add/admin-product-add.component';
+import { AdminProductsComponent } from './modules/admin/admin-products/admin-products.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/landing-page', pathMatch: 'full' },
@@ -45,7 +39,9 @@ const routes: Routes = [
     canActivate: [AuthGuard],
     data: { roles: ['Cooperator'] },
     loadChildren: () =>
-      import('./modules/cooperator/cooperator.module').then((m) => m.CooperatorModule),
+      import('./modules/cooperator/cooperator.module').then(
+        (m) => m.CooperatorModule
+      ),
   },
 
   {
@@ -53,7 +49,9 @@ const routes: Routes = [
     canActivate: [AuthGuard],
     data: { roles: ['Customer'] },
     loadChildren: () =>
-      import('./modules/customer/customer.module').then((m) => m.CustomerModule),
+      import('./modules/customer/customer.module').then(
+        (m) => m.CustomerModule
+      ),
   },
 
   {
@@ -61,7 +59,9 @@ const routes: Routes = [
     canActivate: [AuthGuard],
     data: { roles: ['Supplier'] },
     loadChildren: () =>
-      import('./modules/supplier/supplier.module').then((m) => m.SupplierModule),
+      import('./modules/supplier/supplier.module').then(
+        (m) => m.SupplierModule
+      ),
   },
   {
     path: 'worker',

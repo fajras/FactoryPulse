@@ -1,5 +1,5 @@
 export interface Supplier {
-  id:number;
+  id: number;
   supplierName: string;
   supplierIdNumber: string;
   userID: number;
@@ -11,4 +11,9 @@ export interface Supplier {
   phoneNumber: string;
   status: boolean;
   locationID: number;
+}
+
+export interface SupplierName {
+  supplierID: number;
+  supplierName: string;
 }

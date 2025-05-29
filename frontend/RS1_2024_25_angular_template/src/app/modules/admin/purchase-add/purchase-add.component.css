@@ -1,0 +1,88 @@
+body,
+h1,
+h2,
+h3,
+label,
+button,
+input {
+  font-family: "Poppins", sans-serif;
+  letter-spacing: 1px;
+  font-size: large !important;
+}
+h2 {
+  color: #a10000;
+  font-size: xx-large !important;
+  margin-bottom: 1.5rem;
+  letter-spacing: 1px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 0.5rem;
+}
+.registration-container {
+  margin: auto;
+  padding: 0;
+}
+.registration-form {
+  margin-top: 0;
+}
+.btn-primary {
+  background-color: #a10000;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #820000;
+}
+
+.btn-secondary {
+  background-color: gray;
+  color: white;
+}
+
+label {
+  text-transform: uppercase;
+  color: #a10000;
+}
+input.form-control,
+select.form-control.dropdown-white {
+  color: white;
+  width: 100%;
+  box-sizing: border-box;
+  text-transform: uppercase;
+}
+
+select.form-control.dropdown-white option {
+  background-color: #333;
+  color: white;
+}
+
+select.form-control.dropdown-white {
+  color: white;
+}
+
+.btn-secondary:hover {
+  background-color: darkgray;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+}
+input.form-control::placeholder {
+  color: white;
+}
+.error-message {
+  color: #a10000;
+  font-size: 0.9rem;
+  margin-top: 5px;
+  font-weight: bold;
+}

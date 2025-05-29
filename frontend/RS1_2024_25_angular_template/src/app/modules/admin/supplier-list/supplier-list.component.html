@@ -39,7 +39,11 @@
             (input)="onSearchChange()"
             class="search-input"
           />
-          <ul class="suggestions" *ngIf="suggestedSuppliers.length > 0">
+          <ul
+            class="suggestions"
+            [ngClass]="{ 'dark-mode': isDarkMode }"
+            *ngIf="suggestedSuppliers.length > 0"
+          >
             <li
               *ngFor="let suggestion of suggestedSuppliers; let i = index"
               [class.active]="i === selectedSuggestionIndex"
