@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using RS1_2024_25.API.Data;
@@ -25,6 +26,36 @@ namespace RS1_2024_25.API.Endpoints
                     return BadRequest("Request is invalid, field validation failed!");
                 }
 
+                var user = await _db.Users.Where(u => u.IdentityUserId == request.UserID).FirstOrDefaultAsync(cancellationToken);
+
+                if (user == null)
+                {
+                    return NotFound($"User with ID '{request.UserID}' not found.");
+                }
+
+                var customer = await _db.Customers.Where(c=> c.UserID==user.UserID).FirstOrDefaultAsync(cancellationToken);
+
+                if (customer == null)
+                {
+                    Customer? lastCustomer = await _db.Customers.LastOrDefaultAsync(cancellationToken);
+                    if (lastCustomer == null)
+                        request.CustomerID = 0;
+
+                    request.CustomerID = lastCustomer.CustomerID + 1;
+
+                    Customer? newCustomer = new Customer()
+                    {
+                        CustomerID = request.CustomerID,
+                        UserID=user.UserID,
+                        CompanyName=user.FirstName,
+                        CustomerIdNumber = "NOT SET",
+                    };
+
+                    await _db.Customers.AddAsync(newCustomer,cancellationToken);
+                    await _db.SaveChangesAsync(cancellationToken);
+                }
+                else
+                    request.CustomerID = customer.CustomerID;
 
                 Order order = new Order()
                 {

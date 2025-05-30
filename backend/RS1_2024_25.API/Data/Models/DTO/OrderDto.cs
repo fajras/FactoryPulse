@@ -25,6 +25,8 @@ namespace RS1_2024_25.API.Data.Models.DTO
             public int? AssignedToCooperatorId { get; set; }
             [Required]
             public int LocationID { get; set; }
+            [Required]
+            public string UserID { get; set; }
         }
         public class OrderResponse
         {

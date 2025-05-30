@@ -1,97 +1,105 @@
-<h2 mat-dialog-title >
-  Add New Order
-</h2>
+<h2 mat-dialog-title>Add New Order</h2>
+<mat-dialog-content class="dialog-content centered-form">
+  <form [formGroup]="orderForm" class="order-form">
 
-  <mat-dialog-content  class="dialog-content">
-    <form #orderForm="ngForm" class="order-form">
+    <!-- Order Date -->
+    <mat-form-field class="full-width" appearance="fill">
+      <mat-label>Order Date</mat-label>
+      <input style="color:black" matInput formControlName="orderDate" [matDatepicker]="orderDatePicker" readonly>
+      <mat-datepicker-toggle matSuffix [for]="orderDatePicker"></mat-datepicker-toggle>
+      <mat-datepicker #orderDatePicker></mat-datepicker>
+      <mat-error *ngIf="hasError('orderDate', 'required')">Order Date is required</mat-error>
+    </mat-form-field>
 
-      <!-- Order Date -->
-      <mat-form-field class="full-width" appearance="fill">
-        <mat-label>Order Date</mat-label>
-        <input style="color:black" matInput [(ngModel)]="newOrder.orderDate" name="orderDate" [matDatepicker]="orderDatePicker" required readonly/>
-        <mat-datepicker-toggle matSuffix [for]="orderDatePicker"></mat-datepicker-toggle>
-        <mat-datepicker #orderDatePicker></mat-datepicker>
-      </mat-form-field>
+    <!-- Delivery Date -->
+    <mat-form-field class="full-width" appearance="fill">
+      <mat-label>Delivery Date</mat-label>
+      <input style="color:black" matInput formControlName="deliveryDate" [matDatepicker]="deliveryDatePicker">
+      <mat-datepicker-toggle matSuffix [for]="deliveryDatePicker"></mat-datepicker-toggle>
+      <mat-datepicker #deliveryDatePicker></mat-datepicker>
+      <mat-error *ngIf="hasError('deliveryDate', 'required')">Delivery Date is required</mat-error>
+    </mat-form-field>
 
-      <!-- Delivery Date -->
-      <mat-form-field class="full-width" appearance="fill">
-        <mat-label>Delivery Date</mat-label>
-        <input style="color:black" matInput [(ngModel)]="newOrder.deliveryDate" name="deliveryDate" [matDatepicker]="deliveryDatePicker" required />
-        <mat-datepicker-toggle matSuffix [for]="deliveryDatePicker"></mat-datepicker-toggle>
-        <mat-datepicker #deliveryDatePicker></mat-datepicker>
-      </mat-form-field>
+    <!-- Status -->
+    <mat-form-field class="full-width" appearance="fill">
+      <mat-label>Status</mat-label>
+      <mat-select formControlName="status">
+        <mat-option style="color:black;background-color:white" *ngFor="let status of orderStatusArray" [value]="stringToEnum(status)" disabled>
+          {{ status }}
+        </mat-option>
+      </mat-select>
+      <mat-error *ngIf="hasError('status', 'required')">Status is required</mat-error>
+    </mat-form-field>
 
-      <!-- Status -->
-      <mat-form-field class="full-width" appearance="fill">
-        <mat-label>Status</mat-label>
-        <mat-select style="color:black" [(ngModel)]="newOrder.status" name="status" required>
-          <mat-option style="color:black; background: white" *ngFor="let status of orderStatusArray" [value]="stringToEnum(status)" [disabled]="true">
-            {{ status }}
-          </mat-option>
-        </mat-select>
-      </mat-form-field>
+    <!-- Assign to Cooperator -->
+    <mat-checkbox *ngIf="data.Role === 'Admin'" formControlName="isAssignedToCooperator">
+      Assign to Cooperator
+    </mat-checkbox>
 
-      <!-- Assign to Cooperator -->
-      <mat-checkbox *ngIf="data.Role=='Admin'" [(ngModel)]="newOrder.isAssignedToCooperator" name="isAssignedToCooperator" class="mt-2">
-        Assign to Cooperator
-      </mat-checkbox>
+    <!-- Cooperators -->
+    <mat-form-field *ngIf="data.Role === 'Admin'" class="full-width" appearance="fill">
+      <mat-label>Cooperators</mat-label>
+      <mat-select formControlName="cooperator">
+        <mat-option style="color:black;background-color:white" *ngFor="let cooperator of Cooperators" [value]="cooperator.id" [disabled]="!orderForm.get('isAssignedToCooperator')?.value">
+          {{ cooperator.cooperatorName }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
 
-      <!-- Total Amount -->
-      <mat-form-field class="full-width mt-2" appearance="fill">
-        <mat-label>Total Amount</mat-label>
-        <input style="color:black" matInput type="number" [(ngModel)]="newOrder.totalAmount" name="totalAmount" required readonly/>
-      </mat-form-field>
+    <!-- Total Amount -->
+    <mat-form-field class="full-width mt-2" appearance="fill">
+      <mat-label>Total Amount</mat-label>
+      <input style="color:black" matInput type="number" formControlName="totalAmount" readonly />
+    </mat-form-field>
 
-      <!-- Currency (Read-only) -->
-      <mat-form-field class="full-width mt-2" appearance="fill" disabled>
-        <mat-label>Currency</mat-label>
-        <input style="color:black" matInput value="$" readonly />
-      </mat-form-field>
+    <!-- Currency -->
+    <mat-form-field class="full-width mt-2" appearance="fill" disabled>
+      <mat-label>Currency</mat-label>
+      <input style="color:black" matInput value="$" readonly />
+    </mat-form-field>
 
-      <h3 class="mt-4">Order Details</h3>
+    <h3 class="mt-4" align="center">Order Details</h3>
 
-      <!-- Product ID -->
-      <mat-form-field appearance="fill" class="half-width mr-2">
-        <mat-label>Product ID</mat-label>
-        <mat-select style="color:black" [(ngModel)]="newOrderDetail.productID" name="productID" required>
-          <mat-option style="color:black; background: white" *ngFor="let product of Products" [value]="product.productID">
-            {{ product.productName }}
-          </mat-option>
-        </mat-select>
-      </mat-form-field>
+    <!-- Product ID -->
+    <mat-form-field appearance="fill" class="half-width mr-2">
+      <mat-label>Product ID</mat-label>
+      <mat-select formControlName="productID">
+        <mat-option style="color:black;background-color:white" *ngFor="let product of Products" [value]="product.productID">
+          {{ product.productName }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
 
-      <!-- Quantity -->
-      <mat-form-field appearance="fill" class="half-width">
-        <mat-label>Quantity</mat-label>
-        <input style="color:black" matInput type="number" min="1" [(ngModel)]="newOrderDetail.quantity" name="quantity" required />
-      </mat-form-field>
+    <!-- Quantity -->
+    <mat-form-field appearance="fill" class="half-width">
+      <mat-label>Quantity</mat-label>
+      <input style="color:black" matInput type="number" min="1" formControlName="quantity">
+    </mat-form-field>
 
-      <!-- Add Button -->
-      <button mat-button color="accent" class="mt-2" [ngClass]="{ 'dark-mode': data.darkMode }" (click)="addOrderDetail()">
-        Add Product
-      </button>
+    <!-- Add Button -->
+    <button mat-button color="accent" class="mt-2" (click)="addOrderDetail()">
+      Add Product
+    </button>
 
-      <!-- List Order Details -->
-      <div *ngIf="orderDetails.length > 0" class="mt-4">
-        <mat-list>
-          <mat-list-item *ngFor="let detail of orderDetails; let i = index">
-            <div class="order-detail-item">
-              <span>Product: {{ detail.productID }} | Quantity: {{ detail.quantity }}</span>
-              <button mat-icon-button color="warn" [ngClass]="{ 'dark-mode': data.darkMode }" (click)="removeOrderDetail(i)">
-                <mat-icon>delete</mat-icon>
-              </button>
-            </div>
-          </mat-list-item>
-        </mat-list>
-      </div>
-    </form>
+    <!-- List Order Details -->
+    <div *ngIf="orderDetails.length > 0" class="mt-4">
+      <mat-list>
+        <mat-list-item *ngFor="let detail of orderDetails; let i = index">
+          <div class="order-detail-item">
+            <span>Product: {{ detail.productID }} | Quantity: {{ detail.quantity }}</span>
+            <button mat-icon-button color="warn" (click)="removeOrderDetail(i)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        </mat-list-item>
+      </mat-list>
+    </div>
+  </form>
 </mat-dialog-content>
 
 <mat-dialog-actions align="end" class="dialog-actions">
-  <button mat-button [ngClass]="{ 'dark-mode': data.darkMode }" (click)="onCancel()">
-    Cancel
-  </button>
-  <button mat-raised-button color="primary" [ngClass]="{ 'dark-mode': data.darkMode }" [disabled]="!orderForm.valid" (click)="onCreateOrder()">
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="onCreateOrder()" [disabled]="orderForm.invalid">
     Create
   </button>
 </mat-dialog-actions>

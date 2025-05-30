@@ -87,7 +87,6 @@ import {MatCheckbox} from '@angular/material/checkbox';
   exports: [
     SideNavComponent,
     MainComponent,
-    HeaderComponent
   ],
   providers: [],
 })

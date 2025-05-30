@@ -171,7 +171,8 @@ export class AdminOrdersComponent implements OnInit {
       totalAmount: order.totalAmount,
       isAssignedToCooperator: order.isAssignedToCooperator,
       assignedToCooperatorId: order.assignedToCooperatorId,
-      locationID: 0
+      locationID: 0,
+      userID: ''
     };
 
     this.orderEndpointService.updateOrder(OrderID, orderRequest).subscribe({

@@ -120,7 +120,8 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let facility of filterFacility; let i = index">
+        <ng-container *ngFor="let facility of filterFacility; let i = index">
+          <tr>
             <td>{{ i + 1 }}</td>
             <td>
               <input
@@ -198,7 +199,6 @@
                 [ngClass]="{ 'arrow-down': !facility.showMachines, 'arrow-up': facility.showMachines }">▼</span>
               </button>
             </td>
-          </tr>
 
           <tr *ngIf="facility.showAddMachineForm" class="add-machine-row">
             <td colspan="7">
