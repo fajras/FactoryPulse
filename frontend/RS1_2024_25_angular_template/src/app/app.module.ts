@@ -25,7 +25,7 @@ import {TranslateHttpLoader} from '@ngx-translate/http-loader';
 import {LanguageService} from './services/language.service';
 import {MatButton} from '@angular/material/button';
 import {MatDialogActions, MatDialogClose, MatDialogContent, MatDialogTitle,} from '@angular/material/dialog';
-import {FormsModule} from '@angular/forms';
+import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {MatDatepickerModule} from '@angular/material/datepicker';
 import {MatNativeDateModule} from '@angular/material/core';
 import {DeleteDialogComponent} from './modules/shared/delete-dialog/delete-dialog.component';
@@ -84,7 +84,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     OrderDetailsDialogComponent,
     MatDatepickerModule,
     MatNativeDateModule,
-    FormsModule
+    FormsModule,
+    ReactiveFormsModule
   ],
   providers: [
     LanguageService,

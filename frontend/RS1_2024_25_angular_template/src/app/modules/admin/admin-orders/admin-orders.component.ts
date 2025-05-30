@@ -233,10 +233,15 @@ export class AdminOrdersComponent implements OnInit {
     const dialogRef = this.dialogCreate.open(OrderCreateDialogComponent, {
       width: '800px',       // or '90%' for responsive design
       maxHeight: '90vh',
-      data: {CustomerID: this.user?.id, Role: this.user?.role, darkMode: this.isDarkMode},
+      data: {UserID: this.user?.id, Role: this.user?.role, darkMode: this.isDarkMode},
     });
 
     dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.loadOrders(this.currentPage);
+        this.toastr.success('Order created !', "SUCCESS:");
+        this.audioService.playNotificationAudio();
+      }
     });
   }
 

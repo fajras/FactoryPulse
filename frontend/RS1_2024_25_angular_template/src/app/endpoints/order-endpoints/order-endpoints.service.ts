@@ -28,7 +28,7 @@ export class OrderEndpointsService {
     return this.http.get<MyPagedList<Order>>(`${this.baseUrl}?AddAuth=true`, {params});
   }
 
-  createOrder(data: Order): Observable<Order> {
+  createOrder(data: OrderRequest): Observable<Order> {
     return this.http.post<Order>(`${this.baseUrl}?AddAuth=true`, data);
   }
 

@@ -17,7 +17,7 @@ namespace RS1_2024_25.API.Endpoints
     {
         [HttpPost]
         [Authorize(Roles = "Admin,Customer")]
-        public async Task<ActionResult> CreateOrder([FromBody] OrderRequest request, CancellationToken cancellationToken)
+        public async Task<ActionResult<OrderResponse>> CreateOrder([FromBody] OrderRequest request, CancellationToken cancellationToken)
         {
             try
             {
@@ -37,15 +37,8 @@ namespace RS1_2024_25.API.Endpoints
 
                 if (customer == null)
                 {
-                    Customer? lastCustomer = await _db.Customers.LastOrDefaultAsync(cancellationToken);
-                    if (lastCustomer == null)
-                        request.CustomerID = 0;
-
-                    request.CustomerID = lastCustomer.CustomerID + 1;
-
                     Customer? newCustomer = new Customer()
                     {
-                        CustomerID = request.CustomerID,
                         UserID=user.UserID,
                         CompanyName=user.FirstName,
                         CustomerIdNumber = "NOT SET",
@@ -53,6 +46,8 @@ namespace RS1_2024_25.API.Endpoints
 
                     await _db.Customers.AddAsync(newCustomer,cancellationToken);
                     await _db.SaveChangesAsync(cancellationToken);
+
+                    request.CustomerID = newCustomer.CustomerID;
                 }
                 else
                     request.CustomerID = customer.CustomerID;
@@ -68,9 +63,22 @@ namespace RS1_2024_25.API.Endpoints
                     AssignedToCooperatorId = request.AssignedToCooperatorId,
                     LocationID = request.LocationID,
                 };
+
+                var response = new OrderResponse()
+                {
+                    CustomerID = order.CustomerID,
+                    OrderDate = order.OrderDate,
+                    DeliveryDate = order.DeliveryDate,
+                    Status = order.Status,
+                    TotalAmount = order.TotalAmount,
+                    IsAssignedToCooperator = order.IsAssignedToCooperator,
+                    AssignedToCooperatorId = order.AssignedToCooperatorId,
+                    LocationID = order.LocationID,
+                };
+
                 await _db.Orders.AddAsync(order, cancellationToken);
                 await _db.SaveChangesAsync(cancellationToken);
-                return Ok("Order created successfully!");
+                return Ok(order);
             }
             catch (OperationCanceledException)
             {

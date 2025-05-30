@@ -25,5 +25,5 @@ export interface OrderRequest {
   isAssignedToCooperator: boolean;
   assignedToCooperatorId?: number;
   locationID: number;
-  userID:string;
+  userID: string;
 }

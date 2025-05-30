@@ -15,7 +15,9 @@
     <mat-form-field class="full-width" appearance="fill">
       <mat-label>Delivery Date</mat-label>
       <input style="color:black" matInput formControlName="deliveryDate" [matDatepicker]="deliveryDatePicker">
-      <mat-datepicker-toggle matSuffix [for]="deliveryDatePicker"></mat-datepicker-toggle>
+      <mat-datepicker-toggle matSuffix [for]="deliveryDatePicker">
+        <mat-icon matDatepickerToggleIcon>event</mat-icon>
+      </mat-datepicker-toggle>
       <mat-datepicker #deliveryDatePicker></mat-datepicker>
       <mat-error *ngIf="hasError('deliveryDate', 'required')">Delivery Date is required</mat-error>
     </mat-form-field>
@@ -24,47 +26,69 @@
     <mat-form-field class="full-width" appearance="fill">
       <mat-label>Status</mat-label>
       <mat-select formControlName="status">
-        <mat-option style="color:black;background-color:white" *ngFor="let status of orderStatusArray" [value]="stringToEnum(status)" disabled>
+        <mat-option style="color:black;background-color:white" *ngFor="let status of orderStatusArray"
+                    [value]="stringToEnum(status)">
           {{ status }}
         </mat-option>
       </mat-select>
       <mat-error *ngIf="hasError('status', 'required')">Status is required</mat-error>
     </mat-form-field>
 
+    <mat-divider></mat-divider>
+    <h4 class="mt-4" align="center">Cooperator details</h4>
     <!-- Assign to Cooperator -->
-    <mat-checkbox *ngIf="data.Role === 'Admin'" formControlName="isAssignedToCooperator">
+    <mat-checkbox *ngIf="data.Role === 'Admin'" (click)="clearCooperator()" formControlName="isAssignedToCooperator">
       Assign to Cooperator
     </mat-checkbox>
-
     <!-- Cooperators -->
     <mat-form-field *ngIf="data.Role === 'Admin'" class="full-width" appearance="fill">
       <mat-label>Cooperators</mat-label>
       <mat-select formControlName="cooperator">
-        <mat-option style="color:black;background-color:white" *ngFor="let cooperator of Cooperators" [value]="cooperator.id" [disabled]="!orderForm.get('isAssignedToCooperator')?.value">
+        <mat-option style="color:black;background-color:white" *ngFor="let cooperator of Cooperators"
+                    [value]="cooperator.id" [disabled]="!orderForm.get('isAssignedToCooperator')?.value">
           {{ cooperator.cooperatorName }}
         </mat-option>
       </mat-select>
     </mat-form-field>
 
-    <!-- Total Amount -->
+
+    <mat-divider></mat-divider>
+    <h4 class="mt-4" align="center">Location Details</h4>
+    <!-- Location -->
     <mat-form-field class="full-width mt-2" appearance="fill">
-      <mat-label>Total Amount</mat-label>
-      <input style="color:black" matInput type="number" formControlName="totalAmount" readonly />
+      <mat-label>Country</mat-label>
+      <input formControlName="country" style="color:black" matInput value=""/>
+      <mat-error *ngIf="hasError('country', 'required')">Country is required</mat-error>
+    </mat-form-field>
+    <mat-form-field class="full-width mt-2" appearance="fill">
+      <mat-label>City</mat-label>
+      <input formControlName="city" style="color:black" matInput value=""/>
+      <mat-error *ngIf="hasError('city', 'required')">City is required</mat-error>
+    </mat-form-field>
+    <mat-form-field class="full-width mt-2" appearance="fill">
+      <mat-label>Postal Code</mat-label>
+      <input formControlName="postalCode" style="color:black" matInput value=""/>
+      <mat-error *ngIf="hasError('postalCode', 'required')">Postal Code is required</mat-error>
+    </mat-form-field>
+    <mat-form-field class="full-width mt-2" appearance="fill">
+      <mat-label>State or Province</mat-label>
+      <input formControlName="stateOrProvince" style="color:black" matInput value=""/>
+      <mat-error *ngIf="hasError('stateOrProvince', 'required')">State or province is required</mat-error>
+    </mat-form-field>
+    <mat-form-field class="full-width mt-2" appearance="fill">
+      <mat-label>Address</mat-label>
+      <input formControlName="address" style="color:black" matInput value=""/>
+      <mat-error *ngIf="hasError('address', 'required')">Address is required</mat-error>
     </mat-form-field>
 
-    <!-- Currency -->
-    <mat-form-field class="full-width mt-2" appearance="fill" disabled>
-      <mat-label>Currency</mat-label>
-      <input style="color:black" matInput value="$" readonly />
-    </mat-form-field>
-
-    <h3 class="mt-4" align="center">Order Details</h3>
-
+    <mat-divider></mat-divider>
+    <h4 class="mt-4" align="center">Order Details</h4>
     <!-- Product ID -->
     <mat-form-field appearance="fill" class="half-width mr-2">
       <mat-label>Product ID</mat-label>
       <mat-select formControlName="productID">
-        <mat-option style="color:black;background-color:white" *ngFor="let product of Products" [value]="product.productID">
+        <mat-option style="color:black;background-color:white" *ngFor="let product of Products"
+                    [value]="product.productID">
           {{ product.productName }}
         </mat-option>
       </mat-select>
@@ -94,12 +118,27 @@
         </mat-list-item>
       </mat-list>
     </div>
+
+    <mat-divider></mat-divider>
+    <h4 class="mt-4" align="center">Overall</h4>
+    <!-- Total Amount -->
+    <mat-form-field class="full-width mt-2" appearance="fill">
+      <mat-label>Total Amount</mat-label>
+      <input style="color:black" matInput type="number" formControlName="totalAmount" readonly/>
+    </mat-form-field>
+
+    <!-- Currency -->
+    <mat-form-field class="full-width mt-2" appearance="fill" disabled>
+      <mat-label>Currency</mat-label>
+      <input style="color:black" matInput value="$" readonly/>
+    </mat-form-field>
   </form>
 </mat-dialog-content>
 
 <mat-dialog-actions align="end" class="dialog-actions">
-  <button mat-button (click)="onCancel()">Cancel</button>
-  <button mat-raised-button color="primary" (click)="onCreateOrder()" [disabled]="orderForm.invalid">
+  <button mat-button [mat-dialog-close]="false" (click)="onCancel()">Cancel</button>
+  <button mat-raised-button [mat-dialog-close]="true" color="primary" (click)="onCreateOrder()"
+          [disabled]="orderForm.invalid">
     Create
   </button>
 </mat-dialog-actions>
