@@ -9,7 +9,7 @@ import {
   MatDialogTitle
 } from '@angular/material/dialog';
 import {OrderStatus} from '../../../Enums/OrderStatusEnum';
-import {OrderRequest} from '../../../models/OrderDto';
+import {Order, OrderRequest} from '../../../models/OrderDto';
 import {OrderDetailsRequest} from '../../../models/OrderDetailsDto';
 import {ProductService} from '../../../endpoints/product-endpoints/product.service';
 import {ProductGetAll} from '../../../models/productDto';
@@ -76,6 +76,7 @@ import {MatNativeDateModule} from '@angular/material/core';
 export class OrderCreateDialogComponent implements OnInit {
 
   orderForm!: FormGroup;
+  isEditMode: boolean = false;
   orderDetails: OrderDetailsRequest[] = [];
   Products: ProductGetAll[] = [];
   Cooperators: Cooperator[] = [];
@@ -87,6 +88,8 @@ export class OrderCreateDialogComponent implements OnInit {
       UserID: string,
       Role: string,
       darkMode: boolean,
+      Order?: Order,
+      isEditMode: boolean
     },
     private productService: ProductService,
     private cooperatorService: CooperatorService,
@@ -124,6 +127,11 @@ export class OrderCreateDialogComponent implements OnInit {
       stateOrProvince: [null, Validators.required],
       address: [null, Validators.required],
     });
+
+    this.isEditMode = this.data.isEditMode;
+    if (this.isEditMode && (this.data.Order != undefined || this.data.Order != null)) {
+      this.editMode();
+    }
   }
 
   hasError(controlName: string, errorName: string): boolean {
@@ -213,5 +221,45 @@ export class OrderCreateDialogComponent implements OnInit {
 
   clearCooperator() {
     this.orderForm.patchValue({cooperator: 0});
+  }
+
+  //Loads a data into form if user wants to edit existing data from the table
+  editMode(): void {
+    this.loadOrder();
+    if (this.orderForm.valid && this.orderDetails.length > 0) {
+
+    }
+  }
+
+  loadOrder(): void {
+    if (this.data.Order != undefined || this.data.Order != null)
+      this.orderDetailsService.getOrderDetails(this.data.Order?.orderID).subscribe(
+        {
+          next: data => {
+            this.orderDetails = data;
+          }
+        });
+
+    let location: LocationDto;
+    if (this.data.Order != undefined || this.data.Order != null) {
+      this.locationService.getLocation(this.data.Order?.locationID).subscribe({
+        next: data => {
+          location = data;
+          this.orderForm.patchValue({
+            orderDate: this.data.Order?.orderDate,
+            deliveryDate: this.data.Order?.deliveryDate,
+            status: this.data.Order?.status,
+            isAssignedToCooperator: this.data.Order?.isAssignedToCooperator,
+            cooperator: this.data.Order?.assignedToCooperatorId,
+            totalAmount: this.data.Order?.totalAmount,
+            country: location.country,
+            city: location.city,
+            postalCode: location.postalCode,
+            stateOrProvince: location.stateOrProvince,
+            address: location.address,
+          });
+        }
+      });
+    }
   }
 }

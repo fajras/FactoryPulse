@@ -229,11 +229,17 @@ export class AdminOrdersComponent implements OnInit {
     });
   }
 
-  openDialogCreate() {
+  openDialogCreate(order?: Order, isEditMode: boolean = false) {
     const dialogRef = this.dialogCreate.open(OrderCreateDialogComponent, {
       width: '800px',       // or '90%' for responsive design
       maxHeight: '90vh',
-      data: {UserID: this.user?.id, Role: this.user?.role, darkMode: this.isDarkMode},
+      data: {
+        UserID: this.user?.id,
+        Role: this.user?.role,
+        Order: order,
+        isEditMode: isEditMode,
+        darkMode: this.isDarkMode
+      },
     });
 
     dialogRef.afterClosed().subscribe(result => {

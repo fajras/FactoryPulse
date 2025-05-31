@@ -173,7 +173,7 @@
             <td *ngIf="!isEditActive">
               <button [ngClass]="{ 'dark-mode': isDarkMode }"
                       class="btn btn-delete ms-2"
-                      (click)="audioService.playClickAudio(); selectUpdateOrder(order.orderID,order);">
+                      (click)="openDialogCreate(order,true);audioService.playClickAudio()">
                 {{ 'DocumentManagement.Edit' | translate }}
               </button>
             </td>

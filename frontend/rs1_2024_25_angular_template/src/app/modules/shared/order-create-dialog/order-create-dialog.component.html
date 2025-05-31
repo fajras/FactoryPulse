@@ -1,4 +1,11 @@
-<h2 mat-dialog-title>Add New Order</h2>
+<h2 *ngIf="!isEditMode" mat-dialog-title>Add New Order
+  <mat-icon>add_shopping_cart</mat-icon>
+</h2>
+<h2 *ngIf="isEditMode" mat-dialog-title>Edit order
+  <mat-icon>edit</mat-icon>
+</h2>
+<h3 *ngIf="isEditMode" mat-dialog-title>Order: {{ data.Order?.orderID }}</h3>
+
 <mat-dialog-content class="dialog-content centered-form">
   <form [formGroup]="orderForm" class="order-form">
 
@@ -23,7 +30,7 @@
     </mat-form-field>
 
     <!-- Status -->
-    <mat-form-field class="full-width" appearance="fill">
+    <mat-form-field *ngIf="data.Role == 'Admin' || data.Role == 'Cooperator'" class="full-width" appearance="fill">
       <mat-label>Status</mat-label>
       <mat-select formControlName="status">
         <mat-option style="color:black;background-color:white" *ngFor="let status of orderStatusArray"
@@ -34,8 +41,8 @@
       <mat-error *ngIf="hasError('status', 'required')">Status is required</mat-error>
     </mat-form-field>
 
-    <mat-divider></mat-divider>
-    <h4 class="mt-4" align="center">Cooperator details</h4>
+    <mat-divider *ngIf="data.Role === 'Admin'"></mat-divider>
+    <h4 *ngIf="data.Role === 'Admin'" class="mt-4" align="center">Cooperator details</h4>
     <!-- Assign to Cooperator -->
     <mat-checkbox *ngIf="data.Role === 'Admin'" (click)="clearCooperator()" formControlName="isAssignedToCooperator">
       Assign to Cooperator
@@ -137,8 +144,12 @@
 
 <mat-dialog-actions align="end" class="dialog-actions">
   <button mat-button [mat-dialog-close]="false" (click)="onCancel()">Cancel</button>
-  <button mat-raised-button [mat-dialog-close]="true" color="primary" (click)="onCreateOrder()"
+  <button *ngIf="!isEditMode" mat-raised-button [mat-dialog-close]="true" color="primary" (click)="onCreateOrder()"
           [disabled]="orderForm.invalid">
     Create
+  </button>
+  <button *ngIf="isEditMode" mat-raised-button [mat-dialog-close]="true" color="primary"
+          [disabled]="orderForm.invalid">
+    Save
   </button>
 </mat-dialog-actions>
