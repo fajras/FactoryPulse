@@ -32,8 +32,8 @@ export class OrderEndpointsService {
     return this.http.post<Order>(`${this.baseUrl}?AddAuth=true`, data);
   }
 
-  updateOrder(OrderID: string, data: OrderRequest): Observable<boolean> {
-    return this.http.put<boolean>(`${this.baseUrl}/${OrderID}` + '?AddAuth=true', data);
+  updateOrder(OrderID: string, data: OrderRequest): Observable<Order> {
+    return this.http.put<Order>(`${this.baseUrl}/${OrderID}` + '?AddAuth=true', data);
   }
 
   deleteOrder(OrderID: string): Observable<boolean> {

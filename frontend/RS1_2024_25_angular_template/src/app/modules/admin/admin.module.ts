@@ -22,7 +22,6 @@ import {AdminPurchasesComponent} from './admin-purchases/admin-purchases.compone
 import {AdminStorageComponent} from './admin-storage/admin-storage.component';
 import {FacilityAddComponent} from './facility-add/facility-add.component';
 import {DocumentEditComponent} from './document-edit/document-edit.component';
-import {AdminLayoutComponent} from './admin-layout/admin-layout.component';
 import {AdminProductsComponent} from './admin-products/admin-products.component';
 import {AdminProductAddComponent} from './admin-product-add/admin-product-add.component';
 import {RouterLink} from '@angular/router';
@@ -55,7 +54,6 @@ import {MatCheckbox} from '@angular/material/checkbox';
     AdminStorageComponent,
     FacilityAddComponent,
     DocumentEditComponent,
-    AdminLayoutComponent,
     AdminProductsComponent,
     AdminProductAddComponent,
     PurchaseAddComponent,

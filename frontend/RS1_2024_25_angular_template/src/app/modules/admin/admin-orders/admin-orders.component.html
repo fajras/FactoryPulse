@@ -128,10 +128,10 @@
               {{ order.customerName }}
             </td>
             <td>
-              {{ order.orderDate | date:'dd/MM/yyyy HH:mm' }}
+              {{ order.orderDate | date:'dd/MM/yyyy' }}
             </td>
             <td>
-              {{ order.deliveryDate | date:'dd/MM/yyyy HH:mm' }}
+              {{ order.deliveryDate | date:'dd/MM/yyyy' }}
             </td>
             <td>
               <p *ngIf="isEditActive==false">{{ OrderStatus[order.status] }}</p>
@@ -170,28 +170,14 @@
                 {{ 'AdminProducts.View' | translate }}
               </button>
             </td>
-            <td *ngIf="!isEditActive">
+            <td>
               <button [ngClass]="{ 'dark-mode': isDarkMode }"
                       class="btn btn-delete ms-2"
                       (click)="openDialogCreate(order,true);audioService.playClickAudio()">
                 {{ 'DocumentManagement.Edit' | translate }}
               </button>
             </td>
-            <td *ngIf="isEditActive">
-              <button [ngClass]="{ 'dark-mode': isDarkMode }"
-                      class="btn btn-delete ms-2"
-                      (click)="updateOrder(order.orderID,order);audioService.playClickAudio()">
-                Save
-              </button>
-            </td>
-            <td *ngIf="isEditActive">
-              <button [ngClass]="{ 'dark-mode': isDarkMode }"
-                      class="btn btn-delete ms-2"
-                      (click)="audioService.playClickAudio(); isEditActive=!isEditActive; loadOrders(currentPage)">
-                Cancel
-              </button>
-            </td>
-            <td *ngIf="!isEditActive">
+            <td>
               <button [ngClass]="{ 'dark-mode': isDarkMode }"
                       class="btn btn-delete ms-2"
                       (click)="openDialogDelete(order.orderID,'Are you sure that you want to delete this item?');audioService.playClickAudio()"> {{ 'DocumentManagement.Delete' | translate }}

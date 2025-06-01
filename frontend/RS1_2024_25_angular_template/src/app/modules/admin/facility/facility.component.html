@@ -69,55 +69,56 @@
         [ngClass]="{ 'dark-mode': isDarkMode }"
       >
         <thead>
-          <tr style="background-color: #600808; color: #ffffff">
-            <th>#</th>
-            <th>{{ "Facility.FacilityName" | translate }}</th>
-            <th>{{ "Facility.NumberOfWorkers" | translate }}</th>
-            <th>{{ "Facility.NumberOfOperations" | translate }}</th>
-            <th>{{ "Facility.Location" | translate }}</th>
-            <th>
-              <div class="combo-container">
-                <select
-                  id="PageSelect"
-                  style="width: 50px"
-                  (change)="loadPage($event)"
-                >
-                  <option value="{{ i }}" *ngFor="let i of pages">
-                    {{ i }}
-                  </option>
-                </select>
-              </div>
-            </th>
-            <th>
-              <div
-                style="
+        <tr style="background-color: #600808; color: #ffffff">
+          <th>#</th>
+          <th>{{ "Facility.FacilityName" | translate }}</th>
+          <th>{{ "Facility.NumberOfWorkers" | translate }}</th>
+          <th>{{ "Facility.NumberOfOperations" | translate }}</th>
+          <th>{{ "Facility.Location" | translate }}</th>
+          <th>
+            <div class="combo-container">
+              Page
+              <select
+                id="PageSelect"
+                style="width: 50px"
+                (change)="loadPage($event)"
+              >
+                <option value="{{ i }}" *ngFor="let i of pages">
+                  {{ i }}
+                </option>
+              </select>
+            </div>
+          </th>
+          <th>
+            <div
+              style="
                   display: flex;
                   align-items: center;
                   gap: 20px;
                   margin-left: 50px;
                 "
-              >
-                <i
-                  class="bi bi-plus-circle-fill add-icon"
-                  style="cursor: pointer"
-                  [ngClass]="{
+            >
+              <i
+                class="bi bi-plus-circle-fill add-icon"
+                style="cursor: pointer"
+                [ngClass]="{
                     'dark-icon': isDarkMode,
                     'light-icon': !isDarkMode
                   }"
-                  (click)="addNewFacility()"
-                ></i>
-                <i
-                  class="bi bi-lightbulb-fill toggle-theme"
-                  style="cursor: pointer"
-                  [ngClass]="{
+                (click)="addNewFacility()"
+              ></i>
+              <i
+                class="bi bi-lightbulb-fill toggle-theme"
+                style="cursor: pointer"
+                [ngClass]="{
                     'dark-icon': isDarkMode,
                     'light-icon': !isDarkMode
                   }"
-                  (click)="themeService.toggleTheme()"
-                ></i>
-              </div>
-            </th>
-          </tr>
+                (click)="themeService.toggleTheme()"
+              ></i>
+            </div>
+          </th>
+        </tr>
         </thead>
         <tbody>
         <ng-container *ngFor="let facility of filterFacility; let i = index">
@@ -178,27 +179,27 @@
               </button>
             </td>
           </tr>
-            <td>
-              {{ getLocationDetails(facility.locationID) }}
-            </td>
-            <td>
+          <td>
+            {{ getLocationDetails(facility.locationID) }}
+          </td>
+          <td>
 
-            </td>
-            <td>
-              <button class="btn btn-delete ms-2" [ngClass]="{ 'dark-mode': isDarkMode }"
-                      (click)="deleteFacility(facility.facilityID)">
-                {{ 'Facility.Delete' | translate }}
-              </button>
-            </td>
-            <td>
-              <button
-                class="btn btn-delete ms-2"
-                [ngClass]="{ 'dark-mode': isDarkMode }"
-                (click)="toggleMachinesDropdown(i)">
-                Machines <span
-                [ngClass]="{ 'arrow-down': !facility.showMachines, 'arrow-up': facility.showMachines }">▼</span>
-              </button>
-            </td>
+          </td>
+          <td>
+            <button class="btn btn-delete ms-2" [ngClass]="{ 'dark-mode': isDarkMode }"
+                    (click)="deleteFacility(facility.facilityID)">
+              {{ 'Facility.Delete' | translate }}
+            </button>
+          </td>
+          <td>
+            <button
+              class="btn btn-delete ms-2"
+              [ngClass]="{ 'dark-mode': isDarkMode }"
+              (click)="toggleMachinesDropdown(i)">
+              Machines <span
+              [ngClass]="{ 'arrow-down': !facility.showMachines, 'arrow-up': facility.showMachines }">▼</span>
+            </button>
+          </td>
 
           <tr *ngIf="facility.showAddMachineForm" class="add-machine-row">
             <td colspan="7">

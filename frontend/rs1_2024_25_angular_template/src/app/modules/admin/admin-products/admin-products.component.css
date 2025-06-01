@@ -1,7 +1,8 @@
 * {
   box-sizing: border-box;
 }
-body{
+
+body {
   font-family: 'Poppins', sans-serif;
   margin: 0;
   padding: 0;
@@ -24,6 +25,7 @@ body{
   flex-direction: column;
   align-items: center;
   padding: 20px 0;
+  animation: glow 1.5s infinite alternate;
 }
 
 table {
@@ -33,6 +35,7 @@ table {
   border-radius: 15px;
   overflow: hidden;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  animation: glow 1.5s infinite alternate;
 }
 
 th, td {
@@ -187,6 +190,7 @@ h2 {
   cursor: pointer;
   transition: background-color 0.3s ease, transform 0.2s ease;
 }
+
 .btn-delete-machines {
   padding: 0.5rem 1rem;
   background-color: #600808;
@@ -196,6 +200,7 @@ h2 {
   cursor: pointer;
   transition: background-color 0.3s ease, transform 0.2s ease;
 }
+
 .btn-edit:hover {
   background-color: #A10000;
   color: #ffffff;
@@ -207,11 +212,13 @@ h2 {
   color: #ffffff;
   transform: scale(1.05);
 }
+
 .btn-delete-machines:hover {
   background-color: #A10000;
   color: #ffffff;
   transform: scale(1.05);
 }
+
 .search-bar {
   margin-top: 100px;
   display: flex;
@@ -276,6 +283,7 @@ table.dark-mode {
   background-color: #333333;
   color: #ffffff;
   border: 1px solid #444444;
+  animation: dark-glow 1.5s infinite alternate;
 }
 
 table.dark-mode th {
@@ -290,13 +298,16 @@ table.dark-mode tr:nth-child(even) {
 table.dark-mode tr:nth-child(odd) {
   background-color: #838383;
 }
+
 table.dark-mode tr:hover td {
   color: #ffffff;
 }
+
 table.dark-mode tr:hover {
   background-color: #777777;
   color: white;
 }
+
 .btn-edit.dark-mode {
   padding: 0.5rem 1rem;
   background-color: #000000;
@@ -306,8 +317,8 @@ table.dark-mode tr:hover {
   cursor: pointer;
   transition: background-color 0.3s ease, transform 0.2s ease;
 }
-.form-control-worker
-{
+
+.form-control-worker {
   width: 90%;
   padding: 0.75rem;
   color: #A10000;
@@ -329,6 +340,7 @@ table.dark-mode tr:hover {
   cursor: pointer;
   transition: background-color 0.3s ease, transform 0.2s ease;
 }
+
 .btn-delete-machines.dark-mode {
   padding: 0.5rem 1rem;
   background-color: #000000;
@@ -338,6 +350,7 @@ table.dark-mode tr:hover {
   cursor: pointer;
   transition: background-color 0.3s ease, transform 0.2s ease;
 }
+
 .btn-edit.dark-mode:hover {
   background-color: #ffffff;
   color: #000000;
@@ -349,13 +362,14 @@ table.dark-mode tr:hover {
   color: #000000;
   transform: scale(1.05);
 }
+
 .btn-delete-machines.dark-mode:hover {
   background-color: #ffffff;
   color: #000000;
   transform: scale(1.05);
 }
-.form-control-worker.dark-mode
-{
+
+.form-control-worker.dark-mode {
   width: 90%;
   padding: 0.75rem;
   color: #ffffff;
@@ -366,6 +380,7 @@ table.dark-mode tr:hover {
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
   font-family: 'Poppins', sans-serif;
 }
+
 .machine-dropdown {
   position: relative;
   border: 1px solid #ddd;
@@ -432,6 +447,7 @@ table.dark-mode tr:hover {
 .add-icon-machine:hover {
   color: #d4d4d4;
 }
+
 .add-machine-container {
   background-color: #f9f9f9;
   border: 1px solid #ddd;
@@ -440,6 +456,7 @@ table.dark-mode tr:hover {
   margin-top: 10px;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
+
 .add-machine-container.dark-mode {
   background-color: #fa2424;
   border: 1px solid #ddd;
@@ -574,6 +591,7 @@ table.dark-mode .machine-table tr:hover {
 table.dark-mode .machine-table tr:hover td {
   color: #ffffff;
 }
+
 .machine-table td {
   color: #333;
   transition: background-color 0.3s ease, color 0.3s ease;
@@ -582,14 +600,15 @@ table.dark-mode .machine-table tr:hover td {
 table.dark-mode .machine-table td {
   color: #ddd;
 }
+
 .suggestions li.active {
   background-color: #600808;
   color: white;
 }
-.slideshow
-{
-  flex:1;
-  max-width:640px;
+
+.slideshow {
+  flex: 1;
+  max-width: 640px;
   max-height: 640px;
   margin-right: 10px;
   margin-left: 10px;
@@ -605,8 +624,7 @@ table.dark-mode .machine-table td {
   object-fit: fill;
 }
 
-.slideshow.dark-mode
-{
+.slideshow.dark-mode {
   border: 7px solid black;
   background-color: #333333;
   color: #ffffff;
@@ -615,11 +633,11 @@ table.dark-mode .machine-table td {
 ::ng-deep .owl-carousel .owl-nav div.owl-prev,
 ::ng-deep .owl-carousel .owl-nav div.owl-next {
   background: whitesmoke;
-  color:black;
+  color: black;
 }
 
 ::ng-deep .owl-carousel .owl-nav div.owl-prev:hover,
-::ng-deep .owl-carousel .owl-nav div.owl-next:hover{
+::ng-deep .owl-carousel .owl-nav div.owl-next:hover {
   background-color: #f0f0f0;
   color: black;
   transform: scale(1.05);
@@ -627,23 +645,23 @@ table.dark-mode .machine-table td {
 }
 
 
-
 ::ng-deep div.owl-dots.ng-star-inserted div.owl-dot.active.ng-star-inserted span {
-  background:#600808; /* Change dot background color */
+  background: #600808; /* Change dot background color */
 }
+
 ::ng-deep div.owl-dots.ng-star-inserted div.owl-dot.ng-star-inserted span {
-  background:white; /* Change dot background color */
+  background: white; /* Change dot background color */
 }
-.product-details
-{
+
+.product-details {
   display: flex;
   flex-direction: row;
   justify-content: center;
   align-items: center;
   max-width: 100%;
 }
-.form-control-product-description
-{
+
+.form-control-product-description {
   padding: 0.75rem;
   color: #A10000;
   background-color: #fde1e1;
@@ -656,6 +674,7 @@ table.dark-mode .machine-table td {
   width: 100%;
   margin-top: 10px;
 }
+
 .product-description-header {
   background-color: #600808;
   color: #ffffff;
@@ -666,20 +685,19 @@ table.dark-mode .machine-table td {
   text-align: center;
 }
 
-.product-description-header.dark-mode{
+.product-description-header.dark-mode {
   background-color: #333333;
   border: 1px solid black;
 }
 
-.product-description-header h2
-{
+.product-description-header h2 {
   margin: 0;
   font-weight: bold;
   font-size: 20px !important;
   font-style: italic;
 }
-.product-description-container
-{
+
+.product-description-container {
   display: flex;
   flex-direction: column;
 }
@@ -692,9 +710,10 @@ table.dark-mode .machine-table td {
   border-radius: 5px;
   cursor: pointer;
   transition: background-color 0.3s ease, transform 0.2s ease;
-  margin-top:10px;
+  margin-top: 10px;
 }
-.close-description-btn.dark-mode{
+
+.close-description-btn.dark-mode {
   background-color: black;
   color: white;
 }
@@ -704,10 +723,12 @@ table.dark-mode .machine-table td {
   color: #ffffff;
   transform: scale(1.05);
 }
+
 .close-description-btn.dark-mode:hover {
-  background-color:white;
+  background-color: white;
   color: black;
 }
+
 /* Style for the combo box container */
 .combo-container {
   display: flex;
@@ -715,25 +736,15 @@ table.dark-mode .machine-table td {
   align-items: start;
   gap: 10px;
   font-family: Arial, sans-serif;
-}
-.combo-container option:hover
-{
-  box-shadow: 0 0 10px 100px #A10000 inset;
+  width: 50px;
 }
 
-/* Style for the label */
-.combo-container label {
-  font-size: 1rem;
-  font-weight: bold;
-  color: #444;
+.combo-container option:hover {
+  box-shadow: 0 0 10px 100px #A10000 inset;
 }
 
 /* Style for the select element */
 .combo-container select {
-  width: 250px;
-  padding: 10px;
-  font-size: 1rem;
-  font-family: inherit;
   color: #333;
   background: linear-gradient(145deg, #ffffff, #f0f0f0);
   border: 1px solid #ddd;
@@ -743,31 +754,41 @@ table.dark-mode .machine-table td {
   appearance: none;
   cursor: pointer;
   text-align: center;
+  animation: elegant-white-glow 1.5s infinite alternate;
 }
 
-/* Add hover effect */
-.combo-container select:hover {
-  background: linear-gradient(145deg, #e9e9e9, #f4f4f4);
-  border-color: #ccc;
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.6), 0 0 10px rgba(255, 0, 0, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.9), 0 0 30px rgba(255, 0, 0, 0.9);
+  }
 }
 
-/* Add focus effect */
-.combo-container select:focus {
-  outline: none;
-  border: 2px solid #A10000;
-  box-shadow: 0 0 5px rgba(161, 0, 0, 0.5);
+@keyframes dark-glow {
+  0% {
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.6), 0 0 10px rgba(255, 255, 255, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.9), 0 0 30px rgba(255, 255, 255, 0.9);
+  }
 }
 
-/* Dropdown arrow customization (WebKit browsers only) */
-.combo-container select::-webkit-scrollbar {
-  width: 12px;
-}
-
-.combo-container select::-webkit-scrollbar-thumb {
-  background: #A10000;
-  border-radius: 6px;
-}
-
-.combo-container select::-webkit-scrollbar-thumb:hover {
-  background: #A10000;
+@keyframes elegant-white-glow {
+  0% {
+    box-shadow: 0 0 2px rgba(255, 255, 255, 0.3),
+    0 0 4px rgba(255, 255, 255, 0.2);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.5),
+    0 0 6px rgba(255, 255, 255, 0.3);
+    transform: scale(1.03);
+  }
+  100% {
+    box-shadow: 0 0 2px rgba(255, 255, 255, 0.3),
+    0 0 4px rgba(255, 255, 255, 0.2);
+    transform: scale(1);
+  }
 }

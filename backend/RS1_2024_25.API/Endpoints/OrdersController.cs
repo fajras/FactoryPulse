@@ -159,7 +159,7 @@ namespace RS1_2024_25.API.Endpoints
 
         [HttpPut("{OrderID}")]
         [Authorize(Roles = "Admin")]
-        public async Task<ActionResult<bool>> UpdateOrder([FromRoute]Guid OrderID, [FromBody] OrderRequest request, CancellationToken cancellationToken)
+        public async Task<ActionResult<OrderResponse>> UpdateOrder([FromRoute]Guid OrderID, [FromBody] OrderRequest request, CancellationToken cancellationToken)
         {
             try
             {
@@ -170,7 +170,6 @@ namespace RS1_2024_25.API.Endpoints
                 var order = await _db.Orders.FindAsync(OrderID, cancellationToken);
                 if (order == null)
                     return NotFound();
-                order.CustomerID = request.CustomerID;
                 order.OrderDate = request.OrderDate;
                 order.DeliveryDate = request.DeliveryDate;
                 order.Status = request.Status;
@@ -180,7 +179,20 @@ namespace RS1_2024_25.API.Endpoints
                 order.LocationID = request.LocationID;
                 _db.Orders.Update(order);
                 await _db.SaveChangesAsync(cancellationToken);
-                return Ok(true);
+                return Ok(new OrderResponse
+                {
+                    CustomerID = order.CustomerID,
+                    OrderDate = order.OrderDate,
+                    DeliveryDate = order.DeliveryDate,
+                    Status = order.Status,
+                    TotalAmount = order.TotalAmount,
+                    IsAssignedToCooperator = order.IsAssignedToCooperator,
+                    AssignedToCooperatorId = order.AssignedToCooperatorId,
+                    LocationID = order.LocationID,
+                    Location = order.Location,
+                    OrderID = order.OrderID,
+                    CustomerName = order.Customer?.CompanyName,
+                });
             }
             catch (OperationCanceledException)
             {

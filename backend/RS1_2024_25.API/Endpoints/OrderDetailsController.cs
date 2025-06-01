@@ -117,7 +117,20 @@ namespace RS1_2024_25.API.Endpoints
                 {
                     return BadRequest("Request is invalid, field validation failed!");
                 }
-                var orderDetail = new OrderDetails
+
+                var orderDetailFind = await _db.OrderDetails
+                    .Where(od => od.OrderID == request.OrderID && od.ProductID == request.ProductID)
+                    .FirstOrDefaultAsync(cancellationToken);
+
+                if (orderDetailFind!=null)
+                {
+                    orderDetailFind.Quantity = request.Quantity;
+                    _db.OrderDetails.Update(orderDetailFind);
+                    await _db.SaveChangesAsync(cancellationToken);
+                    return Ok(true);
+                }
+
+                var orderDetail = new OrderDetails()
                 {
                     ProductID = request.ProductID,
                     OrderID = request.OrderID,

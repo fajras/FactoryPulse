@@ -1,4 +1,4 @@
-import {Component, Inject, OnInit} from '@angular/core';
+import {Component, Inject, LOCALE_ID, OnInit} from '@angular/core';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {
   MAT_DIALOG_DATA,
@@ -19,7 +19,7 @@ import {MyPagedRequest} from '../../../helper/my-paged-request';
 import {MatButton, MatIconButton} from '@angular/material/button';
 import {MatDivider, MatList, MatListItem} from '@angular/material/list';
 import {MatIcon, MatIconModule} from '@angular/material/icon';
-import {NgForOf, NgIf} from '@angular/common';
+import {DatePipe, NgForOf, NgIf} from '@angular/common';
 import {MatError} from '@angular/material/form-field';
 import {MatFormField, MatInput, MatLabel} from '@angular/material/input';
 import {MatOption, MatSelect} from '@angular/material/select';
@@ -71,6 +71,7 @@ import {MatNativeDateModule} from '@angular/material/core';
     MatDatepickerModule,
     MatDialogClose
   ],
+  providers: [DatePipe, {provide: LOCALE_ID, useValue: 'bs-BA'}],
   styleUrls: ['./order-create-dialog.component.css']
 })
 export class OrderCreateDialogComponent implements OnInit {
@@ -98,7 +99,8 @@ export class OrderCreateDialogComponent implements OnInit {
     private audioService: AudioService,
     private orderService: OrderEndpointsService,
     private locationService: LocationService,
-    private orderDetailsService: OrderDetailsEndpointsService
+    private orderDetailsService: OrderDetailsEndpointsService,
+    public datePipe: DatePipe
   ) {
   }
 
@@ -144,16 +146,31 @@ export class OrderCreateDialogComponent implements OnInit {
 
   addOrderDetail(): void {
     const detail: OrderDetailsRequest = {
-      orderID: '',
+      orderID: '', // Assuming this remains empty or is set elsewhere
       productID: this.orderForm.value.productID,
       quantity: this.orderForm.value.quantity
     };
-    this.orderDetails.push(detail);
+
+    const existingDetail = this.orderDetails.find(od =>
+      od.productID === detail.productID
+    );
+
+    if (existingDetail) {
+      existingDetail.quantity += detail.quantity;
+    } else {
+      this.orderDetails.push(detail);
+    }
+
     this.updateTotalAmount();
   }
 
   removeOrderDetail(index: number): void {
-    this.orderDetails.splice(index, 1);
+    const deleted = this.orderDetails.splice(index, 1);
+    if (this.data.Order != undefined || this.data.Order != null)
+      this.orderDetailsService.deleteOrderDetails(this.data.Order?.orderID, deleted[0].productID).subscribe({
+        next: data => {
+        }
+      })
     this.updateTotalAmount();
   }
 
@@ -173,8 +190,8 @@ export class OrderCreateDialogComponent implements OnInit {
     if (this.orderForm.valid && this.orderDetails.length > 0) {
       const newOrder: OrderRequest = {
         orderID: '00000000-0000-0000-0000-000000000000',
-        orderDate: this.orderForm.value.orderDate,
-        deliveryDate: this.orderForm.value.deliveryDate,
+        orderDate: this.datePipe.transform(this.orderForm.value.orderDate, 'yyyy-MM-dd') ?? '2025-1-1',
+        deliveryDate: this.datePipe.transform(this.orderForm.value.deliveryDate, 'yyyy-MM-dd') ?? '2025-1-1',
         status: this.orderForm.value.status,
         isAssignedToCooperator: this.orderForm.value.isAssignedToCooperator,
         totalAmount: this.orderForm.value.totalAmount,
@@ -226,9 +243,6 @@ export class OrderCreateDialogComponent implements OnInit {
   //Loads a data into form if user wants to edit existing data from the table
   editMode(): void {
     this.loadOrder();
-    if (this.orderForm.valid && this.orderDetails.length > 0) {
-
-    }
   }
 
   loadOrder(): void {
@@ -246,8 +260,8 @@ export class OrderCreateDialogComponent implements OnInit {
         next: data => {
           location = data;
           this.orderForm.patchValue({
-            orderDate: this.data.Order?.orderDate,
-            deliveryDate: this.data.Order?.deliveryDate,
+            orderDate: this.datePipe.transform(this.data.Order?.orderDate, 'yyyy-MM-dd'),
+            deliveryDate: this.datePipe.transform(this.data.Order?.deliveryDate, 'yyyy-MM-dd'),
             status: this.data.Order?.status,
             isAssignedToCooperator: this.data.Order?.isAssignedToCooperator,
             cooperator: this.data.Order?.assignedToCooperatorId,
@@ -257,9 +271,56 @@ export class OrderCreateDialogComponent implements OnInit {
             postalCode: location.postalCode,
             stateOrProvince: location.stateOrProvince,
             address: location.address,
+            productID: 1,
+            quantity: 1,
           });
         }
       });
     }
+  }
+
+  saveOrder(): void {
+    const newLocation: LocationDto = {
+      country: this.orderForm.value.country,
+      city: this.orderForm.value.city,
+      address: this.orderForm.value.address,
+      postalCode: this.orderForm.value.postalCode,
+      stateOrProvince: this.orderForm.value.stateOrProvince,
+      locationID: 0
+    }
+
+    const newOrder: OrderRequest = {
+      orderID: '00000000-0000-0000-0000-000000000000',
+      orderDate: this.datePipe.transform(this.orderForm.value.orderDate, 'yyyy-MM-dd') ?? '2025-1-1',
+      deliveryDate: this.datePipe.transform(this.orderForm.value.deliveryDate, 'yyyy-MM-dd') ?? '2025-1-1',
+      status: this.orderForm.value.status,
+      isAssignedToCooperator: this.orderForm.value.isAssignedToCooperator,
+      totalAmount: this.orderForm.value.totalAmount,
+      locationID: 0,
+      customerID: 0,
+      userID: this.data.UserID,
+      assignedToCooperatorId: this.orderForm.value.cooperator
+    };
+
+    this.locationService.createLocation(newLocation).subscribe(
+      {
+        next: data => {
+          newOrder.locationID = data.locationID;
+          if (this.data.Order != undefined || this.data.Order != null)
+            this.orderService.updateOrder(this.data.Order?.orderID, newOrder).subscribe({
+              next: data => {
+                this.orderDetails.forEach((orderDetails: OrderDetailsRequest) => {
+                  orderDetails.orderID = data.orderID;
+                  this.orderDetailsService.createOrderDetails(orderDetails).subscribe({
+                    next: data => {
+                    },
+                  })
+                });
+                this.dialogRef.close();
+              }
+
+            });
+        }
+      });
   }
 }

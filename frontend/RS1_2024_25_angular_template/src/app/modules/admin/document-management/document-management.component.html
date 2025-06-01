@@ -47,10 +47,10 @@
         <th>{{ 'DocumentManagement.UploadDate' | translate }}</th>
         <th>{{ 'DocumentManagement.UploadedBy' | translate }}</th>
         <th>{{ 'DocumentManagement.Status' | translate }}</th>
-        <th>{{ 'DocumentManagement.Page:' | translate }}</th>
-
+        <th></th>
         <th>
           <div class="combo-container">
+            Page
             <select (change)="loadPage($event)" id="PageSelect" style="width: 50px;">
               <option *ngFor="let i of pages" value="{{i}}">{{ i }}</option>
             </select>

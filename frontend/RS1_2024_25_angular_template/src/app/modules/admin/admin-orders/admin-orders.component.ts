@@ -155,42 +155,6 @@ export class AdminOrdersComponent implements OnInit {
     }
   }
 
-  selectUpdateOrder(OrderID: string, order: Order) {
-    this.filteredOrders = [];
-    this.filteredOrders.push(order);
-    this.isEditActive = true;
-  }
-
-  updateOrder(OrderID: string, order: Order) {
-    const orderRequest = {
-      orderID: order.orderID, // must match exactly
-      customerID: order.customerID,
-      orderDate: order.orderDate,
-      deliveryDate: order.deliveryDate,
-      status: Number(order.status),
-      totalAmount: order.totalAmount,
-      isAssignedToCooperator: order.isAssignedToCooperator,
-      assignedToCooperatorId: order.assignedToCooperatorId,
-      locationID: 0,
-      userID: ''
-    };
-
-    this.orderEndpointService.updateOrder(OrderID, orderRequest).subscribe({
-      next: (response) => {
-        this.toastr.success(OrderID + "updated!", "SUCCESS:");
-        this.audioService.playNotificationAudio();
-        this.isEditActive = !this.isEditActive;
-        this.loadOrders(this.currentPage);
-      },
-      error: (err) => {
-        this.toastr.error(err.message, "ERROR:");
-        this.audioService.playErrorAudio();
-        this.isEditActive = !this.isEditActive;
-        this.loadOrders(this.currentPage);
-      }
-    })
-  }
-
   stringToEnum(input: string) {
     return OrderStatus[input as keyof typeof OrderStatus];
   }
@@ -244,10 +208,13 @@ export class AdminOrdersComponent implements OnInit {
 
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-        this.loadOrders(this.currentPage);
-        this.toastr.success('Order created !', "SUCCESS:");
+        if (!isEditMode)
+          this.toastr.success('Order created !', "SUCCESS:");
+        else
+          this.toastr.success('Order updated !', "SUCCESS:");
         this.audioService.playNotificationAudio();
       }
+      this.loadOrders(this.currentPage);
     });
   }
 

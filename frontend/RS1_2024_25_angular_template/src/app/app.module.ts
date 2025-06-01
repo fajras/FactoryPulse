@@ -1,4 +1,4 @@
-import {NgModule} from '@angular/core';
+import {LOCALE_ID, NgModule} from '@angular/core';
 import {BrowserModule} from '@angular/platform-browser';
 import {AppRoutingModule} from './app-routing.module';
 import {AppComponent} from './app.component';
@@ -27,18 +27,22 @@ import {MatButton} from '@angular/material/button';
 import {MatDialogActions, MatDialogClose, MatDialogContent, MatDialogTitle,} from '@angular/material/dialog';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {MatDatepickerModule} from '@angular/material/datepicker';
-import {MatNativeDateModule} from '@angular/material/core';
+import {MAT_DATE_LOCALE, MatNativeDateModule} from '@angular/material/core';
 import {DeleteDialogComponent} from './modules/shared/delete-dialog/delete-dialog.component';
 import {OrderDetailsDialogComponent} from './modules/shared/order-details-dialog/order-details-dialog.component';
 import {
   ProductDescriptionDialogComponent
 } from './modules/shared/product-description-dialog/product-description-dialog.component';
+import {registerLocaleData} from '@angular/common';
+import localeBs from '@angular/common/locales/bs';
 
 initializeApp(environment.firebase);
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18/', '.json');
 }
+
+registerLocaleData(localeBs);
 
 @NgModule({
   declarations: [
@@ -94,6 +98,8 @@ export function HttpLoaderFactory(http: HttpClient) {
       useClass: AuthInterceptor,
       multi: true,
     },
+    {provide: LOCALE_ID, useValue: 'bs-BA'},
+    {provide: MAT_DATE_LOCALE, useValue: 'bs-BA'},
     MyAuthService,
   ],
   bootstrap: [AppComponent],

@@ -18,8 +18,8 @@ export interface Order {
 export interface OrderRequest {
   orderID: string;
   customerID: number;
-  orderDate: Date;
-  deliveryDate: Date;
+  orderDate: string;
+  deliveryDate: string;
   status: OrderStatus;
   totalAmount: number;
   isAssignedToCooperator: boolean;

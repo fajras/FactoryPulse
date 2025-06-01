@@ -85,6 +85,25 @@ namespace FIT_Api_Example.Endpoints
                     return BadRequest("Request is invalid, field validation failed!");
                 }
 
+                var locationFind = await _db.Locations.Where(l => l.Country == request.Country &&
+                l.City == request.City &&
+                l.StateOrProvince == request.StateOrProvince &&
+                l.PostalCode == request.PostalCode &&
+                l.Address == request.Address).FirstOrDefaultAsync(cancellationToken);
+
+                if (locationFind!=null)
+                {
+                    return Ok(new LocationResponse()
+                    {
+                        LocationID = locationFind.LocationID,
+                        Country = locationFind.Country,
+                        City = locationFind.City,
+                        PostalCode = locationFind.PostalCode,
+                        StateOrProvince = locationFind.StateOrProvince,
+                        Address = locationFind.Address
+                    });
+                }
+
                 var location = new Location()
                 {
                     City = request.City,
