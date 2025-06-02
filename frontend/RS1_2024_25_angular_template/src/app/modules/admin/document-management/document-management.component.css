@@ -315,12 +315,11 @@ table.dark-mode tr:hover {
 
 /* Style for the combo box container */
 .combo-container {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  place-items: center;
+  justify-content: center;
   align-items: start;
-  gap: 10px;
   font-family: Arial, sans-serif;
-  width: 50px;
 }
 
 .combo-container option:hover {

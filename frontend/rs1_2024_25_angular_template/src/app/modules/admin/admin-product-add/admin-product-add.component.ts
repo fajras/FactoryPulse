@@ -6,31 +6,32 @@ import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {noWhitespaceValidator} from '../../public/register-user/register-user.component';
 import {ProductService} from '../../../endpoints/product-endpoints/product.service';
 import {Product} from '../../../models/productDto';
-import {Facility, Machine} from '../../../endpoints/facility-endpoint/facility-endpoint.service';
+import {
+  Facility,
+  FacilityEndpointService,
+  Machine
+} from '../../../endpoints/facility-endpoint/facility-endpoint.service';
 import {Base64HandlerService} from '../../../services/Base64Handler-service/base64-handler.service';
 import {Material} from '../../../models/MaterialDto';
 import {AudioService} from '../../../services/Audio-service/audio.service';
-
+import {StorageEndpointService} from '../../../endpoints/storage-endpoints/storage-endpoint.service';
 
 @Component({
   selector: 'app-admin-product-add',
-  standalone: false,
-
   templateUrl: './admin-product-add.component.html',
-  styleUrl: './admin-product-add.component.css'
+  styleUrls: ['./admin-product-add.component.css'],
+  standalone: false
 })
 export class AdminProductAddComponent implements OnInit {
 
   productForm!: FormGroup;
-  machines?: Machine[] = [];
-  facilites?: Facility[] = [];
-  materials?: Material[] = [];
+  machines: Machine[] = [];
+  facilites: Facility[] = [];
+  materials: Material[] = [];
   productImages: string[] = [];
   selectedFileName: string = '';
 
-  private machineApi = 'http://localhost:7000/machines';
   private facilityApi = 'http://localhost:7000/Facilities';
-  private materialApi = 'http://localhost:7000/Material';
 
   constructor(
     private http: HttpClient,
@@ -39,11 +40,11 @@ export class AdminProductAddComponent implements OnInit {
     private fb: FormBuilder,
     private productService: ProductService,
     private base64Handler: Base64HandlerService,
-    private audioService: AudioService
+    private audioService: AudioService,
+    private storeageService: StorageEndpointService,
+    private facilityService: FacilityEndpointService
   ) {
   }
-
-  product?: Product;
 
   ngOnInit(): void {
     this.productForm = this.fb.group({
@@ -55,15 +56,15 @@ export class AdminProductAddComponent implements OnInit {
       process: ['', [Validators.required, noWhitespaceValidator]],
       category: ['', [Validators.required, noWhitespaceValidator]],
       machineID: ['', [Validators.required]],
-      facilityID: ['', [Validators.required]],
+      facilityID: ['', [Validators.required]]
     });
     this.getData();
   }
 
-
   addProduct(): void {
     this.audioService.playClickAudio();
-    this.product = {
+
+    const product: Product = {
       materialID: this.productForm.get('materialID')?.value,
       productName: this.productForm.get('productName')?.value,
       productDescription: this.productForm.get('productDescription')?.value,
@@ -75,28 +76,24 @@ export class AdminProductAddComponent implements OnInit {
       productID: 0,
       machineName: null,
       materialName: null,
-      facilityID: 0
+      facilityID: this.productForm.get('facilityID')?.value
     };
-    console.log(this.product);
 
-    this.productService.createProduct(this.product).subscribe({
-      next: (next: Product) => {
+    this.productService.createProduct(product).subscribe({
+      next: () => {
         this.audioService.playNotificationAudio();
-        this.toastr.success('Product Added: ' + this.product?.productName);
+        this.toastr.success('Product Added: ' + product.productName);
+        this.router.navigate(['admin/admin-products']);
       },
       error: error => {
         this.audioService.playNotificationAudio();
-        this.toastr.error('Failed to add product' + error);
+        this.toastr.error('Failed to add product: ' + error.message);
       }
     });
-
-    this.router.navigate(['admin/admin-products']);
   }
 
-  async ConvertImagesForUpload(event: Event) {
-
+  async ConvertImagesForUpload(event: Event): Promise<void> {
     this.productImages = await this.base64Handler.ConvertArrayToBase64(event);
-    console.log(this.productImages);
   }
 
   goBack(): void {
@@ -104,55 +101,50 @@ export class AdminProductAddComponent implements OnInit {
   }
 
   getData(): void {
-
-    this.http.get<Facility[]>(this.facilityApi + '?AddAuth=true').subscribe({
+    this.facilityService.getFacilities({pageNumber: 1, pageSize: 9999}).subscribe({
       next: (data) => {
-        this.facilites = data;
+        this.facilites = data.dataItems;
       },
-      error: (error) => {
-      }
+      error: (err) => {
+        this.audioService.playErrorAudio();
+        this.toastr.error('Failed to load facilities.', 'Error');
+      },
     });
 
-    this.http.get<Material[]>(this.materialApi + '?AddAuth=true').subscribe({
+    this.storeageService.getMaterials({pageNumber: 1, pageSize: 9999}).subscribe({
       next: (data) => {
-        // Check if `data` is a single object and convert it to an array
-        if (!Array.isArray(data)) {
-          this.materials = [data]; // Wrap the object in an array
-        } else {
-          this.materials = data; // It's already an array
-        }
+        this.materials = data.dataItems;
       },
-      error: (error: any): void => {
-      }
+      error: (err) => {
+        this.audioService.playErrorAudio();
+        this.toastr.error('Failed to load materials.', 'Error');
+      },
     });
+
     this.loadMachines();
   }
 
-  loadMachines() {
-    if (this.productForm.get('facilityID')?.value != '')
-      this.http.get<Machine[]>(this.machineApi + `/${this.productForm.get('facilityID')?.value}?AddAuth=true'`).subscribe({
-        next: (data) => {
-          // Check if `data` is a single object and convert it to an array
-          if (!Array.isArray(data)) {
-            this.machines = [data]; // Wrap the object in an array
-          } else {
-            this.machines = data; // It's already an array
-          }
-        },
-        error: (error: any): void => {
-          this.machines = [];
-        }
-      });
+  loadMachines(): void {
+    const facilityId = this.productForm.get('facilityID')?.value;
+    if (facilityId) {
+      this.facilityService
+        .getMachinesByFacility(facilityId)
+        .subscribe({
+          next: (data) => {
+            this.machines = data;
+          },
+          error: (err) => {
+            this.audioService.playErrorAudio();
+            this.toastr.error('Failed to load machines.', 'Error');
+          },
+        });
+    }
   }
 
   onFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
     if (input.files && input.files.length > 0) {
-      if (input.files.length > 1) {
-        this.selectedFileName = "Multiple files";
-      } else
-        this.selectedFileName = input.files[0].name;
+      this.selectedFileName = input.files.length > 1 ? 'Multiple files' : input.files[0].name;
     }
-
   }
 }

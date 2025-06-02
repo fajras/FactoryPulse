@@ -29,7 +29,7 @@
         <label class="filter-label" [ngClass]="{ 'dark-mode': isDarkMode }" for="orderFilter">Filter</label>
         <div class="combo-container">
           <select id="orderFilter" (change)="loadOrders(currentPage)" [(ngModel)]="orderFilterOption"
-                  style="width: 100px; margin-right:10px">
+                  style="width: 100px; margin-right:10px; padding:10px">
             <option *ngFor="let filter of filters" [value]="filter">
               {{ filter }}
             </option>
@@ -93,6 +93,7 @@
           <th></th>
           <th>
             <div class="combo-container">
+              Page
               <select id="PageSelect" [(ngModel)]="currentPage" style="width: 50px;"
                       (change)="loadOrders(currentPage)">
                 <option value="{{i+1}}" *ngFor="let item of [].constructor(pages); let i = index">{{ i + 1 }}</option>

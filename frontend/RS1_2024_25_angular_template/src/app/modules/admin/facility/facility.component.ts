@@ -108,16 +108,6 @@ export class FacilityListComponent {
     });
   }
 
-  loadPage(event: Event) {
-    console.log((event.target as HTMLSelectElement).value);
-    this.pageNumber = parseInt((event.target as HTMLSelectElement).value, 10);
-    this.loadFacilities();
-  }
-
-  toggleTheme(): void {
-    this.isDarkMode = !this.isDarkMode;
-  }
-
   getLocationDetails(locationID: number): string {
     const location = this.locations.find(
       (loc) => loc.locationID === locationID

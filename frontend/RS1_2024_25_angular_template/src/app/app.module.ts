@@ -104,5 +104,6 @@ registerLocaleData(localeBs);
   ],
   bootstrap: [AppComponent],
 })
+
 export class AppModule {
 }

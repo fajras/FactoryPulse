@@ -108,7 +108,8 @@
     </mat-form-field>
 
     <!-- Add Button -->
-    <button mat-button color="accent" class="mt-2" (click)="addOrderDetail()">
+    <button mat-button color="accent" class="mt-2" [ngClass]="{ 'dark-mode': data.darkMode }"
+            (click)="addOrderDetail()">
       Add Product
     </button>
 
@@ -118,7 +119,8 @@
         <mat-list-item *ngFor="let detail of orderDetails; let i = index">
           <div class="order-detail-item">
             <span>Product: {{ detail.productID }} | Quantity: {{ detail.quantity }}</span>
-            <button mat-icon-button color="warn" (click)="removeOrderDetail(i)">
+            <button mat-icon-button color="warn" [ngClass]="{ 'dark-mode': data.darkMode }"
+                    (click)="removeOrderDetail(i)">
               <mat-icon>delete</mat-icon>
             </button>
           </div>
@@ -143,13 +145,16 @@
 </mat-dialog-content>
 
 <mat-dialog-actions align="end" class="dialog-actions">
-  <button mat-button [mat-dialog-close]="false" (click)="onCancel()">Cancel</button>
-  <button *ngIf="!isEditMode" mat-raised-button [mat-dialog-close]="true" color="primary" (click)="onCreateOrder()"
+  <button mat-button [mat-dialog-close]="false" [ngClass]="{ 'dark-mode': data.darkMode }" (click)="onCancel()">Cancel
+  </button>
+  <button *ngIf="!isEditMode" mat-raised-button [mat-dialog-close]="true" color="primary"
+          [ngClass]="{ 'dark-mode': data.darkMode }" (click)="onCreateOrder()"
           [disabled]="orderForm.invalid">
     Create
   </button>
-  <button *ngIf="isEditMode" mat-raised-button [mat-dialog-close]="true" color="primary" (click)="saveOrder()"
-          [disabled]="orderForm.invalid">
+  <button *ngIf="isEditMode" mat-raised-button [mat-dialog-close]="true" color="primary"
+          [ngClass]="{ 'dark-mode': data.darkMode }" (click)="deleteOrderDetails();saveOrder()"
+          [disabled]="orderForm.invalid || orderDetails.length < 1 || !isChanged">
     Save
   </button>
 </mat-dialog-actions>

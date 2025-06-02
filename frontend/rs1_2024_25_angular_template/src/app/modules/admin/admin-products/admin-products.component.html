@@ -146,12 +146,12 @@
                 </option>
               </select>
             </td>
-            <td *ngIf="TypeProductsCache.get(product.productID)=='input'">
+            <td *ngIf="(TypeProductsCache.get(product.productID)=='input')">
               <input [(ngModel)]="product.machineName"
                      class="form-control-worker"
                      [ngClass]="{ 'dark-mode': isDarkMode }" disabled/>
             </td>
-            <td *ngIf="TypeProductsCache.get(product.productID)=='drop'">
+            <td *ngIf="(TypeProductsCache.get(product.productID)=='drop')">
               <select
                 [(ngModel)]="product.machineID"
                 class="form-control-worker"

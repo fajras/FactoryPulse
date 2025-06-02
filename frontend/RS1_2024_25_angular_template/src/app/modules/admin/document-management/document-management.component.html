@@ -92,7 +92,7 @@
     </table>
     <div *ngIf="dragActivated==true" [ngClass]="{ 'dark-mode': isDarkMode }" class="upload-section">
       <div class="combo-container">
-        <select (change)="OnFileType($event)" id="comboBox" style="width: 200px;">
+        <select (change)="OnFileType($event)" id="comboBox" style="width: 200px;justify-content: center">
           <option disabled selected value="">{{ 'DocumentManagement.SelectOption' | translate }}</option>
           <option value="Invoice">{{ 'DocumentManagement.InvoiceOption' | translate }}</option>
           <option value="Report">{{ 'DocumentManagement.ReportOption' | translate }}</option>

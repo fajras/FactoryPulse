@@ -19,7 +19,7 @@ import {MyPagedRequest} from '../../../helper/my-paged-request';
 import {MatButton, MatIconButton} from '@angular/material/button';
 import {MatDivider, MatList, MatListItem} from '@angular/material/list';
 import {MatIcon, MatIconModule} from '@angular/material/icon';
-import {DatePipe, NgForOf, NgIf} from '@angular/common';
+import {DatePipe, NgClass, NgForOf, NgIf} from '@angular/common';
 import {MatError} from '@angular/material/form-field';
 import {MatFormField, MatInput, MatLabel} from '@angular/material/input';
 import {MatOption, MatSelect} from '@angular/material/select';
@@ -69,7 +69,8 @@ import {MatNativeDateModule} from '@angular/material/core';
     MatNativeDateModule,
     MatIconModule,
     MatDatepickerModule,
-    MatDialogClose
+    MatDialogClose,
+    NgClass
   ],
   providers: [DatePipe, {provide: LOCALE_ID, useValue: 'bs-BA'}],
   styleUrls: ['./order-create-dialog.component.css']
@@ -79,8 +80,10 @@ export class OrderCreateDialogComponent implements OnInit {
   orderForm!: FormGroup;
   isEditMode: boolean = false;
   orderDetails: OrderDetailsRequest[] = [];
+  orderDetailsToDelete: OrderDetailsRequest[] = [];
   Products: ProductGetAll[] = [];
   Cooperators: Cooperator[] = [];
+  isChanged: boolean = false;
   orderStatusArray = Object.keys(OrderStatus).filter(key => isNaN(Number(key)));
 
   constructor(
@@ -161,17 +164,24 @@ export class OrderCreateDialogComponent implements OnInit {
       this.orderDetails.push(detail);
     }
 
+    this.isChanged = true;
     this.updateTotalAmount();
   }
 
   removeOrderDetail(index: number): void {
     const deleted = this.orderDetails.splice(index, 1);
-    if (this.data.Order != undefined || this.data.Order != null)
-      this.orderDetailsService.deleteOrderDetails(this.data.Order?.orderID, deleted[0].productID).subscribe({
-        next: data => {
-        }
-      })
+    this.orderDetailsToDelete.push(deleted[0]);
     this.updateTotalAmount();
+  }
+
+  deleteOrderDetails(): void {
+    this.orderDetailsToDelete.forEach((detail: OrderDetailsRequest) => {
+      if (this.data.Order != undefined || this.data.Order != null)
+        this.orderDetailsService.deleteOrderDetails(this.data.Order?.orderID, detail.productID).subscribe({
+          next: data => {
+          }
+        })
+    });
   }
 
   updateTotalAmount(): void {
