@@ -407,7 +407,7 @@ export class DocumentManagementComponent implements OnInit {
       document.documentName.toLowerCase().includes(documentname.toLowerCase()));
 
     if (this.documentToDownload != null) {
-      this.http.get<AESDto>(`${MyConfig.api_address}/api/AES`).subscribe(
+      this.http.get<AESDto>(`${MyConfig.api_address}/api/AES/${this.user?.id}` + '?AddAuth=true').subscribe(
         {
           next: async (response: AESDto) => {
             this.Key = response.key;

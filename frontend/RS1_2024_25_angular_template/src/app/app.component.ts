@@ -88,7 +88,7 @@ export class AppComponent implements OnInit {
     this.http.post(topicSubscriptionUrl, payload).subscribe({
       next: () => {
         this.toastr.success('Token successfully sent to backend for topic subscription. ' + token, 'SUCCESS');
-        this.audioService.playErrorAudio();
+        this.audioService.playSuccessAudio();
       },
       error: (error) => {
         this.toastr.error('Failed to send token to backend', 'ERROR:');
