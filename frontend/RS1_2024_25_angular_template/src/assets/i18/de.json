@@ -153,6 +153,33 @@
     "Active": "Aktiv",
     "Inactive": "Inaktiv"
   },
+  "Table": {
+    "SupplierName": "Lieferant",
+    "OrderDate": "Bestelldatum",
+    "ExpectedDelivery": "Liefertermin",
+    "Status": "Status",
+    "Actions": "Aktionen",
+    "Material": "Material",
+    "Quantity": "Menge",
+    "UnitPrice": "Stückpreis",
+    "Details": "Details",
+    "Hide": "Verbergen",
+    "Delete": "Löschen"
+  },
+  "Facility": {
+    "FacilityName": "Standortname",
+    "NumberOfWorkers": "Anzahl der Arbeiter",
+    "NumberOfOperations": "Anzahl der Operationen",
+    "Location": "Standort",
+    "AddNewMachine": "Neue Maschine hinzufügen",
+    "MachineName": "Maschinenname",
+    "MachineType": "Maschinentyp",
+    "Save": "Speichern",
+    "Close": "Schließen",
+    "Machines": "Maschinen",
+    "Delete": "Löschen",
+    "SearchPlaceholder": "Nach Standortname suchen..."
+  },
   "SupplierEdit": {
     "EditSupplier": "Lieferanten bearbeiten",
     "SupplierName": "Lieferantenname",

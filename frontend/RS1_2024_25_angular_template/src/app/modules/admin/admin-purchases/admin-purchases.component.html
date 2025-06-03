@@ -44,11 +44,12 @@
         <thead>
           <tr>
             <th>#</th>
-            <th>Supplier Name</th>
-            <th>Order Date</th>
-            <th>Expected Delivery</th>
-            <th>Status</th>
+            <th>{{ "Table.SupplierName" | translate }}</th>
+            <th>{{ "Table.OrderDate" | translate }}</th>
+            <th>{{ "Table.ExpectedDelivery" | translate }}</th>
+            <th>{{ "Table.Status" | translate }}</th>
             <th>
+              {{ "Table.Actions" | translate }}
               <i
                 class="bi bi-plus-circle-fill add-icon"
                 style="margin-left: 50px; cursor: pointer"
@@ -57,8 +58,7 @@
                   'light-icon': !isDarkMode
                 }"
                 (click)="addPurchase()"
-              >
-              </i>
+              ></i>
               <i
                 class="bi bi-lightbulb-fill toggle-theme"
                 style="margin-left: 50px"
@@ -67,8 +67,7 @@
                   'light-icon': !isDarkMode
                 }"
                 (click)="themeService.toggleTheme()"
-              >
-              </i>
+              ></i>
             </th>
           </tr>
         </thead>
@@ -89,14 +88,13 @@
               >
                 {{ order.status | uppercase }}
               </td>
-
               <td>
                 <button
                   class="btn btn-delete ms-2"
                   [disabled]="order.status !== 'created'"
                   (click)="deleteOrder(order.purchaseOrderID)"
                 >
-                  Delete
+                  {{ "Table.Delete" | translate }}
                 </button>
                 <button
                   class="btn btn-secondary ms-2"
@@ -104,8 +102,8 @@
                 >
                   {{
                     expandedOrders.includes(order.purchaseOrderID)
-                      ? "Hide"
-                      : "Details"
+                      ? ("Table.Hide" | translate)
+                      : ("Table.Details" | translate)
                   }}
                 </button>
               </td>
@@ -115,9 +113,9 @@
                 <table class="table table-sm">
                   <thead class="table-light">
                     <tr>
-                      <th>Material</th>
-                      <th>Quantity</th>
-                      <th>Unit Price</th>
+                      <th>{{ "Table.Material" | translate }}</th>
+                      <th>{{ "Table.Quantity" | translate }}</th>
+                      <th>{{ "Table.UnitPrice" | translate }}</th>
                     </tr>
                   </thead>
                   <tbody>

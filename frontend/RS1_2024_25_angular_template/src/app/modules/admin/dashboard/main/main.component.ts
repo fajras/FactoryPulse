@@ -1,15 +1,25 @@
-import {AfterViewChecked, ChangeDetectorRef, Component, OnInit,} from '@angular/core';
-import {DisplayGrid, GridsterConfig, GridsterItem, GridType} from 'angular-gridster2';
-import {TranslateService} from '@ngx-translate/core';
-import {CooperatorService} from '../../../../endpoints/cooperator-endpoints/cooperator.service';
-import {CustomerService} from '../../../../endpoints/customer-endpoints/customer.service';
-import {SupplierService} from '../../../../endpoints/supplier-endpoints/supplier.service';
+import {
+  AfterViewChecked,
+  ChangeDetectorRef,
+  Component,
+  OnInit,
+} from '@angular/core';
+import {
+  DisplayGrid,
+  GridsterConfig,
+  GridsterItem,
+  GridType,
+} from 'angular-gridster2';
+import { TranslateService } from '@ngx-translate/core';
+import { CooperatorService } from '../../../../endpoints/cooperator-endpoints/cooperator.service';
+import { CustomerService } from '../../../../endpoints/customer-endpoints/customer.service';
+import { SupplierService } from '../../../../endpoints/supplier-endpoints/supplier.service';
 import {
   FacilityEndpointService,
   FacilityMachineStat,
 } from '../../../../endpoints/facility-endpoint/facility-endpoint.service';
-import {StorageEndpointService} from '../../../../endpoints/storage-endpoints/storage-endpoint.service';
-import {Chart, registerables} from 'chart.js';
+import { StorageEndpointService } from '../../../../endpoints/storage-endpoints/storage-endpoint.service';
+import { Chart, registerables } from 'chart.js';
 
 Chart.register(...registerables);
 
@@ -90,7 +100,7 @@ export class MainComponent implements OnInit, AfterViewChecked {
               scales: {
                 y: {
                   beginAtZero: true,
-                  ticks: {precision: 0},
+                  ticks: { precision: 0 },
                 },
               },
             },
@@ -135,12 +145,12 @@ export class MainComponent implements OnInit, AfterViewChecked {
           widget.id === 'w1'
             ? 'CustomerCount'
             : widget.id === 'w2'
-              ? 'CooperatorCount'
-              : widget.id === 'w3'
-                ? 'SupplierCount'
-                : widget.id === 'w4'
-                  ? 'LowStockMaterials'
-                  : 'MachinesPerFacility'
+            ? 'CooperatorCount'
+            : widget.id === 'w3'
+            ? 'SupplierCount'
+            : widget.id === 'w4'
+            ? 'LowStockMaterials'
+            : 'MachinesPerFacility'
         }`
       ),
     }));
@@ -178,14 +188,14 @@ export class MainComponent implements OnInit, AfterViewChecked {
     this.options = {
       gridType: GridType.Fit,
       displayGrid: DisplayGrid.None,
-      draggable: {enabled: true},
-      resizable: {enabled: true},
+      draggable: { enabled: true },
+      resizable: { enabled: true },
       pushItems: true,
       swap: true,
       margin: 10,
       outerMargin: false,
-      minCols: 4,
-      minRows: 4,
+      minCols: 6,
+      minRows: 6,
     };
     const saved = localStorage.getItem('dashboard');
     if (saved) {
@@ -268,8 +278,8 @@ export class MainComponent implements OnInit, AfterViewChecked {
         data: id === 'w5' ? value.data : undefined,
         cols: id === 'w4' || id === 'w5' ? 2 : 1,
         rows: id === 'w4' || id === 'w5' ? 2 : 1,
-        x: 0,
-        y: 0,
+        x: undefined as unknown as number,
+        y: undefined as unknown as number,
       };
 
       this.dashboard.push(widget);
@@ -300,7 +310,7 @@ export class MainComponent implements OnInit, AfterViewChecked {
                 scales: {
                   y: {
                     beginAtZero: true,
-                    ticks: {precision: 0},
+                    ticks: { precision: 0 },
                   },
                 },
               },
@@ -351,7 +361,7 @@ export class MainComponent implements OnInit, AfterViewChecked {
               (s: FacilityMachineStat) => s.facilityName
             );
             const data = stats.map((s: FacilityMachineStat) => s.machineCount);
-            this.updateOrAddWidget('w5', {labels, data});
+            this.updateOrAddWidget('w5', { labels, data });
           });
         break;
     }

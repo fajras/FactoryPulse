@@ -33,7 +33,7 @@ export class StorageEndpointService {
   }
 
   createMaterial(data: Material): Observable<Material> {
-    return this.http.post<Material>(this.baseUrl, data);
+    return this.http.post<Material>(`${this.baseUrl}?AddAuth=true`, data);
   }
 
   updateMaterialQuantity(id: number, quantity: number): Observable<void> {
