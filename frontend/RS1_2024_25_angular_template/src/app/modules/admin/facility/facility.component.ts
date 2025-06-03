@@ -1,18 +1,18 @@
-import { Component, HostListener } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Router } from '@angular/router';
-import { AuthService } from '../../../services/auth-services/auth.service';
-import { User } from '../../../models/user.model';
-import { ToastrService } from 'ngx-toastr';
-import { ThemeService } from '../../../services/Theme-service/theme.service';
+import {Component, HostListener} from '@angular/core';
+import {HttpClient} from '@angular/common/http';
+import {Router} from '@angular/router';
+import {AuthService} from '../../../services/auth-services/auth.service';
+import {User} from '../../../models/user.model';
+import {ToastrService} from 'ngx-toastr';
+import {ThemeService} from '../../../services/Theme-service/theme.service';
 import {
   Facility,
   FacilityEndpointService,
-  Machine,
   Location,
+  Machine,
 } from '../../../endpoints/facility-endpoint/facility-endpoint.service';
-import { MyPagedRequest } from '../../../helper/my-paged-request';
-import { AudioService } from '../../../services/Audio-service/audio-service.service';
+import {MyPagedRequest} from '../../../helper/my-paged-request';
+import {AudioService} from '../../../services/Audio-service/audio.service';
 
 @Component({
   selector: 'app-facility',
@@ -46,7 +46,9 @@ export class FacilityListComponent {
     public themeService: ThemeService,
     private facilityService: FacilityEndpointService,
     private audioService: AudioService
-  ) {}
+  ) {
+  }
+
   ngOnInit(): void {
     this.themeService.darkMode$.subscribe((mode: boolean) => {
       this.isDarkMode = mode;
@@ -61,6 +63,7 @@ export class FacilityListComponent {
     });
     this.user = this.authService.getuser();
   }
+
   loadLocations(): void {
     this.http.get<Location[]>(this.locationApi).subscribe({
       next: (data) => {
@@ -85,7 +88,7 @@ export class FacilityListComponent {
   }
 
   loadFacilities(page: number = 1, pageSize: number = 10): void {
-    const request: MyPagedRequest = { pageNumber: page, pageSize: pageSize };
+    const request: MyPagedRequest = {pageNumber: page, pageSize: pageSize};
     this.facilityService.getFacilities(request).subscribe({
       next: (data) => {
         this.facilities = data.dataItems.sort((a, b) =>
@@ -94,7 +97,7 @@ export class FacilityListComponent {
         this.filterFacility = [...this.facilities];
         this.totalItems = data.totalCount;
         this.totalPages = Math.ceil(this.totalItems / pageSize);
-        this.pages = Array.from({ length: this.totalPages }, (_, i) => i + 1);
+        this.pages = Array.from({length: this.totalPages}, (_, i) => i + 1);
         this.selectedSuggestionIndex = -1;
       },
       error: (err) => {
@@ -105,15 +108,6 @@ export class FacilityListComponent {
     });
   }
 
-  loadPage(event: Event) {
-    console.log((event.target as HTMLSelectElement).value);
-    this.pageNumber = parseInt((event.target as HTMLSelectElement).value, 10);
-    this.loadFacilities();
-  }
-
-  toggleTheme(): void {
-    this.isDarkMode = !this.isDarkMode;
-  }
   getLocationDetails(locationID: number): string {
     const location = this.locations.find(
       (loc) => loc.locationID === locationID
@@ -231,11 +225,11 @@ export class FacilityListComponent {
     this.router.navigate(['admin/facility-add']);
   }
 
-  newMachine = { machineName: '', machineType: '' };
+  newMachine = {machineName: '', machineType: ''};
 
   toggleAddMachineForm(facility: Facility): void {
     facility.showAddMachineForm = !facility.showAddMachineForm;
-    this.newMachine = { machineName: '', machineType: '' }; // Reset form
+    this.newMachine = {machineName: '', machineType: ''}; // Reset form
   }
 
   addMachine(facility: Facility): void {
@@ -282,6 +276,7 @@ export class FacilityListComponent {
       },
     });
   }
+
   @HostListener('keydown', ['$event'])
   handleKeydown(event: KeyboardEvent): void {
     if (this.suggestedFacilities.length > 0) {

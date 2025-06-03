@@ -8,9 +8,7 @@ namespace RS1_2024_25.API.Helper.FirebaseNotification
 {
     class FirebaseNotificationSender
     {
-        public static string token {get; set;}
-        public static string topic {get; set;}
-        public static async Task SendNotificationAsync(string title, string body)
+        public static async Task SendNotificationAsync(string topic, string title, string body)
         {
             FirebaseAppInitializer.InitializeFirebaseApp();
 
@@ -20,7 +18,8 @@ namespace RS1_2024_25.API.Helper.FirebaseNotification
                 Notification = new Notification
                 {
                     Title = title,
-                    Body = body
+                    Body = body,
+                    ImageUrl = "https://static.vecteezy.com/system/resources/previews/009/394/760/non_2x/bell-icon-transparent-notification-free-png.png"
                 },
             };
 

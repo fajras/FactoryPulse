@@ -21,6 +21,7 @@ body {
   flex-direction: column;
   align-items: center;
   padding: 20px 0;
+  animation: glow 1.5s infinite alternate;
 }
 
 table {
@@ -30,6 +31,7 @@ table {
   border-radius: 15px;
   overflow: hidden;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  animation: glow 1.5s infinite alternate;
 }
 
 th,
@@ -182,6 +184,7 @@ h2 {
   cursor: pointer;
   transition: background-color 0.3s ease, transform 0.2s ease;
 }
+
 .btn-delete-machines {
   padding: 0.5rem 1rem;
   background-color: #600808;
@@ -191,6 +194,7 @@ h2 {
   cursor: pointer;
   transition: background-color 0.3s ease, transform 0.2s ease;
 }
+
 .btn-edit:hover {
   background-color: #a10000;
   color: #ffffff;
@@ -202,11 +206,13 @@ h2 {
   color: #ffffff;
   transform: scale(1.05);
 }
+
 .btn-delete-machines:hover {
   background-color: #a10000;
   color: #ffffff;
   transform: scale(1.05);
 }
+
 .search-bar {
   margin-top: 100px;
   display: flex;
@@ -285,13 +291,16 @@ table.dark-mode tr:nth-child(even) {
 table.dark-mode tr:nth-child(odd) {
   background-color: #838383;
 }
+
 table.dark-mode tr:hover td {
   color: #660000;
 }
+
 table.dark-mode tr:hover {
   background-color: #777777;
   color: white;
 }
+
 .btn-edit.dark-mode {
   padding: 0.5rem 1rem;
   background-color: #000000;
@@ -301,6 +310,7 @@ table.dark-mode tr:hover {
   cursor: pointer;
   transition: background-color 0.3s ease, transform 0.2s ease;
 }
+
 .form-control-worker {
   width: 90%;
   padding: 0.75rem;
@@ -322,6 +332,7 @@ table.dark-mode tr:hover {
   cursor: pointer;
   transition: background-color 0.3s ease, transform 0.2s ease;
 }
+
 .btn-delete-machines.dark-mode {
   padding: 0.5rem 1rem;
   background-color: #000000;
@@ -331,6 +342,7 @@ table.dark-mode tr:hover {
   cursor: pointer;
   transition: background-color 0.3s ease, transform 0.2s ease;
 }
+
 .btn-edit.dark-mode:hover {
   background-color: #ffffff;
   color: #000000;
@@ -342,11 +354,13 @@ table.dark-mode tr:hover {
   color: #000000;
   transform: scale(1.05);
 }
+
 .btn-delete-machines.dark-mode:hover {
   background-color: #ffffff;
   color: #000000;
   transform: scale(1.05);
 }
+
 .form-control-worker.dark-mode {
   width: 90%;
   padding: 0.75rem;
@@ -358,6 +372,7 @@ table.dark-mode tr:hover {
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
   font-family: "Poppins", sans-serif;
 }
+
 .machine-dropdown {
   position: relative;
   border: 1px solid #ddd;
@@ -424,6 +439,7 @@ table.dark-mode tr:hover {
 .add-icon-machine:hover {
   color: #d4d4d4;
 }
+
 .add-machine-container {
   background-color: #f9f9f9;
   border: 1px solid #ddd;
@@ -432,6 +448,7 @@ table.dark-mode tr:hover {
   margin-top: 10px;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
+
 .add-machine-container.dark-mode {
   background-color: #fa2424;
   border: 1px solid #ddd;
@@ -564,6 +581,7 @@ table.dark-mode .machine-table tr:hover {
 table.dark-mode .machine-table tr:hover td {
   color: #520101;
 }
+
 .machine-table td {
   color: #333;
   transition: background-color 0.3s ease, color 0.3s ease;
@@ -572,11 +590,31 @@ table.dark-mode .machine-table tr:hover td {
 table.dark-mode .machine-table td {
   color: #040404;
 }
+
 .suggestions li.active {
   background-color: #600808;
   color: white;
 }
+
 .invalid-field {
   border: 2px solid red !important;
   background-color: rgba(255, 0, 0, 0.1);
+}
+
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.6), 0 0 10px rgba(255, 0, 0, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.9), 0 0 30px rgba(255, 0, 0, 0.9);
+  }
+}
+
+@keyframes dark-glow {
+  0% {
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.6), 0 0 10px rgba(255, 255, 255, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.9), 0 0 30px rgba(255, 255, 255, 0.9);
+  }
 }

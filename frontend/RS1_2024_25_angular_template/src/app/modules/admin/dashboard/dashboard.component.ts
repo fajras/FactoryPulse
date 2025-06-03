@@ -1,10 +1,10 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { User } from '../../../models/user.model';
-import { AuthService } from '../../../services/auth-services/auth.service';
-import { Router } from '@angular/router';
-import { HttpClient } from '@angular/common/http';
-import { AudioService } from '../../../services/Audio-service/audio-service.service';
-import { DashboardService } from '../../../services/dashboard.service';
+import {Component, inject, OnInit} from '@angular/core';
+import {User} from '../../../models/user.model';
+import {AuthService} from '../../../services/auth-services/auth.service';
+import {Router} from '@angular/router';
+import {HttpClient} from '@angular/common/http';
+import {DashboardService} from '../../../services/dashboard.service';
+import {AudioService} from '../../../services/Audio-service/audio.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -16,12 +16,15 @@ import { DashboardService } from '../../../services/dashboard.service';
 export class DashboardComponent implements OnInit {
   user?: User;
   store = inject(DashboardService);
+
   constructor(
     private authService: AuthService,
     private router: Router,
     private http: HttpClient,
     private audioService: AudioService
-  ) {}
+  ) {
+  }
+
   currentStep = 1;
 
   ngOnInit(): void {

@@ -1,16 +1,15 @@
-import { Component, HostListener } from '@angular/core';
-import { User } from '../../../models/user.model';
-import { AuthService } from '../../../services/auth-services/auth.service';
-import { Router } from '@angular/router';
-import { HttpClient } from '@angular/common/http';
-import { ToastrService } from 'ngx-toastr';
-import { ThemeService } from '../../../services/Theme-service/theme.service';
-import { CooperatorService } from '../../../endpoints/cooperator-endpoints/cooperator.service';
-import { Cooperator } from '../../../models/cooperator.model';
-import { AudioService } from '../../../services/Audio-service/audio-service.service';
-import { finalize, tap } from 'rxjs/operators';
-import { DocumentDto } from '../../../models/documentDto';
-import { MyPagedRequest } from '../../../helper/my-paged-request';
+import {Component, HostListener} from '@angular/core';
+import {User} from '../../../models/user.model';
+import {AuthService} from '../../../services/auth-services/auth.service';
+import {Router} from '@angular/router';
+import {HttpClient} from '@angular/common/http';
+import {ToastrService} from 'ngx-toastr';
+import {ThemeService} from '../../../services/Theme-service/theme.service';
+import {CooperatorService} from '../../../endpoints/cooperator-endpoints/cooperator.service';
+import {Cooperator} from '../../../models/cooperator.model';
+import {MyPagedRequest} from '../../../helper/my-paged-request';
+import {AudioService} from '../../../services/Audio-service/audio.service';
+
 @Component({
   selector: 'app-cooperator-list',
   templateUrl: './cooperator-list.component.html',
@@ -40,7 +39,8 @@ export class CooperatorListComponent {
     public themeService: ThemeService,
     private cooperatorService: CooperatorService,
     private audioService: AudioService
-  ) {}
+  ) {
+  }
 
   ngOnInit(): void {
     this.themeService.darkMode$.subscribe((mode: boolean) => {
@@ -55,6 +55,7 @@ export class CooperatorListComponent {
     });
     this.user = this.authService.getuser();
   }
+
   toggleTheme(): void {
     this.isDarkMode = !this.isDarkMode;
   }
@@ -72,7 +73,7 @@ export class CooperatorListComponent {
   }
 
   loadCooperators(page: number = 1, pageSize: number = 10): void {
-    const request: MyPagedRequest = { pageNumber: page, pageSize: pageSize };
+    const request: MyPagedRequest = {pageNumber: page, pageSize: pageSize};
     this.cooperatorService.getCooperators(request).subscribe({
       next: (data) => {
         this.cooperators = data.dataItems.sort((a, b) =>
@@ -81,7 +82,7 @@ export class CooperatorListComponent {
 
         this.totalItems = data.totalCount;
         this.totalPages = Math.ceil(this.totalItems / 10);
-        this.pages = Array.from({ length: this.totalPages }, (_, i) => i + 1);
+        this.pages = Array.from({length: this.totalPages}, (_, i) => i + 1);
 
         this.filteredCooperator = [...this.cooperators];
         this.suggestedCooperator = [];

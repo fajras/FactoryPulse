@@ -1,21 +1,23 @@
-import { Component, HostListener } from '@angular/core';
-import { User } from '../../../models/user.model';
-import { AuthService } from '../../../services/auth-services/auth.service';
-import { Router } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
-import { ThemeService } from '../../../services/Theme-service/theme.service';
-import { SupplierService } from '../../../endpoints/supplier-endpoints/supplier.service';
-import { Supplier } from '../../../models/supplier.model';
-import { MyPagedRequest } from '../../../helper/my-paged-request';
-import { AudioService } from '../../../services/Audio-service/audio-service.service';
-import { Subject } from 'rxjs';
-import { debounceTime, map } from 'rxjs/operators';
-import { HttpClient } from '@angular/common/http';
+import {Component, HostListener} from '@angular/core';
+import {User} from '../../../models/user.model';
+import {AuthService} from '../../../services/auth-services/auth.service';
+import {Router} from '@angular/router';
+import {ToastrService} from 'ngx-toastr';
+import {ThemeService} from '../../../services/Theme-service/theme.service';
+import {SupplierService} from '../../../endpoints/supplier-endpoints/supplier.service';
+import {Supplier} from '../../../models/supplier.model';
+import {MyPagedRequest} from '../../../helper/my-paged-request';
+import {Subject} from 'rxjs';
+import {debounceTime, map} from 'rxjs/operators';
+import {HttpClient} from '@angular/common/http';
+import {AudioService} from '../../../services/Audio-service/audio.service';
+
 export interface Location {
   locationID: number;
   country: string;
   city: string;
 }
+
 @Component({
   selector: 'app-supplier-list',
   templateUrl: './supplier-list.component.html',
@@ -45,8 +47,11 @@ export class SupplierListComponent {
     private supplierService: SupplierService,
     private audioService: AudioService,
     private http: HttpClient
-  ) {}
+  ) {
+  }
+
   isDarkMode: boolean = false;
+
   ngOnInit(): void {
     this.themeService.darkMode$.subscribe((mode: boolean) => {
       this.isDarkMode = mode;
@@ -79,8 +84,9 @@ export class SupplierListComponent {
       this.router.navigate(['admin/dashboard']);
     }
   }
+
   loadSuppliers(page: number = 1, pageSize: number = 10): void {
-    const request: MyPagedRequest = { pageNumber: page, pageSize: pageSize };
+    const request: MyPagedRequest = {pageNumber: page, pageSize: pageSize};
     this.supplierService.getSuppliers(request).subscribe({
       next: (data) => {
         this.suppliers = data.dataItems.sort((a, b) =>
@@ -89,7 +95,7 @@ export class SupplierListComponent {
         this.filteredSuppliers = [...this.suppliers];
         this.totalItems = data.totalCount;
         this.totalPages = Math.ceil(this.totalItems / pageSize);
-        this.pages = Array.from({ length: this.totalPages }, (_, i) => i + 1);
+        this.pages = Array.from({length: this.totalPages}, (_, i) => i + 1);
         this.selectedSuggestionIndex = -1;
       },
       error: (err) => {
@@ -99,6 +105,7 @@ export class SupplierListComponent {
       },
     });
   }
+
   loadPage(event: Event) {
     console.log((event.target as HTMLSelectElement).value);
     this.pageNumber = parseInt((event.target as HTMLSelectElement).value, 10);
@@ -108,6 +115,7 @@ export class SupplierListComponent {
   toggleTheme(): void {
     this.isDarkMode = !this.isDarkMode;
   }
+
   editSupplier(supplierId: number): void {
     this.router.navigate(['admin/supplier-edit', supplierId]);
   }
@@ -162,6 +170,7 @@ export class SupplierListComponent {
       },
     });
   }
+
   @HostListener('keydown', ['$event'])
   handleKeydown(event: KeyboardEvent): void {
     if (this.suggestedSuppliers.length > 0) {

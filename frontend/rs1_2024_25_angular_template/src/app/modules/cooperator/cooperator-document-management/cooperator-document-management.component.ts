@@ -34,7 +34,7 @@ export class CooperatorDocumentManagementComponent implements OnInit {
 
   //LoginVar
   user?: User;
-  UserRole: string = '';
+  UserRole: string = "";
 
   //TABLE VARS / FILTERS ------>
   isDarkMode: boolean = false;
@@ -232,15 +232,17 @@ export class CooperatorDocumentManagementComponent implements OnInit {
 
   //Getovanje fajlova iz baze podataka
   getDocuments(): void {
-    this.documentService
-      .getDocuments(this.pageNumber, this.pageSize, this.UserRole)
-      .subscribe({
-        next: (response: any) => {
+    this.documentService.getDocuments({
+      pageNumber: this.pageNumber,
+      pageSize: this.pageSize,
+      Role: this.UserRole
+    }).subscribe(
+      {
+        next: (response) => {
           // Safeguard: Ensure response.documents is an array
-          if (Array.isArray(response.documentArray)) {
-            this.documents = response.documentArray.sort(
-              (a: DocumentDto, b: DocumentDto) =>
-                a.documentName.localeCompare(b.documentName)
+          if (Array.isArray(response.dataItems)) {
+            this.documents = response.dataItems.sort((a: DocumentDto, b: DocumentDto) =>
+              a.documentName.localeCompare(b.documentName)
             );
             this.filteredDocuments = [...this.documents];
           } else {
@@ -250,9 +252,9 @@ export class CooperatorDocumentManagementComponent implements OnInit {
             this.documents = []; // Set an empty array in case of error
           }
 
-          this.totalItems = response.totalDocuments;
-          this.totalPages = Math.ceil(this.totalItems / 10);
-          this.pages = Array.from({ length: this.totalPages }, (_, i) => i + 1);
+          this.totalItems = response.totalCount;
+          this.totalPages = response.totalPages;
+          this.pages = Array.from({length: this.totalPages}, (_, i) => i + 1);
 
           this.suggestedDocument = [];
           this.selectedSuggestionIndex = -1;
@@ -419,7 +421,7 @@ export class CooperatorDocumentManagementComponent implements OnInit {
 
   DownloadSelectedFile(documentname: string): void {
     this.playClickAudio();
-    let base64Text: string = '';
+    let base64Text: string = "";
     this.documentToDownload = this.documents.filter((document: DocumentDto) =>
       document.documentName.toLowerCase().includes(documentname.toLowerCase())
     );

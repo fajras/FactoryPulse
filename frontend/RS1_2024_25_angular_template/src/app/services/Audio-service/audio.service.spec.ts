@@ -1,6 +1,6 @@
-import { TestBed } from '@angular/core/testing';
+import {TestBed} from '@angular/core/testing';
 
-import { AudioServiceService } from './audio-service.service';
+import {AudioServiceService} from './audio.service';
 
 describe('AudioServiceService', () => {
   let service: AudioServiceService;

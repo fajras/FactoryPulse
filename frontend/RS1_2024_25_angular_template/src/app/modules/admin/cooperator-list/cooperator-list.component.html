@@ -70,70 +70,71 @@
         [ngClass]="{ 'dark-mode': isDarkMode }"
       >
         <thead>
-          <tr style="background-color: #600808; color: #ffffff">
-            <th>#</th>
-            <th>{{ "CooperatorList.CooperatorName" | translate }}</th>
-            <th>{{ "CooperatorList.IDNumber" | translate }}</th>
-            <th>{{ "CooperatorList.FirstName" | translate }}</th>
-            <th>{{ "CooperatorList.LastName" | translate }}</th>
-            <th>{{ "CooperatorList.Email" | translate }}</th>
-            <th>{{ "CooperatorList.PhoneNumber" | translate }}</th>
-            <th>
-              <div class="combo-container">
-                <select
-                  id="PageSelect"
-                  style="width: 50px"
-                  (change)="loadPage($event)"
-                >
-                  <option value="{{ i }}" *ngFor="let i of pages">
-                    {{ i }}
-                  </option>
-                </select>
-              </div>
-            </th>
-            <th>
-              <i
-                class="bi bi-lightbulb-fill toggle-theme"
-                style="margin-left: 50px"
-                [ngClass]="{
+        <tr style="background-color: #600808; color: #ffffff">
+          <th>#</th>
+          <th>{{ "CooperatorList.CooperatorName" | translate }}</th>
+          <th>{{ "CooperatorList.IDNumber" | translate }}</th>
+          <th>{{ "CooperatorList.FirstName" | translate }}</th>
+          <th>{{ "CooperatorList.LastName" | translate }}</th>
+          <th>{{ "CooperatorList.Email" | translate }}</th>
+          <th>{{ "CooperatorList.PhoneNumber" | translate }}</th>
+          <th>
+            <div class="combo-container">
+              Page
+              <select
+                id="PageSelect"
+                style="width: 50px"
+                (change)="loadPage($event)"
+              >
+                <option value="{{ i }}" *ngFor="let i of pages">
+                  {{ i }}
+                </option>
+              </select>
+            </div>
+          </th>
+          <th>
+            <i
+              class="bi bi-lightbulb-fill toggle-theme"
+              style="margin-left: 50px"
+              [ngClass]="{
                   'dark-icon': isDarkMode,
                   'light-icon': !isDarkMode
                 }"
-                (click)="themeService.toggleTheme()"
-              >
-              </i>
-            </th>
-          </tr>
+              (click)="themeService.toggleTheme()"
+            >
+            </i>
+          </th>
+        </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let cooperator of filteredCooperator; let i = index">
-            <td>{{ i + 1 }}</td>
-            <td>{{ cooperator.cooperatorName }}</td>
-            <td>{{ cooperator.cooperatorIdNumber }}</td>
-            <td>{{ cooperator.firstName }}</td>
-            <td>{{ cooperator.lastName }}</td>
-            <td>{{ cooperator.email }}</td>
-            <td>{{ cooperator.phoneNumber }}</td>
+        <tr *ngFor="let cooperator of filteredCooperator; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ cooperator.cooperatorName }}</td>
+          <td>{{ cooperator.cooperatorIdNumber }}</td>
+          <td>{{ cooperator.firstName }}</td>
+          <td>{{ cooperator.lastName }}</td>
+          <td>{{ cooperator.email }}</td>
+          <td>{{ cooperator.phoneNumber }}</td>
 
-            <td>
-              <button
-                class="btn btn-edit"
-                [ngClass]="{ 'dark-mode': isDarkMode }"
-                (click)="editCooperator(cooperator.id)"
-              >
-                {{ "CooperatorList.Edit" | translate }}
-              </button>
-            </td>
-            <td>
-              <button
-                class="btn btn-delete ms-2"
-                [ngClass]="{ 'dark-mode': isDarkMode }"
-                (click)="deleteCooperator(cooperator.id)"
-              >
-                {{ "CooperatorList.Delete" | translate }}
-              </button>
-            </td>
-          </tr>
+          <td>
+            <button
+              class="btn btn-edit"
+              [ngClass]="{ 'dark-mode': isDarkMode }"
+              (click)="editCooperator(cooperator.id)"
+            >
+              {{ "CooperatorList.Edit" | translate }}
+            </button>
+          </td>
+          <td>
+            <button
+              class="btn btn-delete ms-2"
+              [ngClass]="{ 'dark-mode': isDarkMode }"
+              (click)="deleteCooperator(cooperator.id)"
+            >
+              {{ "CooperatorList.Delete" | translate }}
+            </button>
+          </td>
+        </tr>
         </tbody>
       </table>
     </main>

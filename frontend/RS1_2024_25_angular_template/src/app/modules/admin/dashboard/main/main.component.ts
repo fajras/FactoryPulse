@@ -1,34 +1,20 @@
-import {
-  AfterViewChecked,
-  ChangeDetectorRef,
-  Component,
-  ElementRef,
-  inject,
-  OnInit,
-  ViewChild,
-} from '@angular/core';
-import { GridsterConfig, GridsterItem } from 'angular-gridster2';
-import { GridType, DisplayGrid } from 'angular-gridster2';
-import { TranslateService } from '@ngx-translate/core';
-import { CooperatorService } from '../../../../endpoints/cooperator-endpoints/cooperator.service';
-import { CustomerService } from '../../../../endpoints/customer-endpoints/customer.service';
-import { SupplierService } from '../../../../endpoints/supplier-endpoints/supplier.service';
+import {AfterViewChecked, ChangeDetectorRef, Component, OnInit,} from '@angular/core';
+import {DisplayGrid, GridsterConfig, GridsterItem, GridType} from 'angular-gridster2';
+import {TranslateService} from '@ngx-translate/core';
+import {CooperatorService} from '../../../../endpoints/cooperator-endpoints/cooperator.service';
+import {CustomerService} from '../../../../endpoints/customer-endpoints/customer.service';
+import {SupplierService} from '../../../../endpoints/supplier-endpoints/supplier.service';
 import {
   FacilityEndpointService,
   FacilityMachineStat,
 } from '../../../../endpoints/facility-endpoint/facility-endpoint.service';
-import { StorageEndpointService } from '../../../../endpoints/storage-endpoints/storage-endpoint.service';
-import { provideCharts } from 'ng2-charts';
-import { bootstrapApplication } from '@angular/platform-browser';
-import { AppComponent } from '../../../../app.component';
-import { Chart, registerables } from 'chart.js';
+import {StorageEndpointService} from '../../../../endpoints/storage-endpoints/storage-endpoint.service';
+import {Chart, registerables} from 'chart.js';
 
 Chart.register(...registerables);
 
 type WidgetType = 'text' | 'chart' | 'table';
-bootstrapApplication(AppComponent, {
-  providers: [provideCharts()],
-});
+
 interface WidgetDefinition {
   id: string;
   name: string;
@@ -40,6 +26,7 @@ interface CustomWidget extends GridsterItem {
   type: WidgetType;
   name: string;
 }
+
 @Component({
   selector: 'app-main',
   templateUrl: './main.component.html',
@@ -60,6 +47,7 @@ export class MainComponent implements OnInit, AfterViewChecked {
       this.updateTranslatedNames();
     });
   }
+
   drawnCharts: Set<string> = new Set();
   options!: GridsterConfig;
   showDropdown = false;
@@ -70,6 +58,7 @@ export class MainComponent implements OnInit, AfterViewChecked {
   > = [];
 
   availableWidgets: WidgetType[] = ['text', 'chart', 'table'];
+
   ngAfterViewChecked(): void {
     for (let item of this.dashboard) {
       if (
@@ -101,7 +90,7 @@ export class MainComponent implements OnInit, AfterViewChecked {
               scales: {
                 y: {
                   beginAtZero: true,
-                  ticks: { precision: 0 },
+                  ticks: {precision: 0},
                 },
               },
             },
@@ -146,12 +135,12 @@ export class MainComponent implements OnInit, AfterViewChecked {
           widget.id === 'w1'
             ? 'CustomerCount'
             : widget.id === 'w2'
-            ? 'CooperatorCount'
-            : widget.id === 'w3'
-            ? 'SupplierCount'
-            : widget.id === 'w4'
-            ? 'LowStockMaterials'
-            : 'MachinesPerFacility'
+              ? 'CooperatorCount'
+              : widget.id === 'w3'
+                ? 'SupplierCount'
+                : widget.id === 'w4'
+                  ? 'LowStockMaterials'
+                  : 'MachinesPerFacility'
         }`
       ),
     }));
@@ -189,8 +178,8 @@ export class MainComponent implements OnInit, AfterViewChecked {
     this.options = {
       gridType: GridType.Fit,
       displayGrid: DisplayGrid.None,
-      draggable: { enabled: true },
-      resizable: { enabled: true },
+      draggable: {enabled: true},
+      resizable: {enabled: true},
       pushItems: true,
       swap: true,
       margin: 10,
@@ -239,6 +228,7 @@ export class MainComponent implements OnInit, AfterViewChecked {
         });
     }
   }
+
   updateOrAddWidget(id: string, value: any): void {
     const index = this.dashboard.findIndex((w) => w.id === id);
     const nameMap: Record<string, string> = {
@@ -310,7 +300,7 @@ export class MainComponent implements OnInit, AfterViewChecked {
                 scales: {
                   y: {
                     beginAtZero: true,
-                    ticks: { precision: 0 },
+                    ticks: {precision: 0},
                   },
                 },
               },
@@ -361,7 +351,7 @@ export class MainComponent implements OnInit, AfterViewChecked {
               (s: FacilityMachineStat) => s.facilityName
             );
             const data = stats.map((s: FacilityMachineStat) => s.machineCount);
-            this.updateOrAddWidget('w5', { labels, data });
+            this.updateOrAddWidget('w5', {labels, data});
           });
         break;
     }

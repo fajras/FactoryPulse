@@ -1,10 +1,10 @@
-import { Component } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Router } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
-import { FacilityEndpointService } from '../../../endpoints/facility-endpoint/facility-endpoint.service';
-import { LocationService } from '../../../endpoints/location-endpoints/location.service';
-import { AudioService } from '../../../services/Audio-service/audio-service.service';
+import {Component} from '@angular/core';
+import {HttpClient} from '@angular/common/http';
+import {Router} from '@angular/router';
+import {ToastrService} from 'ngx-toastr';
+import {FacilityEndpointService} from '../../../endpoints/facility-endpoint/facility-endpoint.service';
+import {AudioService} from '../../../services/Audio-service/audio.service';
+
 @Component({
   selector: 'app-add-facility',
   templateUrl: './facility-add.component.html',
@@ -35,9 +35,11 @@ export class FacilityAddComponent {
     private toastr: ToastrService,
     private facilityService: FacilityEndpointService,
     private audioService: AudioService
-  ) {}
+  ) {
+  }
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+  }
 
   addFacilityAndLocation(): void {
     this.http
@@ -71,6 +73,7 @@ export class FacilityAddComponent {
   goBack(): void {
     this.router.navigate(['admin/dashboard']);
   }
+
   goBackOnce(): void {
     this.router.navigate(['admin/facility']);
   }

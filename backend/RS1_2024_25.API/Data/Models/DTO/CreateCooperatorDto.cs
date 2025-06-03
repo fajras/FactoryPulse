@@ -2,7 +2,7 @@
 {
     public class CreateCooperatorDto : CreateUserDto
     {
-        public string CompanyName { get; set; }
+        public string CooperatorName { get; set; }
         public string CooperatorIdNumber { get; set; }
     }
 }

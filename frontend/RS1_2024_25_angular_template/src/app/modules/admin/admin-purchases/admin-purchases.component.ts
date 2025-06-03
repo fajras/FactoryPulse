@@ -1,21 +1,14 @@
-import { HttpClient } from '@angular/common/http';
-import { Component, HostListener, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
-import { ThemeService } from '../../../services/Theme-service/theme.service';
-import { ToastrService } from 'ngx-toastr';
+import {Component, OnInit} from '@angular/core';
+import {Router} from '@angular/router';
+import {ThemeService} from '../../../services/Theme-service/theme.service';
+import {ToastrService} from 'ngx-toastr';
+import {User} from '../../../models/user.model';
+import {AuthService} from '../../../services/auth-services/auth.service';
 import {
-  Facility,
-  FacilityEndpointService,
-} from '../../../endpoints/facility-endpoint/facility-endpoint.service';
-import { User } from '../../../models/user.model';
-import { AudioService } from '../../../services/Audio-service/audio-service.service';
-import { AuthService } from '../../../services/auth-services/auth.service';
-import {
-  PurchaseOrder,
   PurchaseOrderGetDto,
   PurchaseOrderService,
 } from '../../../endpoints/purchase-order-endpoints/purchaseorder.service';
-import { Subject } from 'rxjs';
+import {AudioService} from '../../../services/Audio-service/audio.service';
 
 @Component({
   selector: 'app-admin-purchases',
@@ -34,6 +27,7 @@ export class AdminPurchasesComponent implements OnInit {
   allOrders: PurchaseOrderGetDto[] = [];
   expandedOrders: number[] = [];
   filteredOrders: any;
+
   constructor(
     private authService: AuthService,
     private router: Router,
@@ -41,7 +35,8 @@ export class AdminPurchasesComponent implements OnInit {
     public themeService: ThemeService,
     private purchaseService: PurchaseOrderService,
     private audioService: AudioService
-  ) {}
+  ) {
+  }
 
   ngOnInit(): void {
     this.themeService.darkMode$.subscribe((mode) => (this.isDarkMode = mode));

@@ -1,15 +1,14 @@
-import { Component, HostListener } from '@angular/core';
-import { User } from '../../../models/user.model';
-import { AuthService } from '../../../services/auth-services/auth.service';
-import { Router } from '@angular/router';
-import { HttpClient } from '@angular/common/http';
-import { ToastrService } from 'ngx-toastr';
-import { FormsModule } from '@angular/forms';
-import { ThemeService } from '../../../services/Theme-service/theme.service';
-import { CustomerService } from '../../../endpoints/customer-endpoints/customer.service';
-import { Customer } from '../../../models/customer.model';
-import { MyPagedRequest } from '../../../helper/my-paged-request';
-import { AudioService } from '../../../services/Audio-service/audio-service.service';
+import {Component, HostListener} from '@angular/core';
+import {User} from '../../../models/user.model';
+import {AuthService} from '../../../services/auth-services/auth.service';
+import {Router} from '@angular/router';
+import {HttpClient} from '@angular/common/http';
+import {ToastrService} from 'ngx-toastr';
+import {ThemeService} from '../../../services/Theme-service/theme.service';
+import {CustomerService} from '../../../endpoints/customer-endpoints/customer.service';
+import {Customer} from '../../../models/customer.model';
+import {MyPagedRequest} from '../../../helper/my-paged-request';
+import {AudioService} from '../../../services/Audio-service/audio.service';
 
 @Component({
   selector: 'app-customer-list',
@@ -39,8 +38,11 @@ export class CustomerListComponent {
     public themeService: ThemeService,
     private customerService: CustomerService,
     private audioService: AudioService
-  ) {}
+  ) {
+  }
+
   isDarkMode: boolean = false;
+
   ngOnInit(): void {
     this.themeService.darkMode$.subscribe((mode: boolean) => {
       this.isDarkMode = mode;
@@ -68,7 +70,7 @@ export class CustomerListComponent {
   }
 
   loadCustomers(page: number = 1, pageSize: number = 10): void {
-    const request: MyPagedRequest = { pageNumber: page, pageSize: pageSize };
+    const request: MyPagedRequest = {pageNumber: page, pageSize: pageSize};
     this.customerService.getCustomers(request).subscribe({
       next: (data) => {
         this.customers = data.dataItems.sort((a, b) =>
@@ -77,7 +79,7 @@ export class CustomerListComponent {
         this.filteredCustomers = [...this.customers];
         this.totalItems = data.totalCount;
         this.totalPages = Math.ceil(this.totalItems / pageSize);
-        this.pages = Array.from({ length: this.totalPages }, (_, i) => i + 1);
+        this.pages = Array.from({length: this.totalPages}, (_, i) => i + 1);
         this.selectedSuggestionIndex = -1;
       },
       error: (err) => {
@@ -87,14 +89,17 @@ export class CustomerListComponent {
       },
     });
   }
+
   loadPage(event: Event) {
     console.log((event.target as HTMLSelectElement).value);
     this.pageNumber = parseInt((event.target as HTMLSelectElement).value, 10);
     this.loadCustomers();
   }
+
   toggleTheme(): void {
     this.isDarkMode = !this.isDarkMode;
   }
+
   editCustomer(customerId: number): void {
     this.router.navigate(['admin/customer-edit', customerId]);
   }

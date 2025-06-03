@@ -1,15 +1,12 @@
-import { Component, HostListener } from '@angular/core';
-import { User } from '../../../models/user.model';
-import { AuthService } from '../../../services/auth-services/auth.service';
-import { Router } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
-import {
-  Worker,
-  WorkerService,
-} from '../../../endpoints/worker-endpoint/worker-endpoint.service';
-import { ThemeService } from '../../../services/Theme-service/theme.service';
-import { MyPagedRequest } from '../../../helper/my-paged-request';
-import { AudioService } from '../../../services/Audio-service/audio-service.service';
+import {Component, HostListener} from '@angular/core';
+import {User} from '../../../models/user.model';
+import {AuthService} from '../../../services/auth-services/auth.service';
+import {Router} from '@angular/router';
+import {ToastrService} from 'ngx-toastr';
+import {Worker, WorkerService,} from '../../../endpoints/worker-endpoint/worker-endpoint.service';
+import {ThemeService} from '../../../services/Theme-service/theme.service';
+import {MyPagedRequest} from '../../../helper/my-paged-request';
+import {AudioService} from '../../../services/Audio-service/audio.service';
 
 @Component({
   selector: 'app-worker-list',
@@ -39,7 +36,8 @@ export class WorkerListComponent {
     public themeService: ThemeService,
     private workerService: WorkerService,
     private audioService: AudioService
-  ) {}
+  ) {
+  }
 
   ngOnInit(): void {
     this.themeService.darkMode$.subscribe((mode) => {
@@ -67,7 +65,7 @@ export class WorkerListComponent {
   }
 
   loadWorkers(page: number = 1, pageSize: number = 10): void {
-    const request: MyPagedRequest = { pageNumber: page, pageSize: pageSize };
+    const request: MyPagedRequest = {pageNumber: page, pageSize: pageSize};
     this.workerService.getAllWorkers(request).subscribe({
       next: (data) => {
         this.workers = data.dataItems.sort((a, b) =>
@@ -76,7 +74,7 @@ export class WorkerListComponent {
         this.filteredWorkers = [...this.workers];
         this.totalItems = data.totalCount;
         this.totalPages = Math.ceil(this.totalItems / pageSize);
-        this.pages = Array.from({ length: this.totalPages }, (_, i) => i + 1);
+        this.pages = Array.from({length: this.totalPages}, (_, i) => i + 1);
         this.selectedSuggestionIndex = -1;
       },
       error: (err) => {
@@ -85,6 +83,7 @@ export class WorkerListComponent {
       },
     });
   }
+
   loadPage(event: Event) {
     console.log((event.target as HTMLSelectElement).value);
     this.pageNumber = parseInt((event.target as HTMLSelectElement).value, 10);

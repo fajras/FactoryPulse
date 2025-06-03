@@ -60,69 +60,70 @@
         [ngClass]="{ 'dark-mode': isDarkMode }"
       >
         <thead>
-          <tr style="background-color: #600808; color: #ffffff">
-            <th>#</th>
-            <th>{{ "SupplierList.SupplierName" | translate }}</th>
-            <th>{{ "SupplierList.IDNumber" | translate }}</th>
-            <th>{{ "SupplierList.FirstName" | translate }}</th>
-            <th>{{ "SupplierList.LastName" | translate }}</th>
-            <th>{{ "SupplierList.Email" | translate }}</th>
-            <th>{{ "SupplierList.PhoneNumber" | translate }}</th>
-            <th>
-              <div class="combo-container">
-                <select
-                  id="PageSelect"
-                  style="width: 50px"
-                  (change)="loadPage($event)"
-                >
-                  <option value="{{ i }}" *ngFor="let i of pages">
-                    {{ i }}
-                  </option>
-                </select>
-              </div>
-            </th>
-            <th>
-              <i
-                class="bi bi-lightbulb-fill toggle-theme"
-                style="margin-left: 50px"
-                [ngClass]="{
+        <tr style="background-color: #600808; color: #ffffff">
+          <th>#</th>
+          <th>{{ "SupplierList.SupplierName" | translate }}</th>
+          <th>{{ "SupplierList.IDNumber" | translate }}</th>
+          <th>{{ "SupplierList.FirstName" | translate }}</th>
+          <th>{{ "SupplierList.LastName" | translate }}</th>
+          <th>{{ "SupplierList.Email" | translate }}</th>
+          <th>{{ "SupplierList.PhoneNumber" | translate }}</th>
+          <th>
+            <div class="combo-container">
+              Page
+              <select
+                id="PageSelect"
+                style="width: 50px"
+                (change)="loadPage($event)"
+              >
+                <option value="{{ i }}" *ngFor="let i of pages">
+                  {{ i }}
+                </option>
+              </select>
+            </div>
+          </th>
+          <th>
+            <i
+              class="bi bi-lightbulb-fill toggle-theme"
+              style="margin-left: 50px"
+              [ngClass]="{
                   'dark-icon': isDarkMode,
                   'light-icon': !isDarkMode
                 }"
-                (click)="themeService.toggleTheme()"
-              >
-              </i>
-            </th>
-          </tr>
+              (click)="themeService.toggleTheme()"
+            >
+            </i>
+          </th>
+        </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let supplier of filteredSuppliers; let i = index">
-            <td>{{ i + 1 }}</td>
-            <td>{{ supplier.supplierName }}</td>
-            <td>{{ supplier.supplierIdNumber }}</td>
-            <td>{{ supplier.firstName }}</td>
-            <td>{{ supplier.lastName }}</td>
-            <td>{{ supplier.email }}</td>
-            <td>{{ supplier.phoneNumber }}</td>
-            <td>
-              <button
-                class="btn btn-edit"
-                [ngClass]="{ 'dark-mode': isDarkMode }"
-                (click)="editSupplier(supplier.id)"
-              >
-                {{ "SupplierList.Edit" | translate }}
-              </button>
-            </td>
-            <td>
-              <button
-                class="btn btn-delete ms-2"
-                [ngClass]="{ 'dark-mode': isDarkMode }"
-                (click)="deleteSupplier(supplier.id)"
-              >
-                {{ "SupplierList.Delete" | translate }}
-              </button>
-            </td>
-          </tr>
+        <tr *ngFor="let supplier of filteredSuppliers; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ supplier.supplierName }}</td>
+          <td>{{ supplier.supplierIdNumber }}</td>
+          <td>{{ supplier.firstName }}</td>
+          <td>{{ supplier.lastName }}</td>
+          <td>{{ supplier.email }}</td>
+          <td>{{ supplier.phoneNumber }}</td>
+          <td>
+            <button
+              class="btn btn-edit"
+              [ngClass]="{ 'dark-mode': isDarkMode }"
+              (click)="editSupplier(supplier.id)"
+            >
+              {{ "SupplierList.Edit" | translate }}
+            </button>
+          </td>
+          <td>
+            <button
+              class="btn btn-delete ms-2"
+              [ngClass]="{ 'dark-mode': isDarkMode }"
+              (click)="deleteSupplier(supplier.id)"
+            >
+              {{ "SupplierList.Delete" | translate }}
+            </button>
+          </td>
+        </tr>
         </tbody>
       </table>
       <div *ngIf="filteredSuppliers.length === 0" class="text-danger mt-3">

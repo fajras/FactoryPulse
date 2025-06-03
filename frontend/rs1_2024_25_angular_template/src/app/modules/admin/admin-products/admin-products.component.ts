@@ -5,16 +5,23 @@ import {ToastrService} from 'ngx-toastr';
 import {Product} from '../../../models/productDto';
 import {debounceTime, distinctUntilChanged} from 'rxjs';
 import {Router} from '@angular/router';
-import {AudioService} from '../../../services/Audio-service/audio-service.service';
+import {AudioService} from '../../../services/Audio-service/audio.service';
 import {ProductService} from '../../../endpoints/product-endpoints/product.service';
-import {OwlOptions} from 'ngx-owl-carousel-o';
 import {animate, state, style, transition, trigger} from '@angular/animations';
 import {Material} from '../../../models/MaterialDto';
 import {HttpClient} from '@angular/common/http';
-import {Facility, Machine} from '../../../endpoints/facility-endpoint/facility-endpoint.service';
+import {
+  Facility,
+  FacilityEndpointService,
+  Machine
+} from '../../../endpoints/facility-endpoint/facility-endpoint.service';
 import {ThemeService} from '../../../services/Theme-service/theme.service';
 import {MatDialog} from '@angular/material/dialog';
-import {ProductDescriptionDialogComponent} from '../../product-description-dialog/product-description-dialog.component';
+import {
+  ProductDescriptionDialogComponent
+} from '../../shared/product-description-dialog/product-description-dialog.component';
+import {ProductImages} from '../../../models/productImagesDto';
+import {StorageEndpointService} from '../../../endpoints/storage-endpoints/storage-endpoint.service';
 
 
 @Component({
@@ -25,12 +32,12 @@ import {ProductDescriptionDialogComponent} from '../../product-description-dialo
   styleUrl: './admin-products.component.css',
   animations: [
     trigger('fadeInOut', [
-      state('void', style({ opacity: 0 })), // Initial state
+      state('void', style({opacity: 0})), // Initial state
       transition(':enter', [
-        animate('500ms ease-in', style({ opacity: 1 })) // Fade in
+        animate('500ms ease-in', style({opacity: 1})) // Fade in
       ]),
       transition(':leave', [
-        animate('500ms ease-out', style({ opacity: 0 })) // Fade out
+        animate('500ms ease-out', style({opacity: 0})) // Fade out
       ])
     ])
   ]
@@ -48,34 +55,33 @@ export class AdminProductsComponent implements OnInit {
   productClicked: boolean = false;
   searchQuery: string = '';
   user?: User;
-  pages: number=0;
+  pages: number = 0;
   currentPage: number = 1;
-  totalCount: number=0;
+  totalCount: number = 0;
   currentStep = 1;
-  productClickedObj: Product = {productID: 0 ,
+  productClickedObj: Product = {
+    productID: 0,
     productDescription: '',
     productName: '',
     productImages: [],
-    machineName:'',
-    materialName:'',
-    machineID:0,
-    category:'',
-    process:'',
-    materialID:0,
-    unitPrice:0,
-    facilityID:0
+    machineName: '',
+    materialName: '',
+    machineID: 0,
+    category: '',
+    process: '',
+    materialID: 0,
+    unitPrice: 0,
+    facilityID: 0
   };
 
-  private materialApi = 'http://localhost:7000/Material';
   private machineApi = 'http://localhost:7000/Machines/facility';
-  private facilityApi = 'http://localhost:7000/Facilities';
   facilites: Facility[] = [];
-  materials:Material[] = [];
+  materials: Material[] = [];
   machines: Machine[] = [];
 
 
-  public MachinesCache = new Map<number,Machine[]>();
-  public TypeProductsCache = new Map<number,string>();
+  public MachinesCache = new Map<number, Machine[]>();
+  public TypeProductsCache = new Map<number, string>();
 
   constructor(
     private http: HttpClient,
@@ -85,11 +91,13 @@ export class AdminProductsComponent implements OnInit {
     public themeService: ThemeService,
     public audioService: AudioService,
     private productService: ProductService,
+    private storeageService: StorageEndpointService,
+    private facilityService: FacilityEndpointService
   ) {
   }
 
   ngOnInit(): void {
-    this.themeService.darkMode$.subscribe((mode : boolean) => {
+    this.themeService.darkMode$.subscribe((mode: boolean) => {
       this.isDarkMode = mode;
     });
 
@@ -119,18 +127,23 @@ export class AdminProductsComponent implements OnInit {
     }
   }
 
-  loadProducts(_pageNumber: number=1,_pageSize:number=5,status: boolean = false): void {
-    this.productService.getProducts({Status: status,pageNumber:_pageNumber,pageSize: _pageSize}).subscribe({
-      next: (data ) => {
+  loadProducts(_pageNumber: number = 1, _pageSize: number = 5, status: boolean = false): void {
+    this.productService.getProducts({Status: status, pageNumber: _pageNumber, pageSize: _pageSize}).subscribe({
+      next: (data) => {
+        if (data.dataItems.length == 0) {
+          if (this.currentPage > 1)
+            this.currentPage = this.currentPage - 1;
+          this.loadProducts();
+        }
         this.products = data.dataItems.sort((a: Product, b: Product) =>
           a.productName.localeCompare(b.productName)
         );
         this.filterProducts = [...this.products];
         this.selectedSuggestionIndex = -1;
-        this.pages=data.totalPages;
+        this.pages = data.totalPages;
         this.totalCount = data.totalCount;
-        data.dataItems.forEach((product:Product)   => {
-          this.TypeProductsCache.set(product.productID,'input');
+        data.dataItems.forEach((product: Product) => {
+          this.TypeProductsCache.set(product.productID, 'input');
         });
       },
       error: (err) => {
@@ -176,12 +189,12 @@ export class AdminProductsComponent implements OnInit {
   deleteProduct(productID: number): void {
     this.audioService.playClickAudio();
     this.productService.deleteProduct(productID).subscribe({
-      next: (data:boolean) => {
+      next: (data: boolean) => {
         this.products = this.products.filter(s => s.productID !== productID);
         this.filterProducts = this.filterProducts.filter(s => s.productID !== productID);
         this.audioService.playNotificationAudio();
         this.toastr.success('Product deleted successfully.', 'Success');
-        this.productClicked=false;
+        this.productClicked = false;
       },
       error: (err) => {
         this.audioService.playNotificationAudio();
@@ -240,117 +253,69 @@ export class AdminProductsComponent implements OnInit {
   }
 
   loadImages(ProductID: number): void {
-    this.productClicked=true;
-    console.log("Product Clicked: ", ProductID);
-    console.log("Product lenght",this.products.length);
+    this.productClicked = true;
     this.productImages = [];
     let product = this.products.filter(p => p.productID == ProductID)[0];
-    this.productClickedObj =product;
-      let images = product.productImages;
+    this.productClickedObj = product;
+    let images = product.productImages;
     for (let i = 0; i < images.length; i++) {
       let image: ProductImages = {
         src: 'data:image;base64,' + images[i],
         title: product.productName,
         alt: product.productDescription,
-        id: String(i+1),
+        id: String(i + 1),
       };
       this.productImages.push(image);
     }
   }
-  customOptions: OwlOptions
-    = {
-    loop: true,
-    mouseDrag: true,
-    touchDrag: true,
-    pullDrag: true,
-    dots: false,
-    navSpeed: 700,
-    navText: ['<<', '>>'],
-    responsive: {
-      0: {
-        items: 1
-      },
-      400: {
-        items: this.loadItems(400)
-      },
-      740: {
-        items: this.loadItems(740)
-      },
-      940: {
-        items: this.loadItems(940)
-      }
-    },
-    nav: true
-  }
 
-  loadItems(pixels:number) : number
-  {
-    if (this.productImages.length > 1)
-    {
-      if(pixels==400)
-      {
-        return 2;
-      }
-      if(pixels==740)
-      {
-        if(this.productImages.length >=3)
-          return 3;
-      }
-      if(pixels==940)
-      {
-        if(this.productImages.length >=4)
-          return this.productImages.length;
-      }
-    }
-    return 1;
-  }
 
-  loadMaterials()
-  {
-    this.http.get<Material[]>(this.materialApi + '?AddAuth=true').subscribe({
-      next: (data : Material[]) => {
-        // Check if `data` is a single object and convert it to an array
-          this.materials = data; // Wrap the object in an array
-      },
-      error: (error: any): void => {
-      }
-    });
-  }
-
-  loadFacilities() : void
-  {
-    this.http.get<Facility[]>(this.facilityApi + '?AddAuth=true').subscribe({
+  loadMaterials() {
+    this.storeageService.getMaterials({pageNumber: 1, pageSize: 9999}).subscribe({
       next: (data) => {
-        this.facilites= data;
+        this.materials = data.dataItems;
       },
-      error: (error) => {
-      }
+      error: (err) => {
+        this.audioService.playErrorAudio();
+        this.toastr.error('Failed to load materials.', 'Error');
+      },
     });
   }
 
-  loadMachines(facilityID:number) : void
-  {
+  loadFacilities(): void {
+    this.facilityService.getFacilities({pageNumber: 1, pageSize: 9999}).subscribe({
+      next: (data) => {
+        this.facilites = data.dataItems;
+      },
+      error: (err) => {
+        this.audioService.playErrorAudio();
+        this.toastr.error('Failed to load facilities.', 'Error');
+      },
+    });
+  }
+
+  loadMachines(facilityID: number): void {
     this.http.get<Machine[]>(this.machineApi + `/${facilityID}?AddAuth=true'`).subscribe({
       next: (data) => {
         // Check if `data` is a single object and convert it to an array
         if (!Array.isArray(data)) {
           //this.machines = [data]; // Wrap the object in an array
-          this.MachinesCache.set(facilityID,[data]);
+          this.MachinesCache.set(facilityID, [data]);
         } else {
           //this.machines = data; // It's already an array
-          this.MachinesCache.set(facilityID,data);
+          this.MachinesCache.set(facilityID, data);
         }
       },
       error: (error: any): void => {
-        this.machines= [];
+        this.machines = [];
       }
     });
   }
 
-  openDialog(productImages: ProductImages[], productName:string, productDescription:string, darkMode:boolean) {
+  openDialog(productImages: ProductImages[], productName: string, productDescription: string, darkMode: boolean) {
     const dialogRef = this.dialog.open(ProductDescriptionDialogComponent, {
       width: '600px',
-      data: { images: productImages, productName: productName, productDescription: productDescription,darkMode }, // Pass images as data
+      data: {images: productImages, productName: productName, productDescription: productDescription, darkMode}, // Pass images as data
     });
 
     dialogRef.afterClosed().subscribe(result => {
@@ -359,11 +324,3 @@ export class AdminProductsComponent implements OnInit {
   }
 
 }
-export interface ProductImages
-{
-  src: string;
-  id:string;
-  alt: string;
-  title:string;
-}
-

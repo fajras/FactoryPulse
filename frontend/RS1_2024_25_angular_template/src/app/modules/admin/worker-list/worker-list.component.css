@@ -11,6 +11,7 @@ body {
   background: url("/assets/img/bodyBack.jpg") center center no-repeat;
   background-size: cover;
 }
+
 .suggestions.dark-mode {
   position: absolute;
   top: 100%;
@@ -26,6 +27,7 @@ body {
   z-index: 1000;
   box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
 }
+
 .side-nav {
   width: 13%;
   min-width: 230px;
@@ -35,6 +37,7 @@ body {
   flex-direction: column;
   align-items: center;
   padding: 20px 0;
+  animation: glow 1.5s infinite alternate;
 }
 
 table {
@@ -44,6 +47,7 @@ table {
   border-radius: 15px;
   overflow: hidden;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  animation: glow 1.5s infinite alternate;
 }
 
 th,
@@ -273,6 +277,7 @@ table.dark-mode {
   background-color: #333333;
   color: #ffffff;
   border: 1px solid #444444;
+  animation: dark-glow 1.5s infinite alternate;
 }
 
 table.dark-mode th {
@@ -287,13 +292,16 @@ table.dark-mode tr:nth-child(even) {
 table.dark-mode tr:nth-child(odd) {
   background-color: #838383;
 }
+
 table.dark-mode tr:hover td {
   color: #ffffff;
 }
+
 table.dark-mode tr:hover {
   background-color: #777777;
   color: white;
 }
+
 .btn-edit.dark-mode {
   padding: 0.5rem 1rem;
   background-color: #000000;
@@ -303,6 +311,7 @@ table.dark-mode tr:hover {
   cursor: pointer;
   transition: background-color 0.3s ease, transform 0.2s ease;
 }
+
 .form-control-worker {
   width: 90%;
   padding: 0.75rem;
@@ -336,6 +345,7 @@ table.dark-mode tr:hover {
   color: #000000;
   transform: scale(1.05);
 }
+
 .form-control-worker.dark-mode {
   width: 90%;
   padding: 0.75rem;
@@ -347,6 +357,7 @@ table.dark-mode tr:hover {
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
   font-family: "Poppins", sans-serif;
 }
+
 .suggestions li.active {
   background-color: #600808;
   color: white;
@@ -355,4 +366,68 @@ table.dark-mode tr:hover {
 .invalid-input {
   border: 2px solid red !important;
   background-color: #ffe5e5;
+}
+
+/* Style for the combo box container */
+.combo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 10px;
+  font-family: Arial, sans-serif;
+  width: 50px;
+}
+
+.combo-container option:hover {
+  box-shadow: 0 0 10px 100px #A10000 inset;
+}
+
+/* Style for the select element */
+.combo-container select {
+  color: #333;
+  background: linear-gradient(145deg, #ffffff, #f0f0f0);
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1), -2px -2px 6px rgba(255, 255, 255, 0.5);
+  transition: all 0.3s ease-in-out;
+  appearance: none;
+  cursor: pointer;
+  text-align: center;
+  animation: elegant-white-glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.6), 0 0 10px rgba(255, 0, 0, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.9), 0 0 30px rgba(255, 0, 0, 0.9);
+  }
+}
+
+@keyframes dark-glow {
+  0% {
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.6), 0 0 10px rgba(255, 255, 255, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.9), 0 0 30px rgba(255, 255, 255, 0.9);
+  }
+}
+
+@keyframes elegant-white-glow {
+  0% {
+    box-shadow: 0 0 2px rgba(255, 255, 255, 0.3),
+    0 0 4px rgba(255, 255, 255, 0.2);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.5),
+    0 0 6px rgba(255, 255, 255, 0.3);
+    transform: scale(1.03);
+  }
+  100% {
+    box-shadow: 0 0 2px rgba(255, 255, 255, 0.3),
+    0 0 4px rgba(255, 255, 255, 0.2);
+    transform: scale(1);
+  }
 }

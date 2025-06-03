@@ -1,9 +1,9 @@
-import { Component } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import { HttpClient } from '@angular/common/http';
-import { ToastrService } from 'ngx-toastr';
-import { CustomerService } from '../../../endpoints/customer-endpoints/customer.service';
-import { AudioService } from '../../../services/Audio-service/audio-service.service';
+import {Component} from '@angular/core';
+import {ActivatedRoute, Router} from '@angular/router';
+import {HttpClient} from '@angular/common/http';
+import {ToastrService} from 'ngx-toastr';
+import {CustomerService} from '../../../endpoints/customer-endpoints/customer.service';
+import {AudioService} from '../../../services/Audio-service/audio.service';
 
 @Component({
   selector: 'app-customer-edit',
@@ -21,7 +21,8 @@ export class CustomerEditComponent {
     private toastr: ToastrService,
     private customerService: CustomerService,
     private audioService: AudioService
-  ) {}
+  ) {
+  }
 
   ngOnInit(): void {
     const id = this.route.snapshot.params['id'];

@@ -1,10 +1,10 @@
-import { Component } from '@angular/core';
-import { Router } from '@angular/router';
-import { AuthService } from '../../../services/auth-services/auth.service';
-import { CookieService } from 'ngx-cookie-service';
-import { LoginRequest } from '../../../models/login-request.model';
-import { LoginResponse } from '../../../models/login-response';
-import { AudioService } from '../../../services/Audio-service/audio-service.service';
+import {Component} from '@angular/core';
+import {Router} from '@angular/router';
+import {AuthService} from '../../../services/auth-services/auth.service';
+import {CookieService} from 'ngx-cookie-service';
+import {LoginRequest} from '../../../models/login-request.model';
+import {LoginResponse} from '../../../models/login-response';
+import {AudioService} from '../../../services/Audio-service/audio.service';
 
 // Role-specific routes mapping
 const RoleRoutes: { [key: string]: string } = {
@@ -114,6 +114,7 @@ export class LoginComponent {
       this.errorMessage.password = 'Please try again later.';
     }
   }
+
   private redirectToDashboard(role: string): void {
     // Split roles in case of multiple roles
     const rolesArray = role.split(',').map((r) => r.trim().toLowerCase());

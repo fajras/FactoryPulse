@@ -28,8 +28,8 @@ export class CooperatorService {
     return this.http.get<Cooperator>(`${this.baseUrl}/${id}?AddAuth=true`);
   }
 
-  createCooperator(data: CreateCooperatorDto): Observable<Cooperator> {
-    return this.http.post<Cooperator>(`${this.baseUrl}`, data);
+  createCooperator(data: CreateCooperatorDto): Observable<void> {
+    return this.http.post<void>(`${this.baseUrl}`, data);
   }
 
   updateCooperator(id: number, data: Cooperator): Observable<Cooperator> {

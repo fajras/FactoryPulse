@@ -1,13 +1,13 @@
-import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
+import {Component, OnInit} from '@angular/core';
+import {Router} from '@angular/router';
+import {ToastrService} from 'ngx-toastr';
 import {
-  PurchaseOrderService,
   CreatePurchaseOrderDto,
+  PurchaseOrderService,
 } from '../../../endpoints/purchase-order-endpoints/purchaseorder.service';
-import { SupplierService } from '../../../endpoints/supplier-endpoints/supplier.service';
-import { AudioService } from '../../../services/Audio-service/audio-service.service';
-import { SupplierName } from '../../../models/supplier.model';
+import {SupplierService} from '../../../endpoints/supplier-endpoints/supplier.service';
+import {SupplierName} from '../../../models/supplier.model';
+import {AudioService} from '../../../services/Audio-service/audio.service';
 
 @Component({
   selector: 'app-purchase-add',
@@ -32,7 +32,8 @@ export class PurchaseAddComponent implements OnInit {
     private toastr: ToastrService,
     private router: Router,
     private audioService: AudioService
-  ) {}
+  ) {
+  }
 
   ngOnInit(): void {
     this.loadSuppliers();

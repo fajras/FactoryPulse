@@ -25,7 +25,6 @@ public class ApplicationDbContext : DbContext
     public DbSet<Document> Documents { get; set; }
     public DbSet<ProductImage> ProductImages { get; set; }
 
-
     public DbSet<Worker> Workers { get; set; }
 
 
@@ -88,7 +87,7 @@ public class ApplicationDbContext : DbContext
             .HasPrecision(18, 2);
 
         modelBuilder.Entity<Document>().HasKey(d => new {d.ID });
-        modelBuilder.Entity<OrderDetails>().HasKey(d => new { d.OrderDetailID, d.ProductID });
+        modelBuilder.Entity<OrderDetails>().HasKey(d => new { d.OrderID,d.ProductID});
         modelBuilder.Entity<PurchaseOrderDetails>().HasKey(d => new { d.OrderDetailID });
 
         modelBuilder.Entity<Role>().HasData(

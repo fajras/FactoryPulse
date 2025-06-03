@@ -97,7 +97,7 @@ namespace RS1_2024_25.API.Endpoints
                     IdentityUserId = identityUser.Id
 
                 },
-                CooperatorName = cooperatorDto.CompanyName,
+                CooperatorName = cooperatorDto.CooperatorName,
                 CooperatorIdNumber = cooperatorDto.CooperatorIdNumber,
 
             };

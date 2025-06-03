@@ -1,9 +1,8 @@
-import { Component } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import { HttpClient } from '@angular/common/http';
-import { ToastrService } from 'ngx-toastr';
-import { CooperatorService } from '../../../endpoints/cooperator-endpoints/cooperator.service';
-import { AudioService } from '../../../services/Audio-service/audio-service.service';
+import {Component} from '@angular/core';
+import {ActivatedRoute, Router} from '@angular/router';
+import {ToastrService} from 'ngx-toastr';
+import {CooperatorService} from '../../../endpoints/cooperator-endpoints/cooperator.service';
+import {AudioService} from '../../../services/Audio-service/audio.service';
 
 @Component({
   selector: 'app-cooperator-edit',
@@ -20,7 +19,8 @@ export class CooperatorEditComponent {
     private toastr: ToastrService,
     private cooperatorService: CooperatorService,
     private audioService: AudioService
-  ) {}
+  ) {
+  }
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.params['id']);
