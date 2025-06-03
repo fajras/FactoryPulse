@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Data.Models.DTO;
 using RS1_2024_25.API.Data.Repositories;
+using RS1_2024_25.API.Helper;
 using RS1_2024_25.API.Repositories.Interface;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,20 +24,22 @@ namespace RS1_2024_25.API.Controllers
 
         [HttpGet]
         [Authorize(Roles = "Admin")]
-
-        public async Task<ActionResult<IEnumerable<FacilityDto>>> GetAll()
+        public async Task<ActionResult<IEnumerable<FacilityDto>>> GetAll([FromQuery] MyPagedRequest request, CancellationToken cancellationToken = default)
         {
-            var facilities = await _repository.GetAllAsync();
-            var result = facilities.Select(f => new GetFacilityDto
-            {
-                FacilityID=f.FacilityID,
-                FacilityName = f.FacilityName,
-                NumberOfWorkers = f.NumberOfWorkers,
-                LocationID = f.LocationID,
-                NumberOfOperations = f.NumberOfOperations
-            });
+            var query = _repository.GetAllAsync()
+               .Select(f => new GetFacilityDto
+               {
+                   FacilityID = f.FacilityID,
+                   FacilityName = f.FacilityName,
+                   NumberOfWorkers = f.NumberOfWorkers,
+                   LocationID = f.LocationID,
+                   NumberOfOperations = f.NumberOfOperations
+               });
+
+            var result = await MyPagedList<GetFacilityDto>.CreateAsync(query, request, cancellationToken);
             return Ok(result);
         }
+
 
         [HttpGet("{id}")]
         [Authorize(Roles = "Admin")]

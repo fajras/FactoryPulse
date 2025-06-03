@@ -8,21 +8,16 @@ namespace RS1_2024_25.API.Data.Models.Domain
     {
         [Key]
         public int UserID { get; set; } 
-
         public string FirstName { get; set; }
         public string LastName { get; set; }
         public string Email { get; set; }
         public string PasswordHash { get; set; }
-
         [ForeignKey(nameof(Role))]
         public int RoleID { get; set; } 
-
         public string PhoneNumber { get; set; }
         public bool Status { get; set; } 
-
         [ForeignKey(nameof(Location))]
         public int LocationID { get; set; }
-
         [JsonIgnore]
         public Supplier? Supplier { get; set; }
         [JsonIgnore]
@@ -30,7 +25,6 @@ namespace RS1_2024_25.API.Data.Models.Domain
         [JsonIgnore]
         public Customer? Customer { get; set; }
 
-
-
+        public string IdentityUserId { get; set; }
     }
 }

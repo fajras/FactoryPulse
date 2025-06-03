@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using RS1_2024_25.API.Data;
 using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Data.Models.DTO;
+using RS1_2024_25.API.Helper;
 using RS1_2024_25.API.Repositories.Implementation;
 using RS1_2024_25.API.Repositories.Interface;
 using System.Collections.Generic;
@@ -29,27 +30,27 @@ namespace RS1_2024_25.API.Endpoints
             this.passwordHasher = passwordHasher;
         }
 
-        
+
         [HttpGet]
         [Authorize(Roles = "Admin")]
-
-        public async Task<ActionResult<IEnumerable<WorkerDto>>> GetAllWorkers( )
+        public async Task<ActionResult<IEnumerable<WorkerDto>>> GetAllWorkers([FromQuery] MyPagedRequest request, CancellationToken cancellationToken = default)
         {
-            var workers = await workerRepository.GetAllWorkersAsync();
+            var query = workerRepository.GetAllWorkersAsync()
+               .Select(worker => new GetAllWorkersDto
+               {
+                   WorkerID = worker.WorkerID,
+                   UserID = worker.UserID,
+                   FirstName = worker.User.FirstName,
+                   LastName = worker.User.LastName,
+                   Email = worker.User.Email,
+                   PhoneNumber = worker.User.PhoneNumber,
+                   Position = worker.Position
+               });
 
-            var workerDtos = workers.Select(worker => new GetAllWorkersDto
-            {
-                WorkerID = worker.WorkerID,
-                UserID=worker.UserID,
-                FirstName = worker.User?.FirstName,
-                LastName = worker.User?.LastName,
-                Email = worker.User?.Email,
-                PhoneNumber = worker.User?.PhoneNumber,
-                Position = worker.Position
-            }).ToList();
-
-            return Ok(workerDtos);
+            var result = await MyPagedList<GetAllWorkersDto>.CreateAsync(query, request, cancellationToken);
+            return Ok(result);
         }
+
 
         [HttpGet("{id}")]
         [Authorize(Roles = "Admin")]
@@ -85,13 +86,31 @@ namespace RS1_2024_25.API.Endpoints
 
         public async Task<ActionResult<Worker>> CreateWorker([FromBody] CreateWorkerDto workerDto)
         {
-           
-            var user = new IdentityUser
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            var existingUser = await userManager.FindByEmailAsync(workerDto.Email.Trim());
+            if (existingUser != null)
             {
-                UserName = $"{workerDto.FirstName}.{workerDto.LastName}",
+                return BadRequest(new { message = "Email already exists." });
+            }
+
+            var baseUsername = $"{workerDto.FirstName}.{workerDto.LastName}".ToLower().Replace(" ", "");
+            string uniqueUsername = baseUsername;
+            int counter = 1;
+
+            while (await userManager.FindByNameAsync(uniqueUsername) != null)
+            {
+                uniqueUsername = $"{baseUsername}{counter}";
+                counter++;
+            }
+ 
+            var identityUser = new IdentityUser
+            {
+                UserName = uniqueUsername,
                 Email = workerDto.Email?.Trim()
             };
-            var identityResult = await userManager.CreateAsync(user, workerDto.Password);
+            var identityResult = await userManager.CreateAsync(identityUser, workerDto.Password);
 
             if (!identityResult.Succeeded)
             {
@@ -99,7 +118,7 @@ namespace RS1_2024_25.API.Endpoints
             }
 
           
-            identityResult = await userManager.AddToRoleAsync(user, "Worker");
+            identityResult = await userManager.AddToRoleAsync(identityUser, "Worker");
             if (!identityResult.Succeeded)
             {
                 return BadRequest(identityResult.Errors);
@@ -116,7 +135,9 @@ namespace RS1_2024_25.API.Endpoints
                     RoleID = workerDto.RoleID,
                     PhoneNumber = workerDto.PhoneNumber,
                     Status = workerDto.Status,
-                    LocationID = workerDto.LocationID
+                    LocationID = workerDto.LocationID,
+                    IdentityUserId = identityUser.Id
+
                 },
                 Position = workerDto.Position,
                 

@@ -1,12 +1,15 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Data.Models.DTO;
+using RS1_2024_25.API.Helper;
 using RS1_2024_25.API.Repositories.Implementation;
 using RS1_2024_25.API.Repositories.Interface;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Claims;
 using System.Threading.Tasks;
 
 namespace RS1_2024_25.API.Endpoints
@@ -18,6 +21,7 @@ namespace RS1_2024_25.API.Endpoints
         private readonly ISupplierRepository supplierRepository;
         private readonly UserManager<IdentityUser> userManager;
         private readonly IPasswordHasher<User> passwordHasher;
+        private readonly IUserRepository userRepository;
 
         public SupplierController(
             ISupplierRepository supplierRepository,
@@ -33,30 +37,24 @@ namespace RS1_2024_25.API.Endpoints
 
         [HttpGet]
         [Authorize(Roles = "Admin")]
-
-        public async Task<ActionResult<IEnumerable<SupplierDto>>> GetAllSuppliers()
+        public async Task<ActionResult<IEnumerable<SupplierDto>>> GetAllSuppliers([FromQuery] MyPagedRequest request, CancellationToken cancellationToken = default)
         {
             try
             {
-                var suppliers = await supplierRepository.GetAllSuppliersAsync();
+                var query = supplierRepository.GetAllSuppliersAsync()
+                   .Select(supplier => new GetAllSuppliersDto
+                   {
+                       Id = supplier.UserID,
+                       SupplierName = supplier.SupplierName,
+                       SupplierIdNumber = supplier.SupplierIdNumber,
+                       FirstName = supplier.User.FirstName,
+                       LastName = supplier.User.LastName,
+                       Email = supplier.User.Email,
+                       PhoneNumber = supplier.User.PhoneNumber
+                   });
 
-                if (suppliers == null || !suppliers.Any())
-                {
-                    return NotFound("No suppliers found.");
-                }
-
-                var supplierDtos = suppliers.Select(supplier => new GetAllSuppliersDto
-                {
-                    Id=supplier.UserID,
-                    SupplierName = supplier.SupplierName,
-                    SupplierIdNumber = supplier.SupplierIdNumber,
-                    FirstName = supplier.User?.FirstName,
-                    LastName = supplier.User?.LastName,
-                    Email = supplier.User?.Email,
-                    PhoneNumber = supplier.User?.PhoneNumber
-                }).ToList();
-
-                return Ok(supplierDtos);
+                var result = await MyPagedList<GetAllSuppliersDto>.CreateAsync(query, request, cancellationToken);
+                return Ok(result);
             }
             catch (Exception ex)
             {
@@ -64,7 +62,6 @@ namespace RS1_2024_25.API.Endpoints
                 return StatusCode(500, "An error occurred while fetching suppliers.");
             }
         }
-
 
 
 
@@ -157,31 +154,39 @@ namespace RS1_2024_25.API.Endpoints
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-
             Console.WriteLine($"First name: {supplierDto.FirstName}, Last name: {supplierDto.LastName}, Email: {supplierDto.Email}");
 
-
-            string tenantId = "supplier";
-
-            var user = new IdentityUser
+            var existingUser = await userManager.FindByEmailAsync(supplierDto.Email.Trim());
+            if (existingUser != null)
             {
-                UserName = $"{supplierDto.FirstName}.{supplierDto.LastName}",
+                return BadRequest(new { message = "Email already exists." });
+            }
+
+            var baseUsername = $"{supplierDto.FirstName}.{supplierDto.LastName}".ToLower().Replace(" ", "");
+            string uniqueUsername = baseUsername;
+            int counter = 1;
+
+            while (await userManager.FindByNameAsync(uniqueUsername) != null)
+            {
+                uniqueUsername = $"{baseUsername}{counter}";
+                counter++;
+            }
+
+            var identityUser = new IdentityUser
+            {
+                UserName = uniqueUsername,
                 Email = supplierDto.Email?.Trim()
             };
-            var identityResult = await userManager.CreateAsync(user, supplierDto.Password);
+            var identityResult = await userManager.CreateAsync(identityUser, supplierDto.Password);
 
             if (!identityResult.Succeeded)
             {
-               
-
                 return BadRequest(identityResult.Errors);
             }
-     
 
-            identityResult = await userManager.AddToRoleAsync(user, "Supplier");
+            identityResult = await userManager.AddToRoleAsync(identityUser, "Supplier");
             if (!identityResult.Succeeded)
             {
-            
                 return BadRequest(identityResult.Errors);
             }
             
@@ -196,7 +201,8 @@ namespace RS1_2024_25.API.Endpoints
                     Status = true,
                     LocationID = supplierDto.LocationID,
                     RoleID = 5, // Supplier RoleID
-                    PasswordHash = passwordHasher.HashPassword(null, supplierDto.Password)
+                    PasswordHash = passwordHasher.HashPassword(null, supplierDto.Password),
+                    IdentityUserId = identityUser.Id
                 },
                 SupplierName = supplierDto.SupplierName,
                 SupplierIdNumber = supplierDto.SupplierIdNumber,
@@ -228,5 +234,55 @@ namespace RS1_2024_25.API.Endpoints
             await supplierRepository.DeleteSupplierAsync(id);
             return NoContent();
         }
+
+        [HttpGet("count")]
+        [Authorize(Roles = "Admin")]
+        public async Task<ActionResult<int>> GetSupplierCount()
+        {
+            var count = await supplierRepository.GetSupplierCountAsync();
+            return Ok(count);
+        }
+        [HttpGet("name")]
+        [Authorize(Roles = "Admin")]
+        public async Task<ActionResult<IEnumerable<SupplierNameDto>>> GetSupplierNames()
+        {
+            try
+            {
+                var supplierNames = await supplierRepository.GetAllSuppliersAsync()
+                    .Select(s => new SupplierNameDto
+                    {
+                        SupplierID = s.SupplierID,
+                        SupplierName = s.SupplierName
+                    })
+                    .ToListAsync();
+
+                return Ok(supplierNames);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error in GetSupplierNames: {ex.Message}");
+                return StatusCode(500, "An error occurred while fetching supplier names.");
+            }
+        }
+
+        [Authorize(Roles = "Supplier")]
+        [HttpGet("me")]
+        public async Task<IActionResult> GetMySupplierInfo()
+        {
+            var identityUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (string.IsNullOrEmpty(identityUserId))
+                return Unauthorized("User not authenticated.");
+
+            var supplierDto = await supplierRepository.GetSupplierByIdentityUserIdAsync(identityUserId);
+            if (supplierDto == null)
+                return NotFound("Supplier not found.");
+
+            return Ok(supplierDto);
+        }
+
+
+
+
+
     }
 }

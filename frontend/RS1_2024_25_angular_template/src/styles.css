@@ -136,9 +136,13 @@
   background-color: #cfd8dc; /* Light gray bar background */
 }
 
+.mat-mdc-checkbox.dark-mode {
+  background-color: transparent;
+}
+
 .mat-mdc-checkbox .mdc-checkbox {
   border-radius: 4px;
-  color: white;
+  color: black;
 }
 
 /* Unchecked: white outline */
@@ -156,4 +160,18 @@
 /* Checkmark: white */
 .mat-mdc-checkbox.mat-mdc-checkbox-checked .mdc-checkbox__checkmark-path {
   stroke: white !important;
+
+}
+
+.dark-mode .mat-mdc-checkbox.mat-mdc-checkbox-checked .mdc-checkbox__background {
+  background-color: black !important;
+  border-color: black !important;
+}
+
+.mat-mdc-checkbox.mat-mdc-checkbox-disabled .mdc-checkbox__background {
+  border-color: #600808 !important;
+}
+
+.dark-mode .mat-mdc-checkbox.mat-mdc-checkbox-disabled .mdc-checkbox__background {
+  border-color: black !important;
 }

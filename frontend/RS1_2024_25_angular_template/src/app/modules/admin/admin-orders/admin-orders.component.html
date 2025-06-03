@@ -29,7 +29,7 @@
         <label class="filter-label" [ngClass]="{ 'dark-mode': isDarkMode }" for="orderFilter">Filter</label>
         <div class="combo-container">
           <select id="orderFilter" (change)="loadOrders(currentPage)" [(ngModel)]="orderFilterOption"
-                  style="width: 100px; margin-right:10px">
+                  style="width: 100px; margin-right:10px; padding:10px">
             <option *ngFor="let filter of filters" [value]="filter">
               {{ filter }}
             </option>
@@ -93,6 +93,7 @@
           <th></th>
           <th>
             <div class="combo-container">
+              Page
               <select id="PageSelect" [(ngModel)]="currentPage" style="width: 50px;"
                       (change)="loadOrders(currentPage)">
                 <option value="{{i+1}}" *ngFor="let item of [].constructor(pages); let i = index">{{ i + 1 }}</option>
@@ -100,6 +101,13 @@
             </div>
           </th>
           <th>
+            <i
+              class="bi bi-plus-circle-fill add-icon"
+              style="margin-left: 50px; cursor: pointer"
+              [ngClass]="{ 'dark-icon': isDarkMode, 'light-icon': !isDarkMode }"
+              (click)="openDialogCreate();audioService.playClickAudio()"
+            >
+            </i>
             <i
               (click)="themeService.toggleTheme()" [ngClass]="{ 'dark-icon': isDarkMode, 'light-icon': !isDarkMode }"
               class="bi bi-lightbulb-fill toggle-theme"
@@ -121,10 +129,10 @@
               {{ order.customerName }}
             </td>
             <td>
-              {{ order.orderDate | date:'dd/MM/yyyy HH:mm' }}
+              {{ order.orderDate | date:'dd/MM/yyyy' }}
             </td>
             <td>
-              {{ order.deliveryDate | date:'dd/MM/yyyy HH:mm' }}
+              {{ order.deliveryDate | date:'dd/MM/yyyy' }}
             </td>
             <td>
               <p *ngIf="isEditActive==false">{{ OrderStatus[order.status] }}</p>
@@ -149,42 +157,28 @@
                 class="form-control-worker"
                 [(ngModel)]="order.totalAmount"
                 [ngClass]="{ 'dark-mode': isDarkMode }"
-                [disabled]="!isEditActive"
+                [disabled]="true"
               />
             </td>
-            <td>
-              KM
+            <td style="font-size: larger">
+              $
             </td>
             <td>
               <button
                 class="btn btn-delete ms-2"
                 [ngClass]="{ 'dark-mode': isDarkMode }"
-                (click)="audioService.playClickAudio()">
+                (click)="audioService.playClickAudio();openDialogView(order.orderID,order.location)">
                 {{ 'AdminProducts.View' | translate }}
               </button>
             </td>
-            <td *ngIf="!isEditActive">
+            <td>
               <button [ngClass]="{ 'dark-mode': isDarkMode }"
                       class="btn btn-delete ms-2"
-                      (click)="audioService.playClickAudio(); selectUpdateOrder(order.orderID,order);">
+                      (click)="openDialogCreate(order,true);audioService.playClickAudio()">
                 {{ 'DocumentManagement.Edit' | translate }}
               </button>
             </td>
-            <td *ngIf="isEditActive">
-              <button [ngClass]="{ 'dark-mode': isDarkMode }"
-                      class="btn btn-delete ms-2"
-                      (click)="updateOrder(order.orderID,order);audioService.playClickAudio()">
-                Save
-              </button>
-            </td>
-            <td *ngIf="isEditActive">
-              <button [ngClass]="{ 'dark-mode': isDarkMode }"
-                      class="btn btn-delete ms-2"
-                      (click)="audioService.playClickAudio(); isEditActive=!isEditActive; loadOrders(currentPage)">
-                Cancel
-              </button>
-            </td>
-            <td *ngIf="!isEditActive">
+            <td>
               <button [ngClass]="{ 'dark-mode': isDarkMode }"
                       class="btn btn-delete ms-2"
                       (click)="openDialogDelete(order.orderID,'Are you sure that you want to delete this item?');audioService.playClickAudio()"> {{ 'DocumentManagement.Delete' | translate }}

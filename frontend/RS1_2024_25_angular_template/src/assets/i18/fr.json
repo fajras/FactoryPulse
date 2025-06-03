@@ -15,7 +15,25 @@
     "Purchases": "Achats",
     "Storage": "Stockage",
     "Documents": "Documents",
-    "Facility": "Installation"
+    "Facility": "Installation",
+    "Products": "Produits"
+  },
+  "Dashboard": {
+    "CustomerCount": "Nombre de clients",
+    "CooperatorCount": "Nombre de coopérants",
+    "SupplierCount": "Nombre de fournisseurs",
+    "MachineStatus": "Statut des machines",
+    "MachinesPerFacility": "Machines par installation",
+    "LowStockMaterials": "Matériaux en dessous du minimum",
+    "TextWidget": "Affichage texte",
+    "ChartWidget": "Graphique",
+    "TableWidget": "Tableau",
+
+    "Remove": "Supprimer",
+    "Material": "Matériau",
+    "Quantity": "Quantité",
+    "MinLevel": "Niveau min.",
+    "AddWidget": "Ajouter un widget"
   },
   "Common": {
     "Logout": "Déconnexion",
@@ -119,6 +137,8 @@
   },
   "SupplierList": {
     "Logout": "Déconnexion",
+    "NoResults": "Aucun résultat trouvé.",
+    "ResultCount": "Nombre de résultats",
     "SearchPlaceholder": "Rechercher par nom du fournisseur...",
     "SupplierName": "Nom du fournisseur",
     "IDNumber": "Numéro d'identification",
@@ -127,7 +147,11 @@
     "Email": "E-mail",
     "PhoneNumber": "Numéro de téléphone",
     "Edit": "Modifier",
-    "Delete": "Supprimer"
+    "Delete": "Supprimer",
+    "AllLocations": "Tous les emplacements",
+    "AllStatuses": "Tous les statuts",
+    "Active": "Actif",
+    "Inactive": "Inactif"
   },
   "SupplierEdit": {
     "EditSupplier": "Modifier le fournisseur",

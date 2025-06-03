@@ -1,4 +1,4 @@
-import {NgModule} from '@angular/core';
+import {LOCALE_ID, NgModule} from '@angular/core';
 import {BrowserModule} from '@angular/platform-browser';
 import {AppRoutingModule} from './app-routing.module';
 import {AppComponent} from './app.component';
@@ -16,21 +16,25 @@ import {CooperatorModule} from './modules/cooperator/cooperator.module';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {ToastrModule} from 'ngx-toastr';
 import {MatSnackBarModule} from '@angular/material/snack-bar';
-import {environment} from "../environments/environment";
-import {initializeApp} from "firebase/app";
+import {environment} from '../environments/environment';
+import {initializeApp} from 'firebase/app';
 import {AuthInterceptor} from './interceptors/auth.interceptor';
 import {CarouselModule} from 'ngx-owl-carousel-o';
-
-
 import {TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {TranslateHttpLoader} from '@ngx-translate/http-loader';
 import {LanguageService} from './services/language.service';
+import {MatButton} from '@angular/material/button';
+import {MatDialogActions, MatDialogClose, MatDialogContent, MatDialogTitle,} from '@angular/material/dialog';
+import {FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {MatDatepickerModule} from '@angular/material/datepicker';
+import {MAT_DATE_LOCALE, MatNativeDateModule} from '@angular/material/core';
+import {DeleteDialogComponent} from './modules/shared/delete-dialog/delete-dialog.component';
+import {OrderDetailsDialogComponent} from './modules/shared/order-details-dialog/order-details-dialog.component';
 import {
   ProductDescriptionDialogComponent
 } from './modules/shared/product-description-dialog/product-description-dialog.component';
-import {MatButton} from '@angular/material/button';
-import {MatDialogActions, MatDialogClose, MatDialogContent, MatDialogTitle} from '@angular/material/dialog';
-import {DeleteDialogComponent} from './modules/shared/delete-dialog/delete-dialog.component';
+import {registerLocaleData} from '@angular/common';
+import localeBs from '@angular/common/locales/bs';
 
 initializeApp(environment.firebase);
 
@@ -38,11 +42,12 @@ export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18/', '.json');
 }
 
+registerLocaleData(localeBs);
+
 @NgModule({
   declarations: [
     AppComponent,
-    LandingPageComponent,
-
+    LandingPageComponent
   ],
   imports: [
     BrowserModule,
@@ -57,6 +62,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     CustomerModule,
     CooperatorModule,
     BrowserAnimationsModule,
+
     ToastrModule.forRoot({
       timeOut: 2000, // 3 seconds
       positionClass: 'toast-top-right',
@@ -66,8 +72,8 @@ export function HttpLoaderFactory(http: HttpClient) {
       loader: {
         provide: TranslateLoader,
         useFactory: HttpLoaderFactory,
-        deps: [HttpClient]
-      }
+        deps: [HttpClient],
+      },
     }),
     MatSnackBarModule,
     BrowserModule,
@@ -78,17 +84,26 @@ export function HttpLoaderFactory(http: HttpClient) {
     MatDialogContent,
     MatDialogTitle,
     ProductDescriptionDialogComponent,
-    DeleteDialogComponent
+    DeleteDialogComponent,
+    OrderDetailsDialogComponent,
+    MatDatepickerModule,
+    MatNativeDateModule,
+    FormsModule,
+    ReactiveFormsModule
   ],
-  providers: [LanguageService,
+  providers: [
+    LanguageService,
     {
       provide: HTTP_INTERCEPTORS,
       useClass: AuthInterceptor,
-      multi: true
+      multi: true,
     },
-    MyAuthService
+    {provide: LOCALE_ID, useValue: 'bs-BA'},
+    {provide: MAT_DATE_LOCALE, useValue: 'bs-BA'},
+    MyAuthService,
   ],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
 })
+
 export class AppModule {
 }

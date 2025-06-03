@@ -7,16 +7,21 @@ import {debounceTime, distinctUntilChanged} from 'rxjs';
 import {Router} from '@angular/router';
 import {AudioService} from '../../../services/Audio-service/audio.service';
 import {ProductService} from '../../../endpoints/product-endpoints/product.service';
-import {OwlOptions} from 'ngx-owl-carousel-o';
 import {animate, state, style, transition, trigger} from '@angular/animations';
 import {Material} from '../../../models/MaterialDto';
 import {HttpClient} from '@angular/common/http';
-import {Facility, Machine} from '../../../endpoints/facility-endpoint/facility-endpoint.service';
+import {
+  Facility,
+  FacilityEndpointService,
+  Machine
+} from '../../../endpoints/facility-endpoint/facility-endpoint.service';
 import {ThemeService} from '../../../services/Theme-service/theme.service';
 import {MatDialog} from '@angular/material/dialog';
 import {
   ProductDescriptionDialogComponent
 } from '../../shared/product-description-dialog/product-description-dialog.component';
+import {ProductImages} from '../../../models/productImagesDto';
+import {StorageEndpointService} from '../../../endpoints/storage-endpoints/storage-endpoint.service';
 
 
 @Component({
@@ -69,9 +74,7 @@ export class AdminProductsComponent implements OnInit {
     facilityID: 0
   };
 
-  private materialApi = 'http://localhost:7000/Material';
   private machineApi = 'http://localhost:7000/Machines/facility';
-  private facilityApi = 'http://localhost:7000/Facilities';
   facilites: Facility[] = [];
   materials: Material[] = [];
   machines: Machine[] = [];
@@ -88,6 +91,8 @@ export class AdminProductsComponent implements OnInit {
     public themeService: ThemeService,
     public audioService: AudioService,
     private productService: ProductService,
+    private storeageService: StorageEndpointService,
+    private facilityService: FacilityEndpointService
   ) {
   }
 
@@ -125,6 +130,11 @@ export class AdminProductsComponent implements OnInit {
   loadProducts(_pageNumber: number = 1, _pageSize: number = 5, status: boolean = false): void {
     this.productService.getProducts({Status: status, pageNumber: _pageNumber, pageSize: _pageSize}).subscribe({
       next: (data) => {
+        if (data.dataItems.length == 0) {
+          if (this.currentPage > 1)
+            this.currentPage = this.currentPage - 1;
+          this.loadProducts();
+        }
         this.products = data.dataItems.sort((a: Product, b: Product) =>
           a.productName.localeCompare(b.productName)
         );
@@ -244,8 +254,6 @@ export class AdminProductsComponent implements OnInit {
 
   loadImages(ProductID: number): void {
     this.productClicked = true;
-    console.log("Product Clicked: ", ProductID);
-    console.log("Product lenght", this.products.length);
     this.productImages = [];
     let product = this.products.filter(p => p.productID == ProductID)[0];
     this.productClickedObj = product;
@@ -261,67 +269,28 @@ export class AdminProductsComponent implements OnInit {
     }
   }
 
-  customOptions: OwlOptions
-    = {
-    loop: true,
-    mouseDrag: true,
-    touchDrag: true,
-    pullDrag: true,
-    dots: false,
-    navSpeed: 700,
-    navText: ['<<', '>>'],
-    responsive: {
-      0: {
-        items: 1
-      },
-      400: {
-        items: this.loadItems(400)
-      },
-      740: {
-        items: this.loadItems(740)
-      },
-      940: {
-        items: this.loadItems(940)
-      }
-    },
-    nav: true
-  }
-
-  loadItems(pixels: number): number {
-    if (this.productImages.length > 1) {
-      if (pixels == 400) {
-        return 2;
-      }
-      if (pixels == 740) {
-        if (this.productImages.length >= 3)
-          return 3;
-      }
-      if (pixels == 940) {
-        if (this.productImages.length >= 4)
-          return this.productImages.length;
-      }
-    }
-    return 1;
-  }
 
   loadMaterials() {
-    this.http.get<Material[]>(this.materialApi + '?AddAuth=true').subscribe({
-      next: (data: Material[]) => {
-        // Check if `data` is a single object and convert it to an array
-        this.materials = data; // Wrap the object in an array
+    this.storeageService.getMaterials({pageNumber: 1, pageSize: 9999}).subscribe({
+      next: (data) => {
+        this.materials = data.dataItems;
       },
-      error: (error: any): void => {
-      }
+      error: (err) => {
+        this.audioService.playErrorAudio();
+        this.toastr.error('Failed to load materials.', 'Error');
+      },
     });
   }
 
   loadFacilities(): void {
-    this.http.get<Facility[]>(this.facilityApi + '?AddAuth=true').subscribe({
+    this.facilityService.getFacilities({pageNumber: 1, pageSize: 9999}).subscribe({
       next: (data) => {
-        this.facilites = data;
+        this.facilites = data.dataItems;
       },
-      error: (error) => {
-      }
+      error: (err) => {
+        this.audioService.playErrorAudio();
+        this.toastr.error('Failed to load facilities.', 'Error');
+      },
     });
   }
 
@@ -354,11 +323,4 @@ export class AdminProductsComponent implements OnInit {
     });
   }
 
-}
-
-export interface ProductImages {
-  src: string;
-  id: string;
-  alt: string;
-  title: string;
 }

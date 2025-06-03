@@ -39,7 +39,7 @@ namespace FIT_Api_Example.Endpoints
                 var documents = query.Select(d => new DocumentResponse
                  {
                   ID = d.ID,
-                  content = DocumentEncryption.EncryptContent(Convert.ToBase64String(d.Content)),
+                  content = DocumentEncryption.EncryptContent(Convert.ToBase64String(d.Content), d.UserID),
                   createdDate = d.CreatedDate,
                   documentType = d.DocumentType,
                   status = d.Status,
@@ -148,7 +148,7 @@ namespace FIT_Api_Example.Endpoints
                 var response = new DocumentResponse
                 {
                     ID = document.ID,
-                    content = DocumentEncryption.EncryptContent(Convert.ToBase64String(document.Content)),
+                    content = DocumentEncryption.EncryptContent(Convert.ToBase64String(document.Content), document.UserID),
                     createdDate = document.CreatedDate,
                     documentType = document.DocumentType,
                     status = document.Status,
@@ -204,7 +204,7 @@ namespace FIT_Api_Example.Endpoints
                 var response = new DocumentResponse()
                 {
                     ID = document.ID,
-                    content = DocumentEncryption.EncryptContent(Convert.ToBase64String(document.Content)),
+                    content = DocumentEncryption.EncryptContent(Convert.ToBase64String(document.Content),document.UserID),
                     createdDate = document.CreatedDate,
                     documentType = document.DocumentType,
                     status = document.Status,
@@ -246,7 +246,7 @@ namespace FIT_Api_Example.Endpoints
                 var response = new DocumentResponse()
                 {
                     ID = document.ID,
-                    content = DocumentEncryption.EncryptContent(Convert.ToBase64String(document.Content)),
+                    content = DocumentEncryption.EncryptContent(Convert.ToBase64String(document.Content), document.UserID),
                     createdDate = document.CreatedDate,
                     documentType = document.DocumentType,
                     status = document.Status,

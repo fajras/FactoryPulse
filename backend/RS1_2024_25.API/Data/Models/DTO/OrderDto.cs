@@ -2,6 +2,7 @@
 using RS1_2024_25.API.Data.Models.Enums;
 using RS1_2024_25.API.Helper;
 using System.ComponentModel.DataAnnotations;
+using static RS1_2024_25.API.Data.Models.DTO.OrderDetailsDto;
 
 namespace RS1_2024_25.API.Data.Models.DTO
 {
@@ -22,6 +23,10 @@ namespace RS1_2024_25.API.Data.Models.DTO
             public decimal TotalAmount { get; set; }
             public bool IsAssignedToCooperator { get; set; }
             public int? AssignedToCooperatorId { get; set; }
+            [Required]
+            public int LocationID { get; set; }
+            [Required]
+            public string UserID { get; set; }
         }
         public class OrderResponse
         {
@@ -33,8 +38,13 @@ namespace RS1_2024_25.API.Data.Models.DTO
             public DateTime? DeliveryDate { get; set; }
             public OrderStatus Status { get; set; }
             public decimal TotalAmount { get; set; }
+
             public bool IsAssignedToCooperator { get; set; }
             public int? AssignedToCooperatorId { get; set; }
+
+            public int LocationID { get; set; }
+            public Location? Location { get; set; }
+            public List<OrderDetailsResponse> OrderDetails { get; set; } = new();
         }
     }
    

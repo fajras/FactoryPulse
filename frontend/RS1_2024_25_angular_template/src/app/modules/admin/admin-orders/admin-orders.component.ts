@@ -5,12 +5,15 @@ import {ToastrService} from 'ngx-toastr';
 import {ThemeService} from '../../../services/Theme-service/theme.service';
 import {AudioService} from '../../../services/Audio-service/audio.service';
 import {User} from '../../../models/user.model';
-import {OrderEndpointsService} from '../../../endpoints/order-endpoints.service';
+import {OrderEndpointsService} from '../../../endpoints/order-endpoints/order-endpoints.service';
 import {Order} from '../../../models/OrderDto';
 import {OrderFilterOption} from '../../../Enums/OrderFilterEnum';
 import {OrderStatus} from '../../../Enums/OrderStatusEnum';
 import {DeleteDialogComponent} from '../../shared/delete-dialog/delete-dialog.component';
 import {MatDialog} from '@angular/material/dialog';
+import {OrderDetailsDialogComponent} from '../../shared/order-details-dialog/order-details-dialog.component';
+import {LocationDto} from '../../../models/LocationDto';
+import {OrderCreateDialogComponent} from '../../shared/order-create-dialog/order-create-dialog.component';
 
 @Component({
   selector: 'app-admin-orders',
@@ -152,40 +155,6 @@ export class AdminOrdersComponent implements OnInit {
     }
   }
 
-  selectUpdateOrder(OrderID: string, order: Order) {
-    this.filteredOrders = [];
-    this.filteredOrders.push(order);
-    this.isEditActive = true;
-  }
-
-  updateOrder(OrderID: string, order: Order) {
-    const orderRequest = {
-      orderID: order.orderID, // must match exactly
-      customerID: order.customerID,
-      orderDate: order.orderDate,
-      deliveryDate: order.deliveryDate,
-      status: Number(order.status),
-      totalAmount: order.totalAmount,
-      isAssignedToCooperator: order.isAssignedToCooperator,
-      assignedToCooperatorId: order.assignedToCooperatorId
-    };
-
-    this.orderEndpointService.updateOrder(OrderID, orderRequest).subscribe({
-      next: (response) => {
-        this.toastr.success(OrderID + "updated!", "SUCCESS:");
-        this.audioService.playNotificationAudio();
-        this.isEditActive = !this.isEditActive;
-        this.loadOrders(this.currentPage);
-      },
-      error: (err) => {
-        this.toastr.error(err.message, "ERROR:");
-        this.audioService.playErrorAudio();
-        this.isEditActive = !this.isEditActive;
-        this.loadOrders(this.currentPage);
-      }
-    })
-  }
-
   stringToEnum(input: string) {
     return OrderStatus[input as keyof typeof OrderStatus];
   }
@@ -213,7 +182,45 @@ export class AdminOrdersComponent implements OnInit {
     });
   }
 
+  openDialogView(OrderID: string, Location: LocationDto): void {
+    const dialogRef = this.dialogView.open(OrderDetailsDialogComponent, {
+      width: '800px',       // or '90%' for responsive design
+      maxHeight: '90vh',
+      data: {OrderID: OrderID, darkMode: this.isDarkMode, Location: Location},
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+    });
+  }
+
+  openDialogCreate(order?: Order, isEditMode: boolean = false) {
+    const dialogRef = this.dialogCreate.open(OrderCreateDialogComponent, {
+      width: '800px',       // or '90%' for responsive design
+      maxHeight: '90vh',
+      data: {
+        UserID: this.user?.id,
+        Role: this.user?.role,
+        Order: order,
+        isEditMode: isEditMode,
+        darkMode: this.isDarkMode
+      },
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        if (!isEditMode)
+          this.toastr.success('Order created !', "SUCCESS:");
+        else
+          this.toastr.success('Order updated !', "SUCCESS:");
+        this.audioService.playNotificationAudio();
+      }
+      this.loadOrders(this.currentPage);
+    });
+  }
+
   protected readonly OrderStatus = OrderStatus;
   protected readonly toString = toString;
   readonly dialog = inject(MatDialog);
+  readonly dialogView: MatDialog = inject(MatDialog);
+  readonly dialogCreate: MatDialog = inject(MatDialog);
 }

@@ -8,8 +8,9 @@ namespace RS1_2024_25.API.Repositories.Interface
     {
         Task<Customer> CreateCustomerAsync(Customer customer);
         Task<Customer> GetCustomerByIdAsync(int id);
-        Task<IEnumerable<Customer>> GetAllCustomersAsync( );
+        IQueryable<Customer> GetAllCustomersAsync( );
         Task UpdateCustomerAsync(Customer customer);
         Task<bool> DeleteCustomerAsync(int id);
+        Task<int> GetCustomerCountAsync();
     }
 }

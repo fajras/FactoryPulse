@@ -7,9 +7,11 @@
   padding: 10px;
   cursor: pointer;
 }
-
+.nav-items {
+  height: max-content;
+}
 .nav-item:hover {
-  color: #A10000;
+  color: #a10000;
   background-color: rgba(0, 0, 0, 0.1);
   border-radius: 5px;
 }
@@ -19,7 +21,7 @@
   display: inline-block;
 }
 .nav-item.active {
-  color: #A10000;
+  color: #f8caca;
   background-color: rgba(0, 0, 0, 0.1);
   border-radius: 5px;
   font-weight: bold;
@@ -42,11 +44,12 @@
 .language-switcher {
   position: absolute;
   bottom: 5px;
-  left: 105px;
+  left: 115px;
   transform: translateX(-50%);
   display: flex;
   justify-content: center;
   width: min-content;
+  z-index: 1;
 }
 .lang-btn img {
   width: 100%;
@@ -60,4 +63,3 @@
 .lang-btn:hover {
   transform: scale(1.1);
 }
-

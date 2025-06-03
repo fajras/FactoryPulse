@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using RS1_2024_25.API.Data;
 using RS1_2024_25.API.Data.Models.DTO;
 using RS1_2024_25.API.Helper;
@@ -10,13 +11,14 @@ namespace RS1_2024_25.API.Endpoints
     [ApiController]
     public class AESController(ApplicationDbContext _db) :ControllerBase
     {
-        [HttpGet]
-        public ActionResult<AESResponseDto[]> GetAESCreditentials()
+        [HttpGet("{UserID}")]
+        [Authorize(Roles = "Admin, Cooperator")]
+        public async Task<ActionResult<AESResponseDto[]>> GetAESCreditentials([FromRoute] string UserID,CancellationToken cancellationToken)
         {
 
             AESResponseDto aESResponseDto = new AESResponseDto()
             {
-                Key = DocumentEncryption.EncryptionKey,
+                Key = UserID.Substring(0, 24),
                 IV = Convert.ToBase64String(DocumentEncryption.IV)
             };
 

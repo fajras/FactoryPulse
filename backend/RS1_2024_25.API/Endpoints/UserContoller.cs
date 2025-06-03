@@ -48,9 +48,32 @@ namespace RS1_2024_25.API.Endpoints
         [ProducesResponseType(StatusCodes.Status201Created)]
         public async Task<IActionResult> CreateUser([FromBody] CreateUserDto userCreateDto)
         {
-            if (string.IsNullOrEmpty(userCreateDto.Password))
+            if (string.IsNullOrWhiteSpace(userCreateDto.FirstName) ||
+                string.IsNullOrWhiteSpace(userCreateDto.LastName) ||
+                string.IsNullOrWhiteSpace(userCreateDto.Email) ||
+                string.IsNullOrWhiteSpace(userCreateDto.PhoneNumber) ||
+                userCreateDto.RoleID <= 0 ||
+                userCreateDto.LocationID <= 0 ||
+                string.IsNullOrWhiteSpace(userCreateDto.Password))
             {
-                return BadRequest("Password is required.");
+                return BadRequest("All required fields must be provided.");
+            }
+
+            var existingUser = await userManager.FindByEmailAsync(userCreateDto.Email.Trim());
+            if (existingUser != null)
+            {
+                return BadRequest(new { message = "Email already exists." });
+
+            }
+
+            var baseUsername = $"{userCreateDto.FirstName}.{userCreateDto.LastName}".ToLower().Replace(" ", "");
+            string uniqueUsername = baseUsername;
+            int counter = 1;
+
+            while (await userManager.FindByNameAsync(uniqueUsername) != null)
+            {
+                uniqueUsername = $"{baseUsername}{counter}";
+                counter++;
             }
 
             var user = new User
@@ -65,19 +88,16 @@ namespace RS1_2024_25.API.Endpoints
                 PasswordHash = passwordHasher.HashPassword(null, userCreateDto.Password) 
             };
 
-
-            var userr = new IdentityUser
+            var identitiyUser = new IdentityUser
             {
                 UserName = $"{userCreateDto.FirstName}.{userCreateDto.LastName}",
                 Email = userCreateDto.Email?.Trim()
             };
             //create user 
-            var identityResult = await userManager.CreateAsync(userr, userCreateDto.Password);
+            var identityResult = await userManager.CreateAsync(identitiyUser, userCreateDto.Password);
             if (identityResult.Succeeded)
             {
-
-                identityResult = await userManager.AddToRoleAsync(userr, "Worker");
-
+                identityResult = await userManager.AddToRoleAsync(identitiyUser, "Worker");
             }
             var createdUser = await userRepository.CreateUserAsync(user);
 
@@ -86,7 +106,7 @@ namespace RS1_2024_25.API.Endpoints
                 var cooperator = new Cooperator
                 {
                     UserID = createdUser.UserID,
-                    CooperatorName = cooperatorDto.CompanyName,
+                    CooperatorName = cooperatorDto.CooperatorName,
                     CooperatorIdNumber = cooperatorDto.CooperatorIdNumber
                 };
                 await cooperatorRepository.CreateCooperatorAsync(cooperator);

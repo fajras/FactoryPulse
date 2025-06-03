@@ -1,13 +1,17 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using Azure.Core;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Data.Models.DTO;
+using RS1_2024_25.API.Helper;
 using RS1_2024_25.API.Repositories.Implementation;
 using RS1_2024_25.API.Repositories.Interface;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace RS1_2024_25.API.Endpoints
 {
@@ -27,21 +31,22 @@ namespace RS1_2024_25.API.Endpoints
 
         [HttpGet]
         [Authorize(Roles = "Admin")]
-        public async Task<ActionResult<IEnumerable<CooperatorDto>>> GetAllCooperators( )
+        public async Task<ActionResult<IEnumerable<CooperatorDto>>> GetAllCooperators([FromQuery] MyPagedRequest request, CancellationToken cancellationToken = default)
         {
-            var cooperators = await cooperatorRepository.GetAllCooperatorsAsync();
-            var cooperatorDtos = cooperators.Select(c => new GetAllCooperatorsDto
-            {
-                Id = c.UserID,
-                CooperatorName = c.CooperatorName,
-                CooperatorIdNumber = c.CooperatorIdNumber,
-                FirstName = c.User?.FirstName,
-                LastName = c.User?.LastName,
-                Email = c.User?.Email,
-                PhoneNumber = c.User?.PhoneNumber
-            }).ToList();
 
-            return Ok(cooperatorDtos);
+            var query = cooperatorRepository.GetAllCooperatorsAsync()
+               .Select(c => new GetAllCooperatorsDto
+               {
+                   Id = c.UserID,
+                   CooperatorName = c.CooperatorName,
+                   CooperatorIdNumber = c.CooperatorIdNumber,
+                   FirstName = c.User.FirstName,
+                   LastName = c.User.LastName,
+                   Email = c.User.Email,
+                   PhoneNumber = c.User.PhoneNumber
+               });
+            var result = await MyPagedList<GetAllCooperatorsDto>.CreateAsync(query, request, cancellationToken);
+            return Ok(result);
         }
 
         [HttpPost]
@@ -49,7 +54,34 @@ namespace RS1_2024_25.API.Endpoints
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
+            var existingUser = await userManager.FindByEmailAsync(cooperatorDto.Email.Trim());
+            if (existingUser != null)
+            {
+                return BadRequest(new { message = "Email already exists." });
+            }
 
+            var baseUsername = $"{cooperatorDto.FirstName}.{cooperatorDto.LastName}".ToLower().Replace(" ", "");
+            string uniqueUsername = baseUsername;
+            int counter = 1;
+
+            while (await userManager.FindByNameAsync(uniqueUsername) != null)
+            {
+                uniqueUsername = $"{baseUsername}{counter}";
+                counter++;
+            }
+
+            
+            var identityUser = new IdentityUser
+            {
+                UserName = uniqueUsername,
+                Email = cooperatorDto.Email?.Trim()
+            };
+            var identityResult = await userManager.CreateAsync(identityUser, cooperatorDto.Password);
+            if (!identityResult.Succeeded)
+            {
+                return BadRequest(identityResult.Errors);
+            }
+            await userManager.AddToRoleAsync(identityUser, "Cooperator");
             var cooperator = new Cooperator
             {
                 User = new User
@@ -61,29 +93,16 @@ namespace RS1_2024_25.API.Endpoints
                     RoleID = 3,
                     PhoneNumber = cooperatorDto.PhoneNumber,
                     Status = true,
-                    LocationID = cooperatorDto.LocationID
+                    LocationID = cooperatorDto.LocationID,
+                    IdentityUserId = identityUser.Id
+
                 },
-                CooperatorName = cooperatorDto.CompanyName,
+                CooperatorName = cooperatorDto.CooperatorName,
                 CooperatorIdNumber = cooperatorDto.CooperatorIdNumber,
-          
+
             };
-
-            var user = new IdentityUser
-            {
-                UserName = $"{cooperatorDto.FirstName}.{cooperatorDto.LastName}",
-                Email = cooperatorDto.Email?.Trim()
-            };
-
-            var identityResult = await userManager.CreateAsync(user, cooperatorDto.Password);
-            if (!identityResult.Succeeded)
-            {
-                return BadRequest(identityResult.Errors);
-            }
-
-            await userManager.AddToRoleAsync(user, "Cooperator");
 
             await cooperatorRepository.CreateCooperatorAsync(cooperator);
-
             return CreatedAtAction(nameof(GetCooperatorById), new { id = cooperator.CooperatorID }, cooperator);
         }
 
@@ -96,7 +115,6 @@ namespace RS1_2024_25.API.Endpoints
             {
                 return NotFound();
             }
-
             var cooperatorDto = new CooperatorDto
             {
                 CooperatorID = cooperator.CooperatorID,
@@ -142,19 +160,24 @@ namespace RS1_2024_25.API.Endpoints
 
         [HttpDelete("{id}")]
         [Authorize(Roles = "Admin")]
-
         public async Task<IActionResult> DeleteCooperator(int id)
         {
             var cooperator  = await cooperatorRepository.GetCooperatorByIdAsync(id);
-
             if (cooperator == null)
             {
                 return NotFound();
             }
-
             await cooperatorRepository.DeleteCooperatorAsync(id);
             return NoContent();
-          
+        }
+        [HttpGet("count")]
+        [Authorize(Roles = "Admin")]
+        public async Task<ActionResult<int>> GetCooperatorCount()
+        {
+            var count = await cooperatorRepository.GetCooperatorCountAsync();
+            return Ok(count);
         }
     }
+  
+
 }

@@ -1,8 +1,11 @@
 import { Injectable } from '@angular/core';
-import {MyConfig} from '../../my-config';
-import {HttpClient} from '@angular/common/http';
-import {Observable} from 'rxjs';
-
+import { MyConfig } from '../../my-config';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { MyPagedRequest } from '../../helper/my-paged-request';
+import { buildHttpParams } from '../../helper/http-params.helper';
+import { MyPagedList } from '../../helper/My-Paged-List';
+import { Customer } from '../../models/customer.model';
 
 interface FacilityCreate {
   facilityName: string;
@@ -39,34 +42,46 @@ export interface Facility {
   invalid?: boolean;
 }
 
+export interface FacilityMachineStat {
+  facilityID: number;
+  facilityName: string;
+  machineCount: number;
+}
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class FacilityEndpointService {
   private baseUrl = `${MyConfig.api_address}/facilities`;
   private machineUrl = `${MyConfig.api_address}/machines`;
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
 
   addFacility(facility: FacilityCreate): Observable<Facility> {
     return this.http.post<Facility>(`${this.baseUrl}?AddAuth=true`, facility);
   }
 
-  getFacilities(): Observable<Facility[]> {
-    return this.http.get<Facility[]>(`${this.baseUrl}?AddAuth=true`);
+  getFacilities(request: MyPagedRequest) {
+    const params = buildHttpParams(request);
+    return this.http.get<MyPagedList<Facility>>(
+      `${this.baseUrl}?AddAuth=true`,
+      { params }
+    );
   }
-
   updateFacility(id: number, facility: Facility): Observable<Facility> {
-    return this.http.put<Facility>(`${this.baseUrl}/${id}?AddAuth=true`, facility);
+    return this.http.put<Facility>(
+      `${this.baseUrl}/${id}?AddAuth=true`,
+      facility
+    );
   }
 
   deleteFacility(id: number): Observable<void> {
     return this.http.delete<void>(`${this.baseUrl}/${id}?AddAuth=true`);
   }
 
-
   getMachinesByFacility(facilityID: number): Observable<Machine[]> {
-    return this.http.get<Machine[]>(`${this.machineUrl}/facility/${facilityID}?AddAuth=true`);
+    return this.http.get<Machine[]>(
+      `${this.machineUrl}/facility/${facilityID}?AddAuth=true`
+    );
   }
 
   addMachine(machine: MachineCreate): Observable<Machine> {
@@ -74,7 +89,14 @@ export class FacilityEndpointService {
   }
 
   deleteMachine(machineID: number): Observable<void> {
-    return this.http.delete<void>(`${this.machineUrl}/${machineID}?AddAuth=true`);
+    return this.http.delete<void>(
+      `${this.machineUrl}/${machineID}?AddAuth=true`
+    );
   }
 
+  getMachineCountsPerFacility(): Observable<FacilityMachineStat[]> {
+    return this.http.get<FacilityMachineStat[]>(
+      `${this.machineUrl}/machine-count-by-facility?AddAuth=true`
+    );
+  }
 }

@@ -8,8 +8,9 @@ namespace RS1_2024_25.API.Repositories.Interface
     {
         Task<Cooperator> CreateCooperatorAsync(Cooperator cooperator);
         Task<Cooperator> GetCooperatorByIdAsync(int id);
-        Task<IEnumerable<Cooperator>> GetAllCooperatorsAsync();
+        IQueryable<Cooperator> GetAllCooperatorsAsync();
         Task UpdateCooperatorAsync(Cooperator cooperator);
         Task<bool> DeleteCooperatorAsync(int id);
+        Task<int> GetCooperatorCountAsync();
     }
 }

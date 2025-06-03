@@ -1,12 +1,8 @@
-import { Injectable } from '@angular/core';
+import {Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {MyConfig} from '../../my-config';
 import {Observable} from 'rxjs';
-import {User} from '../../models/user.model';
-import {CreateUserDto} from '../../models/CreateUserDto';
-import {LocationModel} from '../../models/location.model';
 import {LocationDto} from '../../models/LocationDto';
-
 
 
 @Injectable({
@@ -15,25 +11,26 @@ import {LocationDto} from '../../models/LocationDto';
 export class LocationService {
   private baseUrl = `${MyConfig.api_address}/api/Location`;
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {
+  }
 
   getLocations(): Observable<LocationDto[]> {
-    return this.http.get<LocationDto[]>(`${this.baseUrl}`);
+    return this.http.get<LocationDto[]>(`${this.baseUrl}` + '?AddAuth=true');
   }
 
   getLocation(id: number): Observable<LocationDto> {
-    return this.http.get<LocationDto>(`${this.baseUrl}/${id}`);
+    return this.http.get<LocationDto>(`${this.baseUrl}/${id}` + '?AddAuth=true');
   }
 
   createLocation(data: LocationDto): Observable<LocationDto> {
-    return this.http.post<LocationDto>(`${this.baseUrl}`, data);
+    return this.http.post<LocationDto>(`${this.baseUrl}` + '?AddAuth=true', data);
   }
 
   updateLocation(id: number, data: LocationDto): Observable<LocationDto> {
-    return this.http.put<LocationDto>(`${this.baseUrl}/${id}`, data);
+    return this.http.put<LocationDto>(`${this.baseUrl}/${id}` + '?AddAuth=true', data);
   }
 
   deleteLocatoin(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/${id}`);
+    return this.http.delete<void>(`${this.baseUrl}/${id}` + '?AddAuth=true');
   }
 }

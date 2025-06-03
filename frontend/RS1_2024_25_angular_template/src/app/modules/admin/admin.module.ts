@@ -6,10 +6,8 @@ import {DashboardComponent} from './dashboard/dashboard.component';
 import {AdminErrorPageComponent} from './admin-error-page/admin-error-page.component';
 import {FormsModule} from '@angular/forms';
 import {SharedModule} from '../shared/shared.module';
-import {HeaderComponent} from './dashboard/header/header.component';
 import {SideNavComponent} from './dashboard/side-nav/side-nav.component';
 import {MainComponent} from './dashboard/main/main.component';
-import {TopWigetsComponent} from './dashboard/top-wigets/top-wigets.component';
 import {CooperatorEditComponent} from './cooperator-edit/cooperator-edit.component';
 import {CooperatorListComponent} from './cooperator-list/cooperator-list.component';
 import {WorkerListComponent} from './worker-list/worker-list.component';
@@ -24,24 +22,24 @@ import {AdminPurchasesComponent} from './admin-purchases/admin-purchases.compone
 import {AdminStorageComponent} from './admin-storage/admin-storage.component';
 import {FacilityAddComponent} from './facility-add/facility-add.component';
 import {DocumentEditComponent} from './document-edit/document-edit.component';
-import {AdminLayoutComponent} from './admin-layout/admin-layout.component';
 import {AdminProductsComponent} from './admin-products/admin-products.component';
 import {AdminProductAddComponent} from './admin-product-add/admin-product-add.component';
 import {RouterLink} from '@angular/router';
 import {CarouselModule} from 'ngx-owl-carousel-o';
 import {TranslateModule} from '@ngx-translate/core';
-import {MatDialogActions, MatDialogClose, MatDialogContent, MatDialogTitle} from "@angular/material/dialog";
+import {MatDialogActions, MatDialogClose, MatDialogContent, MatDialogTitle,} from '@angular/material/dialog';
 import {MatButton} from '@angular/material/button';
+import {MatMenu, MatMenuItem, MatMenuTrigger} from '@angular/material/menu';
+import {GridsterModule} from 'angular-gridster2';
+import {PurchaseAddComponent} from './purchase-add/purchase-add.component';
 import {MatCheckbox} from '@angular/material/checkbox';
 
 @NgModule({
   declarations: [
     DashboardComponent,
     AdminErrorPageComponent,
-    HeaderComponent,
     SideNavComponent,
     MainComponent,
-    TopWigetsComponent,
     CooperatorEditComponent,
     CooperatorListComponent,
     WorkerListComponent,
@@ -56,9 +54,9 @@ import {MatCheckbox} from '@angular/material/checkbox';
     AdminStorageComponent,
     FacilityAddComponent,
     DocumentEditComponent,
-    AdminLayoutComponent,
     AdminProductsComponent,
     AdminProductAddComponent,
+    PurchaseAddComponent,
   ],
   imports: [
     CommonModule,
@@ -78,14 +76,17 @@ import {MatCheckbox} from '@angular/material/checkbox';
     MatDialogClose,
     MatButton,
     MatDialogTitle,
+    MatMenu,
+    MatMenuItem,
+    MatMenuTrigger,
+    GridsterModule,
     MatCheckbox,
   ],
   exports: [
     SideNavComponent,
     MainComponent,
-    HeaderComponent
   ],
-  providers: []
+  providers: [],
 })
 export class AdminModule {
 }
