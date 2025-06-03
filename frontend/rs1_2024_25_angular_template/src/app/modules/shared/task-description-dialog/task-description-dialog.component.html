@@ -1,1 +1,69 @@
-<p>task-description-dialog works!</p>
+<h2 mat-dialog-title>Task Details</h2>
+
+<form [formGroup]="taskForm" class="task-form" autocomplete="off">
+  <mat-dialog-content class="task-dialog-content">
+    <div class="form-grid">
+      <mat-form-field appearance="outline">
+        <mat-label>Task Name</mat-label>
+        <input matInput formControlName="taskName" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Assigned To</mat-label>
+        <mat-select formControlName="assignedTo">
+          <mat-option *ngFor="let user of users" [value]="user.id">
+            {{ user.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Parts Needed</mat-label>
+        <input matInput formControlName="partsNeeded" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Parts Wasted</mat-label>
+        <input matInput formControlName="partsWasted" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Start Date</mat-label>
+        <input matInput [matDatepicker]="startPicker" formControlName="startDate" />
+        <mat-datepicker-toggle matSuffix [for]="startPicker"></mat-datepicker-toggle>
+        <mat-datepicker #startPicker></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>End Date</mat-label>
+        <input matInput [matDatepicker]="endPicker" formControlName="endDate" />
+        <mat-datepicker-toggle matSuffix [for]="endPicker"></mat-datepicker-toggle>
+        <mat-datepicker #endPicker></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Status</mat-label>
+        <mat-select formControlName="status">
+          <mat-option *ngFor="let status of statuses" [value]="status">
+            {{ status }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Priority</mat-label>
+        <input matInput formControlName="priority" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Order ID</mat-label>
+        <input matInput formControlName="orderID" />
+      </mat-form-field>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close>Cancel</button>
+    <button mat-flat-button color="primary" [disabled]="taskForm.invalid">Save</button>
+  </mat-dialog-actions>
+</form>
