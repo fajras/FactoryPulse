@@ -1,4 +1,4 @@
-import {Component, HostListener, OnInit} from '@angular/core';
+import {Component, HostListener, inject, OnInit} from '@angular/core';
 import {User} from '../../../models/user.model';
 import {AuthService} from '../../../services/auth-services/auth.service';
 import {Router} from '@angular/router';
@@ -11,6 +11,8 @@ import {TaskFilterEnum} from '../../../Enums/TaskFilterEnum';
 import {Task} from '../../../models/TaskDto';
 import {TaskEndpointsService} from '../../../endpoints/task-endpoints/task-endpoints.service';
 import {UserService} from '../../../endpoints/user-endpoints/user.service';
+import {TaskDescriptionDialogComponent} from '../../shared/task-description-dialog/task-description-dialog.component';
+import {MatDialog} from '@angular/material/dialog';
 
 @Component({
   selector: 'app-admin-tasks',
@@ -55,7 +57,7 @@ export class AdminTasksComponent implements OnInit {
     this.themeService.darkMode$.subscribe((mode: boolean) => {
       this.isDarkMode = mode;
       this.taskFilterOption = this.filters[0] as unknown as TaskFilterEnum;
-      //this.loadOrders();
+      this.loadTasks();
     });
 
     this.authService.user().subscribe({
@@ -168,4 +170,20 @@ export class AdminTasksComponent implements OnInit {
     });
     return userName;
   }
+
+  openDialogDescription(task?: Task, isEditMode: boolean = false, isCreateMode: boolean = false): void {
+    const dialogRef = this.dialogDescription.open(TaskDescriptionDialogComponent, {
+      width: '800px',       // or '90%' for responsive design
+      maxHeight: '90vh',
+      data: {
+        Task: task,
+        isEditMode: isEditMode,
+        isCreateMode: isCreateMode,
+        darkMode: this.isDarkMode,
+      },
+    });
+
+  }
+
+  readonly dialogDescription: MatDialog = inject(MatDialog);
 }

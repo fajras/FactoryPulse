@@ -154,15 +154,9 @@
               <button
                 class="btn btn-delete ms-2"
                 [ngClass]="{ 'dark-mode': isDarkMode }"
+                (click)="openDialogDescription()"
               >
                 {{ 'AdminProducts.View' | translate }}
-              </button>
-            </td>
-            <td>
-              <button [ngClass]="{ 'dark-mode': isDarkMode }"
-                      class="btn btn-delete ms-2"
-              >
-                {{ 'DocumentManagement.Edit' | translate }}
               </button>
             </td>
             <td>
