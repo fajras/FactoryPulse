@@ -5,13 +5,15 @@
     <div class="form-grid">
       <mat-form-field appearance="outline">
         <mat-label>Task Name</mat-label>
-        <input style="color:black" matInput formControlName="taskName" [readonly]="!isCreateMode && !isEditMode"/>
+        <input style="color:black;  text-align: center" matInput formControlName="taskName"
+               [readonly]="!isCreateMode && !isEditMode"/>
       </mat-form-field>
 
       <mat-form-field appearance="outline">
         <mat-label>Assigned To</mat-label>
-        <mat-select formControlName="assignedTo">
-          <mat-option style="color:black;background-color:white" [disabled]="!isEditMode && !isCreateMode"
+        <mat-select style="text-align: center" formControlName="assignedTo">
+          <mat-option style="color:black;text-align: center;background-color:white"
+                      [disabled]="!isEditMode && !isCreateMode"
                       *ngFor="let user of users" [value]="user.id">
             {{ user.userName }}
           </mat-option>
@@ -20,19 +22,21 @@
 
       <mat-form-field appearance="outline">
         <mat-label>Parts Needed</mat-label>
-        <textarea style="color:black" matInput formControlName="partsNeeded" rows="5"
+        <textarea style="color:black; text-align: left; padding-left: 10px" matInput formControlName="partsNeeded"
+                  rows="5"
                   [readonly]="!isCreateMode && !isEditMode"></textarea>
       </mat-form-field>
 
       <mat-form-field appearance="outline">
         <mat-label>Parts Wasted</mat-label>
-        <textarea style="color:black" matInput formControlName="partsWasted" rows="5"
+        <textarea style="color:black;text-align: left; padding-left: 10px" matInput formControlName="partsWasted"
+                  rows="5"
                   [readonly]="!isCreateMode && !isEditMode"></textarea>
       </mat-form-field>
 
       <mat-form-field appearance="outline">
         <mat-label>Start Date</mat-label>
-        <input style="color:black" matInput [matDatepicker]="startPicker" formControlName="startDate"
+        <input style="color:black;text-align: center" matInput [matDatepicker]="startPicker" formControlName="startDate"
                [readonly]="!isCreateMode && !isEditMode"/>
         <mat-datepicker-toggle matSuffix [for]="startPicker">
           <mat-icon matDatepickerToggleIcon>event</mat-icon>
@@ -42,7 +46,7 @@
 
       <mat-form-field appearance="outline">
         <mat-label>End Date</mat-label>
-        <input style="color:black" matInput [matDatepicker]="endPicker" formControlName="endDate"
+        <input style="color:black;text-align: center" matInput [matDatepicker]="endPicker" formControlName="endDate"
                [readonly]="!isCreateMode && !isEditMode"/>
         <mat-datepicker-toggle matSuffix [for]="endPicker">
           <mat-icon matDatepickerToggleIcon>event</mat-icon>
@@ -52,9 +56,10 @@
 
       <mat-form-field appearance="outline">
         <mat-label>Status</mat-label>
-        <mat-select formControlName="status">
-          <mat-option style="color:black;background-color:white" [disabled]="!isEditMode && !isCreateMode"
-                      *ngFor="let status of statuses" [value]="status">
+        <mat-select style="text-align: center" formControlName="status">
+          <mat-option style="color:black;background-color:white;align-content: center" [value]="stringToEnum(status)"
+                      [disabled]="!isEditMode && !isCreateMode"
+                      *ngFor="let status of statuses">
             {{ status }}
           </mat-option>
         </mat-select>
@@ -62,13 +67,13 @@
 
       <mat-form-field appearance="outline">
         <mat-label>Priority</mat-label>
-        <input style="color:black" matInput formControlName="priority"
+        <input style="color:black;text-align: center" matInput formControlName="priority"
                [readonly]="!isCreateMode && !isEditMode"/>
       </mat-form-field>
 
       <mat-form-field appearance="outline">
         <mat-label>Order ID</mat-label>
-        <input style="color:black" matInput formControlName="orderID" readonly
+        <input style="color:black;text-align: center" matInput formControlName="orderID" readonly
                [readonly]="!isCreateMode && !isEditMode"/>
       </mat-form-field>
     </div>

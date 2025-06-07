@@ -18,6 +18,7 @@ import {Task} from '../../../models/TaskDto';
 import {MatIcon} from '@angular/material/icon';
 import {User} from '../../../models/user.model';
 import {MatNativeDateModule} from '@angular/material/core';
+import {TaskStatusEnum} from '../../../Enums/TaskStatusEnum';
 
 @Component({
   selector: 'app-task-description-dialog',
@@ -42,7 +43,7 @@ import {MatNativeDateModule} from '@angular/material/core';
     NgClass,
     NgIf,
     MatIcon,
-    MatNativeDateModule,
+    MatNativeDateModule
   ],
   styleUrl: './task-description-dialog.component.css'
 })
@@ -52,7 +53,7 @@ export class TaskDescriptionDialogComponent implements OnInit {
   isCreateMode = false;
   users: User[] = [];
 
-  statuses: string[] = ['Not Started', 'In Progress', 'Completed', 'Blocked'];
+  statuses: string[] = Object.keys(TaskStatusEnum).filter(key => isNaN(Number(key)));
 
   constructor(
     private fb: FormBuilder,
@@ -79,6 +80,33 @@ export class TaskDescriptionDialogComponent implements OnInit {
       priority: [this.data?.Task?.priority || ''],
       orderID: [this.data?.Task?.orderID || '', Validators.required],
     });
+
+    if (this.data?.Task) {
+      this.populateFormFromTask(this.data.Task);
+    }
+
+    this.isEditMode = this.data.isEditMode;
+    this.isCreateMode = this.data.isCreateMode;
+  }
+
+  private populateFormFromTask(task: Task | undefined): void {
+    if (!task) return;
+
+    this.taskForm.patchValue({
+      taskName: task.taskName || '',
+      assignedTo: task.assignedTo || null,
+      partsNeeded: task.partsNeeded || '',
+      partsWasted: task.partsWasted || '',
+      startDate: task.startDate || null,
+      endDate: task.endDate || null,
+      status: task.status || '',
+      priority: task.priority || '',
+      orderID: task.orderID || '',
+    });
+  }
+
+  stringToEnum(value: string): TaskStatusEnum {
+    return TaskStatusEnum[value as keyof typeof TaskStatusEnum];
   }
 
   onSave(): void {
