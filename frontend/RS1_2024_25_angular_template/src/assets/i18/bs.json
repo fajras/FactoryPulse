@@ -26,11 +26,6 @@
   "Search": {
     "Placeholder": "Pretraži po nazivu objekta..."
   },
-  "Table": {
-    "MaterialName": "Naziv materijala",
-    "UnitOfMeasure": "Jedinica mjere",
-    "QuantityAvailable": "Dostupna količina"
-  },
   "Form": {
     "AddMaterial": "Dodaj novi materijal",
     "MaterialName": "Naziv materijala",
@@ -114,15 +109,7 @@
     "SaveChanges": "Sačuvaj promjene",
     "Close": "Zatvori"
   },
-  "Facility": {
-    "Logout": "Odjava",
-    "SearchPlaceholder": "Pretraži po nazivu objekta...",
-    "FacilityName": "Naziv objekta",
-    "NumberOfWorkers": "Broj radnika",
-    "NumberOfOperations": "Broj operacija",
-    "Location": "Lokacija",
-    "Delete": "Obriši"
-  },
+
   "FacilityAdd": {
     "AddFacility": "Dodaj objekat",
     "FacilityName": "Naziv objekta",
@@ -164,9 +151,14 @@
     "UnitPrice": "Jedinična cijena",
     "Details": "Detalji",
     "Hide": "Sakrij",
-    "Delete": "Obriši"
+    "Delete": "Obriši",
+    "MaterialName": "Naziv materijala",
+    "UnitOfMeasure": "Jedinica mjere",
+    "QuantityAvailable": "Dostupna količina"
   },
   "Facility": {
+    "Logout": "Odjava",
+    "Delete": "Obriši",
     "FacilityName": "Naziv objekta",
     "NumberOfWorkers": "Broj radnika",
     "NumberOfOperations": "Broj operacija",
@@ -177,7 +169,6 @@
     "Save": "Sačuvaj",
     "Close": "Zatvori",
     "Machines": "Mašine",
-    "Delete": "Obriši",
     "SearchPlaceholder": "Pretraži po nazivu objekta..."
   },
   "SupplierEdit": {

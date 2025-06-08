@@ -43,11 +43,6 @@
   "Search": {
     "Placeholder": "Rechercher par nom d'installation..."
   },
-  "Table": {
-    "MaterialName": "Nom du matériau",
-    "UnitOfMeasure": "Unité de mesure",
-    "QuantityAvailable": "Quantité disponible"
-  },
   "Form": {
     "AddMaterial": "Ajouter un nouveau matériau",
     "MaterialName": "Nom du matériau",
@@ -116,12 +111,18 @@
   },
   "Facility": {
     "Logout": "Déconnexion",
-    "SearchPlaceholder": "Rechercher par nom d'installation...",
-    "FacilityName": "Nom de l'installation",
-    "NumberOfWorkers": "Nombre de travailleurs",
+    "FacilityName": "Nom de l'établissement",
+    "NumberOfWorkers": "Nombre d'ouvriers",
     "NumberOfOperations": "Nombre d'opérations",
     "Location": "Emplacement",
-    "Delete": "Supprimer"
+    "AddNewMachine": "Ajouter une nouvelle machine",
+    "MachineName": "Nom de la machine",
+    "MachineType": "Type de machine",
+    "Save": "Enregistrer",
+    "Close": "Fermer",
+    "Machines": "Machines",
+    "Delete": "Supprimer",
+    "SearchPlaceholder": "Rechercher par nom d'établissement..."
   },
   "FacilityAdd": {
     "AddFacility": "Ajouter une installation",
@@ -164,21 +165,10 @@
     "UnitPrice": "Prix unitaire",
     "Details": "Détails",
     "Hide": "Masquer",
-    "Delete": "Supprimer"
-  },
-  "Facility": {
-    "FacilityName": "Nom de l'établissement",
-    "NumberOfWorkers": "Nombre d'ouvriers",
-    "NumberOfOperations": "Nombre d'opérations",
-    "Location": "Emplacement",
-    "AddNewMachine": "Ajouter une nouvelle machine",
-    "MachineName": "Nom de la machine",
-    "MachineType": "Type de machine",
-    "Save": "Enregistrer",
-    "Close": "Fermer",
-    "Machines": "Machines",
     "Delete": "Supprimer",
-    "SearchPlaceholder": "Rechercher par nom d'établissement..."
+    "MaterialName": "Nom du matériau",
+    "UnitOfMeasure": "Unité de mesure",
+    "QuantityAvailable": "Quantité disponible"
   },
   "SupplierEdit": {
     "EditSupplier": "Modifier le fournisseur",

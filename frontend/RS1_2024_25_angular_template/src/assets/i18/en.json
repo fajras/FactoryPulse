@@ -43,11 +43,7 @@
   "Search": {
     "Placeholder": "Search by Facility Name..."
   },
-  "Table": {
-    "MaterialName": "Material Name",
-    "UnitOfMeasure": "Unit of Measure",
-    "QuantityAvailable": "Quantity Available"
-  },
+
   "Form": {
     "AddMaterial": "Add New Material",
     "MaterialName": "Material Name",
@@ -116,12 +112,18 @@
   },
   "Facility": {
     "Logout": "Logout",
-    "SearchPlaceholder": "Search by Facility Name...",
     "FacilityName": "Facility Name",
     "NumberOfWorkers": "Number of Workers",
     "NumberOfOperations": "Number of Operations",
     "Location": "Location",
-    "Delete": "Delete"
+    "AddNewMachine": "Add New Machine",
+    "MachineName": "Machine Name",
+    "MachineType": "Machine Type",
+    "Save": "Save",
+    "Close": "Close",
+    "Machines": "Machines",
+    "Delete": "Delete",
+    "SearchPlaceholder": "Search by Facility Name..."
   },
   "FacilityAdd": {
     "AddFacility": "Add Facility",
@@ -164,21 +166,10 @@
     "UnitPrice": "Unit Price",
     "Details": "Details",
     "Hide": "Hide",
-    "Delete": "Delete"
-  },
-  "Facility": {
-    "FacilityName": "Facility Name",
-    "NumberOfWorkers": "Number of Workers",
-    "NumberOfOperations": "Number of Operations",
-    "Location": "Location",
-    "AddNewMachine": "Add New Machine",
-    "MachineName": "Machine Name",
-    "MachineType": "Machine Type",
-    "Save": "Save",
-    "Close": "Close",
-    "Machines": "Machines",
     "Delete": "Delete",
-    "SearchPlaceholder": "Search by Facility Name..."
+    "MaterialName": "Material Name",
+    "UnitOfMeasure": "Unit of Measure",
+    "QuantityAvailable": "Quantity Available"
   },
   "SupplierEdit": {
     "EditSupplier": "Edit Supplier",
