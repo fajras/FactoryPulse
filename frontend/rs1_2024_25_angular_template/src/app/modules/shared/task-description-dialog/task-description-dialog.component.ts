@@ -14,12 +14,15 @@ import {MatDatepicker, MatDatepickerInput, MatDatepickerToggle} from '@angular/m
 import {NgClass, NgForOf, NgIf} from '@angular/common';
 import {MatButton} from '@angular/material/button';
 import {AudioService} from '../../../services/Audio-service/audio.service';
-import {Task} from '../../../models/TaskDto';
+import {Task, TaskRequest} from '../../../models/TaskDto';
 import {MatIcon} from '@angular/material/icon';
 import {UserResponse} from '../../../models/user.model';
 import {MatNativeDateModule} from '@angular/material/core';
 import {TaskStatusEnum} from '../../../Enums/TaskStatusEnum';
 import {UserService} from '../../../endpoints/user-endpoints/user.service';
+import {ToastrService} from 'ngx-toastr';
+import {TaskEndpointsService} from '../../../endpoints/task-endpoints/task-endpoints.service';
+import {MatError} from '@angular/material/form-field';
 
 @Component({
   selector: 'app-task-description-dialog',
@@ -44,7 +47,8 @@ import {UserService} from '../../../endpoints/user-endpoints/user.service';
     NgClass,
     NgIf,
     MatIcon,
-    MatNativeDateModule
+    MatNativeDateModule,
+    MatError
   ],
   styleUrl: './task-description-dialog.component.css'
 })
@@ -57,9 +61,11 @@ export class TaskDescriptionDialogComponent implements OnInit {
   statuses: string[] = Object.keys(TaskStatusEnum).filter(key => isNaN(Number(key)));
 
   constructor(
+    private taskService: TaskEndpointsService,
     private fb: FormBuilder,
     protected audioService: AudioService,
     private userService: UserService,
+    private toastr: ToastrService,
     private dialogRef: MatDialogRef<TaskDescriptionDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: {
       Task?: Task,
@@ -74,12 +80,12 @@ export class TaskDescriptionDialogComponent implements OnInit {
     this.taskForm = this.fb.group({
       taskName: [this.data?.Task?.taskName || '', Validators.required],
       assignedTo: [this.data?.Task?.assignedTo || null, Validators.required],
-      partsNeeded: [this.data?.Task?.partsNeeded || ''],
-      partsWasted: [this.data?.Task?.partsWasted || ''],
+      partsNeeded: [this.data?.Task?.partsNeeded || '', Validators.required],
+      partsWasted: [this.data?.Task?.partsWasted || '', Validators.required],
       startDate: [this.data?.Task?.startDate || null, Validators.required],
-      endDate: [this.data?.Task?.endDate || null],
+      endDate: [this.data?.Task?.endDate || null, Validators.required],
       status: [this.data?.Task?.status || '', Validators.required],
-      priority: [this.data?.Task?.priority || ''],
+      priority: [this.data?.Task?.priority || '', Validators.required],
       orderID: [this.data?.Task?.orderID || '', Validators.required],
     });
 
@@ -112,12 +118,39 @@ export class TaskDescriptionDialogComponent implements OnInit {
   loadUsers() {
     this.userService.getUsers().subscribe({
       next: (data: UserResponse[]) => {
-        this.users = data.filter(u => u.roleID == 2)
+        this.users = data;
         if (this.data?.Task) {
           this.populateFormFromTask(this.data.Task);
         }
       }
     })
+  }
+
+  onCreateTask() {
+    if (this.taskForm.valid) {
+      const newTask: TaskRequest = {
+        taskName: this.taskForm.value.taskName,
+        assignedTo: this.taskForm.value.assignedTo,
+        partsNeeded: this.taskForm.value.partsNeeded,
+        partsWasted: this.taskForm.value.partsWasted,
+        startDate: this.taskForm.value.startDate,
+        endDate: this.taskForm.value.endDate,
+        status: this.taskForm.value.status,
+        priority: this.taskForm.value.priority,
+        orderID: this.taskForm.value.orderID
+      }
+
+      this.taskService.createTask(newTask).subscribe({
+        next: () => {
+          this.dialogRef.close();
+        }
+      });
+
+    } else {
+      this.taskForm.markAllAsTouched();
+      this.toastr.error('Your order has no items or fields are missing!', 'ERROR:');
+      this.audioService.playErrorAudio();
+    }
   }
 
   onSave(): void {

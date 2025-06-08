@@ -101,7 +101,7 @@
                class="bi bi-plus-circle-fill add-icon"
                style="margin-left: 50px; cursor: pointer"
                [ngClass]="{ 'dark-icon': isDarkMode, 'light-icon': !isDarkMode }"
-               (click)="audioService.playClickAudio()"
+               (click)="audioService.playClickAudio(); openDialogDescription(undefined,false,true)"
             >
             </i>
             <i

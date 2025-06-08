@@ -5,8 +5,11 @@
     <div class="form-grid">
       <mat-form-field appearance="outline">
         <mat-label>Task Name</mat-label>
-        <input style="color:black;  text-align: center" matInput formControlName="taskName"
+        <input style="color:black; text-align: center" matInput formControlName="taskName"
                [readonly]="!isCreateMode && !isEditMode"/>
+        <mat-error *ngIf="taskForm.get('taskName')?.hasError('required') && taskForm.get('taskName')?.touched">
+          Task Name is required.
+        </mat-error>
       </mat-form-field>
 
       <mat-form-field appearance="outline">
@@ -18,6 +21,9 @@
             {{ user.firstName + ' ' + user.lastName }}
           </mat-option>
         </mat-select>
+        <mat-error *ngIf="taskForm.get('assignedTo')?.hasError('required') && taskForm.get('assignedTo')?.touched">
+          Assigned To is required.
+        </mat-error>
       </mat-form-field>
 
       <mat-form-field appearance="outline">
@@ -25,6 +31,9 @@
         <textarea style="color:black; text-align: left; padding-left: 10px" matInput formControlName="partsNeeded"
                   rows="5"
                   [readonly]="!isCreateMode && !isEditMode"></textarea>
+        <mat-error *ngIf="taskForm.get('partsNeeded')?.hasError('required') && taskForm.get('partsNeeded')?.touched">
+          Parts needed is required.
+        </mat-error>
       </mat-form-field>
 
       <mat-form-field appearance="outline">
@@ -32,6 +41,9 @@
         <textarea style="color:black;text-align: left; padding-left: 10px" matInput formControlName="partsWasted"
                   rows="5"
                   [readonly]="!isCreateMode && !isEditMode"></textarea>
+        <mat-error *ngIf="taskForm.get('partsWasted')?.hasError('required') && taskForm.get('partsWasted')?.touched">
+          Parts wasted is required.
+        </mat-error>
       </mat-form-field>
 
       <mat-form-field appearance="outline">
@@ -42,6 +54,9 @@
           <mat-icon matDatepickerToggleIcon>event</mat-icon>
         </mat-datepicker-toggle>
         <mat-datepicker #startPicker></mat-datepicker>
+        <mat-error *ngIf="taskForm.get('startDate')?.hasError('required') && taskForm.get('startDate')?.touched">
+          Start Date is required.
+        </mat-error>
       </mat-form-field>
 
       <mat-form-field appearance="outline">
@@ -52,6 +67,9 @@
           <mat-icon matDatepickerToggleIcon>event</mat-icon>
         </mat-datepicker-toggle>
         <mat-datepicker #endPicker></mat-datepicker>
+        <mat-error *ngIf="taskForm.get('endDate')?.hasError('required') && taskForm.get('endDate')?.touched">
+          End Date is required.
+        </mat-error>
       </mat-form-field>
 
       <mat-form-field appearance="outline">
@@ -63,18 +81,27 @@
             {{ status }}
           </mat-option>
         </mat-select>
+        <mat-error *ngIf="taskForm.get('status')?.hasError('required') && taskForm.get('status')?.touched">
+          Status is required.
+        </mat-error>
       </mat-form-field>
 
       <mat-form-field appearance="outline">
         <mat-label>Priority</mat-label>
         <input style="color:black;text-align: center" matInput formControlName="priority"
                [readonly]="!isCreateMode && !isEditMode"/>
+        <mat-error *ngIf="taskForm.get('priority')?.hasError('required') && taskForm.get('priority')?.touched">
+          Priority is required.
+        </mat-error>
       </mat-form-field>
 
       <mat-form-field appearance="outline">
         <mat-label>Order ID</mat-label>
         <input style="color:black;text-align: center" matInput formControlName="orderID" readonly
                [readonly]="!isCreateMode && !isEditMode"/>
+        <mat-error *ngIf="taskForm.get('orderID')?.hasError('required') && taskForm.get('orderID')?.touched">
+          Order ID is required.
+        </mat-error>
       </mat-form-field>
     </div>
   </mat-dialog-content>
@@ -88,7 +115,7 @@
     </button>
     <button *ngIf="isEditMode || isCreateMode" mat-flat-button [mat-dialog-close]="true" color="primary"
             [disabled]="taskForm.invalid"
-            [ngClass]="{ 'dark-mode': data.darkMode }" (click)="audioService.playClickAudio()">Save
+            [ngClass]="{ 'dark-mode': data.darkMode }" (click)="audioService.playClickAudio();onCreateTask()">Save
     </button>
   </mat-dialog-actions>
 </form>

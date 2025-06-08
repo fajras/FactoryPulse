@@ -181,6 +181,19 @@ export class AdminTasksComponent implements OnInit {
       },
     });
 
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        if (!isEditMode && isCreateMode) {
+          this.toastr.success('Task created !', "SUCCESS:");
+          this.audioService.playNotificationAudio();
+        } else if (!isCreateMode && isEditMode) {
+          this.toastr.success('Task updated !', "SUCCESS:");
+          this.audioService.playNotificationAudio();
+        }
+      }
+      this.loadTasks(this.currentPage);
+    });
+
   }
 
   readonly dialogDescription: MatDialog = inject(MatDialog);
