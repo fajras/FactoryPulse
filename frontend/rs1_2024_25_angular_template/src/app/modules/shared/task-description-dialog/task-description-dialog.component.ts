@@ -16,9 +16,10 @@ import {MatButton} from '@angular/material/button';
 import {AudioService} from '../../../services/Audio-service/audio.service';
 import {Task} from '../../../models/TaskDto';
 import {MatIcon} from '@angular/material/icon';
-import {User} from '../../../models/user.model';
+import {UserResponse} from '../../../models/user.model';
 import {MatNativeDateModule} from '@angular/material/core';
 import {TaskStatusEnum} from '../../../Enums/TaskStatusEnum';
+import {UserService} from '../../../endpoints/user-endpoints/user.service';
 
 @Component({
   selector: 'app-task-description-dialog',
@@ -51,13 +52,14 @@ export class TaskDescriptionDialogComponent implements OnInit {
   taskForm!: FormGroup;
   isEditMode = false;
   isCreateMode = false;
-  users: User[] = [];
+  users: UserResponse[] = [];
 
   statuses: string[] = Object.keys(TaskStatusEnum).filter(key => isNaN(Number(key)));
 
   constructor(
     private fb: FormBuilder,
     protected audioService: AudioService,
+    private userService: UserService,
     private dialogRef: MatDialogRef<TaskDescriptionDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: {
       Task?: Task,
@@ -81,9 +83,7 @@ export class TaskDescriptionDialogComponent implements OnInit {
       orderID: [this.data?.Task?.orderID || '', Validators.required],
     });
 
-    if (this.data?.Task) {
-      this.populateFormFromTask(this.data.Task);
-    }
+    this.loadUsers();
 
     this.isEditMode = this.data.isEditMode;
     this.isCreateMode = this.data.isCreateMode;
@@ -107,6 +107,17 @@ export class TaskDescriptionDialogComponent implements OnInit {
 
   stringToEnum(value: string): TaskStatusEnum {
     return TaskStatusEnum[value as keyof typeof TaskStatusEnum];
+  }
+
+  loadUsers() {
+    this.userService.getUsers().subscribe({
+      next: (data: UserResponse[]) => {
+        this.users = data.filter(u => u.roleID == 2)
+        if (this.data?.Task) {
+          this.populateFormFromTask(this.data.Task);
+        }
+      }
+    })
   }
 
   onSave(): void {

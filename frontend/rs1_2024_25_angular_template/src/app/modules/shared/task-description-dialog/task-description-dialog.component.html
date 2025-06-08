@@ -14,8 +14,8 @@
         <mat-select style="text-align: center" formControlName="assignedTo">
           <mat-option style="color:black;text-align: center;background-color:white"
                       [disabled]="!isEditMode && !isCreateMode"
-                      *ngFor="let user of users" [value]="user.id">
-            {{ user.userName }}
+                      *ngFor="let user of users" [value]="user.userID">
+            {{ user.firstName + ' ' + user.lastName }}
           </mat-option>
         </mat-select>
       </mat-form-field>

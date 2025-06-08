@@ -43,7 +43,8 @@ namespace RS1_2024_25.API.Endpoints
                         if (request.FilterText == "empty")
                             request.FilterText = "";
                         var filterText = request.FilterText.ToLower();
-                        taskQuery = taskQuery.Where(t => t.User.FirstName.Contains(filterText) || t.User.LastName.Contains(filterText));
+                        taskQuery = taskQuery.Where(t => t.User.FirstName.Contains(filterText) || t.User.LastName.Contains(filterText) ||
+                        (t.User.FirstName + ' ' + t.User.LastName).Contains(filterText));
                     }
                     else if (request.Filter == TaskFilter.Status && request.Status != TaskStatusEnum.NoStatus)
                     {

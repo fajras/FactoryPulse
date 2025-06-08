@@ -97,11 +97,11 @@
             </div>
           </th>
           <th>
-            <i
-              class="bi bi-plus-circle-fill add-icon"
-              style="margin-left: 50px; cursor: pointer"
-              [ngClass]="{ 'dark-icon': isDarkMode, 'light-icon': !isDarkMode }"
-              (click)="audioService.playClickAudio()"
+            <i *ngIf="user?.role=='Admin'"
+               class="bi bi-plus-circle-fill add-icon"
+               style="margin-left: 50px; cursor: pointer"
+               [ngClass]="{ 'dark-icon': isDarkMode, 'light-icon': !isDarkMode }"
+               (click)="audioService.playClickAudio()"
             >
             </i>
             <i
@@ -122,7 +122,7 @@
               {{ task.taskName }}
             </td>
             <td>
-              {{ loadUserDetails(task.assignedTo) }}
+              {{ task.assignedToName }}
             </td>
             <td>
               {{ task.startDate | date:'dd/MM/yyyy' }}

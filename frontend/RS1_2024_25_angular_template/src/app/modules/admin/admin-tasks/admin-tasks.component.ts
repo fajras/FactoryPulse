@@ -158,17 +158,15 @@ export class AdminTasksComponent implements OnInit {
     return TaskStatusEnum[input as keyof typeof TaskStatusEnum];
   }
 
-  loadUserDetails(UserID: number): string {
-    let userName = "";
+  loadUserDetails(UserID: number, task: Task): void {
     this.userService.getUser(UserID).subscribe({
       next: (response) => {
-        userName = response.userName;
+        task.assignedToName = response.userName;
       },
       error: (err) => {
-        userName = " ";
+        task.assignedToName = " ";
       }
     });
-    return userName;
   }
 
   openDialogDescription(task?: Task, isEditMode: boolean = false, isCreateMode: boolean = false): void {
