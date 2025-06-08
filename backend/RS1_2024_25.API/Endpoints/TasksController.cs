@@ -7,6 +7,7 @@ using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Data.Models.Enums;
 using RS1_2024_25.API.Migrations;
 using System.Security.Claims;
+using System.Threading.Tasks;
 using static RS1_2024_25.API.Data.Models.DTO.OrderDto;
 using static RS1_2024_25.API.Data.Models.DTO.TaskDto;
 
@@ -113,6 +114,47 @@ namespace RS1_2024_25.API.Endpoints
                     };
 
                     await _db.Tasks.AddAsync(task, cancellationToken);
+                    await _db.SaveChangesAsync(cancellationToken);
+                    return Ok(true);
+                }
+                catch (OperationCanceledException)
+                {
+                    return StatusCode(499, "Request was cancelled by the client");
+                }
+                catch (Exception ex)
+                {
+                    return BadRequest(ex.Message);
+                }
+            }
+
+            [HttpPut("{TaskID}")]
+            [Authorize(Roles = "Admin")]
+            public async Task<ActionResult<bool>> UpdateTask([FromRoute] int TaskID,[FromBody] TaskRequest request, CancellationToken cancellationToken)
+            {
+                try
+                {
+                    if (!ModelState.IsValid)
+                    {
+                        return BadRequest("Request is invalid, field validation failed!");
+                    }
+
+                    var task = await _db.Tasks.FindAsync(TaskID, cancellationToken);
+                    if (task == null)
+                        return NotFound();
+
+
+                    task.TaskName = request.TaskName;
+                    task.AssignedTo = request.AssignedTo;
+                    task.PartsNeeded = request.PartsNeeded;
+                    task.PartsWasted = request.PartsWasted;
+                    task.StartDate = request.StartDate;
+                    task.EndDate = request.EndDate;
+                    task.Status = request.Status;
+                    task.Priority = request.Priority;
+                    task.OrderID = request.OrderID;
+                    
+
+                    _db.Tasks.Update(task);
                     await _db.SaveChangesAsync(cancellationToken);
                     return Ok(true);
                 }
