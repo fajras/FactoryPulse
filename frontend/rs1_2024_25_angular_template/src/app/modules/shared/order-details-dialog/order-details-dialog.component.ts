@@ -23,6 +23,7 @@ import {Product} from '../../../models/productDto';
 import {GoogleMap, MapMarker} from '@angular/google-maps';
 import {HttpClient} from '@angular/common/http';
 import {LocationDto} from '../../../models/LocationDto';
+import {OrderEndpointsService} from '../../../endpoints/order-endpoints/order-endpoints.service';
 
 @Component({
   selector: 'app-order-details-dialog',
@@ -89,7 +90,8 @@ export class OrderDetailsDialogComponent implements OnInit {
               public audioService: AudioService,
               private toastr: ToastrService,
               private orderDetailsEndpoint: OrderDetailsEndpointsService,
-              private productEndpoint: ProductService) {
+              private productEndpoint: ProductService,
+              private orderService: OrderEndpointsService) {
     this.isDarkMode = data.darkMode;
   }
 
@@ -98,6 +100,15 @@ export class OrderDetailsDialogComponent implements OnInit {
       {
         next: (response: OrderDetails[]) => {
           this.orderDetails = response;
+          if (this.orderDetails.length == 0) {
+            this.orderService.deleteOrder(this.data.OrderID).subscribe(
+              {
+                next: (response) => {
+                  this.dialog.closeAll();
+                }
+              }
+            )
+          }
         },
         error: (error) => {
 
@@ -124,7 +135,6 @@ export class OrderDetailsDialogComponent implements OnInit {
           });
 
           dialogRef.afterClosed().subscribe(result => {
-            console.log('Dialog closed', result);
           });
         }
       }
@@ -135,7 +145,7 @@ export class OrderDetailsDialogComponent implements OnInit {
   deleteOrderDetail(OrderDetail: OrderDetails) {
     this.orderDetailsEndpoint.deleteOrderDetails(OrderDetail.orderID, OrderDetail.productID).subscribe({
       next: (response) => {
-        this.toastr.success(OrderDetail.product.productName + 'deleted succesfully', 'SUCCESS');
+        this.toastr.success(OrderDetail.product.productName + ' deleted succesfully', 'SUCCESS');
         this.audioService.playNotificationAudio();
         this.loadOrderDetails();
       },
@@ -143,7 +153,7 @@ export class OrderDetailsDialogComponent implements OnInit {
         this.toastr.error(error, "ERROR:");
         this.audioService.playErrorAudio();
       }
-    })
+    });
   }
 
   loadImages(Product: Product) {

@@ -1,1 +1,174 @@
-<p>admin-tasks works!</p>
+<div class="landing-container">
+  <!-- Sidebar -->
+  <aside class="side-nav">
+    <img alt="Logo" class="logo" src="/assets/img/loogooo-removebg-preview.png">
+    <app-side-nav></app-side-nav>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-container">
+    <!-- User Actions -->
+    <div class="user-actions">
+      <span class="user-email">{{ user?.email }}</span>
+      <button (click)="onLogout()" class="btn btn-primary logout-btn ms-3">{{ 'AdminProducts.Logout' | translate }}
+      </button>
+    </div>
+
+    <!-- Main Section -->
+    <main class="main">
+      <button (click)="goBack()" class="btn-back" type="button">
+        <svg class="bi bi-tools" fill="currentColor" height="35" viewBox="0 0 16 16" width="35"
+             xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M1 0 0 1l2.2 3.081a1 1 0 0 0 .815.419h.07a1 1 0 0 1 .708.293l2.675 2.675-2.617 2.654A3.003 3.003 0 0 0 0 13a3 3 0 1 0 5.878-.851l2.654-2.617.968.968-.305.914a1 1 0 0 0 .242 1.023l3.27 3.27a.997.997 0 0 0 1.414 0l1.586-1.586a.997.997 0 0 0 0-1.414l-3.27-3.27a1 1 0 0 0-1.023-.242L10.5 9.5l-.96-.96 2.68-2.643A3.005 3.005 0 0 0 16 3q0-.405-.102-.777l-2.14 2.141L12 4l-.364-1.757L13.777.102a3 3 0 0 0-3.675 3.68L7.462 6.46 4.793 3.793a1 1 0 0 1-.293-.707v-.071a1 1 0 0 0-.419-.814zm9.646 10.646a.5.5 0 0 1 .708 0l2.914 2.915a.5.5 0 0 1-.707.707l-2.915-2.914a.5.5 0 0 1 0-.708M3 11l.471.242.529.026.287.445.445.287.026.529L5 13l-.242.471-.026.529-.445.287-.287.445-.529.026L3 15l-.471-.242L2 14.732l-.287-.445L1.268 14l-.026-.529L1 13l.242-.471.026-.529.445-.287.287-.445.529-.026z"/>
+        </svg>
+      </button>
+
+      <!-- Search Bar -->
+      <div class="search-bar">
+        <label class="filter-label" [ngClass]="{ 'dark-mode': isDarkMode }" for="taskFilter">Filter</label>
+        <div class="combo-container">
+          <select id="taskFilter" (change)="loadTasks(currentPage)" [(ngModel)]="taskFilterOption"
+                  style="width: 100px; margin-right:10px; padding:10px">
+            <option *ngFor="let filter of filters" [value]="filter">
+              {{ filter }}
+            </option>
+            <option value="" disabled selected hidden [defaultSelected]="true">Select an option</option>
+          </select>
+        </div>
+
+        <div class="combo-container" *ngIf="taskFilterOption.toString() == 'Status'">
+          <select (change)="loadTasks(currentPage)" [(ngModel)]="selectedTaskStatus">
+            <option *ngFor="let status of taskStatusArray" [value]="status">
+              {{ status }}
+            </option>
+          </select>
+        </div>
+
+        <div class="search-container" *ngIf="taskFilterOption.toString() != 'Status'">
+          <input
+            #searchInput
+            [(ngModel)]="searchQuery"
+            (input)="loadTasks(currentPage)"
+            class="search-input"
+            placeholder="{{'AdminProducts.SearchPlaceholder' | translate }}"
+            type="text"
+            [disabled]="taskFilterOption.toString()=='No Filter'"
+          />
+        </div>
+      </div>
+
+
+      <!-- Table -->
+      <table [ngClass]="{ 'dark-mode': isDarkMode }" class="table table-striped">
+        <thead>
+        <tr style="background-color: #600808; color: #ffffff;">
+          <th>
+            #
+          </th>
+          <th>
+            Task Name
+          </th>
+          <th>
+            Assigned To
+          </th>
+          <th>
+            Start Date
+          </th>
+          <th>
+            End Date
+          </th>
+          <th>
+            Status
+          </th>
+          <th>
+            Priority
+          </th>
+          <th>
+            OrderID
+          </th>
+          <th>
+            <div class="combo-container">
+              Page
+              <select id="PageSelect" [(ngModel)]="currentPage" style="width: 50px;"
+                      (change)="loadTasks(currentPage)">
+                <option value="{{i+1}}" *ngFor="let item of [].constructor(pages); let i = index">{{ i + 1 }}</option>
+              </select>
+            </div>
+          </th>
+          <th>
+            <i *ngIf="user?.role=='Admin'"
+               class="bi bi-plus-circle-fill add-icon"
+               style="margin-left: 50px; cursor: pointer"
+               [ngClass]="{ 'dark-icon': isDarkMode, 'light-icon': !isDarkMode }"
+               (click)="audioService.playClickAudio()"
+            >
+            </i>
+            <i
+              (click)="themeService.toggleTheme()" [ngClass]="{ 'dark-icon': isDarkMode, 'light-icon': !isDarkMode }"
+              class="bi bi-lightbulb-fill toggle-theme"
+              style="margin-left: 50px; cursor:pointer">
+            </i>
+          </th>
+        </tr>
+        </thead>
+        <tbody>
+        <ng-container *ngFor="let task of filteredTasks; let i = index">
+          <tr>
+            <td>
+              {{ i + 1 }}
+            </td>
+            <td>
+              {{ task.taskName }}
+            </td>
+            <td>
+              {{ task.assignedToName }}
+            </td>
+            <td>
+              {{ task.startDate | date:'dd/MM/yyyy' }}
+            </td>
+            <td>
+              {{ task.endDate | date:'dd/MM/yyyy' }}
+            </td>
+            <td>
+              <div class="combo-container">
+                <select [(ngModel)]="task.status" [disabled]="true">
+                  <option *ngFor="let status of taskStatusArray" [value]="stringToEnum(status)">
+                    {{ status }}
+                  </option>
+                </select>
+              </div>
+            </td>
+            <td>
+              {{ task.priority }}
+            </td>
+            <td>
+              <input
+                class="form-control-worker"
+                [(ngModel)]="task.orderID"
+                [ngClass]="{ 'dark-mode': isDarkMode }"
+                [disabled]="true"
+              />
+            </td>
+            <td>
+              <button
+                class="btn btn-delete ms-2"
+                [ngClass]="{ 'dark-mode': isDarkMode }"
+                (click)="openDialogDescription(task,false,false)"
+              >
+                {{ 'AdminProducts.View' | translate }}
+              </button>
+            </td>
+            <td>
+              <button [ngClass]="{ 'dark-mode': isDarkMode }"
+                      class="btn btn-delete ms-2"
+              > {{ 'DocumentManagement.Delete' | translate }}
+              </button>
+            </td>
+          </tr>
+        </ng-container>
+        </tbody>
+      </table>
+    </main>
+  </div>
+</div>

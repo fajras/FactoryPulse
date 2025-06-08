@@ -6,13 +6,14 @@ import {RouterLink} from '@angular/router';
 
 @NgModule({
   declarations: [
-    UnauthorizedComponent
+    UnauthorizedComponent,
   ],
   imports: [
     CommonModule,
     FormsModule,
     ReactiveFormsModule,
     RouterLink,
+
   ],
   exports: [
     UnauthorizedComponent, // Omogućavamo ponovno korištenje UnauthorizedComponent
