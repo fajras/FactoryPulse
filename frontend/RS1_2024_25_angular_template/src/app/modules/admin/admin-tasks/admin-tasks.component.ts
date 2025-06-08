@@ -13,6 +13,7 @@ import {TaskEndpointsService} from '../../../endpoints/task-endpoints/task-endpo
 import {UserService} from '../../../endpoints/user-endpoints/user.service';
 import {TaskDescriptionDialogComponent} from '../../shared/task-description-dialog/task-description-dialog.component';
 import {MatDialog} from '@angular/material/dialog';
+import {DeleteDialogComponent} from '../../shared/delete-dialog/delete-dialog.component';
 
 @Component({
   selector: 'app-admin-tasks',
@@ -194,5 +195,29 @@ export class AdminTasksComponent implements OnInit {
     });
   }
 
+  openDialogDelete(TaskName: string, TaskID: number, taskDescription: string): void {
+    const dialogRef = this.dialogDelete.open(DeleteDialogComponent, {
+      width: '600px',
+      data: {Title: TaskName, Description: taskDescription, darkMode: this.isDarkMode},
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.taskEndpointService.deleteTask(TaskID).subscribe({
+          next: (resault: boolean) => {
+            this.toastr.success(`Task (${TaskName}) deleted!`, 'SUCCESS');
+            this.audioService.playNotificationAudio();
+            this.loadTasks(this.currentPage);
+          },
+          error: (err) => {
+            this.toastr.error(err.message, "ERROR:");
+            this.audioService.playErrorAudio();
+          }
+        });
+      }
+    });
+  }
+
   readonly dialogDescription: MatDialog = inject(MatDialog);
+  readonly dialogDelete: MatDialog = inject(MatDialog);
 }

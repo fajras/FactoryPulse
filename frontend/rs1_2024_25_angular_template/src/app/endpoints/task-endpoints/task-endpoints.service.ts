@@ -35,4 +35,8 @@ export class TaskEndpointsService {
     updateTask(TaskID: number, data: TaskRequest): Observable<boolean> {
         return this.http.put<boolean>(`${this.baseUrl}/${TaskID}?AddAuth=true`, data);
     }
+
+    deleteTask(TaskID: number): Observable<boolean> {
+        return this.http.delete<boolean>(`${this.baseUrl}/${TaskID}?AddAuth=true`);
+    }
 }
