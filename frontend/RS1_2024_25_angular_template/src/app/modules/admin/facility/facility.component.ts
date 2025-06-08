@@ -1,4 +1,4 @@
-import {Component, HostListener} from '@angular/core';
+import {Component, HostListener, OnInit} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {Router} from '@angular/router';
 import {AuthService} from '../../../services/auth-services/auth.service';
@@ -8,11 +8,12 @@ import {ThemeService} from '../../../services/Theme-service/theme.service';
 import {
   Facility,
   FacilityEndpointService,
-  Location,
   Machine,
 } from '../../../endpoints/facility-endpoint/facility-endpoint.service';
 import {MyPagedRequest} from '../../../helper/my-paged-request';
 import {AudioService} from '../../../services/Audio-service/audio.service';
+import {LocationService} from '../../../endpoints/location-endpoints/location.service';
+import {LocationDto} from '../../../models/LocationDto';
 
 @Component({
   selector: 'app-facility',
@@ -20,18 +21,17 @@ import {AudioService} from '../../../services/Audio-service/audio.service';
   styleUrls: ['./facility.component.css'],
   standalone: false,
 })
-export class FacilityListComponent {
+export class FacilityListComponent implements OnInit {
   facilities: Facility[] = [];
   filterFacility: Facility[] = [];
   suggestedFacilities: string[] = [];
-  locations: Location[] = [];
   selectedSuggestionIndex: number = -1;
   isDarkMode: boolean = false;
-  private locationApi = 'http://localhost:7000/api/location';
   searchQuery: string = '';
   user?: User;
   currentStep = 1;
-  showMachines?: boolean;
+  currentPage: number = 1;
+
 
   pageNumber: number = 1;
   totalPages: number = 0;
@@ -45,7 +45,8 @@ export class FacilityListComponent {
     private toastr: ToastrService,
     public themeService: ThemeService,
     private facilityService: FacilityEndpointService,
-    private audioService: AudioService
+    private audioService: AudioService,
+    private locationService: LocationService
   ) {
   }
 
@@ -55,7 +56,6 @@ export class FacilityListComponent {
     });
 
     this.loadFacilities();
-    this.loadLocations();
     this.authService.user().subscribe({
       next: (response) => {
         this.user = response;
@@ -64,16 +64,6 @@ export class FacilityListComponent {
     this.user = this.authService.getuser();
   }
 
-  loadLocations(): void {
-    this.http.get<Location[]>(this.locationApi).subscribe({
-      next: (data) => {
-        this.locations = data;
-      },
-      error: (err) => {
-        console.error('Failed to load locations:', err);
-      },
-    });
-  }
 
   onLogout(): void {
     this.audioService.playClickAudio();
@@ -91,6 +81,12 @@ export class FacilityListComponent {
     const request: MyPagedRequest = {pageNumber: page, pageSize: pageSize};
     this.facilityService.getFacilities(request).subscribe({
       next: (data) => {
+        if (data.dataItems.length == 0) {
+          if (this.currentPage > 1)
+            this.currentPage = this.currentPage - 1;
+          this.loadFacilities();
+        }
+
         this.facilities = data.dataItems.sort((a, b) =>
           a.facilityName.localeCompare(b.facilityName)
         );
@@ -99,6 +95,10 @@ export class FacilityListComponent {
         this.totalPages = Math.ceil(this.totalItems / pageSize);
         this.pages = Array.from({length: this.totalPages}, (_, i) => i + 1);
         this.selectedSuggestionIndex = -1;
+
+        this.facilities.forEach(facility => {
+          this.getLocationDetails(facility.locationID, facility);
+        })
       },
       error: (err) => {
         this.audioService.playErrorAudio();
@@ -108,11 +108,16 @@ export class FacilityListComponent {
     });
   }
 
-  getLocationDetails(locationID: number): string {
-    const location = this.locations.find(
-      (loc) => loc.locationID === locationID
+  getLocationDetails(locationID: number, facility: Facility): void {
+    let location: LocationDto;
+    this.locationService.getLocation(locationID).subscribe(
+      {
+        next: (data) => {
+          location = data;
+          facility.locationDetail = `${location.country}, ${location.city}`
+        }
+      }
     );
-    return location ? `${location.country}, ${location.city}` : 'Unknown';
   }
 
   filterFacilities(): void {

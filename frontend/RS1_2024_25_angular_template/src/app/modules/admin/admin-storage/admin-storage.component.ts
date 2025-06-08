@@ -1,13 +1,13 @@
-import { Component, HostListener, OnInit } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { ToastrService } from 'ngx-toastr';
-import { User } from '../../../models/user.model';
-import { AuthService } from '../../../services/auth-services/auth.service';
-import { Router } from '@angular/router';
-import { StorageEndpointService } from '../../../endpoints/storage-endpoints/storage-endpoint.service';
-import { ThemeService } from '../../../services/Theme-service/theme.service';
-import { MyPagedRequest } from '../../../helper/my-paged-request';
-import { AudioService } from '../../../services/Audio-service/audio.service';
+import {Component, HostListener, OnInit} from '@angular/core';
+import {HttpClient} from '@angular/common/http';
+import {ToastrService} from 'ngx-toastr';
+import {User} from '../../../models/user.model';
+import {AuthService} from '../../../services/auth-services/auth.service';
+import {Router} from '@angular/router';
+import {StorageEndpointService} from '../../../endpoints/storage-endpoints/storage-endpoint.service';
+import {ThemeService} from '../../../services/Theme-service/theme.service';
+import {MyPagedRequest} from '../../../helper/my-paged-request';
+import {AudioService} from '../../../services/Audio-service/audio.service';
 
 export interface Material {
   materialID: number;
@@ -35,7 +35,7 @@ export class AdminStorageComponent implements OnInit {
   user?: User;
   currentStep = 1;
   showAddMaterialForm: boolean = false;
-
+  currentPage: number = 1;
   pageNumber: number = 1;
   totalPages: number = 0;
   totalItems: number = 0;
@@ -49,7 +49,8 @@ export class AdminStorageComponent implements OnInit {
     public themeService: ThemeService,
     private storageService: StorageEndpointService,
     private audioService: AudioService
-  ) {}
+  ) {
+  }
 
   ngOnInit(): void {
     this.themeService.darkMode$.subscribe((mode) => {
@@ -77,16 +78,22 @@ export class AdminStorageComponent implements OnInit {
   }
 
   loadMaterials(page: number = 1, pageSize: number = 10): void {
-    const request: MyPagedRequest = { pageNumber: page, pageSize: pageSize };
+    const request: MyPagedRequest = {pageNumber: page, pageSize: pageSize};
     this.storageService.getMaterials(request).subscribe({
       next: (data) => {
+        if (data.dataItems.length == 0) {
+          if (this.currentPage > 1)
+            this.currentPage = this.currentPage - 1;
+          this.loadMaterials();
+        }
+
         this.materials = data.dataItems.sort((a, b) =>
           a.materialName.localeCompare(b.materialName)
         );
         this.filteredMaterials = [...this.materials];
         this.totalItems = data.totalCount;
         this.totalPages = Math.ceil(this.totalItems / pageSize);
-        this.pages = Array.from({ length: this.totalPages }, (_, i) => i + 1);
+        this.pages = Array.from({length: this.totalPages}, (_, i) => i + 1);
         this.selectedSuggestionIndex = -1;
       },
       error: (err) => {
@@ -95,12 +102,6 @@ export class AdminStorageComponent implements OnInit {
         this.toastr.error('Failed to load materials.', 'Error');
       },
     });
-  }
-
-  loadPage(event: Event) {
-    console.log((event.target as HTMLSelectElement).value);
-    this.pageNumber = parseInt((event.target as HTMLSelectElement).value, 10);
-    this.loadMaterials();
   }
 
   onLogout(): void {
