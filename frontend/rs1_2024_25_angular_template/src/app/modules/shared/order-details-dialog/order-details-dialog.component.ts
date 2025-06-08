@@ -1,4 +1,4 @@
-import { Component, inject, Inject, OnInit } from '@angular/core';
+import {Component, inject, Inject, OnInit} from '@angular/core';
 import {
   MAT_DIALOG_DATA,
   MatDialog,
@@ -6,11 +6,11 @@ import {
   MatDialogClose,
   MatDialogContent,
 } from '@angular/material/dialog';
-import { ThemeService } from '../../../services/Theme-service/theme.service';
-import { AudioService } from '../../../services/Audio-service/audio.service';
-import { OrderDetailsEndpointsService } from '../../../endpoints/order-endpoints/order-details-endpoints.service';
-import { OrderDetails } from '../../../models/OrderDetailsDto';
-import { ToastrService } from 'ngx-toastr';
+import {ThemeService} from '../../../services/Theme-service/theme.service';
+import {AudioService} from '../../../services/Audio-service/audio.service';
+import {OrderDetailsEndpointsService} from '../../../endpoints/order-endpoints/order-details-endpoints.service';
+import {OrderDetails} from '../../../models/OrderDetailsDto';
+import {ToastrService} from 'ngx-toastr';
 import {
   MatCell,
   MatColumnDef,
@@ -66,7 +66,7 @@ export class OrderDetailsDialogComponent implements OnInit {
   ];
   productImages: ProductImages[] = [];
   zoom: number = 12;
-  center: google.maps.LatLngLiteral = { lat: 40.73061, lng: -73.935242 };
+  center: google.maps.LatLngLiteral = {lat: 40.73061, lng: -73.935242};
   markerPosition: google.maps.LatLngLiteral = {
     lat: 40.73061,
     lng: -73.935242,
@@ -88,8 +88,6 @@ export class OrderDetailsDialogComponent implements OnInit {
           };
           this.markerPosition = this.center;
           this.zoom = 14;
-        } else {
-          console.error('Geocoding failed:', res.status);
         }
       }
     );
@@ -136,17 +134,17 @@ export class OrderDetailsDialogComponent implements OnInit {
 
   viewProduct(OrderDetail: OrderDetails) {
     this.productEndpoint.getProduct(OrderDetail.productID).subscribe({
-      next: (product: Product) => {
-        this.loadImages(product);
-        const dialogRef = this.dialog.open(ProductDescriptionDialogComponent, {
-          width: '600px',
-          data: {
-            images: this.productImages,
-            productName: OrderDetail.product.productName,
-            productDescription: OrderDetail.product.productDescription,
-            darkMode: this.isDarkMode,
-          }, // Pass images as data
-        });
+        next: (product: Product) => {
+          this.loadImages(product);
+          const dialogRef = this.dialog.open(ProductDescriptionDialogComponent, {
+            width: '600px',
+            data: {
+              images: this.productImages,
+              productName: OrderDetail.product.productName,
+              productDescription: OrderDetail.product.productDescription,
+              darkMode: this.isDarkMode,
+            }, // Pass images as data
+          });
 
           dialogRef.afterClosed().subscribe(result => {
           });
