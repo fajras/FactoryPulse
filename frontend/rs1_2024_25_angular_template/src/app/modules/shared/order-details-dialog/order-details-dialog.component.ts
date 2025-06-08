@@ -1,4 +1,4 @@
-import { Component, inject, Inject, OnInit } from '@angular/core';
+import {Component, inject, Inject, OnInit} from '@angular/core';
 import {
   MAT_DIALOG_DATA,
   MatDialog,
@@ -6,11 +6,11 @@ import {
   MatDialogClose,
   MatDialogContent,
 } from '@angular/material/dialog';
-import { ThemeService } from '../../../services/Theme-service/theme.service';
-import { AudioService } from '../../../services/Audio-service/audio.service';
-import { OrderDetailsEndpointsService } from '../../../endpoints/order-endpoints/order-details-endpoints.service';
-import { OrderDetails } from '../../../models/OrderDetailsDto';
-import { ToastrService } from 'ngx-toastr';
+import {ThemeService} from '../../../services/Theme-service/theme.service';
+import {AudioService} from '../../../services/Audio-service/audio.service';
+import {OrderDetailsEndpointsService} from '../../../endpoints/order-endpoints/order-details-endpoints.service';
+import {OrderDetails} from '../../../models/OrderDetailsDto';
+import {ToastrService} from 'ngx-toastr';
 import {
   MatCell,
   MatColumnDef,
@@ -20,15 +20,16 @@ import {
   MatTable,
   MatTableModule,
 } from '@angular/material/table';
-import { CurrencyPipe, NgClass, NgIf } from '@angular/common';
-import { MatButton } from '@angular/material/button';
-import { ProductDescriptionDialogComponent } from '../product-description-dialog/product-description-dialog.component';
-import { ProductService } from '../../../endpoints/product-endpoints/product.service';
-import { ProductImages } from '../../../models/productImagesDto';
-import { Product } from '../../../models/productDto';
-import { GoogleMap, MapMarker } from '@angular/google-maps';
-import { HttpClient } from '@angular/common/http';
-import { LocationDto } from '../../../models/LocationDto';
+import {CurrencyPipe, NgClass, NgIf} from '@angular/common';
+import {MatButton} from '@angular/material/button';
+import {ProductDescriptionDialogComponent} from '../product-description-dialog/product-description-dialog.component';
+import {ProductService} from '../../../endpoints/product-endpoints/product.service';
+import {ProductImages} from '../../../models/productImagesDto';
+import {Product} from '../../../models/productDto';
+import {GoogleMap, MapMarker} from '@angular/google-maps';
+import {HttpClient} from '@angular/common/http';
+import {LocationDto} from '../../../models/LocationDto';
+import {OrderEndpointsService} from '../../../endpoints/order-endpoints/order-endpoints.service';
 
 @Component({
   selector: 'app-order-details-dialog',
@@ -65,7 +66,7 @@ export class OrderDetailsDialogComponent implements OnInit {
   ];
   productImages: ProductImages[] = [];
   zoom: number = 12;
-  center: google.maps.LatLngLiteral = { lat: 40.73061, lng: -73.935242 };
+  center: google.maps.LatLngLiteral = {lat: 40.73061, lng: -73.935242};
   markerPosition: google.maps.LatLngLiteral = {
     lat: 40.73061,
     lng: -73.935242,
@@ -87,80 +88,84 @@ export class OrderDetailsDialogComponent implements OnInit {
           };
           this.markerPosition = this.center;
           this.zoom = 14;
-        } else {
-          console.error('Geocoding failed:', res.status);
         }
       }
     );
   }
 
-  constructor(
-    @Inject(MAT_DIALOG_DATA)
-    public data: {
-      OrderID: string;
-      Location: LocationDto;
-      darkMode: boolean;
-    },
-    private http: HttpClient,
-    private themeService: ThemeService,
-    public audioService: AudioService,
-    private toastr: ToastrService,
-    private orderDetailsEndpoint: OrderDetailsEndpointsService,
-    private productEndpoint: ProductService
-  ) {
+  constructor(@Inject(MAT_DIALOG_DATA) public data: {
+                OrderID: string,
+                Location: LocationDto,
+                darkMode: boolean
+              },
+              private http: HttpClient,
+              private themeService: ThemeService,
+              public audioService: AudioService,
+              private toastr: ToastrService,
+              private orderDetailsEndpoint: OrderDetailsEndpointsService,
+              private productEndpoint: ProductService,
+              private orderService: OrderEndpointsService) {
     this.isDarkMode = data.darkMode;
   }
 
   loadOrderDetails(): void {
-    this.orderDetailsEndpoint.getOrderDetails(this.data.OrderID).subscribe({
-      next: (response: OrderDetails[]) => {
-        this.orderDetails = response;
-      },
-      error: (error) => {
-        this.audioService.playErrorAudio();
-        this.toastr.error(error, 'ERROR:');
-      },
-    });
+    this.orderDetailsEndpoint.getOrderDetails(this.data.OrderID).subscribe(
+      {
+        next: (response: OrderDetails[]) => {
+          this.orderDetails = response;
+          if (this.orderDetails.length == 0) {
+            this.orderService.deleteOrder(this.data.OrderID).subscribe(
+              {
+                next: (response) => {
+                  this.dialog.closeAll();
+                }
+              }
+            )
+          }
+        },
+        error: (error) => {
+
+          this.audioService.playErrorAudio();
+          this.toastr.error(error, "ERROR:");
+        }
+      }
+    );
   }
 
   viewProduct(OrderDetail: OrderDetails) {
     this.productEndpoint.getProduct(OrderDetail.productID).subscribe({
-      next: (product: Product) => {
-        this.loadImages(product);
-        const dialogRef = this.dialog.open(ProductDescriptionDialogComponent, {
-          width: '600px',
-          data: {
-            images: this.productImages,
-            productName: OrderDetail.product.productName,
-            productDescription: OrderDetail.product.productDescription,
-            darkMode: this.isDarkMode,
-          }, // Pass images as data
-        });
+        next: (product: Product) => {
+          this.loadImages(product);
+          const dialogRef = this.dialog.open(ProductDescriptionDialogComponent, {
+            width: '600px',
+            data: {
+              images: this.productImages,
+              productName: OrderDetail.product.productName,
+              productDescription: OrderDetail.product.productDescription,
+              darkMode: this.isDarkMode,
+            }, // Pass images as data
+          });
 
-        dialogRef.afterClosed().subscribe((result) => {
-          console.log('Dialog closed', result);
-        });
-      },
-    });
+          dialogRef.afterClosed().subscribe(result => {
+          });
+        }
+      }
+    )
+
   }
 
   deleteOrderDetail(OrderDetail: OrderDetails) {
-    this.orderDetailsEndpoint
-      .deleteOrderDetails(OrderDetail.orderID, OrderDetail.productID)
-      .subscribe({
-        next: (response) => {
-          this.toastr.success(
-            OrderDetail.product.productName + 'deleted succesfully',
-            'SUCCESS'
-          );
-          this.audioService.playNotificationAudio();
-          this.loadOrderDetails();
-        },
-        error: (error) => {
-          this.toastr.error(error, 'ERROR:');
-          this.audioService.playErrorAudio();
-        },
-      });
+    this.orderDetailsEndpoint.deleteOrderDetails(OrderDetail.orderID, OrderDetail.productID).subscribe({
+      next: (response) => {
+        this.toastr.success(OrderDetail.product.productName + ' deleted succesfully', 'SUCCESS');
+        this.audioService.playNotificationAudio();
+        this.loadOrderDetails();
+      },
+      error: (error) => {
+        this.toastr.error(error, "ERROR:");
+        this.audioService.playErrorAudio();
+      }
+    });
   }
 
   loadImages(Product: Product) {

@@ -59,7 +59,6 @@ export class AppComponent implements OnInit {
     })
       .then((currentToken) => {
         if (currentToken) {
-          this.toastr.success(currentToken, "Token:");
           this.sendTokenToBackend(currentToken);
         } else {
           this.toastr.error('No registration token available for notifications.', 'ERROR');
@@ -87,7 +86,7 @@ export class AppComponent implements OnInit {
 
     this.http.post(topicSubscriptionUrl, payload).subscribe({
       next: () => {
-        this.toastr.success('Token successfully sent to backend for topic subscription. ' + token, 'SUCCESS');
+        this.toastr.success('Token successfully sent to backend for topic subscription. ', 'SUCCESS');
         this.audioService.playSuccessAudio();
       },
       error: (error) => {

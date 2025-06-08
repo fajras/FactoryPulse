@@ -9,22 +9,22 @@ namespace RS1_2024_25.API.Data.Models.DTO
     {
         public class DocumentRequest
         {
-            [Required(ErrorMessage ="Document name is required!")]
+            [Required]
             public string DocumentName { get; set; }
-            [Required(ErrorMessage = "Document type is required!")]
+            [Required]
             public string DocumentType { get; set; }
-            [Required(ErrorMessage = "Content is required!")]
+            [Required]
             public string Content { get; set; }
-            [Required(ErrorMessage = "Document creation date is required!")]
+            [Required]
             public DateTime CreatedDate { get; set; }
-            [Required(ErrorMessage = "UserID is required!")]
+            [Required]
             [MinLength(0)]
             public string UserID { get; set; }
-            [Required(ErrorMessage = "Document status is required!")]
+            [Required]
             public bool Status { get; set; } // Boolean
-            [Required(ErrorMessage = "User role is required!")]
+            [Required]
             public string Role { get; set; }
-            [Required(ErrorMessage = "User name is required!")]
+            [Required]
             public string UserName { get; set; }
         }
         public class DocumentResponse

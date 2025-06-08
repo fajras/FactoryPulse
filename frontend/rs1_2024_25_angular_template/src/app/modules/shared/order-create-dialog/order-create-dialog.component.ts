@@ -241,7 +241,7 @@ export class OrderCreateDialogComponent implements OnInit {
       );
     } else {
       this.orderForm.markAllAsTouched();
-      this.toastr.error('Your order has no items!', 'ERROR:');
+      this.toastr.error('Your order has no items or fields are missing!', 'ERROR:');
       this.audioService.playErrorAudio();
     }
   }

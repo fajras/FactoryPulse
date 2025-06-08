@@ -33,6 +33,7 @@ namespace RS1_2024_25.API.Endpoints
             return Ok(userDtos);
         }
 
+
         [HttpGet("{id}")]
         public async Task<IActionResult> GetUserById(int id)
         {
