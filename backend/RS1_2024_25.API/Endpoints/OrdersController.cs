@@ -7,6 +7,7 @@ using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Data.Models.DTO;
 using RS1_2024_25.API.Data.Models.Enums;
 using RS1_2024_25.API.Helper;
+using System.Security.Claims;
 using static RS1_2024_25.API.Data.Models.DTO.OrderDto;
 
 namespace RS1_2024_25.API.Endpoints
@@ -104,10 +105,12 @@ namespace RS1_2024_25.API.Endpoints
 
                 if (User.IsInRole("Customer"))
                 {
-                    var customerIdClaim = User.FindFirst("CustomerID")?.Value;
-                    if (!string.IsNullOrEmpty(customerIdClaim) && int.TryParse(customerIdClaim, out var customerId))
+                    var customerIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+                    if (!string.IsNullOrEmpty(customerIdClaim))
                     {
-                        ordersQuery = ordersQuery.Where(o => o.CustomerID == customerId);
+                        var user = await _db.Users.Where(u => u.IdentityUserId == customerIdClaim).FirstOrDefaultAsync(cancellationToken);
+                        var customer = await _db.Customers.Where(c => c.UserID == user.UserID).FirstOrDefaultAsync(cancellationToken);
+                        ordersQuery = ordersQuery.Where(o => o.CustomerID == customer.CustomerID);
                     }
                 }
 
