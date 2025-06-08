@@ -310,7 +310,7 @@ table.dark-mode tr:nth-child(odd) {
 }
 
 table.dark-mode tr:hover td {
-  color: #ffffff;
+  color: #660000;
 }
 
 table.dark-mode tr:hover {
@@ -802,7 +802,7 @@ table.dark-mode .machine-table td {
   border: 1px solid #ddd;
   border-radius: 8px;
   box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1),
-    -2px -2px 6px rgba(255, 255, 255, 0.5);
+  -2px -2px 6px rgba(255, 255, 255, 0.5);
   transition: all 0.3s ease-in-out;
   appearance: none;
   cursor: pointer;
@@ -822,28 +822,28 @@ table.dark-mode .machine-table td {
 @keyframes dark-glow {
   0% {
     box-shadow: 0 0 5px rgba(255, 255, 255, 0.6),
-      0 0 10px rgba(255, 255, 255, 0.6);
+    0 0 10px rgba(255, 255, 255, 0.6);
   }
   100% {
     box-shadow: 0 0 20px rgba(255, 255, 255, 0.9),
-      0 0 30px rgba(255, 255, 255, 0.9);
+    0 0 30px rgba(255, 255, 255, 0.9);
   }
 }
 
 @keyframes elegant-white-glow {
   0% {
     box-shadow: 0 0 2px rgba(255, 255, 255, 0.3),
-      0 0 4px rgba(255, 255, 255, 0.2);
+    0 0 4px rgba(255, 255, 255, 0.2);
     transform: scale(1);
   }
   50% {
     box-shadow: 0 0 4px rgba(255, 255, 255, 0.5),
-      0 0 6px rgba(255, 255, 255, 0.3);
+    0 0 6px rgba(255, 255, 255, 0.3);
     transform: scale(1.03);
   }
   100% {
     box-shadow: 0 0 2px rgba(255, 255, 255, 0.3),
-      0 0 4px rgba(255, 255, 255, 0.2);
+    0 0 4px rgba(255, 255, 255, 0.2);
     transform: scale(1);
   }
 }

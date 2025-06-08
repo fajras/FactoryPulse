@@ -277,6 +277,7 @@ table.dark-mode {
   background-color: #333333;
   color: #ffffff;
   border: 1px solid #444444;
+  animation: dark-glow 1.5s infinite alternate;
 }
 
 table.dark-mode th {

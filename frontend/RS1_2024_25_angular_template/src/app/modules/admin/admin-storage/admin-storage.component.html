@@ -69,171 +69,171 @@
         [ngClass]="{ 'dark-mode': isDarkMode }"
       >
         <thead>
-          <tr>
-            <th>#</th>
-            <th>{{ "Table.MaterialName" | translate }}</th>
-            <th>{{ "Table.UnitOfMeasure" | translate }}</th>
-            <th>{{ "Table.QuantityAvailable" | translate }}</th>
-            <th>
-              <select
-                id="PageSelect"
-                style="width: 50px"
-                (change)="loadPage($event)"
-              >
-                <option value="{{ i }}" *ngFor="let i of pages">
-                  {{ i }}
-                </option>
+        <tr>
+          <th>#</th>
+          <th>{{ "Table.MaterialName" | translate }}</th>
+          <th>{{ "Table.UnitOfMeasure" | translate }}</th>
+          <th>{{ "Table.QuantityAvailable" | translate }}</th>
+          <th>
+            <div class="combo-container">
+              Page
+              <select id="PageSelect" [(ngModel)]="currentPage" style="width: 50px;"
+                      (change)="loadMaterials(currentPage)">
+                <option value="{{i+1}}" *ngFor="let item of [].constructor(pages); let i = index">{{ i + 1 }}</option>
               </select>
-
-              <i
-                class="bi bi-plus-circle-fill add-icon"
-                style="margin-left: 50px; cursor: pointer"
-                [ngClass]="{
+            </div>
+          </th>
+          <th>
+            <i
+              class="bi bi-plus-circle-fill add-icon"
+              style="margin-left: 50px; cursor: pointer"
+              [ngClass]="{
                   'dark-icon': isDarkMode,
                   'light-icon': !isDarkMode
                 }"
-                (click)="toggleAddMaterialForm()"
-              ></i>
-              <i
-                class="bi bi-lightbulb-fill toggle-theme"
-                style="margin-left: 50px"
-                [ngClass]="{
+              (click)="toggleAddMaterialForm()"
+            ></i>
+            <i
+              class="bi bi-lightbulb-fill toggle-theme"
+              style="margin-left: 50px"
+              [ngClass]="{
                   'dark-icon': isDarkMode,
                   'light-icon': !isDarkMode
                 }"
-                (click)="themeService.toggleTheme()"
-              ></i>
-            </th>
-          </tr>
+              (click)="themeService.toggleTheme()"
+            ></i>
+          </th>
+        </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let material of filteredMaterials; let i = index">
-            <td>{{ i + 1 }}</td>
-            <td>{{ material.materialName }}</td>
-            <td>{{ material.unitOfMeasure }}</td>
-            <td>
-              <input
-                [(ngModel)]="material.quantityAvailable"
-                type="number"
-                min="0"
-                (blur)="updateQuantity(material)"
-                [ngClass]="
+        <tr *ngFor="let material of filteredMaterials; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ material.materialName }}</td>
+          <td>{{ material.unitOfMeasure }}</td>
+          <td>
+            <input
+              [(ngModel)]="material.quantityAvailable"
+              type="number"
+              min="0"
+              (blur)="updateQuantity(material)"
+              [ngClass]="
                   getQuantityClass(
                     material.quantityAvailable,
                     material.reorderLevel
                   )
                 "
-                class="form-control-quantity"
-              />
-            </td>
-            <td>
-              <button
-                class="btn-delete"
-                style="margin-left: 50px"
-                [ngClass]="{ 'dark-mode': isDarkMode }"
-                (click)="deleteMaterial(material.materialID)"
-              >
-                {{ "Common.Delete" | translate }}
-              </button>
-            </td>
-          </tr>
+              class="form-control-quantity"
+            />
+          </td>
+          <td></td>
+          <td>
+            <button
+              class="btn-delete"
+              style="margin-left: 50px"
+              [ngClass]="{ 'dark-mode': isDarkMode }"
+              (click)="deleteMaterial(material.materialID)"
+            >
+              {{ "Common.Delete" | translate }}
+            </button>
+          </td>
+        </tr>
 
-          <!-- Add Material Form -->
-          <tr *ngIf="showAddMaterialForm">
-            <td colspan="5">
-              <div
-                class="add-material-form"
-                [ngClass]="{ 'dark-mode': isDarkMode }"
-              >
-                <h3 [ngClass]="{ 'dark-mode': isDarkMode }">
-                  {{ "Form.AddMaterial" | translate }}
-                </h3>
-                <form #addMaterialForm="ngForm" (ngSubmit)="addMaterial()">
-                  <div class="form-group">
-                    <label
-                      for="materialName"
-                      [ngClass]="{ 'dark-mode-label': isDarkMode }"
-                      >{{ "Form.MaterialName" | translate }}</label
-                    >
-                    <input
-                      id="materialName"
-                      [(ngModel)]="newMaterial.materialName"
-                      name="materialName"
-                      class="form-control-masina"
-                      [ngClass]="{ 'dark-mode-input': isDarkMode }"
-                      required
-                    />
-                  </div>
-                  <div class="form-group">
-                    <label
-                      for="unitOfMeasure"
-                      [ngClass]="{ 'dark-mode-label': isDarkMode }"
-                      >{{ "Form.UnitOfMeasure" | translate }}</label
-                    >
-                    <input
-                      id="unitOfMeasure"
-                      [(ngModel)]="newMaterial.unitOfMeasure"
-                      name="unitOfMeasure"
-                      class="form-control-masina"
-                      [ngClass]="{ 'dark-mode-input': isDarkMode }"
-                      required
-                    />
-                  </div>
-                  <div class="form-group">
-                    <label
-                      for="quantityAvailable"
-                      [ngClass]="{ 'dark-mode-label': isDarkMode }"
-                      >{{ "Form.QuantityAvailable" | translate }}</label
-                    >
-                    <input
-                      id="quantityAvailable"
-                      [(ngModel)]="newMaterial.quantityAvailable"
-                      name="quantityAvailable"
-                      class="form-control-masina"
-                      type="number"
-                      min="0"
-                      required
-                      [ngClass]="{ 'dark-mode-input': isDarkMode }"
-                    />
-                  </div>
-                  <div class="form-group">
-                    <label
-                      for="reorderLevel"
-                      [ngClass]="{ 'dark-mode-label': isDarkMode }"
-                      >{{ "Form.ReorderLevel" | translate }}</label
-                    >
-                    <input
-                      id="reorderLevel"
-                      [(ngModel)]="newMaterial.reorderLevel"
-                      name="reorderLevel"
-                      class="form-control-masina"
-                      type="number"
-                      min="0"
-                      required
-                      [ngClass]="{ 'dark-mode-input': isDarkMode }"
-                    />
-                  </div>
-                  <div class="form-actions">
-                    <button
-                      type="submit"
-                      class="btn-primary"
-                      [ngClass]="{ 'dark-mode-button': isDarkMode }"
-                    >
-                      {{ "Form.AddButton" | translate }}
-                    </button>
-                    <button
-                      type="button"
-                      class="btn-secondary"
-                      [ngClass]="{ 'dark-mode-button-secondary': isDarkMode }"
-                      (click)="toggleAddMaterialForm()"
-                    >
-                      {{ "Common.Cancel" | translate }}
-                    </button>
-                  </div>
-                </form>
-              </div>
-            </td>
-          </tr>
+        <!-- Add Material Form -->
+        <tr *ngIf="showAddMaterialForm">
+          <td colspan="5">
+            <div
+              class="add-material-form"
+              [ngClass]="{ 'dark-mode': isDarkMode }"
+            >
+              <h3 [ngClass]="{ 'dark-mode': isDarkMode }">
+                {{ "Form.AddMaterial" | translate }}
+              </h3>
+              <form #addMaterialForm="ngForm" (ngSubmit)="addMaterial()">
+                <div class="form-group">
+                  <label
+                    for="materialName"
+                    [ngClass]="{ 'dark-mode-label': isDarkMode }"
+                  >{{ "Form.MaterialName" | translate }}</label
+                  >
+                  <input
+                    id="materialName"
+                    [(ngModel)]="newMaterial.materialName"
+                    name="materialName"
+                    class="form-control-masina"
+                    [ngClass]="{ 'dark-mode-input': isDarkMode }"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label
+                    for="unitOfMeasure"
+                    [ngClass]="{ 'dark-mode-label': isDarkMode }"
+                  >{{ "Form.UnitOfMeasure" | translate }}</label
+                  >
+                  <input
+                    id="unitOfMeasure"
+                    [(ngModel)]="newMaterial.unitOfMeasure"
+                    name="unitOfMeasure"
+                    class="form-control-masina"
+                    [ngClass]="{ 'dark-mode-input': isDarkMode }"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label
+                    for="quantityAvailable"
+                    [ngClass]="{ 'dark-mode-label': isDarkMode }"
+                  >{{ "Form.QuantityAvailable" | translate }}</label
+                  >
+                  <input
+                    id="quantityAvailable"
+                    [(ngModel)]="newMaterial.quantityAvailable"
+                    name="quantityAvailable"
+                    class="form-control-masina"
+                    type="number"
+                    min="0"
+                    required
+                    [ngClass]="{ 'dark-mode-input': isDarkMode }"
+                  />
+                </div>
+                <div class="form-group">
+                  <label
+                    for="reorderLevel"
+                    [ngClass]="{ 'dark-mode-label': isDarkMode }"
+                  >{{ "Form.ReorderLevel" | translate }}</label
+                  >
+                  <input
+                    id="reorderLevel"
+                    [(ngModel)]="newMaterial.reorderLevel"
+                    name="reorderLevel"
+                    class="form-control-masina"
+                    type="number"
+                    min="0"
+                    required
+                    [ngClass]="{ 'dark-mode-input': isDarkMode }"
+                  />
+                </div>
+                <div class="form-actions">
+                  <button
+                    type="submit"
+                    class="btn-primary"
+                    [ngClass]="{ 'dark-mode-button': isDarkMode }"
+                  >
+                    {{ "Form.AddButton" | translate }}
+                  </button>
+                  <button
+                    type="button"
+                    class="btn-secondary"
+                    [ngClass]="{ 'dark-mode-button-secondary': isDarkMode }"
+                    (click)="toggleAddMaterialForm()"
+                  >
+                    {{ "Common.Cancel" | translate }}
+                  </button>
+                </div>
+              </form>
+            </div>
+          </td>
+        </tr>
         </tbody>
       </table>
     </main>

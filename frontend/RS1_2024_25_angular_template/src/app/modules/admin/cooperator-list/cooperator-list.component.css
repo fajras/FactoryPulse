@@ -288,7 +288,7 @@ table.dark-mode tr:nth-child(odd) {
 }
 
 table.dark-mode tr:hover td {
-  color: #ffffff;
+  color: #660000;
 }
 
 table.dark-mode tr:hover {

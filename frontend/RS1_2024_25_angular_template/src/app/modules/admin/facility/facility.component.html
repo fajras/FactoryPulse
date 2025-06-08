@@ -43,9 +43,9 @@
             #searchInput
             type="text"
             placeholder="{{ 'Facility.SearchPlaceholder' | translate }}"
-          />
-          [(ngModel)]="searchQuery" (input)="filterFacilities()"
-          class="search-input" />
+            [(ngModel)]="searchQuery" (input)="filterFacilities()"
+            class="search-input"/>
+
           <ul class="suggestions" *ngIf="suggestedFacilities.length > 0">
             <li
               *ngFor="let suggestion of suggestedFacilities; let i = index"
@@ -64,229 +64,237 @@
         [ngClass]="{ 'dark-mode': isDarkMode }"
       >
         <thead>
-          <tr style="background-color: #600808; color: #ffffff">
-            <th>#</th>
-            <th>{{ "Facility.FacilityName" | translate }}</th>
-            <th>{{ "Facility.NumberOfWorkers" | translate }}</th>
-            <th>{{ "Facility.NumberOfOperations" | translate }}</th>
-            <th>{{ "Facility.Location" | translate }}</th>
-            <th></th>
-            <th>
-              <i
-                class="bi bi-plus-circle-fill add-icon"
-                style="margin-left: 50px; cursor: pointer"
-                [ngClass]="{
+        <tr style="background-color: #600808; color: #ffffff">
+          <th>#</th>
+          <th>{{ "Facility.FacilityName" | translate }}</th>
+          <th>{{ "Facility.NumberOfWorkers" | translate }}</th>
+          <th>{{ "Facility.NumberOfOperations" | translate }}</th>
+          <th>{{ "Facility.Location" | translate }}</th>
+          <th>
+            <div class="combo-container">
+              Page
+              <select id="PageSelect" [(ngModel)]="currentPage" style="width: 50px;"
+                      (change)="loadFacilities(currentPage)">
+                <option value="{{i+1}}" *ngFor="let item of [].constructor(pages); let i = index">{{ i + 1 }}</option>
+              </select>
+            </div>
+          </th>
+          <th>
+            <i
+              class="bi bi-plus-circle-fill add-icon"
+              style="margin-left: 50px; cursor: pointer"
+              [ngClass]="{
                   'dark-icon': isDarkMode,
                   'light-icon': !isDarkMode
                 }"
-                (click)="addNewFacility()"
-              >
-              </i>
-              <i
-                class="bi bi-lightbulb-fill toggle-theme"
-                style="margin-left: 50px"
-                [ngClass]="{
+              (click)="addNewFacility()"
+            >
+            </i>
+            <i
+              class="bi bi-lightbulb-fill toggle-theme"
+              style="margin-left: 50px"
+              [ngClass]="{
                   'dark-icon': isDarkMode,
                   'light-icon': !isDarkMode
                 }"
-                (click)="themeService.toggleTheme()"
-              ></i>
-            </th>
-          </tr>
+              (click)="themeService.toggleTheme()"
+            ></i>
+          </th>
+        </tr>
         </thead>
         <tbody>
-          <ng-container *ngFor="let facility of filterFacility; let i = index">
-            <!-- Facility Row -->
-            <tr>
-              <td>{{ i + 1 }}</td>
-              <td>
-                <input
-                  [(ngModel)]="facility.facilityName"
-                  class="form-control-worker"
-                  [ngClass]="{ 'dark-mode': isDarkMode }"
-                  (blur)="updateFacility(facility)"
-                />
-              </td>
-              <td>
-                <input
-                  [(ngModel)]="facility.numberOfWorkers"
-                  class="form-control-worker"
-                  [ngClass]="{ 'dark-mode': isDarkMode }"
-                  (blur)="updateFacility(facility)"
-                />
-              </td>
-              <td>
-                <input
-                  [(ngModel)]="facility.numberOfOperations"
-                  class="form-control-worker"
-                  [ngClass]="{ 'dark-mode': isDarkMode }"
-                  (blur)="updateFacility(facility)"
-                />
-              </td>
-              <td>
-                {{ getLocationDetails(facility.locationID) }}
-              </td>
-              <td>
-                <button
-                  class="btn btn-delete ms-2"
-                  [ngClass]="{ 'dark-mode': isDarkMode }"
-                  (click)="deleteFacility(facility.facilityID)"
-                >
-                  Delete
-                </button>
-              </td>
-              <td>
-                <button
-                  class="btn btn-delete ms-2"
-                  [ngClass]="{ 'dark-mode': isDarkMode }"
-                  (click)="toggleMachinesDropdown(i)"
-                >
-                  Machines
-                  <span
-                    [ngClass]="{
+        <ng-container *ngFor="let facility of filterFacility; let i = index">
+          <!-- Facility Row -->
+          <tr>
+            <td>{{ i + 1 }}</td>
+            <td>
+              <input
+                [(ngModel)]="facility.facilityName"
+                class="form-control-worker"
+                [ngClass]="{ 'dark-mode': isDarkMode }"
+                (blur)="updateFacility(facility)"
+              />
+            </td>
+            <td>
+              <input
+                [(ngModel)]="facility.numberOfWorkers"
+                class="form-control-worker"
+                [ngClass]="{ 'dark-mode': isDarkMode }"
+                (blur)="updateFacility(facility)"
+              />
+            </td>
+            <td>
+              <input
+                [(ngModel)]="facility.numberOfOperations"
+                class="form-control-worker"
+                [ngClass]="{ 'dark-mode': isDarkMode }"
+                (blur)="updateFacility(facility)"
+              />
+            </td>
+            <td>
+              {{ facility.locationDetail }}
+            </td>
+            <td>
+              <button
+                class="btn btn-delete ms-2"
+                [ngClass]="{ 'dark-mode': isDarkMode }"
+                (click)="deleteFacility(facility.facilityID)"
+              >
+                Delete
+              </button>
+            </td>
+            <td>
+              <button
+                class="btn btn-delete ms-2"
+                [ngClass]="{ 'dark-mode': isDarkMode }"
+                (click)="toggleMachinesDropdown(i)"
+              >
+                Machines
+                <span
+                  [ngClass]="{
                       'arrow-down': !facility.showMachines,
                       'arrow-up': facility.showMachines
                     }"
-                    >▼</span
-                  >
-                </button>
-              </td>
-            </tr>
+                >▼</span
+                >
+              </button>
+            </td>
+          </tr>
 
-            <tr *ngIf="facility.showAddMachineForm" class="add-machine-row">
-              <td colspan="7">
-                <div
-                  class="add-machine-container"
+          <tr *ngIf="facility.showAddMachineForm" class="add-machine-row">
+            <td colspan="7">
+              <div
+                class="add-machine-container"
+                [ngClass]="{ 'dark-mode': isDarkMode }"
+              >
+                <h3
+                  class="add-machine-title"
+                  [ngClass]="{ 'dark-mode-title': isDarkMode }"
+                >
+                  {{ "Facility.AddNewMachine" | translate }}
+                </h3>
+                <form
+                  #addMachineForm="ngForm"
+                  (ngSubmit)="addMachine(facility)"
+                >
+                  <!-- Machine Name Input -->
+                  <div class="form-group">
+                    <label
+                      [ngClass]="{ 'dark-mode-label': isDarkMode }"
+                      for="machineName-{{ facility.facilityID }}"
+                    >{{ "Facility.MachineName" | translate }}</label
+                    >
+                    <input
+                      id="machineName-{{ facility.facilityID }}"
+                      [(ngModel)]="newMachine.machineName"
+                      name="machineName"
+                      class="form-control-machine"
+                      [ngClass]="{ 'dark-mode-input': isDarkMode }"
+                      required
+                      #machineName="ngModel"
+                    />
+                    <div
+                      *ngIf="machineName.invalid && machineName.touched"
+                      class="error-message"
+                    >
+                      Machine Name is required.
+                    </div>
+                  </div>
+
+                  <!-- Machine Type Input -->
+                  <div class="form-group">
+                    <label
+                      [ngClass]="{ 'dark-mode-label': isDarkMode }"
+                      for="machineType-{{ facility.facilityID }}"
+                    >{{ "Facility.MachineName" | translate }}</label
+                    >
+                    <input
+                      id="machineType-{{ facility.facilityID }}"
+                      [(ngModel)]="newMachine.machineType"
+                      name="machineType"
+                      class="form-control-machine"
+                      [ngClass]="{ 'dark-mode-input': isDarkMode }"
+                      required
+                      #machineType="ngModel"
+                    />
+                    <div
+                      *ngIf="machineType.invalid && machineType.touched"
+                      class="error-message"
+                    >
+                      Machine Type is required.
+                    </div>
+                  </div>
+
+                  <!-- Form Actions -->
+                  <div class="form-actions">
+                    <button
+                      type="submit"
+                      class="btn-primary-machine"
+                      [ngClass]="{ 'dark-mode-button': isDarkMode }"
+                      [disabled]="addMachineForm.invalid"
+                    >
+                      {{ "Facility.Save" | translate }}
+                    </button>
+                    <button
+                      type="button"
+                      class="btn-secondary-machine"
+                      [ngClass]="{ 'dark-mode-button-secondary': isDarkMode }"
+                      (click)="toggleAddMachineForm(facility)"
+                    >
+                      {{ "Facility.Close" | translate }}
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Machines Dropdown Row -->
+          <tr *ngIf="facility.showMachines" class="dropdown-row">
+            <td colspan="7">
+              <div class="machine-dropdown">
+                <table
+                  class="machine-table"
                   [ngClass]="{ 'dark-mode': isDarkMode }"
                 >
-                  <h3
-                    class="add-machine-title"
-                    [ngClass]="{ 'dark-mode-title': isDarkMode }"
-                  >
-                    {{ "Facility.AddNewMachine" | translate }}
-                  </h3>
-                  <form
-                    #addMachineForm="ngForm"
-                    (ngSubmit)="addMachine(facility)"
-                  >
-                    <!-- Machine Name Input -->
-                    <div class="form-group">
-                      <label
-                        [ngClass]="{ 'dark-mode-label': isDarkMode }"
-                        for="machineName-{{ facility.facilityID }}"
-                        >{{ "Facility.MachineName" | translate }}</label
-                      >
-                      <input
-                        id="machineName-{{ facility.facilityID }}"
-                        [(ngModel)]="newMachine.machineName"
-                        name="machineName"
-                        class="form-control-machine"
-                        [ngClass]="{ 'dark-mode-input': isDarkMode }"
-                        required
-                        #machineName="ngModel"
-                      />
-                      <div
-                        *ngIf="machineName.invalid && machineName.touched"
-                        class="error-message"
-                      >
-                        Machine Name is required.
-                      </div>
-                    </div>
-
-                    <!-- Machine Type Input -->
-                    <div class="form-group">
-                      <label
-                        [ngClass]="{ 'dark-mode-label': isDarkMode }"
-                        for="machineType-{{ facility.facilityID }}"
-                        >{{ "Facility.MachineName" | translate }}</label
-                      >
-                      <input
-                        id="machineType-{{ facility.facilityID }}"
-                        [(ngModel)]="newMachine.machineType"
-                        name="machineType"
-                        class="form-control-machine"
-                        [ngClass]="{ 'dark-mode-input': isDarkMode }"
-                        required
-                        #machineType="ngModel"
-                      />
-                      <div
-                        *ngIf="machineType.invalid && machineType.touched"
-                        class="error-message"
-                      >
-                        Machine Type is required.
-                      </div>
-                    </div>
-
-                    <!-- Form Actions -->
-                    <div class="form-actions">
-                      <button
-                        type="submit"
-                        class="btn-primary-machine"
-                        [ngClass]="{ 'dark-mode-button': isDarkMode }"
-                        [disabled]="addMachineForm.invalid"
-                      >
-                        {{ "Facility.Save" | translate }}
-                      </button>
-                      <button
-                        type="button"
-                        class="btn-secondary-machine"
-                        [ngClass]="{ 'dark-mode-button-secondary': isDarkMode }"
-                        (click)="toggleAddMachineForm(facility)"
-                      >
-                        {{ "Facility.Close" | translate }}
-                      </button>
-                    </div>
-                  </form>
-                </div>
-              </td>
-            </tr>
-
-            <!-- Machines Dropdown Row -->
-            <tr *ngIf="facility.showMachines" class="dropdown-row">
-              <td colspan="7">
-                <div class="machine-dropdown">
-                  <table
-                    class="machine-table"
-                    [ngClass]="{ 'dark-mode': isDarkMode }"
-                  >
-                    <thead>
-                      <tr>
-                        <th>Machine Name</th>
-                        <th>Type</th>
-                        <th>
-                          <i
-                            class="bi bi-plus-circle-fill add-icon-machine"
-                            style="cursor: pointer"
-                            [ngClass]="{
+                  <thead>
+                  <tr>
+                    <th>Machine Name</th>
+                    <th>Type</th>
+                    <th>
+                      <i
+                        class="bi bi-plus-circle-fill add-icon-machine"
+                        style="cursor: pointer"
+                        [ngClass]="{
                               'dark-icon': isDarkMode,
                               'light-icon': !isDarkMode
                             }"
-                            (click)="toggleAddMachineForm(facility)"
-                          >
-                          </i>
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr *ngFor="let machine of facility.machines">
-                        <td>{{ machine.machineName }}</td>
-                        <td>{{ machine.machineType }}</td>
-                        <td>
-                          <button
-                            class="btn btn-delete-machines"
-                            [ngClass]="{ 'dark-mode': isDarkMode }"
-                            (click)="deleteMachine(machine.machineID, facility)"
-                          >
-                            {{ "Facility.Delete" | translate }}
-                          </button>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </td>
-            </tr>
-          </ng-container>
+                        (click)="toggleAddMachineForm(facility)"
+                      >
+                      </i>
+                    </th>
+                  </tr>
+                  </thead>
+                  <tbody>
+                  <tr *ngFor="let machine of facility.machines">
+                    <td>{{ machine.machineName }}</td>
+                    <td>{{ machine.machineType }}</td>
+                    <td>
+                      <button
+                        class="btn btn-delete-machines"
+                        [ngClass]="{ 'dark-mode': isDarkMode }"
+                        (click)="deleteMachine(machine.machineID, facility)"
+                      >
+                        {{ "Facility.Delete" | translate }}
+                      </button>
+                    </td>
+                  </tr>
+                  </tbody>
+                </table>
+              </div>
+            </td>
+          </tr>
+        </ng-container>
         </tbody>
       </table>
     </main>

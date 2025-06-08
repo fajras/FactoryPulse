@@ -1,11 +1,10 @@
-import { Injectable } from '@angular/core';
-import { MyConfig } from '../../my-config';
-import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { MyPagedRequest } from '../../helper/my-paged-request';
-import { buildHttpParams } from '../../helper/http-params.helper';
-import { MyPagedList } from '../../helper/My-Paged-List';
-import { Customer } from '../../models/customer.model';
+import {Injectable} from '@angular/core';
+import {MyConfig} from '../../my-config';
+import {HttpClient} from '@angular/common/http';
+import {Observable} from 'rxjs';
+import {MyPagedRequest} from '../../helper/my-paged-request';
+import {buildHttpParams} from '../../helper/http-params.helper';
+import {MyPagedList} from '../../helper/My-Paged-List';
 
 interface FacilityCreate {
   facilityName: string;
@@ -13,16 +12,19 @@ interface FacilityCreate {
   numberOfOperations: number;
   locationID: number;
 }
+
 interface MachineCreate {
   machineName: string;
   machineType: string;
   facilityID: number;
 }
+
 export interface Location {
   locationID: number;
   country: string;
   city: string;
 }
+
 export interface Machine {
   machineID: number;
   machineName: string;
@@ -30,6 +32,7 @@ export interface Machine {
   status: boolean;
   facilityID: number;
 }
+
 export interface Facility {
   facilityID: number;
   facilityName: string;
@@ -40,6 +43,7 @@ export interface Facility {
   showMachines?: boolean;
   showAddMachineForm?: boolean;
   invalid?: boolean;
+  locationDetail?: string;
 }
 
 export interface FacilityMachineStat {
@@ -54,7 +58,9 @@ export interface FacilityMachineStat {
 export class FacilityEndpointService {
   private baseUrl = `${MyConfig.api_address}/facilities`;
   private machineUrl = `${MyConfig.api_address}/machines`;
-  constructor(private http: HttpClient) {}
+
+  constructor(private http: HttpClient) {
+  }
 
   addFacility(facility: FacilityCreate): Observable<Facility> {
     return this.http.post<Facility>(`${this.baseUrl}?AddAuth=true`, facility);
@@ -64,9 +70,10 @@ export class FacilityEndpointService {
     const params = buildHttpParams(request);
     return this.http.get<MyPagedList<Facility>>(
       `${this.baseUrl}?AddAuth=true`,
-      { params }
+      {params}
     );
   }
+
   updateFacility(id: number, facility: Facility): Observable<Facility> {
     return this.http.put<Facility>(
       `${this.baseUrl}/${id}?AddAuth=true`,
