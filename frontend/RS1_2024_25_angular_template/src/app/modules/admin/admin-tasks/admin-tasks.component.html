@@ -162,6 +162,7 @@
             <td>
               <button [ngClass]="{ 'dark-mode': isDarkMode }"
                       class="btn btn-delete ms-2"
+                      (click)="audioService.playClickAudio();openDialogDelete(task.taskName,task.taskID,'Are you sure that you want to delete this task?')"
               > {{ 'DocumentManagement.Delete' | translate }}
               </button>
             </td>

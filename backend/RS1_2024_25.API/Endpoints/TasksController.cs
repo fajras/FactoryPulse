@@ -168,6 +168,28 @@ namespace RS1_2024_25.API.Endpoints
                 }
             }
 
+            [HttpDelete("{TaskID}")]
+            [Authorize(Roles = "Admin")]
+            public async Task<ActionResult<bool>> DeleteTask([FromRoute] int TaskID, CancellationToken cancellationToken)
+            {
+                try
+                {
+                    var task = await _db.Tasks.FindAsync(TaskID, cancellationToken);
+                    if (task == null)
+                        return NotFound();
+                    _db.Tasks.Remove(task);
+                    await _db.SaveChangesAsync(cancellationToken);
+                    return Ok(true);
+                }
+                catch (OperationCanceledException)
+                {
+                    return StatusCode(499, "Request was cancelled by the client");
+                }
+                catch (Exception ex)
+                {
+                    return BadRequest(ex.Message);
+                }
+            }
         }
     }
 }
