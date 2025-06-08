@@ -153,6 +153,33 @@
     "Active": "Active",
     "Inactive": "Inactive"
   },
+  "Table": {
+    "SupplierName": "Supplier Name",
+    "OrderDate": "Order Date",
+    "ExpectedDelivery": "Expected Delivery",
+    "Status": "Status",
+    "Actions": "Actions",
+    "Material": "Material",
+    "Quantity": "Quantity",
+    "UnitPrice": "Unit Price",
+    "Details": "Details",
+    "Hide": "Hide",
+    "Delete": "Delete"
+  },
+  "Facility": {
+    "FacilityName": "Facility Name",
+    "NumberOfWorkers": "Number of Workers",
+    "NumberOfOperations": "Number of Operations",
+    "Location": "Location",
+    "AddNewMachine": "Add New Machine",
+    "MachineName": "Machine Name",
+    "MachineType": "Machine Type",
+    "Save": "Save",
+    "Close": "Close",
+    "Machines": "Machines",
+    "Delete": "Delete",
+    "SearchPlaceholder": "Search by Facility Name..."
+  },
   "SupplierEdit": {
     "EditSupplier": "Edit Supplier",
     "SupplierName": "Supplier Name",

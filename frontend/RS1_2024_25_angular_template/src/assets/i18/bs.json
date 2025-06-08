@@ -153,6 +153,33 @@
     "Active": "Aktivan",
     "Inactive": "Neaktivan"
   },
+  "Table": {
+    "SupplierName": "Naziv dobavljača",
+    "OrderDate": "Datum narudžbe",
+    "ExpectedDelivery": "Očekivana isporuka",
+    "Status": "Status",
+    "Actions": "Akcije",
+    "Material": "Materijal",
+    "Quantity": "Količina",
+    "UnitPrice": "Jedinična cijena",
+    "Details": "Detalji",
+    "Hide": "Sakrij",
+    "Delete": "Obriši"
+  },
+  "Facility": {
+    "FacilityName": "Naziv objekta",
+    "NumberOfWorkers": "Broj radnika",
+    "NumberOfOperations": "Broj operacija",
+    "Location": "Lokacija",
+    "AddNewMachine": "Dodaj novu mašinu",
+    "MachineName": "Naziv mašine",
+    "MachineType": "Tip mašine",
+    "Save": "Sačuvaj",
+    "Close": "Zatvori",
+    "Machines": "Mašine",
+    "Delete": "Obriši",
+    "SearchPlaceholder": "Pretraži po nazivu objekta..."
+  },
   "SupplierEdit": {
     "EditSupplier": "Uredi dobavljača",
     "SupplierName": "Naziv dobavljača",
