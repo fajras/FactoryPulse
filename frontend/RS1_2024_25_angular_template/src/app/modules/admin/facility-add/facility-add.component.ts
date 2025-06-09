@@ -57,14 +57,12 @@ export class FacilityAddComponent {
             },
             error: (err) => {
               this.audioService.playErrorAudio();
-              console.error('Failed to add facility:', err);
               this.toastr.error('Failed to add facility.', 'Error');
             },
           });
         },
         error: (err) => {
           this.audioService.playErrorAudio();
-          console.error('Failed to add location:', err);
           this.toastr.error('Failed to add location.', 'Error');
         },
       });

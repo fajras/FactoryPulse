@@ -92,11 +92,9 @@ export class SupplierOrdersComponent {
   }
 
   loadSupplierIdAndOrders(): void {
-    console.log('Nece');
     this.supplierService.getMySupplierInfo().subscribe({
       next: (res) => {
         this.selectedSupplierID = res.supplierID;
-        console.log('Supplier ID:', this.selectedSupplierID);
 
         this.purchaseService.getAll().subscribe({
           next: (orders) => {

@@ -92,7 +92,7 @@ namespace RS1_2024_25.API.Endpoints
         }
 
         [HttpGet]
-        [Authorize(Roles = "Admin,Customer")]
+        [Authorize(Roles = "Admin,Customer,Cooperator")]
         public async Task<ActionResult<MyPagedList<OrderResponse>>> GetOrders([FromQuery] OrderGetAllRequest request, CancellationToken cancellationToken)
         {
             try
@@ -110,8 +110,13 @@ namespace RS1_2024_25.API.Endpoints
                     {
                         var user = await _db.Users.Where(u => u.IdentityUserId == customerIdClaim).FirstOrDefaultAsync(cancellationToken);
                         var customer = await _db.Customers.Where(c => c.UserID == user.UserID).FirstOrDefaultAsync(cancellationToken);
-                        ordersQuery = ordersQuery.Where(o => o.CustomerID == customer.CustomerID);
+                        ordersQuery = ordersQuery.Where(o => o.CustomerID == customer.CustomerID); 
                     }
+                }
+
+                if (User.IsInRole("Cooperator"))
+                {
+                    ordersQuery= ordersQuery.Where(o => o.IsAssignedToCooperator == true); 
                 }
 
                 // Apply filters
@@ -161,7 +166,7 @@ namespace RS1_2024_25.API.Endpoints
         }
 
         [HttpPut("{OrderID}")]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin,Cooperator")]
         public async Task<ActionResult<OrderResponse>> UpdateOrder([FromRoute]Guid OrderID, [FromBody] OrderRequest request, CancellationToken cancellationToken)
         {
             try
@@ -209,7 +214,7 @@ namespace RS1_2024_25.API.Endpoints
 
         [HttpDelete("{OrderID}")]
         [Authorize(Roles = "Admin,Cooperator")]
-        public async Task<ActionResult<bool>> DeleteOrder(Guid OrderID, CancellationToken cancellationToken)
+        public async Task<ActionResult<bool>> DeleteOrder([FromRoute] Guid OrderID, CancellationToken cancellationToken)
         {
             try
             {

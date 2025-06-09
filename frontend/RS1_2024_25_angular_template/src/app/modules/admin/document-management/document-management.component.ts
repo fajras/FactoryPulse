@@ -96,7 +96,6 @@ export class DocumentManagementComponent implements OnInit {
         this.filesToUpload.forEach((f: DocumentDto) => {
           this.documentService.createDocument(f).subscribe({
             next: (response: DocumentDto) => {
-              console.log('Document created:', response);
               this.fileContentResponse = response.content;
               this.isUploading = false;
               this.toastr.success('Document uploded!', 'SUCCESS');
@@ -187,7 +186,6 @@ export class DocumentManagementComponent implements OnInit {
               );
               this.filteredDocuments = [...this.documents];
             } else {
-              console.error('Invalid response format: documents array is missing');
               this.documents = [];  // Set an empty array in case of error
             }
 
@@ -199,7 +197,6 @@ export class DocumentManagementComponent implements OnInit {
             this.selectedSuggestionIndex = -1;
           },
           error: (error: any) => {
-            console.error('Error fetching documents:', error);
           }
         }
       );
@@ -419,7 +416,6 @@ export class DocumentManagementComponent implements OnInit {
             }
           },
           error: (err) => {
-            console.log("ERROR while getting AES credidentials: " + err);
           }
         });
     }
@@ -446,13 +442,11 @@ export class DocumentManagementComponent implements OnInit {
     this.documentService.deleteDocument(document[0].id).subscribe(
       {
         next: (response: DocumentDto) => {
-          console.log("Document Deleted:", response);
           this.toastr.success('Document deleted successfully - ' + response.documentName, 'SUCCESS');
           this.audioService.playNotificationAudio();
           this.GetDocuments();
         },
         error: (err) => {
-          console.error(err);
           this.toastr.error('Error while deleting a document - ' + err, 'ERROR')
           this.audioService.playErrorAudio()
         }
@@ -490,7 +484,6 @@ export class DocumentManagementComponent implements OnInit {
   }
 
   EditDocument(documentId: number): void {
-    console.log(documentId);
     this.audioService.playClickAudio();
     this.router.navigate(['admin/document-edit/', documentId]);
   }

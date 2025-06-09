@@ -7,7 +7,6 @@ import {CooperatorAvailableOrdersComponent} from './cooperator-available-orders/
 import {
   CooperatorDocumentManagementComponent
 } from './cooperator-document-management/cooperator-document-management.component';
-import {AdminModule} from '../admin/admin.module';
 import {FormsModule} from '@angular/forms';
 import {MatCheckbox} from '@angular/material/checkbox';
 import {TranslatePipe} from '@ngx-translate/core';
@@ -19,7 +18,10 @@ import {TranslatePipe} from '@ngx-translate/core';
     CooperatorAvailableOrdersComponent,
     CooperatorDocumentManagementComponent,
   ],
-  imports: [CommonModule, CooperatorRoutingModule, AdminModule, FormsModule, MatCheckbox, TranslatePipe],
+  imports: [CommonModule, CooperatorRoutingModule, FormsModule, MatCheckbox, TranslatePipe],
+  exports: [
+    SideNavCooperatorComponent
+  ]
 })
 export class CooperatorModule {
 }

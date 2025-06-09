@@ -2,7 +2,7 @@
   <!-- Sidebar -->
   <aside class="side-nav">
     <img alt="Logo" class="logo" src="/assets/img/loogooo-removebg-preview.png">
-    <app-side-nav></app-side-nav>
+    <app-side-nav-cooperator></app-side-nav-cooperator>
   </aside>
 
   <!-- Main Content -->
@@ -101,13 +101,6 @@
             </div>
           </th>
           <th>
-            <i
-              class="bi bi-plus-circle-fill add-icon"
-              style="margin-left: 50px; cursor: pointer"
-              [ngClass]="{ 'dark-icon': isDarkMode, 'light-icon': !isDarkMode }"
-              (click)="openDialogCreate();audioService.playClickAudio()"
-            >
-            </i>
             <i
               (click)="themeService.toggleTheme()" [ngClass]="{ 'dark-icon': isDarkMode, 'light-icon': !isDarkMode }"
               class="bi bi-lightbulb-fill toggle-theme"

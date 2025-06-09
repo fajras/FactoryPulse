@@ -1,5 +1,5 @@
-import { Component, HostListener } from '@angular/core';
-import { Router } from '@angular/router';
+import {Component, HostListener} from '@angular/core';
+import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-side-nav-cooperator',
@@ -8,7 +8,8 @@ import { Router } from '@angular/router';
   standalone: false,
 })
 export class SideNavCooperatorComponent {
-  constructor(private router: Router) {}
+  constructor(private router: Router) {
+  }
 
   goToPage(pageNumber: number): void {
     switch (pageNumber) {
@@ -23,10 +24,10 @@ export class SideNavCooperatorComponent {
         break;
 
       default:
-        console.error(`Invalid page number: ${pageNumber}`);
         break;
     }
   }
+
   @HostListener('document:keydown', ['$event'])
   handleKeyboardEvent(event: KeyboardEvent) {
     if (event.ctrlKey) {
@@ -43,6 +44,7 @@ export class SideNavCooperatorComponent {
       }
     }
   }
+
   isActive(route: string): boolean {
     return this.router.url === route;
   }

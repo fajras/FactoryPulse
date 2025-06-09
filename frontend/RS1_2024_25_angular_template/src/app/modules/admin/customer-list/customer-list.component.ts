@@ -85,13 +85,11 @@ export class CustomerListComponent {
       error: (err) => {
         this.audioService.playErrorAudio();
 
-        console.error('Failed to load customers:', err);
       },
     });
   }
 
   loadPage(event: Event) {
-    console.log((event.target as HTMLSelectElement).value);
     this.pageNumber = parseInt((event.target as HTMLSelectElement).value, 10);
     this.loadCustomers();
   }

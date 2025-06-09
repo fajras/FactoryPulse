@@ -1,16 +1,16 @@
-import { Component, ElementRef, HostListener, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
-import { DocumentService } from '../../../endpoints/document-endpoints/document.service';
-import { DocumentDto } from '../../../models/documentDto';
-import { ThemeService } from '../../../services/Theme-service/theme.service';
-import { User } from '../../../models/user.model';
-import { AuthService } from '../../../services/auth-services/auth.service';
-import { ToastrService } from 'ngx-toastr';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import {Component, HostListener, OnInit} from '@angular/core';
+import {Router} from '@angular/router';
+import {DocumentService} from '../../../endpoints/document-endpoints/document.service';
+import {DocumentDto} from '../../../models/documentDto';
+import {ThemeService} from '../../../services/Theme-service/theme.service';
+import {User} from '../../../models/user.model';
+import {AuthService} from '../../../services/auth-services/auth.service';
+import {ToastrService} from 'ngx-toastr';
+import {MatSnackBar} from '@angular/material/snack-bar';
 import CryptoJS from 'crypto-js';
-import { HttpClient } from '@angular/common/http';
-import { AESDto } from '../../../models/AESDto';
-import { MyConfig } from '../../../my-config';
+import {HttpClient} from '@angular/common/http';
+import {AESDto} from '../../../models/AESDto';
+import {MyConfig} from '../../../my-config';
 
 @Component({
   selector: 'app-document-management',
@@ -63,7 +63,8 @@ export class CooperatorDocumentManagementComponent implements OnInit {
     private toastr: ToastrService,
     private snackBar: MatSnackBar,
     private http: HttpClient
-  ) {}
+  ) {
+  }
 
   ngOnInit() {
     //Handle darkMode
@@ -80,7 +81,6 @@ export class CooperatorDocumentManagementComponent implements OnInit {
     });
     this.user = this.authService.getuser();
     this.UserRole = this.user ? this.user?.role : '';
-    console.log(this.UserRole);
     this.getDocuments();
   }
 
@@ -93,7 +93,6 @@ export class CooperatorDocumentManagementComponent implements OnInit {
         this.filesToUpload.forEach((f: DocumentDto) => {
           this.documentService.createDocument(f).subscribe({
             next: (response: DocumentDto) => {
-              console.log('Document created:', response);
               this.fileContentResponse = response.content;
               this.isUploading = false;
               this.toastr.success('Document uploded!', 'SUCCESS');
@@ -102,7 +101,6 @@ export class CooperatorDocumentManagementComponent implements OnInit {
               this.closeDropUpload();
             },
             error: (error: any) => {
-              console.error('Error creating Document:', error);
               this.snackBar.open('Duplicated document or corrupted!', 'Close', {
                 duration: 3000, // Snackbar će trajati 3 sekunde
                 verticalPosition: 'top', // Može biti 'top' ili 'bottom'
@@ -217,7 +215,7 @@ export class CooperatorDocumentManagementComponent implements OnInit {
       filename.endsWith('.jpeg') ||
       filename.endsWith('.png')
     ) {
-      const blob = new Blob([content], { type: 'image/png' });
+      const blob = new Blob([content], {type: 'image/png'});
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -246,9 +244,6 @@ export class CooperatorDocumentManagementComponent implements OnInit {
             );
             this.filteredDocuments = [...this.documents];
           } else {
-            console.error(
-              'Invalid response format: documents array is missing'
-            );
             this.documents = []; // Set an empty array in case of error
           }
 
@@ -260,7 +255,6 @@ export class CooperatorDocumentManagementComponent implements OnInit {
           this.selectedSuggestionIndex = -1;
         },
         error: (error: any) => {
-          console.error('Error fetching documents:', error);
         },
       });
   }
@@ -445,14 +439,12 @@ export class CooperatorDocumentManagementComponent implements OnInit {
           }
         },
         error: (err) => {
-          console.log('ERROR while getting AES credidentials: ' + err);
         },
       });
     }
   }
 
   loadPage(event: Event) {
-    console.log((event.target as HTMLSelectElement).value);
     this.pageNumber = parseInt((event.target as HTMLSelectElement).value, 10);
     this.getDocuments();
   }
@@ -473,7 +465,6 @@ export class CooperatorDocumentManagementComponent implements OnInit {
 
     this.documentService.deleteDocument(document[0].id).subscribe({
       next: (response: any) => {
-        console.log('Document Deleted:', response);
         this.toastr.success(
           'Document deleted successfully - ' + response.documentName,
           'SUCCESS'
@@ -482,7 +473,6 @@ export class CooperatorDocumentManagementComponent implements OnInit {
         this.getDocuments();
       },
       error: (err) => {
-        console.error(err);
         this.toastr.error('Error while deleting a document - ' + err, 'ERROR');
         this.playErrorAudio();
       },
@@ -524,7 +514,6 @@ export class CooperatorDocumentManagementComponent implements OnInit {
   }
 
   editDocument(documentId: number): void {
-    console.log(documentId);
     this.playClickAudio();
     this.router.navigate(['/document-edit', documentId]);
   }
@@ -570,10 +559,12 @@ export class CooperatorDocumentManagementComponent implements OnInit {
     const audio = new Audio('../../../assets/Audio/notification.mp3');
     audio.play();
   }
+
   playErrorAudio() {
     const audio = new Audio('../../../assets/Audio/error.mp3');
     audio.play();
   }
+
   playClickAudio() {
     const audio = new Audio('../../../assets/Audio/click.mp3');
     audio.play();
