@@ -361,5 +361,10 @@
     "AddNewTask": "Neue Aufgabe hinzufügen",
     "SearchPlaceholder": "Aufgabe suchen...",
     "Filter": "Filter"
+  },
+  "DeleteDialog": {
+    "ConfirmDeletion": "Löschen bestätigen",
+    "DeleteConfirmation": "Ja, löschen",
+    "No": "Nein"
   }
 }

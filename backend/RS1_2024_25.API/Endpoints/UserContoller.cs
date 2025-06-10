@@ -25,7 +25,7 @@ namespace RS1_2024_25.API.Endpoints
         }
 
         [HttpGet]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin,Cooperator")]
         public async Task<IActionResult> GetAllUsers()
         {
             var users = await userRepository.GetAllUsersAsync();

@@ -361,5 +361,10 @@
     "AddNewTask": "Ajouter une nouvelle tâche",
     "SearchPlaceholder": "Rechercher une tâche...",
     "Filter": "Filtrer"
+  },
+  "DeleteDialog": {
+    "ConfirmDeletion": "Confirmer la suppression",
+    "DeleteConfirmation": "Oui, supprimer",
+    "No": "Non"
   }
 }

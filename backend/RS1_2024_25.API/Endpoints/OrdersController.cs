@@ -110,13 +110,23 @@ namespace RS1_2024_25.API.Endpoints
                     {
                         var user = await _db.Users.Where(u => u.IdentityUserId == customerIdClaim).FirstOrDefaultAsync(cancellationToken);
                         var customer = await _db.Customers.Where(c => c.UserID == user.UserID).FirstOrDefaultAsync(cancellationToken);
-                        ordersQuery = ordersQuery.Where(o => o.CustomerID == customer.CustomerID); 
+                        ordersQuery = ordersQuery.Where(o => o.CustomerID == customer.CustomerID).AsQueryable(); 
                     }
                 }
 
                 if (User.IsInRole("Cooperator"))
                 {
-                    ordersQuery= ordersQuery.Where(o => o.IsAssignedToCooperator == true); 
+                    var cooperatorIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+                    if (!string.IsNullOrEmpty(cooperatorIdClaim))
+                    {
+                        var user = await _db.Users.Where(u => u.IdentityUserId.Contains(cooperatorIdClaim)).FirstOrDefaultAsync(cancellationToken);
+                        if (user != null)
+                        {
+                                ordersQuery = ordersQuery
+                                    .Where(o => o.AssignedToCooperatorId == user.UserID).AsQueryable();
+                        }
+                    }
                 }
 
                 // Apply filters

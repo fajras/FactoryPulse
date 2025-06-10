@@ -126,8 +126,6 @@ export class OrderCreateDialogComponent implements OnInit {
       isAssignedToCooperator: [false],
       cooperator: [null],
       totalAmount: [0, Validators.required],
-      productID: [null, Validators.required],
-      quantity: [null, Validators.required],
       country: [null, Validators.required],
       city: [null, Validators.required],
       postalCode: [null, Validators.required],

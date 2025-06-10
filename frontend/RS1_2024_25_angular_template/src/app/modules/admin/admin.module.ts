@@ -33,7 +33,6 @@ import {MatMenu, MatMenuItem, MatMenuTrigger} from '@angular/material/menu';
 import {GridsterModule} from 'angular-gridster2';
 import {PurchaseAddComponent} from './purchase-add/purchase-add.component';
 import {MatCheckbox} from '@angular/material/checkbox';
-import {CooperatorModule} from "../cooperator/cooperator.module";
 
 @NgModule({
   declarations: [
@@ -82,7 +81,6 @@ import {CooperatorModule} from "../cooperator/cooperator.module";
     MatMenuTrigger,
     GridsterModule,
     MatCheckbox,
-    CooperatorModule,
   ],
   exports: [SideNavComponent, MainComponent],
   providers: [],
