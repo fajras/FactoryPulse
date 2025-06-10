@@ -12,7 +12,7 @@ const RoleRoutes: { [key: string]: string } = {
   worker: 'worker/worker-tasks',
   cooperator: 'cooperator/cooperator-available-orders',
   supplier: 'supplier/supplier-orders',
-  customer: 'customer/create-order',
+  customer: 'customer/customer-order-list',
 };
 
 @Component({
