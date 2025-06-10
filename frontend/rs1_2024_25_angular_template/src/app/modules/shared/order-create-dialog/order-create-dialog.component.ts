@@ -131,6 +131,8 @@ export class OrderCreateDialogComponent implements OnInit {
       postalCode: [null, Validators.required],
       stateOrProvince: [null, Validators.required],
       address: [null, Validators.required],
+      productID: [null, Validators.required],
+      quantity: [0, Validators.required]
     });
 
     this.isEditMode = this.data.isEditMode;
