@@ -40,6 +40,9 @@
     "Delete": "Supprimer",
     "Cancel": "Annuler"
   },
+  "StorageSearch": {
+    "Placeholder": "Rechercher par nom du matériau"
+  },
   "Search": {
     "Placeholder": "Rechercher par nom d'installation..."
   },

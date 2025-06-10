@@ -352,7 +352,7 @@ table.dark-mode tr:hover {
 
 .btn-delete-machines.dark-mode {
   padding: 0.5rem 1rem;
-  background-color: #000000;
+  background-color: #a10000;
   color: #ffffff;
   border: none;
   border-radius: 5px;
@@ -367,8 +367,8 @@ table.dark-mode tr:hover {
 }
 
 .btn-delete.dark-mode:hover {
-  background-color: #ffffff;
-  color: #000000;
+  background-color: #777777;
+  color: #ffffff;
   transform: scale(1.05);
 }
 
@@ -423,7 +423,7 @@ table.dark-mode tr:hover {
   color: white;
   font-weight: bold;
   text-transform: uppercase;
-  position: relative; /* Allows child elements like the icon to be positioned relative to this */
+  position: relative;
 }
 
 .machine-table tr:hover {
@@ -467,7 +467,7 @@ table.dark-mode tr:hover {
 }
 
 .add-machine-container.dark-mode {
-  background-color: #fa2424;
+  background-color: #1606f5;
   border: 1px solid #ddd;
   border-radius: 8px;
   padding: 20px;
@@ -546,7 +546,7 @@ label {
 }
 
 .add-machine-container.dark-mode {
-  background-color: #333333;
+  background-color: #969696;
   color: #ffffff;
   border: 1px solid #555555;
 }
@@ -566,12 +566,12 @@ label {
 }
 
 .btn-primary-machine.dark-mode-button {
-  background-color: #444444;
+  background-color: #600808;
   color: #ffffff;
 }
 
 .btn-primary-machine.dark-mode-button:hover {
-  background-color: #555555;
+  background-color: #560101;
 }
 
 .btn-secondary-machine.dark-mode-button-secondary {
@@ -629,7 +629,7 @@ table.dark-mode .machine-table td {
 }
 
 .combo-container option:hover {
-  box-shadow: 0 0 10px 100px #A10000 inset;
+  box-shadow: 0 0 10px 100px #a10000 inset;
 }
 
 /* Style for the select element */
@@ -638,7 +638,8 @@ table.dark-mode .machine-table td {
   background: linear-gradient(145deg, #ffffff, #f0f0f0);
   border: 1px solid #ddd;
   border-radius: 8px;
-  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1), -2px -2px 6px rgba(255, 255, 255, 0.5);
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1),
+    -2px -2px 6px rgba(255, 255, 255, 0.5);
   transition: all 0.3s ease-in-out;
   appearance: none;
   cursor: pointer;
@@ -657,27 +658,29 @@ table.dark-mode .machine-table td {
 
 @keyframes dark-glow {
   0% {
-    box-shadow: 0 0 5px rgba(255, 255, 255, 0.6), 0 0 10px rgba(255, 255, 255, 0.6);
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.6),
+      0 0 10px rgba(255, 255, 255, 0.6);
   }
   100% {
-    box-shadow: 0 0 20px rgba(255, 255, 255, 0.9), 0 0 30px rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.9),
+      0 0 30px rgba(255, 255, 255, 0.9);
   }
 }
 
 @keyframes elegant-white-glow {
   0% {
     box-shadow: 0 0 2px rgba(255, 255, 255, 0.3),
-    0 0 4px rgba(255, 255, 255, 0.2);
+      0 0 4px rgba(255, 255, 255, 0.2);
     transform: scale(1);
   }
   50% {
     box-shadow: 0 0 4px rgba(255, 255, 255, 0.5),
-    0 0 6px rgba(255, 255, 255, 0.3);
+      0 0 6px rgba(255, 255, 255, 0.3);
     transform: scale(1.03);
   }
   100% {
     box-shadow: 0 0 2px rgba(255, 255, 255, 0.3),
-    0 0 4px rgba(255, 255, 255, 0.2);
+      0 0 4px rgba(255, 255, 255, 0.2);
     transform: scale(1);
   }
 }

@@ -1,19 +1,19 @@
-import {Component, HostListener, OnInit} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
-import {Router} from '@angular/router';
-import {AuthService} from '../../../services/auth-services/auth.service';
-import {User} from '../../../models/user.model';
-import {ToastrService} from 'ngx-toastr';
-import {ThemeService} from '../../../services/Theme-service/theme.service';
+import { Component, HostListener, OnInit } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Router } from '@angular/router';
+import { AuthService } from '../../../services/auth-services/auth.service';
+import { User } from '../../../models/user.model';
+import { ToastrService } from 'ngx-toastr';
+import { ThemeService } from '../../../services/Theme-service/theme.service';
 import {
   Facility,
   FacilityEndpointService,
   Machine,
 } from '../../../endpoints/facility-endpoint/facility-endpoint.service';
-import {MyPagedRequest} from '../../../helper/my-paged-request';
-import {AudioService} from '../../../services/Audio-service/audio.service';
-import {LocationService} from '../../../endpoints/location-endpoints/location.service';
-import {LocationDto} from '../../../models/LocationDto';
+import { MyPagedRequest } from '../../../helper/my-paged-request';
+import { AudioService } from '../../../services/Audio-service/audio.service';
+import { LocationService } from '../../../endpoints/location-endpoints/location.service';
+import { LocationDto } from '../../../models/LocationDto';
 
 @Component({
   selector: 'app-facility',
@@ -32,11 +32,11 @@ export class FacilityListComponent implements OnInit {
   currentStep = 1;
   currentPage: number = 1;
 
-
   pageNumber: number = 1;
   totalPages: number = 0;
   totalItems: number = 0;
   pages: number[] = [];
+  newMachine = { machineName: '', machineType: '' };
 
   constructor(
     private authService: AuthService,
@@ -47,8 +47,7 @@ export class FacilityListComponent implements OnInit {
     private facilityService: FacilityEndpointService,
     private audioService: AudioService,
     private locationService: LocationService
-  ) {
-  }
+  ) {}
 
   ngOnInit(): void {
     this.themeService.darkMode$.subscribe((mode: boolean) => {
@@ -64,7 +63,6 @@ export class FacilityListComponent implements OnInit {
     this.user = this.authService.getuser();
   }
 
-
   onLogout(): void {
     this.audioService.playClickAudio();
     this.authService.logout();
@@ -78,12 +76,11 @@ export class FacilityListComponent implements OnInit {
   }
 
   loadFacilities(page: number = 1, pageSize: number = 10): void {
-    const request: MyPagedRequest = {pageNumber: page, pageSize: pageSize};
+    const request: MyPagedRequest = { pageNumber: page, pageSize: pageSize };
     this.facilityService.getFacilities(request).subscribe({
       next: (data) => {
         if (data.dataItems.length == 0) {
-          if (this.currentPage > 1)
-            this.currentPage = this.currentPage - 1;
+          if (this.currentPage > 1) this.currentPage = this.currentPage - 1;
           this.loadFacilities();
         }
 
@@ -93,31 +90,27 @@ export class FacilityListComponent implements OnInit {
         this.filterFacility = [...this.facilities];
         this.totalItems = data.totalCount;
         this.totalPages = Math.ceil(this.totalItems / pageSize);
-        this.pages = Array.from({length: this.totalPages}, (_, i) => i + 1);
+        this.pages = Array.from({ length: this.totalPages }, (_, i) => i + 1);
         this.selectedSuggestionIndex = -1;
 
-        this.facilities.forEach(facility => {
+        this.facilities.forEach((facility) => {
           this.getLocationDetails(facility.locationID, facility);
-        })
+        });
       },
       error: (err) => {
         this.audioService.playErrorAudio();
-
-        console.error('Failed to load facilities:', err);
       },
     });
   }
 
   getLocationDetails(locationID: number, facility: Facility): void {
     let location: LocationDto;
-    this.locationService.getLocation(locationID).subscribe(
-      {
-        next: (data) => {
-          location = data;
-          facility.locationDetail = `${location.country}, ${location.city}`
-        }
-      }
-    );
+    this.locationService.getLocation(locationID).subscribe({
+      next: (data) => {
+        location = data;
+        facility.locationDetail = `${location.country}, ${location.city}`;
+      },
+    });
   }
 
   filterFacilities(): void {
@@ -229,12 +222,9 @@ export class FacilityListComponent implements OnInit {
   addNewFacility(): void {
     this.router.navigate(['admin/facility-add']);
   }
-
-  newMachine = {machineName: '', machineType: ''};
-
   toggleAddMachineForm(facility: Facility): void {
     facility.showAddMachineForm = !facility.showAddMachineForm;
-    this.newMachine = {machineName: '', machineType: ''}; // Reset form
+    this.newMachine = { machineName: '', machineType: '' };
   }
 
   addMachine(facility: Facility): void {
@@ -247,7 +237,6 @@ export class FacilityListComponent implements OnInit {
     this.facilityService.addMachine(payload).subscribe({
       next: (response: Machine) => {
         this.toastr.success('Machine added successfully!', 'Success');
-
         if (!facility.machines) {
           facility.machines = [];
         }
@@ -256,14 +245,14 @@ export class FacilityListComponent implements OnInit {
       },
       error: (err) => {
         this.audioService.playErrorAudio();
-
-        console.error('Failed to add machine:', err);
         this.toastr.error('Failed to add machine.', 'Error');
       },
     });
   }
 
   deleteMachine(machineID: number | undefined, facility: Facility): void {
+    console.log(machineID);
+    console.log(facility);
     if (!machineID) return;
 
     this.facilityService.deleteMachine(machineID).subscribe({
@@ -276,7 +265,6 @@ export class FacilityListComponent implements OnInit {
       error: (err) => {
         this.audioService.playErrorAudio();
 
-        console.error('Failed to delete machine:', err);
         this.toastr.error('Failed to delete machine.', 'Error');
       },
     });

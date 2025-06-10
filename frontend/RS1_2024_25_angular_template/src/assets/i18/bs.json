@@ -257,5 +257,8 @@
     "ChoseFile": "Odaberi dokument(e)",
     "FileNotChosen": "Dokument(i) nije odabran!",
     "Exit": "Exit"
+  },
+  "StorageSearch": {
+    "Placeholder": "Pretraži po nazivu materijala"
   }
 }

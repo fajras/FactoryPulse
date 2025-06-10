@@ -69,115 +69,105 @@
         [ngClass]="{ 'dark-mode': isDarkMode }"
       >
         <thead>
-        <tr style="background-color: #600808; color: #ffffff">
-          <th>#</th>
-          <th>{{ "WorkerList.FirstName" | translate }}</th>
-          <th>{{ "WorkerList.LastName" | translate }}</th>
-          <th>{{ "WorkerList.Position" | translate }}</th>
-          <th>{{ "WorkerList.Email" | translate }}</th>
-          <th>{{ "WorkerList.PhoneNumber" | translate }}</th>
-          <th>
-            <div class="combo-container">
-              Page
-              <select
-                id="PageSelect"
-                style="width: 50px"
-                (change)="loadPage($event)"
-              >
-                <option value="{{ i }}" *ngFor="let i of pages">
-                  {{ i }}
-                </option>
-              </select>
-            </div>
-          </th>
-          <th>
-            <i
-              class="bi bi-lightbulb-fill toggle-theme"
-              style="margin-left: 50px"
-              [ngClass]="{
+          <tr style="background-color: #600808; color: #ffffff">
+            <th>#</th>
+            <th>{{ "WorkerList.FirstName" | translate }}</th>
+            <th>{{ "WorkerList.LastName" | translate }}</th>
+            <th>{{ "WorkerList.Email" | translate }}</th>
+            <th>{{ "WorkerList.PhoneNumber" | translate }}</th>
+            <th>{{ "WorkerList.Position" | translate }}</th>
+            <th>
+              <div class="combo-container">
+                Page
+                <select
+                  id="PageSelect"
+                  style="width: 50px"
+                  (change)="loadPage($event)"
+                >
+                  <option value="{{ i }}" *ngFor="let i of pages">
+                    {{ i }}
+                  </option>
+                </select>
+              </div>
+            </th>
+            <th>
+              <i
+                class="bi bi-lightbulb-fill toggle-theme"
+                style="margin-left: 50px"
+                [ngClass]="{
                   'dark-icon': isDarkMode,
                   'light-icon': !isDarkMode
                 }"
-              (click)="themeService.toggleTheme()"
-            >
-            </i>
-          </th>
-        </tr>
+                (click)="themeService.toggleTheme()"
+              >
+              </i>
+            </th>
+          </tr>
         </thead>
         <tbody>
-        <tr *ngFor="let worker of filteredWorkers; let i = index">
-          <td>{{ i + 1 }}</td>
-          <td>
-            <input
-              [(ngModel)]="worker.firstName"
-              class="form-control-worker"
-              [ngClass]="{
+          <tr *ngFor="let worker of filteredWorkers; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>
+              <input
+                [(ngModel)]="worker.firstName"
+                class="form-control-worker"
+                [ngClass]="{
                   'dark-mode': isDarkMode,
                   'invalid-input': worker.invalid && !worker.firstName
                 }"
-              (blur)="updateWorker(worker)"
-            />
-          </td>
+                (blur)="updateWorker(worker)"
+              />
+            </td>
 
-          <td>
-            <input
-              [(ngModel)]="worker.lastName"
-              class="form-control-worker"
-              [ngClass]="{
+            <td>
+              <input
+                [(ngModel)]="worker.lastName"
+                class="form-control-worker"
+                [ngClass]="{
                   'dark-mode': isDarkMode,
                   'invalid-input': worker.invalid && !worker.lastName
                 }"
-              (blur)="updateWorker(worker)"
-            />
-          </td>
+                (blur)="updateWorker(worker)"
+              />
+            </td>
 
-          <td>
-            <input
-              [(ngModel)]="worker.email"
-              class="form-control-worker"
-              [ngClass]="{
-                  'dark-mode': isDarkMode,
-                  'invalid-input': worker.invalid && !worker.email
-                }"
-              (blur)="updateWorker(worker)"
-            />
-          </td>
+            <td>{{ worker.email }}</td>
 
-          <td>
-            <input
-              [(ngModel)]="worker.phoneNumber"
-              class="form-control-worker"
-              [ngClass]="{
+            <td>
+              <input
+                [(ngModel)]="worker.phoneNumber"
+                class="form-control-worker"
+                [ngClass]="{
                   'dark-mode': isDarkMode,
                   'invalid-input': worker.invalid && !worker.phoneNumber
                 }"
-              (blur)="updateWorker(worker)"
-            />
-          </td>
+                (blur)="updateWorker(worker)"
+              />
+            </td>
 
-          <td>
-            <input
-              [(ngModel)]="worker.position"
-              class="form-control-worker"
-              [ngClass]="{
+            <td>
+              <input
+                [(ngModel)]="worker.position"
+                class="form-control-worker"
+                [ngClass]="{
                   'dark-mode': isDarkMode,
                   'invalid-input': worker.invalid && !worker.position
                 }"
-              (blur)="updateWorker(worker)"
-            />
-          </td>
+                (blur)="updateWorker(worker)"
+              />
+            </td>
 
-          <td></td>
-          <td>
-            <button
-              class="btn btn-delete ms-2"
-              [ngClass]="{ 'dark-mode': isDarkMode }"
-              (click)="deleteWorker(worker.workerID)"
-            >
-              {{ "WorkerList.Delete" | translate }}
-            </button>
-          </td>
-        </tr>
+            <td></td>
+            <td>
+              <button
+                class="btn btn-delete ms-2"
+                [ngClass]="{ 'dark-mode': isDarkMode }"
+                (click)="deleteWorker(worker.workerID)"
+              >
+                {{ "WorkerList.Delete" | translate }}
+              </button>
+            </td>
+          </tr>
         </tbody>
       </table>
     </main>

@@ -96,11 +96,9 @@
           class="form-control"
           required
           email
+          readonly
           #email="ngModel"
         />
-        <div *ngIf="email.invalid && email.touched" class="error-message">
-          {{ "CustomerEdit.EmailRequired" | translate }}
-        </div>
       </div>
       <div class="form-group">
         <label for="phoneNumber">{{
