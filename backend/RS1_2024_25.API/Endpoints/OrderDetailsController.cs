@@ -21,7 +21,7 @@ namespace RS1_2024_25.API.Endpoints
     public class OrderDetailsController(ApplicationDbContext _db) : ControllerBase
     {
         [HttpGet("{OrderID}")]
-        [Authorize(Roles = "Admin,Customer")]
+        [Authorize(Roles = "Admin,Customer,Cooperator")]
         public async Task<ActionResult<OrderResponse>> GetOrdersDetails([FromRoute] Guid OrderID, CancellationToken cancellationToken)
         {
             try
@@ -49,7 +49,7 @@ namespace RS1_2024_25.API.Endpoints
         }
 
         [HttpPut("{OrderID}/{ProductID}")]
-        [Authorize(Roles = "Admin,Customer")]
+        [Authorize(Roles = "Admin,Customer,Cooperator")]
         public async Task<ActionResult<bool>> CreateOrderDetail([FromRoute] Guid OrderID, [FromRoute] int ProductID, [FromBody] OrderDetailsRequest request, CancellationToken cancellationToken)
         {
             try
@@ -85,7 +85,7 @@ namespace RS1_2024_25.API.Endpoints
         }
 
         [HttpDelete("{OrderID}/{ProductID}")]
-        [Authorize(Roles = "Admin,Customer")]
+        [Authorize(Roles = "Admin,Customer,Cooperator")]
         public async Task<ActionResult<bool>> DeleteOrderDetail([FromRoute] Guid OrderID, [FromRoute] int ProductID, CancellationToken cancellationToken)
         {
             try
@@ -108,7 +108,7 @@ namespace RS1_2024_25.API.Endpoints
         }
 
         [HttpPost]
-        [Authorize(Roles = "Admin,Customer")]
+        [Authorize(Roles = "Admin,Customer,Cooperator")]
         public async Task<ActionResult<bool>> CreateOrderDetail([FromBody] OrderDetailsRequest request, CancellationToken cancellationToken)
         {
             try

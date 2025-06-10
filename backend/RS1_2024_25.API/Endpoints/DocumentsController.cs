@@ -24,7 +24,7 @@ namespace FIT_Api_Example.Endpoints
     public class DocumentController(ApplicationDbContext _db) : ControllerBase
     {
         [HttpGet]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin,Cooperator")]
         public async Task<ActionResult<MyPagedList<DocumentResponse>>> GetDocuments([FromQuery]DocumentGetAllRequest request, CancellationToken cancellationToken)
         {
             try
@@ -65,7 +65,7 @@ namespace FIT_Api_Example.Endpoints
         }
 
         [HttpPost]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin,Cooperator")]
         public async Task<ActionResult<DocumentResponse>> PostDocument([FromBody]DocumentRequest request,CancellationToken cancellationToken)
         {
             try
@@ -138,7 +138,7 @@ namespace FIT_Api_Example.Endpoints
         }
 
         [HttpGet("{id}")]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin,Cooperator")]
         public async Task<ActionResult<string>> GetDocumentById([FromRoute] int id,CancellationToken cancellationToken)
         {
             try
@@ -171,7 +171,7 @@ namespace FIT_Api_Example.Endpoints
 
         
         [HttpPut("{id}")]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin,Cooperator")]
         public async Task<ActionResult<string>> PutDocument([FromRoute] int id ,[FromBody] DocumentRequest request,CancellationToken cancellationToken)
         {
             try 
@@ -228,7 +228,7 @@ namespace FIT_Api_Example.Endpoints
 
   
         [HttpDelete("{id}")]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin,Cooperator")]
         public async Task<ActionResult<string>> DeleteDocument([FromRoute] int id,CancellationToken cancellationToken)
         {
             try

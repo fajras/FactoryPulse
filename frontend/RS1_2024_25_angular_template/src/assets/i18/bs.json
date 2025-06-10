@@ -21,7 +21,8 @@
   "Common": {
     "Logout": "Odjava",
     "Delete": "Obriši",
-    "Cancel": "Otkaži"
+    "Cancel": "Otkaži",
+    "Page": "Stranica"
   },
   "Search": {
     "Placeholder": "Pretraži po nazivu objekta..."
@@ -50,7 +51,6 @@
     "MinLevel": "Min. nivo",
     "AddWidget": "Dodaj widget"
   },
-
   "CooperatorEdit": {
     "EditCooperator": "Uredi kooperanta",
     "Name": "Naziv kooperanta",
@@ -109,7 +109,6 @@
     "SaveChanges": "Sačuvaj promjene",
     "Close": "Zatvori"
   },
-
   "FacilityAdd": {
     "AddFacility": "Dodaj objekat",
     "FacilityName": "Naziv objekta",
@@ -148,7 +147,7 @@
     "Actions": "Akcije",
     "Material": "Materijal",
     "Quantity": "Količina",
-    "UnitPrice": "Jedinična cijena",
+    "UnitPrice": "Cijena po komadu",
     "Details": "Detalji",
     "Hide": "Sakrij",
     "Delete": "Obriši",
@@ -258,7 +257,114 @@
     "FileNotChosen": "Dokument(i) nije odabran!",
     "Exit": "Exit"
   },
-  "StorageSearch": {
-    "Placeholder": "Pretraži po nazivu materijala"
+  "DocumentEdit": {
+    "EditDocument": "Uređivanje dokumenta",
+    "DocumentName": "Naziv dokumenta",
+    "DocumentNameRequired": "Naziv dokumenta je obavezan",
+    "DocumentType": "Tip dokumenta",
+    "DocumentTypeRequired": "Tip dokumenta je obavezan",
+    "DocumentStatus": "Status dokumenta",
+    "DocumentStatusRequired": "Status dokumenta je obavezan",
+    "Active": "Aktivan",
+    "Inactive": "Neaktivan",
+    "SaveChanges": "Spasi izmjene",
+    "Close": "Zatvori"
+  },
+  "PurchaseAdd": {
+    "AddPurchaseOrder": "Dodaj kupovnu narudžbu",
+    "Supplier": "Dobavljač",
+    "OrderDate": "Datum narudžbe",
+    "ExpectedDeliveryDate": "Očekivani datum narudžbe",
+    "OrderDetails": "Detalji narudžbe",
+    "Remove": "Ukloni",
+    "AddDetail": "Dodaj stavku",
+    "Cancel": "Odustani",
+    "MaterialName": "Naziv materijala",
+    "Quantity": "Količina",
+    "UnitCost": "Cijena po komadu"
+  },
+  "Orders": {
+    "OrderNo": "Broj narudžbe",
+    "CustomerName": "Ime kupca",
+    "OrderDate": "Datum narudžbe",
+    "DeliveryDate": "Datum dostave",
+    "Status": "Status",
+    "CooperatorOrder": "Narudžba kooperanta",
+    "TotalAmount": "Ukupna cijena",
+    "Currency": "Valuta",
+    "View": "Pogledaj",
+    "Edit": "Uredi",
+    "Delete": "Obriši",
+    "Filter": "Filter",
+    "CustomerID": "ID Kupca",
+    "NoFilter": "Bez filtera",
+    "OrderID": "ID Narudžbe",
+    "AddNewOrder": "Dodaj novu narudžbu",
+    "OrderDateRequired": "Datum narudžbe je obavezan",
+    "DeliveryDateRequired": "Datum dostave je obavezan",
+    "StatusRequired": "Status je obavezan",
+    "CooperatorDetails": "Detalji o kooperantu",
+    "AssignToCooperator": "Dodijeli kooperantu",
+    "Cooperators": "Kooperanti",
+    "LocationDetails": "Detalji o lokaciji",
+    "Country": "Država",
+    "City": "Grad",
+    "PostalCode": "Poštanski broj",
+    "StateOrProvince": "Pokrajina ili regija",
+    "Address": "Adresa",
+    "CountryRequired": "Država je obavezna",
+    "CityRequired": "Grad je obavezan",
+    "PostalCodeRequired": "Poštanski broj je obavezan",
+    "StateOrProvinceRequired": "Pokrajina ili regija je obavezna",
+    "AddressRequired": "Adresa je obavezna",
+    "OrderDetails": "Detalji narudžbe",
+    "ProductID": "ID proizvoda",
+    "Quantity": "Količina",
+    "AddProduct": "Dodaj proizvod",
+    "Overall": "Suma",
+    "Close": "Zatvori",
+    "SearchPlaceholder": "Pretraži narudžbu...",
+    "EditOrder": "Uredi narudžbu",
+    "Order": "Narudžba",
+    "Product": "Proizvod",
+    "Create": "Kreiraj",
+    "Cancel": "Odustani",
+    "Save": "Sačuvaj",
+    "UnitPrice": "Cijena po komadu",
+    "Actions": "Akcije",
+    "ViewProduct": "Pogledaj proizvod"
+  },
+  "Tasks": {
+    "TaskName": "Naziv zadatka",
+    "AssignedTo": "Dodijeljen osobi",
+    "StartDate": "Datum početka",
+    "EndDate": "Datum završetka",
+    "Status": "Status",
+    "Priority": "Prioritet",
+    "OrderID": "ID Narudžbe",
+    "View": "Pogledaj",
+    "Delete": "Obriši",
+    "PartsNeeded": "Potrebni dijelovi",
+    "PartsWasted": "Potrošeni dijelovi",
+    "TaskNameRequired": "Naziv zadatka je obavezan",
+    "AssignedToRequired": "Osoba za dodijelu zadatka je obavezna",
+    "PartsNeededRequired": "Potrebni dijelovi su obavezni",
+    "StartDateRequired": "Datum početka je obavezan",
+    "EndDateRequired": "Datum završetka je obavezan",
+    "StatusRequired": "Status je obavezan",
+    "PriorityRequired": "Prioritet je obavezan",
+    "OrderIDRequired": "ID narudžbe je obavezan",
+    "Cancel": "Odustani",
+    "Edit": "Uredi",
+    "Save": "Sačuvaj",
+    "TaskDetails": "Detalji zadatka",
+    "AddNewTask": "Dodaj novi zadatak",
+    "SearchPlaceholder": "Pretraži zadatak...",
+    "Filter": "Filter"
+  },
+  "DeleteDialog": {
+    "ConfirmDeletion": "Potvrdi brisanje",
+    "DeleteConfirmation": "Da, obriši",
+    "No": "Ne"
   }
 }

@@ -8,6 +8,7 @@
   flex-direction: column;
   align-items: center;
   padding: 20px 0;
+  animation: glow 1.5s infinite alternate;
 }
 
 .logo {
@@ -23,30 +24,29 @@
   height: 100vh;
   background: url("/assets/img/bodyBack.jpg") center center no-repeat;
   background-size: cover;
-  filter:blur(0px);
+  filter: blur(0px);
   overflow: hidden;
 }
-.upload-section
-{
+
+.upload-section {
   display: flex;
-  position:fixed;
+  position: fixed;
   justify-content: center;
   align-items: center;
   border-radius: 10%;
-  background-color:#f8caca;
+  background-color: #f8caca;
   padding: 20px;
   width: 50%;
   flex-direction: column;
-  top:50%;
-  left:55%;
-  transform: translate(-50%,-40%);
+  top: 50%;
+  left: 55%;
+  transform: translate(-50%, -40%);
   border: 3px dashed #dc3545;
 }
 
-.upload-section.dark-mode
-{
+.upload-section.dark-mode {
   display: flex;
-  position:fixed;
+  position: fixed;
   justify-content: center;
   align-items: center;
   border-radius: 10%;
@@ -55,20 +55,19 @@
   padding: 20px;
   width: 50%;
   flex-direction: column;
-  top:50%;
-  left:55%;
-  transform: translate(-50%,-40%);
+  top: 50%;
+  left: 55%;
+  transform: translate(-50%, -40%);
   border: 3px dashed black;
 }
 
-div#document-table
-{
+div#document-table {
   flex: 1;
   position: relative;
   display: flex;
   flex-direction: column;
-  margin-left:2%;
-  margin-right:2%;
+  margin-left: 2%;
+  margin-right: 2%;
 }
 
 .user-icon {
@@ -76,6 +75,7 @@ div#document-table
   align-items: center;
   gap: 10px;
 }
+
 .user-icon img {
   width: 40px;
   height: 40px;
@@ -94,31 +94,31 @@ label#custom-button:hover {
   color: black;
 }
 
-#fileInput
-{
+#fileInput {
   opacity: 0;
   position: fixed;
   height: 300px;
   width: 500px;
 }
 
-.upload-btn{
+.upload-btn {
   height: 100%;
   width: 15%;
   background: url("/assets/img/upload-image.png") center center no-repeat;
   background-size: contain;
   justify-content: center;
   border: 2px dashed #1D2123;
-  margin-left:20px;
-  padding-top:30px;
-  padding-bottom:30px;
+  margin-left: 20px;
+  padding-top: 30px;
+  padding-bottom: 30px;
   cursor: pointer;
 }
+
 #drop-area {
-  display:flex;
+  display: flex;
   flex-direction: column;
   justify-content: center;
-  padding:0px;
+  padding: 0px;
   width: 500px;
   height: 300px;
   margin: 20px auto;
@@ -131,25 +131,25 @@ label#custom-button:hover {
 #preview-container {
   text-align: center;
 }
-.fileListAndUplaod
-{
-  width:100%;
+
+.fileListAndUplaod {
+  width: 100%;
   height: 49%;
-  display:flex;
+  display: flex;
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  margin-top:10px;
+  margin-top: 10px;
 }
-div#divFileList
-{
+
+div#divFileList {
   justify-content: center;
-  display:flex;
+  display: flex;
   flex-direction: column;
-  padding:0;
+  padding: 0;
 }
-div img
-{
+
+div img {
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   cursor: pointer;
 }
@@ -157,6 +157,7 @@ div img
 #drop-area.drag-over {
   background-color: #eee;
 }
+
 .preview-image {
   object-fit: cover;
   width: 100px;
@@ -164,13 +165,13 @@ div img
   margin: 10px;
   border: 1px solid #ddd;
 
-  .custom-buttton
-  {
+  .custom-buttton {
     height: 100%;
     width: 100%;
-    color:wheat;
+    color: wheat;
   }
 }
+
 table {
   width: 100%;
   border-collapse: collapse;
@@ -178,6 +179,7 @@ table {
   border-radius: 15px;
   overflow: hidden;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  animation: glow 1.5s infinite alternate;
 }
 
 th, td {
@@ -217,10 +219,12 @@ tr:hover td {
 td {
   color: #000000;
 }
+
 table.dark-mode {
   background-color: #333333;
   color: #ffffff;
   border: 1px solid #444444;
+  animation: dark-glow 1.5s infinite alternate;
 }
 
 table.dark-mode th {
@@ -235,23 +239,28 @@ table.dark-mode tr:nth-child(even) {
 table.dark-mode tr:nth-child(odd) {
   background-color: #838383;
 }
+
 table.dark-mode tr:hover td {
-  color: #ffffff;
+  color: #660000;
 }
+
 table.dark-mode tr:hover {
   background-color: #777777;
   color: white;
 }
+
 .light-icon {
   color: #ffffff;
   cursor: pointer;
   font-size: 1.5rem;
 }
+
 .dark-icon {
   color: #838383;
   cursor: pointer;
   font-size: 1.5rem;
 }
+
 .btn-edit {
   padding: 0.5rem 1rem;
   background-color: #600808;
@@ -283,6 +292,7 @@ table.dark-mode tr:hover {
   color: #ffffff;
   transform: scale(1.05);
 }
+
 .btn-edit.dark-mode {
   padding: 0.5rem 1rem;
   background-color: #000000;
@@ -302,32 +312,22 @@ table.dark-mode tr:hover {
   cursor: pointer;
   transition: background-color 0.3s ease, transform 0.2s ease;
 }
+
 /* Style for the combo box container */
 .combo-container {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  place-items: center;
+  justify-content: center;
   align-items: start;
-  gap: 10px;
   font-family: Arial, sans-serif;
 }
-.combo-container option:hover
-{
-  box-shadow: 0 0 10px 100px #A10000 inset;
-}
 
-/* Style for the label */
-.combo-container label {
-  font-size: 1rem;
-  font-weight: bold;
-  color: #444;
+.combo-container option:hover {
+  box-shadow: 0 0 10px 100px #A10000 inset;
 }
 
 /* Style for the select element */
 .combo-container select {
-  width: 250px;
-  padding: 10px;
-  font-size: 1rem;
-  font-family: inherit;
   color: #333;
   background: linear-gradient(145deg, #ffffff, #f0f0f0);
   border: 1px solid #ddd;
@@ -337,34 +337,9 @@ table.dark-mode tr:hover {
   appearance: none;
   cursor: pointer;
   text-align: center;
+  animation: elegant-white-glow 1.5s infinite alternate;
 }
 
-/* Add hover effect */
-.combo-container select:hover {
-  background: linear-gradient(145deg, #e9e9e9, #f4f4f4);
-  border-color: #ccc;
-}
-
-/* Add focus effect */
-.combo-container select:focus {
-  outline: none;
-  border: 2px solid #A10000;
-  box-shadow: 0 0 5px rgba(161, 0, 0, 0.5);
-}
-
-/* Dropdown arrow customization (WebKit browsers only) */
-.combo-container select::-webkit-scrollbar {
-  width: 12px;
-}
-
-.combo-container select::-webkit-scrollbar-thumb {
-  background: #A10000;
-  border-radius: 6px;
-}
-
-.combo-container select::-webkit-scrollbar-thumb:hover {
-  background: #A10000;
-}
 .loader {
   border: 16px solid #f3f3f3; /* Light grey */
   border-top: 16px solid #A10000; /* Blue */
@@ -372,16 +347,19 @@ table.dark-mode tr:hover {
   width: 40px;
   height: 40px;
   animation: spin 2s linear infinite;
-  margin-left:15px;
+  margin-left: 15px;
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
-.exit-button.dark-mode
-{
+.exit-button.dark-mode {
   background: linear-gradient(145deg, #1D2123, #000000); /* Reverse gradient */
   color: #ffffff !important;
   display: inline-block;
@@ -407,7 +385,7 @@ table.dark-mode tr:hover {
   cursor: pointer;
   transition: all 0.3s ease;
   box-shadow: 0px 5px 15px rgba(255, 65, 108, 0.3); /* Glow effect */
-  margin-top:5px;
+  margin-top: 5px;
 }
 
 /* Hover effect */
@@ -429,8 +407,7 @@ table.dark-mode tr:hover {
   box-shadow: 0px 3px 10px rgba(255, 65, 108, 0.2); /* Reduce glow */
 }
 
-.exit-button.dark-mode:active
-{
+.exit-button.dark-mode:active {
   transform: scale(0.95); /* Shrinks when clicked */
   box-shadow: 0px 8px 20px rgba(29, 33, 35, 0.5); /* Enhanced glow */
 }
@@ -503,6 +480,7 @@ table.dark-mode tr:hover {
   background-color: #600808;
   color: white;
 }
+
 .user-actions {
   position: absolute;
   top: 10px;
@@ -540,16 +518,88 @@ table.dark-mode tr:hover {
 
 ::ng-deep .mat-snack-bar-container {
   position: fixed !important;
-  color:white;
+  color: white;
   border-radius: 15px;
   border: 2px solid white;
-  background: linear-gradient(145deg,#820000,#600808);
+  background: linear-gradient(145deg, #820000, #600808);
 
   .mat-snack-bar-action {
     color: white;
   }
-  ::ng-deep .mat-flat-button:hover
-  {
-    background-color:black;
+
+  ::ng-deep .mat-flat-button:hover {
+    background-color: black;
+  }
+}
+
+.gallery-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.image-display img {
+  max-width: 350px;
+  max-height: 350px;
+  padding: 10px;
+  margin: 10px;
+  object-fit: contain;
+  border: 2px solid #ccc;
+  border-radius: 10px;
+}
+
+.navigation-buttons {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.navigation-buttons button {
+  display: inline-block;
+  padding: 10px 20px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(145deg, #A10000, #A10000); /* Gradient background */
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.6), 0 0 10px rgba(255, 0, 0, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.9), 0 0 30px rgba(255, 0, 0, 0.9);
+  }
+}
+
+@keyframes dark-glow {
+  0% {
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.6), 0 0 10px rgba(255, 255, 255, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.9), 0 0 30px rgba(255, 255, 255, 0.9);
+  }
+}
+
+@keyframes elegant-white-glow {
+  0% {
+    box-shadow: 0 0 2px rgba(255, 255, 255, 0.3),
+    0 0 4px rgba(255, 255, 255, 0.2);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.5),
+    0 0 6px rgba(255, 255, 255, 0.3);
+    transform: scale(1.03);
+  }
+  100% {
+    box-shadow: 0 0 2px rgba(255, 255, 255, 0.3),
+    0 0 4px rgba(255, 255, 255, 0.2);
+    transform: scale(1);
   }
 }

@@ -1,20 +1,18 @@
-function zatvori()
-{
-    document.getElementById("my-dialog-wrapper").remove()
-    console.log("dialog: zatvoren") ;
+function zatvori() {
+  document.getElementById("my-dialog-wrapper").remove()
 }
 
 
 var fGobalEventNaOkDugme;
-function dialogSuccess(porukaText, eventNaOkDugme)
-{
-    fGobalEventNaOkDugme = eventNaOkDugme;
 
-    let noviDiv = document.createElement("div");
-    noviDiv.id= "my-dialog-wrapper";
-    document.body.appendChild(noviDiv);
+function dialogSuccess(porukaText, eventNaOkDugme) {
+  fGobalEventNaOkDugme = eventNaOkDugme;
 
-    noviDiv.innerHTML = ` 
+  let noviDiv = document.createElement("div");
+  noviDiv.id = "my-dialog-wrapper";
+  document.body.appendChild(noviDiv);
+
+  noviDiv.innerHTML = `
     <div class="my-dialog">
         <div class="my-dialog-header">
             <div class="header-icon">

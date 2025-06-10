@@ -7,6 +7,8 @@ using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Data.Models.DTO;
 using RS1_2024_25.API.Data.Models.Enums;
 using RS1_2024_25.API.Helper;
+using RS1_2024_25.API.Helper.FirebaseNotification;
+using System.Reflection.Metadata;
 using System.Security.Claims;
 using static RS1_2024_25.API.Data.Models.DTO.OrderDto;
 
@@ -65,6 +67,14 @@ namespace RS1_2024_25.API.Endpoints
                     LocationID = request.LocationID,
                 };
 
+                string title = "New order has been created!";
+                string body = "Order: " + order.OrderID;
+
+                if (order.IsAssignedToCooperator)
+                    await FirebaseNotificationSender.SendNotificationAsync("Cooperator", title, body);
+                else
+                    await FirebaseNotificationSender.SendNotificationAsync("Admin", title, body);
+
                 var response = new OrderResponse()
                 {
                     CustomerID = order.CustomerID,
@@ -92,7 +102,7 @@ namespace RS1_2024_25.API.Endpoints
         }
 
         [HttpGet]
-        [Authorize(Roles = "Admin,Customer")]
+        [Authorize(Roles = "Admin,Customer,Cooperator")]
         public async Task<ActionResult<MyPagedList<OrderResponse>>> GetOrders([FromQuery] OrderGetAllRequest request, CancellationToken cancellationToken)
         {
             try
@@ -110,7 +120,22 @@ namespace RS1_2024_25.API.Endpoints
                     {
                         var user = await _db.Users.Where(u => u.IdentityUserId == customerIdClaim).FirstOrDefaultAsync(cancellationToken);
                         var customer = await _db.Customers.Where(c => c.UserID == user.UserID).FirstOrDefaultAsync(cancellationToken);
-                        ordersQuery = ordersQuery.Where(o => o.CustomerID == customer.CustomerID);
+                        ordersQuery = ordersQuery.Where(o => o.CustomerID == customer.CustomerID).AsQueryable(); 
+                    }
+                }
+
+                if (User.IsInRole("Cooperator"))
+                {
+                    var cooperatorIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+                    if (!string.IsNullOrEmpty(cooperatorIdClaim))
+                    {
+                        var user = await _db.Users.Where(u => u.IdentityUserId.Contains(cooperatorIdClaim)).FirstOrDefaultAsync(cancellationToken);
+                        if (user != null)
+                        {
+                                ordersQuery = ordersQuery
+                                    .Where(o => o.AssignedToCooperatorId == user.UserID).AsQueryable();
+                        }
                     }
                 }
 
@@ -161,7 +186,7 @@ namespace RS1_2024_25.API.Endpoints
         }
 
         [HttpPut("{OrderID}")]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin,Cooperator")]
         public async Task<ActionResult<OrderResponse>> UpdateOrder([FromRoute]Guid OrderID, [FromBody] OrderRequest request, CancellationToken cancellationToken)
         {
             try
@@ -182,6 +207,13 @@ namespace RS1_2024_25.API.Endpoints
                 order.LocationID = request.LocationID;
                 _db.Orders.Update(order);
                 await _db.SaveChangesAsync(cancellationToken);
+
+                string title = "New order has been created!";
+                string body = "Order: " + order.OrderID;
+
+                if (order.IsAssignedToCooperator)
+                    await FirebaseNotificationSender.SendNotificationAsync("Cooperator", title, body);
+
                 return Ok(new OrderResponse
                 {
                     CustomerID = order.CustomerID,
@@ -209,7 +241,7 @@ namespace RS1_2024_25.API.Endpoints
 
         [HttpDelete("{OrderID}")]
         [Authorize(Roles = "Admin,Cooperator")]
-        public async Task<ActionResult<bool>> DeleteOrder(Guid OrderID, CancellationToken cancellationToken)
+        public async Task<ActionResult<bool>> DeleteOrder([FromRoute] Guid OrderID, CancellationToken cancellationToken)
         {
             try
             {

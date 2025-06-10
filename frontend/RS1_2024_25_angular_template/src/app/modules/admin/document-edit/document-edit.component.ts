@@ -44,7 +44,6 @@ export class DocumentEditComponent implements OnInit {
   loadDocumentData(id: number): void {
     this.documentService.getDocument(id).subscribe({
       next: (data: DocumentDto) => {
-        console.log('Document data loaded:', data);
         this.document = data;
         this.selectedDocument = data;
 
@@ -70,7 +69,6 @@ export class DocumentEditComponent implements OnInit {
 
       },
       error: (err: any) => {
-        console.error('Failed to load document data:', err);
         this.toastr.error('Failed to load document data.', 'Error'); // Error notification
         this.router.navigate(['admin/document-management']);
       }
@@ -106,7 +104,6 @@ export class DocumentEditComponent implements OnInit {
           setTimeout(() => this.router.navigate(['admin/document-management']), 1500);
         },
         error: (err: any) => {
-          console.error('Failed to save changes:', err);
           this.toastr.error('Failed to save changes.', 'Error');
         }
       });

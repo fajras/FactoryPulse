@@ -61,7 +61,7 @@
           <th>{{ 'AdminProducts.MachineName' | translate }}</th>
           <th>
             <div class="combo-container">
-              Page
+              {{ 'Common.Page' | translate }}
               <select id="PageSelect" [(ngModel)]="currentPage" style="width: 50px;"
                       (change)="loadProducts(currentPage)">
                 <option value="{{i+1}}" *ngFor="let item of [].constructor(pages); let i = index">{{ i + 1 }}</option>

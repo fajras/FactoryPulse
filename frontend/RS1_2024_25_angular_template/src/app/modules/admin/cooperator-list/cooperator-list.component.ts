@@ -91,13 +91,11 @@ export class CooperatorListComponent {
       error: (err) => {
         this.audioService.playErrorAudio();
 
-        console.error('Failed to load suppliers:', err);
       },
     });
   }
 
   editCooperator(cooperatorId: number): void {
-    console.log(cooperatorId);
     this.router.navigate(['admin/cooperator-edit', cooperatorId]);
   }
 
@@ -150,7 +148,6 @@ export class CooperatorListComponent {
   }
 
   loadPage(event: Event) {
-    console.log((event.target as HTMLSelectElement).value);
     this.pageNumber = parseInt((event.target as HTMLSelectElement).value, 10);
     this.loadCooperators();
   }

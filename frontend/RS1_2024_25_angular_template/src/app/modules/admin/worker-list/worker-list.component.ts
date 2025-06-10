@@ -79,13 +79,11 @@ export class WorkerListComponent {
       },
       error: (err) => {
         this.audioService.playErrorAudio();
-        console.error('Failed to load workers:', err);
       },
     });
   }
 
   loadPage(event: Event) {
-    console.log((event.target as HTMLSelectElement).value);
     this.pageNumber = parseInt((event.target as HTMLSelectElement).value, 10);
     this.loadWorkers();
   }
@@ -138,7 +136,6 @@ export class WorkerListComponent {
       error: (err) => {
         this.audioService.playErrorAudio();
 
-        console.error('Failed to delete worker:', err);
         this.toastr.error('Failed to delete worker.', 'Error');
       },
     });
@@ -170,7 +167,6 @@ export class WorkerListComponent {
       error: (err) => {
         this.audioService.playErrorAudio();
 
-        console.error('Failed to update worker:', err);
         this.toastr.error('Failed to update worker.', 'Error');
       },
     });

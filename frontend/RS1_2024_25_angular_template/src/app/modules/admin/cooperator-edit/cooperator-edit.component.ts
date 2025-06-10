@@ -30,12 +30,10 @@ export class CooperatorEditComponent {
   loadCooperatorData(id: number): void {
     this.cooperatorService.getCooperatorById(id).subscribe({
       next: (data) => {
-        console.log('Cooperator data loaded:', data);
         this.cooperator = data;
       },
       error: (err) => {
         this.audioService.playErrorAudio();
-        console.error('Failed to load cooperator data:', err);
         this.toastr.error('Failed to load cooperator data.', 'Error');
         this.router.navigate(['admin/cooperator-list']);
       },
@@ -44,7 +42,6 @@ export class CooperatorEditComponent {
 
   saveChanges(): void {
     const id = this.route.snapshot.params['id'];
-    console.log(id);
     this.cooperatorService.updateCooperator(id, this.cooperator).subscribe({
       next: () => {
         this.toastr.success('Changes saved successfully!', 'Success');
@@ -52,7 +49,6 @@ export class CooperatorEditComponent {
       },
       error: (err) => {
         this.audioService.playErrorAudio();
-        console.error('Failed to save changes:', err);
         this.toastr.error('Failed to save changes.', 'Error');
       },
     });

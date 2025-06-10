@@ -32,13 +32,11 @@ export class CustomerEditComponent {
   loadCustomerData(id: number): void {
     this.customerService.getCustomerById(id).subscribe({
       next: (data) => {
-        console.log('Customer data loaded:', data);
         this.customer = data;
       },
       error: (err) => {
         this.audioService.playErrorAudio();
 
-        console.error('Failed to load Customer data:', err);
         this.toastr.error('Failed to load Customer data.', 'Error'); // Error notification
         this.router.navigate(['admin/customer-list']);
       },
@@ -55,7 +53,6 @@ export class CustomerEditComponent {
       error: (err) => {
         this.audioService.playErrorAudio();
 
-        console.error('Failed to save changes:', err);
         this.toastr.error('Failed to save changes.', 'Error'); // Error notification
       },
     });

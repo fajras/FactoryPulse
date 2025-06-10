@@ -72,7 +72,7 @@
           <th>{{ "Facility.Location" | translate }}</th>
           <th>
             <div class="combo-container">
-              Page
+              {{ "Common.Page" | translate }}
               <select id="PageSelect" [(ngModel)]="currentPage" style="width: 50px;"
                       (change)="loadFacilities(currentPage)">
                 <option value="{{i+1}}" *ngFor="let item of [].constructor(pages); let i = index">{{ i + 1 }}</option>
@@ -140,7 +140,7 @@
                 [ngClass]="{ 'dark-mode': isDarkMode }"
                 (click)="deleteFacility(facility.facilityID)"
               >
-                Delete
+                {{ "Facility.Delete" | translate }}
               </button>
             </td>
             <td>
@@ -149,7 +149,7 @@
                 [ngClass]="{ 'dark-mode': isDarkMode }"
                 (click)="toggleMachinesDropdown(i)"
               >
-                Machines
+                {{ "Facility.Machines" | translate }}
                 <span
                   [ngClass]="{
                       'arrow-down': !facility.showMachines,
@@ -259,8 +259,8 @@
                 >
                   <thead>
                   <tr>
-                    <th>Machine Name</th>
-                    <th>Type</th>
+                    <th>{{ "Facility.MachineName" | translate }}</th>
+                    <th>{{ "Facility.MachineType" | translate }}</th>
                     <th>
                       <i
                         class="bi bi-plus-circle-fill add-icon-machine"

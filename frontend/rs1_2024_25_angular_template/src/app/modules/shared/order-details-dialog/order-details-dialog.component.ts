@@ -30,6 +30,7 @@ import {GoogleMap, MapMarker} from '@angular/google-maps';
 import {HttpClient} from '@angular/common/http';
 import {LocationDto} from '../../../models/LocationDto';
 import {OrderEndpointsService} from '../../../endpoints/order-endpoints/order-endpoints.service';
+import {TranslatePipe} from "@ngx-translate/core";
 
 @Component({
   selector: 'app-order-details-dialog',
@@ -52,6 +53,7 @@ import {OrderEndpointsService} from '../../../endpoints/order-endpoints/order-en
     MatDialogContent,
     GoogleMap,
     MapMarker,
+    TranslatePipe
   ],
   styleUrl: './order-details-dialog.component.css',
 })

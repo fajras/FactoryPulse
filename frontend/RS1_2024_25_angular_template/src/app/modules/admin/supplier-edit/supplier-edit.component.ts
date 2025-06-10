@@ -30,13 +30,11 @@ export class SupplierEditComponent {
   loadSupplierData(id: number): void {
     this.supplierService.getSupplierById(id).subscribe({
       next: (data) => {
-        console.log('Supplier data loaded:', data);
         this.supplier = data;
       },
       error: (err) => {
         this.audioService.playErrorAudio();
 
-        console.error('Failed to load supplier data:', err);
         this.toastr.error('Failed to load supplier data.', 'Error');
         this.router.navigate(['admin/supplier-list']);
       },
@@ -53,7 +51,6 @@ export class SupplierEditComponent {
       error: (err) => {
         this.audioService.playErrorAudio();
 
-        console.error('Failed to save changes:', err);
         this.toastr.error('Failed to save changes.', 'Error');
       },
     });

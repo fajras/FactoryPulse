@@ -44,12 +44,10 @@ export class PurchaseAddComponent implements OnInit {
     this.supplierService.getSupplierName().subscribe({
       next: (data) => {
         this.suppliers = data;
-        console.log('Loaded suppliers:', data);
       },
       error: (err) => {
         this.audioService.playErrorAudio();
         this.toastr.error('Failed to load suppliers.', 'Error');
-        console.error(err);
       },
     });
   }
@@ -77,7 +75,6 @@ export class PurchaseAddComponent implements OnInit {
       error: (err) => {
         this.audioService.playErrorAudio();
         this.toastr.error('Failed to add purchase order.', 'Error');
-        console.error(err);
       },
     });
   }

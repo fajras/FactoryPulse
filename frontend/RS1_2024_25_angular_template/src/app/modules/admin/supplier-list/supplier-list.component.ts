@@ -99,13 +99,11 @@ export class SupplierListComponent {
       error: (err) => {
         this.audioService.playErrorAudio();
 
-        console.error('Failed to load suppliers:', err);
       },
     });
   }
 
   loadPage(event: Event) {
-    console.log((event.target as HTMLSelectElement).value);
     this.pageNumber = parseInt((event.target as HTMLSelectElement).value, 10);
     this.loadSuppliers();
   }

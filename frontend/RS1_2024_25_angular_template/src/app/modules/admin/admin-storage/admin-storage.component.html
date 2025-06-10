@@ -69,34 +69,25 @@
         [ngClass]="{ 'dark-mode': isDarkMode }"
       >
         <thead>
-          <tr>
-            <th>#</th>
-            <th>{{ "Table.MaterialName" | translate }}</th>
-            <th>{{ "Table.UnitOfMeasure" | translate }}</th>
-            <th>{{ "Table.QuantityAvailable" | translate }}</th>
-            <th>
-              <div class="combo-container">
-                Page
-                <select
-                  id="PageSelect"
-                  [(ngModel)]="currentPage"
-                  style="width: 50px"
-                  (change)="loadMaterials(currentPage)"
-                >
-                  <option
-                    value="{{ i + 1 }}"
-                    *ngFor="let item of [].constructor(pages); let i = index"
-                  >
-                    {{ i + 1 }}
-                  </option>
-                </select>
-              </div>
-            </th>
-            <th>
-              <i
-                class="bi bi-plus-circle-fill add-icon"
-                style="margin-left: 50px; cursor: pointer"
-                [ngClass]="{
+        <tr>
+          <th>#</th>
+          <th>{{ "Table.MaterialName" | translate }}</th>
+          <th>{{ "Table.UnitOfMeasure" | translate }}</th>
+          <th>{{ "Table.QuantityAvailable" | translate }}</th>
+          <th>
+            <div class="combo-container">
+              {{ "Common.Page" | translate }}
+              <select id="PageSelect" [(ngModel)]="currentPage" style="width: 50px;"
+                      (change)="loadMaterials(currentPage)">
+                <option value="{{i+1}}" *ngFor="let item of [].constructor(pages); let i = index">{{ i + 1 }}</option>
+              </select>
+            </div>
+          </th>
+          <th>
+            <i
+              class="bi bi-plus-circle-fill add-icon"
+              style="margin-left: 50px; cursor: pointer"
+              [ngClass]="{
                   'dark-icon': isDarkMode,
                   'light-icon': !isDarkMode
                 }"
