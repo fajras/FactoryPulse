@@ -1,15 +1,9 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
-import { CreateOrderComponent } from './create-order/create-order.component';
-import { CustomerOrderListComponent } from './customer-order-list/customer-order-list.component';
-import { authGuard } from '../auth/guards/auth.guard';
+import {NgModule} from '@angular/core';
+import {RouterModule, Routes} from '@angular/router';
+import {CustomerOrderListComponent} from './customer-order-list/customer-order-list.component';
+import {authGuard} from '../auth/guards/auth.guard';
 
 const routes: Routes = [
-  {
-    path: 'create-order',
-    component: CreateOrderComponent,
-    canActivate: [authGuard],
-  },
   {
     path: 'customer-order-list',
     component: CustomerOrderListComponent,
@@ -21,4 +15,5 @@ const routes: Routes = [
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule],
 })
-export class CustomerRoutingModule {}
+export class CustomerRoutingModule {
+}
