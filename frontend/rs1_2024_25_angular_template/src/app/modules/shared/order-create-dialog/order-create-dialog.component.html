@@ -1,55 +1,56 @@
-<h2 *ngIf="!isEditMode" mat-dialog-title>Add New Order
+<h2 *ngIf="!isEditMode" mat-dialog-title>{{ "Orders.AddNewOrder" | translate }}
   <mat-icon>add_shopping_cart</mat-icon>
 </h2>
-<h2 *ngIf="isEditMode" mat-dialog-title>Edit order
+<h2 *ngIf="isEditMode" mat-dialog-title>{{ "Orders.EditOrder" | translate }}
   <mat-icon>edit</mat-icon>
 </h2>
-<h3 *ngIf="isEditMode" mat-dialog-title>Order: {{ data.Order?.orderID }}</h3>
+<h3 *ngIf="isEditMode" mat-dialog-title>{{ "Orders.Order" | translate }}: {{ data.Order?.orderID }}</h3>
 
 <mat-dialog-content class="dialog-content centered-form">
   <form [formGroup]="orderForm" class="order-form">
 
     <!-- Order Date -->
     <mat-form-field class="full-width" appearance="fill">
-      <mat-label>Order Date</mat-label>
+      <mat-label>{{ "Orders.OrderDate" | translate }}</mat-label>
       <input style="color:black" matInput formControlName="orderDate" [matDatepicker]="orderDatePicker" readonly>
       <mat-datepicker-toggle matSuffix [for]="orderDatePicker"></mat-datepicker-toggle>
       <mat-datepicker #orderDatePicker></mat-datepicker>
-      <mat-error *ngIf="hasError('orderDate', 'required')">Order Date is required</mat-error>
+      <mat-error *ngIf="hasError('orderDate', 'required')">{{ "Orders.OrderDateRequired" | translate }}</mat-error>
     </mat-form-field>
 
     <!-- Delivery Date -->
     <mat-form-field class="full-width" appearance="fill">
-      <mat-label>Delivery Date</mat-label>
+      <mat-label>{{ "Orders.DeliveryDate" | translate }}</mat-label>
       <input style="color:black" matInput formControlName="deliveryDate" [matDatepicker]="deliveryDatePicker">
       <mat-datepicker-toggle matSuffix [for]="deliveryDatePicker">
         <mat-icon matDatepickerToggleIcon>event</mat-icon>
       </mat-datepicker-toggle>
       <mat-datepicker #deliveryDatePicker></mat-datepicker>
-      <mat-error *ngIf="hasError('deliveryDate', 'required')">Delivery Date is required</mat-error>
+      <mat-error *ngIf="hasError('deliveryDate', 'required')">{{ "Orders.DeliveryDateRequired" | translate }}
+      </mat-error>
     </mat-form-field>
 
     <!-- Status -->
     <mat-form-field *ngIf="data.Role == 'Admin' || data.Role == 'Cooperator'" class="full-width" appearance="fill">
-      <mat-label>Status</mat-label>
+      <mat-label>{{ "Orders.Status" | translate }}</mat-label>
       <mat-select formControlName="status">
         <mat-option style="color:black;background-color:white" *ngFor="let status of orderStatusArray"
                     [value]="stringToEnum(status)">
           {{ status }}
         </mat-option>
       </mat-select>
-      <mat-error *ngIf="hasError('status', 'required')">Status is required</mat-error>
+      <mat-error *ngIf="hasError('status', 'required')">{{ "Orders.StatusRequired" | translate }}</mat-error>
     </mat-form-field>
 
     <mat-divider *ngIf="data.Role === 'Admin'"></mat-divider>
-    <h4 *ngIf="data.Role === 'Admin'" class="mt-4" align="center">Cooperator details</h4>
+    <h4 *ngIf="data.Role === 'Admin'" class="mt-4" align="center"> {{ "Orders.CooperatorDetails" | translate }}</h4>
     <!-- Assign to Cooperator -->
     <mat-checkbox *ngIf="data.Role === 'Admin'" (click)="clearCooperator()" formControlName="isAssignedToCooperator">
-      Assign to Cooperator
+      {{ "Orders.AssignToCooperator" | translate }}
     </mat-checkbox>
     <!-- Cooperators -->
     <mat-form-field *ngIf="data.Role === 'Admin'" class="full-width" appearance="fill">
-      <mat-label>Cooperators</mat-label>
+      <mat-label>{{ "Orders.Cooperators" | translate }}</mat-label>
       <mat-select formControlName="cooperator">
         <mat-option style="color:black;background-color:white" *ngFor="let cooperator of Cooperators"
                     [value]="cooperator.id" [disabled]="!orderForm.get('isAssignedToCooperator')?.value">
@@ -60,39 +61,40 @@
 
 
     <mat-divider></mat-divider>
-    <h4 class="mt-4" align="center">Location Details</h4>
+    <h4 class="mt-4" align="center">{{ "Orders.LocationDetails" | translate }}</h4>
     <!-- Location -->
     <mat-form-field class="full-width mt-2" appearance="fill">
-      <mat-label>Country</mat-label>
+      <mat-label>{{ "Orders.Country" | translate }}</mat-label>
       <input formControlName="country" style="color:black" matInput value=""/>
-      <mat-error *ngIf="hasError('country', 'required')">Country is required</mat-error>
+      <mat-error *ngIf="hasError('country', 'required')">{{ "Orders.CountryRequired" | translate }}</mat-error>
     </mat-form-field>
     <mat-form-field class="full-width mt-2" appearance="fill">
-      <mat-label>City</mat-label>
+      <mat-label>{{ "Orders.City" | translate }}</mat-label>
       <input formControlName="city" style="color:black" matInput value=""/>
-      <mat-error *ngIf="hasError('city', 'required')">City is required</mat-error>
+      <mat-error *ngIf="hasError('city', 'required')">{{ "Orders.CityRequired" | translate }}</mat-error>
     </mat-form-field>
     <mat-form-field class="full-width mt-2" appearance="fill">
-      <mat-label>Postal Code</mat-label>
+      <mat-label>{{ "Orders.PostalCode" | translate }}</mat-label>
       <input formControlName="postalCode" style="color:black" matInput value=""/>
-      <mat-error *ngIf="hasError('postalCode', 'required')">Postal Code is required</mat-error>
+      <mat-error *ngIf="hasError('postalCode', 'required')">{{ "Orders.PostalCodeRequired" | translate }}</mat-error>
     </mat-form-field>
     <mat-form-field class="full-width mt-2" appearance="fill">
-      <mat-label>State or Province</mat-label>
+      <mat-label>{{ "Orders.StateOrProvince" | translate }}e</mat-label>
       <input formControlName="stateOrProvince" style="color:black" matInput value=""/>
-      <mat-error *ngIf="hasError('stateOrProvince', 'required')">State or province is required</mat-error>
+      <mat-error *ngIf="hasError('stateOrProvince', 'required')">{{ "Orders.StateOrProvinceRequired" | translate }}
+      </mat-error>
     </mat-form-field>
     <mat-form-field class="full-width mt-2" appearance="fill">
-      <mat-label>Address</mat-label>
+      <mat-label>{{ "Orders.Address" | translate }}</mat-label>
       <input formControlName="address" style="color:black" matInput value=""/>
-      <mat-error *ngIf="hasError('address', 'required')">Address is required</mat-error>
+      <mat-error *ngIf="hasError('address', 'required')">{{ "Orders.AddressRequired" | translate }}</mat-error>
     </mat-form-field>
 
     <mat-divider></mat-divider>
-    <h4 class="mt-4" align="center">Order Details</h4>
+    <h4 class="mt-4" align="center">{{ "Orders.OrderDetails" | translate }}</h4>
     <!-- Product ID -->
     <mat-form-field appearance="fill" class="half-width mr-2">
-      <mat-label>Product ID</mat-label>
+      <mat-label>{{ "Orders.ProductID" | translate }}</mat-label>
       <mat-select formControlName="productID">
         <mat-option style="color:black;background-color:white" *ngFor="let product of Products"
                     [value]="product.productID">
@@ -103,14 +105,14 @@
 
     <!-- Quantity -->
     <mat-form-field appearance="fill" class="half-width">
-      <mat-label>Quantity</mat-label>
+      <mat-label>{{ "Orders.Quantity" | translate }}</mat-label>
       <input style="color:black" matInput type="number" min="1" formControlName="quantity">
     </mat-form-field>
 
     <!-- Add Button -->
     <button mat-button color="accent" class="mt-2" [ngClass]="{ 'dark-mode': data.darkMode }"
             (click)="addOrderDetail()">
-      Add Product
+      {{ "Orders.AddProduct" | translate }}
     </button>
 
     <!-- List Order Details -->
@@ -118,7 +120,8 @@
       <mat-list>
         <mat-list-item *ngFor="let detail of orderDetails; let i = index">
           <div class="order-detail-item">
-            <span>Product: {{ detail.productID }} | Quantity: {{ detail.quantity }}</span>
+            <span>{{ "Orders.Product" | translate }}: {{ detail.productID }} | {{ "Orders.Quantity" | translate }}
+              : {{ detail.quantity }}</span>
             <button mat-icon-button color="warn" [ngClass]="{ 'dark-mode': data.darkMode }"
                     (click)="removeOrderDetail(i)">
               <mat-icon>delete</mat-icon>
@@ -129,32 +132,33 @@
     </div>
 
     <mat-divider></mat-divider>
-    <h4 class="mt-4" align="center">Overall</h4>
+    <h4 class="mt-4" align="center">{{ "Orders.Overall" | translate }}</h4>
     <!-- Total Amount -->
     <mat-form-field class="full-width mt-2" appearance="fill">
-      <mat-label>Total Amount</mat-label>
+      <mat-label>{{ "Orders.TotalAmount" | translate }}</mat-label>
       <input style="color:black" matInput type="number" formControlName="totalAmount" readonly/>
     </mat-form-field>
 
     <!-- Currency -->
     <mat-form-field class="full-width mt-2" appearance="fill" disabled>
-      <mat-label>Currency</mat-label>
+      <mat-label>{{ "Orders.Currency" | translate }}</mat-label>
       <input style="color:black" matInput value="$" readonly/>
     </mat-form-field>
   </form>
 </mat-dialog-content>
 
 <mat-dialog-actions align="end" class="dialog-actions">
-  <button mat-button [mat-dialog-close]="false" [ngClass]="{ 'dark-mode': data.darkMode }" (click)="onCancel()">Cancel
+  <button mat-button [mat-dialog-close]="false" [ngClass]="{ 'dark-mode': data.darkMode }"
+          (click)="onCancel()">{{ "Orders.Cancel" | translate }}
   </button>
   <button *ngIf="!isEditMode" mat-raised-button [mat-dialog-close]="true" color="primary"
           [ngClass]="{ 'dark-mode': data.darkMode }" (click)="onCreateOrder()"
           [disabled]="orderForm.invalid">
-    Create
+    {{ "Orders.Create" | translate }}
   </button>
   <button *ngIf="isEditMode" mat-raised-button [mat-dialog-close]="true" color="primary"
           [ngClass]="{ 'dark-mode': data.darkMode }" (click)="deleteOrderDetails();saveOrder()"
           [disabled]="orderForm.invalid || orderDetails.length < 1 || !isChanged">
-    Save
+    {{ "Orders.Save" | translate }}
   </button>
 </mat-dialog-actions>

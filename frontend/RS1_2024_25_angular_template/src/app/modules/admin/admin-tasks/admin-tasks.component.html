@@ -10,7 +10,7 @@
     <!-- User Actions -->
     <div class="user-actions">
       <span class="user-email">{{ user?.email }}</span>
-      <button (click)="onLogout()" class="btn btn-primary logout-btn ms-3">{{ 'AdminProducts.Logout' | translate }}
+      <button (click)="onLogout()" class="btn btn-primary logout-btn ms-3">{{ 'Common.Logout' | translate }}
       </button>
     </div>
 
@@ -26,7 +26,8 @@
 
       <!-- Search Bar -->
       <div class="search-bar">
-        <label class="filter-label" [ngClass]="{ 'dark-mode': isDarkMode }" for="taskFilter">Filter</label>
+        <label class="filter-label" [ngClass]="{ 'dark-mode': isDarkMode }"
+               for="taskFilter">{{ 'Tasks.Filter' | translate }}</label>
         <div class="combo-container">
           <select id="taskFilter" (change)="loadTasks(currentPage)" [(ngModel)]="taskFilterOption"
                   style="width: 100px; margin-right:10px; padding:10px">
@@ -51,7 +52,7 @@
             [(ngModel)]="searchQuery"
             (input)="loadTasks(currentPage)"
             class="search-input"
-            placeholder="{{'AdminProducts.SearchPlaceholder' | translate }}"
+            placeholder="{{'Tasks.SearchPlaceholder' | translate }}"
             type="text"
             [disabled]="taskFilterOption.toString()=='No Filter'"
           />
@@ -67,29 +68,29 @@
             #
           </th>
           <th>
-            Task Name
+            {{ 'Tasks.TaskName' | translate }}
           </th>
           <th>
-            Assigned To
+            {{ 'Tasks.AssignedTo' | translate }}
           </th>
           <th>
-            Start Date
+            {{ 'Tasks.StartDate' | translate }}
           </th>
           <th>
-            End Date
+            {{ 'Tasks.EndDate' | translate }}
           </th>
           <th>
-            Status
+            {{ 'Tasks.Status' | translate }}
           </th>
           <th>
-            Priority
+            {{ 'Tasks.Priority' | translate }}
           </th>
           <th>
-            OrderID
+            {{ 'Tasks.OrderID' | translate }}
           </th>
           <th>
             <div class="combo-container">
-              Page
+              {{ 'Common.Page' | translate }}
               <select id="PageSelect" [(ngModel)]="currentPage" style="width: 50px;"
                       (change)="loadTasks(currentPage)">
                 <option value="{{i+1}}" *ngFor="let item of [].constructor(pages); let i = index">{{ i + 1 }}</option>
@@ -156,14 +157,14 @@
                 [ngClass]="{ 'dark-mode': isDarkMode }"
                 (click)="openDialogDescription(task,false,false)"
               >
-                {{ 'AdminProducts.View' | translate }}
+                {{ 'Tasks.View' | translate }}
               </button>
             </td>
             <td>
               <button [ngClass]="{ 'dark-mode': isDarkMode }"
                       class="btn btn-delete ms-2"
                       (click)="audioService.playClickAudio();openDialogDelete(task.taskName,task.taskID,'Are you sure that you want to delete this task?')"
-              > {{ 'DocumentManagement.Delete' | translate }}
+              > {{ 'Tasks.Delete' | translate }}
               </button>
             </td>
           </tr>

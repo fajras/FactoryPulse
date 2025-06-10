@@ -37,6 +37,7 @@ import {LocationService} from '../../../endpoints/location-endpoints/location.se
 import {LocationDto} from '../../../models/LocationDto';
 import {OrderDetailsEndpointsService} from '../../../endpoints/order-endpoints/order-details-endpoints.service';
 import {MatNativeDateModule} from '@angular/material/core';
+import {TranslatePipe} from '@ngx-translate/core';
 
 @Component({
   selector: 'app-order-create-dialog',
@@ -70,7 +71,8 @@ import {MatNativeDateModule} from '@angular/material/core';
     MatIconModule,
     MatDatepickerModule,
     MatDialogClose,
-    NgClass
+    NgClass,
+    TranslatePipe
   ],
   providers: [DatePipe, {provide: LOCALE_ID, useValue: 'bs-BA'}],
   styleUrls: ['./order-create-dialog.component.css']

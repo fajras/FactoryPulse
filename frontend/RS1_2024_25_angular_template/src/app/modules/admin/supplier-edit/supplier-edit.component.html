@@ -14,10 +14,10 @@
         />
       </svg>
     </button>
-    <h2>EDIT SUPPLIER</h2>
+    <h2>{{ "SupplierEdit.EditSupplier" | translate }}</h2>
     <form #editForm="ngForm" (ngSubmit)="saveChanges()" *ngIf="supplier">
       <div class="form-group">
-        <label for="supplierName">Supplier Name</label>
+        <label for="supplierName">{{ "SupplierEdit.SupplierName" | translate }}</label>
         <input
           id="supplierName"
           [(ngModel)]="supplier.supplierName"
@@ -30,11 +30,11 @@
           *ngIf="supplierName.invalid && supplierName.touched"
           class="error-message"
         >
-          Supplier Name is required.
+          {{ "SupplierEdit.SupplierNameRequired" | translate }}.
         </div>
       </div>
       <div class="form-group">
-        <label for="supplierIdNumber">ID Number</label>
+        <label for="supplierIdNumber">{{ "SupplierEdit.IDNumber" | translate }}</label>
         <input
           id="supplierIdNumber"
           [(ngModel)]="supplier.supplierIdNumber"
@@ -47,11 +47,11 @@
           *ngIf="supplierIdNumber.invalid && supplierIdNumber.touched"
           class="error-message"
         >
-          ID Number is required.
+          {{ "SupplierEdit.IDNumberRequired" | translate }}.
         </div>
       </div>
       <div class="form-group">
-        <label for="firstName">First Name</label>
+        <label for="firstName">{{ "SupplierEdit.FirstName" | translate }}</label>
         <input
           id="firstName"
           [(ngModel)]="supplier.firstName"
@@ -64,11 +64,11 @@
           *ngIf="firstName.invalid && firstName.touched"
           class="error-message"
         >
-          First Name is required.
+          {{ "SupplierEdit.FirstNameRequired" | translate }}.
         </div>
       </div>
       <div class="form-group">
-        <label for="lastName">Last Name</label>
+        <label for="lastName"> {{ "SupplierEdit.LastName" | translate }}</label>
         <input
           id="lastName"
           [(ngModel)]="supplier.lastName"
@@ -78,11 +78,11 @@
           #lastName="ngModel"
         />
         <div *ngIf="lastName.invalid && lastName.touched" class="error-message">
-          Last Name is required.
+          {{ "SupplierEdit.LastNameRequired" | translate }}.
         </div>
       </div>
       <div class="form-group">
-        <label for="email">Email</label>
+        <label for="email">{{ "SupplierEdit.Email" | translate }}</label>
         <input
           id="email"
           [(ngModel)]="supplier.email"
@@ -93,11 +93,11 @@
           #email="ngModel"
         />
         <div *ngIf="email.invalid && email.touched" class="error-message">
-          A valid Email is required.
+          {{ "SupplierEdit.EmailRequired" | translate }}.
         </div>
       </div>
       <div class="form-group">
-        <label for="phoneNumber">Phone Number</label>
+        <label for="phoneNumber">{{ "SupplierEdit.PhoneNumber" | translate }}</label>
         <input
           id="phoneNumber"
           [(ngModel)]="supplier.phoneNumber"
@@ -110,7 +110,7 @@
           *ngIf="phoneNumber.invalid && phoneNumber.touched"
           class="error-message"
         >
-          Phone Number is required.
+          {{ "SupplierEdit.PhoneNumberRequired" | translate }}.
         </div>
       </div>
       <div class="form-actions">
@@ -119,14 +119,14 @@
           class="btn-primary full-width"
           [disabled]="editForm.invalid"
         >
-          Save Changes
+          {{ "SupplierEdit.SaveChanges" | translate }}
         </button>
         <button
           type="button"
           class="btn-secondary full-width"
           (click)="goBackOnce()"
         >
-          Close
+          {{ "SupplierEdit.Close" | translate }}
         </button>
       </div>
     </form>
