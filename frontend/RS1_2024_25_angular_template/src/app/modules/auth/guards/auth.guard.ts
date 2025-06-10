@@ -1,15 +1,8 @@
-import {
-  CanActivateFn,
-  Router,
-  ActivatedRouteSnapshot,
-  RouterStateSnapshot,
-  UrlTree,
-} from '@angular/router';
-import { CookieService } from 'ngx-cookie-service';
-import { AuthService } from '../../../services/auth-services/auth.service';
-import { inject } from '@angular/core';
-import { jwtDecode } from 'jwt-decode';
-import { jwtDecode } from 'jwt-decode';
+import {ActivatedRouteSnapshot, CanActivateFn, Router, RouterStateSnapshot, UrlTree,} from '@angular/router';
+import {CookieService} from 'ngx-cookie-service';
+import {AuthService} from '../../../services/auth-services/auth.service';
+import {inject} from '@angular/core';
+import {jwtDecode} from 'jwt-decode';
 
 export const authGuard: CanActivateFn = (
   route: ActivatedRouteSnapshot,
@@ -28,9 +21,9 @@ export const authGuard: CanActivateFn = (
   // If there's no token or user, redirect to login
   if (!token || !user) {
     return router.createUrlTree(['/login'], {
-      queryParams: { returnUrl: state.url },
+      queryParams: {returnUrl: state.url},
     });
-    return router.createUrlTree(['/login'], { queryParams: { returnUrl: state.url } });
+    return router.createUrlTree(['/login'], {queryParams: {returnUrl: state.url}});
   }
 
   try {
@@ -43,9 +36,9 @@ export const authGuard: CanActivateFn = (
 
     if (expirationDate < currentTime) {
       return router.createUrlTree(['/login'], {
-        queryParams: { returnUrl: state.url },
+        queryParams: {returnUrl: state.url},
       });
-      return router.createUrlTree(['/login'], { queryParams: { returnUrl: state.url } });
+      return router.createUrlTree(['/login'], {queryParams: {returnUrl: state.url}});
     }
 
     // Get allowed roles from route data
@@ -62,8 +55,8 @@ export const authGuard: CanActivateFn = (
     return true; // ✅ Access granted
   } catch (error) {
     return router.createUrlTree(['/login'], {
-      queryParams: { returnUrl: state.url },
+      queryParams: {returnUrl: state.url},
     });
-    return router.createUrlTree(['/login'], { queryParams: { returnUrl: state.url } });
+    return router.createUrlTree(['/login'], {queryParams: {returnUrl: state.url}});
   }
 };
