@@ -1,22 +1,22 @@
-import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
-import { DocumentService } from '../../../endpoints/document-endpoints/document.service';
+import {Component, OnInit} from '@angular/core';
+import {ActivatedRoute, Router} from '@angular/router';
+import {ToastrService} from 'ngx-toastr';
+import {DocumentService} from '../../../endpoints/document-endpoints/document.service';
 import {DocumentDto, DocumentEditDto} from '../../../models/documentDto';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { noWhitespaceValidator } from '../../public/register-user/register-user.component';
+import {FormBuilder, FormGroup, Validators} from '@angular/forms';
+import {noWhitespaceValidator} from '../../public/register-user/register-user.component';
 
 @Component({
-    selector: 'app-document-edit',
-    templateUrl: './document-edit.component.html',
-    styleUrls: ['./document-edit.component.css'],
-    standalone: false
+  selector: 'app-document-edit',
+  templateUrl: './document-edit.component.html',
+  styleUrls: ['./document-edit.component.css'],
+  standalone: false
 })
 export class DocumentEditComponent implements OnInit {
   documentForm!: FormGroup;
   document: DocumentEditDto = new DocumentEditDto();
   selectedDocument: DocumentDto | null = null;
-  documentExtension:string ='';
+  documentExtension: string = '';
 
   constructor(
     private fb: FormBuilder,
@@ -24,7 +24,8 @@ export class DocumentEditComponent implements OnInit {
     private router: Router,
     private toastr: ToastrService,
     private documentService: DocumentService
-  ) {}
+  ) {
+  }
 
   ngOnInit(): void {
     const id = this.route.snapshot.params['id'];
@@ -43,44 +44,31 @@ export class DocumentEditComponent implements OnInit {
   loadDocumentData(id: number): void {
     this.documentService.getDocument(id).subscribe({
       next: (data: DocumentDto) => {
-        console.log('Document data loaded:', data);
         this.document = data;
-        this.selectedDocument=data;
+        this.selectedDocument = data;
 
-        if(data.documentName.endsWith('.jpg'))
-        {
-          this.documentExtension='.jpg';
-        }
-        else if(data.documentName.endsWith('.png'))
-        {
-          this.documentExtension='.png'
-        }
-        else if(data.documentName.endsWith('.jpeg'))
-        {
-          this.documentExtension='.jpeg';
-        }
-        else if(data.documentName.endsWith('.pdf'))
-        {
-          this.documentExtension='.pdf';
-        }
-        else if(data.documentName.endsWith('.docx'))
-        {
-          this.documentExtension='.docx';
-        }
-        else if(data.documentName.endsWith('.xlsx'))
-        {
-          this.documentExtension='.xlsx';
+        if (data.documentName.endsWith('.jpg')) {
+          this.documentExtension = '.jpg';
+        } else if (data.documentName.endsWith('.png')) {
+          this.documentExtension = '.png'
+        } else if (data.documentName.endsWith('.jpeg')) {
+          this.documentExtension = '.jpeg';
+        } else if (data.documentName.endsWith('.pdf')) {
+          this.documentExtension = '.pdf';
+        } else if (data.documentName.endsWith('.docx')) {
+          this.documentExtension = '.docx';
+        } else if (data.documentName.endsWith('.xlsx')) {
+          this.documentExtension = '.xlsx';
         }
         // Populate form with fetched data
         this.documentForm.patchValue({
-          documentName: data.documentName.replace(this.documentExtension,''),
+          documentName: data.documentName.replace(this.documentExtension, ''),
           documentType: data.documentType,
           documentStatus: data.status
         });
 
       },
       error: (err: any) => {
-        console.error('Failed to load document data:', err);
         this.toastr.error('Failed to load document data.', 'Error'); // Error notification
         this.router.navigate(['admin/document-management']);
       }
@@ -102,7 +90,7 @@ export class DocumentEditComponent implements OnInit {
           id: this.selectedDocument.id,
           documentType: this.document.documentType,
           documentName: (this.document.documentName + this.documentExtension),
-          status: this.document.status,
+          status: Boolean(this.document.status),
           content: this.selectedDocument.content,
           userID: this.selectedDocument.userID,
           createdDate: date.toISOString(),
@@ -111,18 +99,16 @@ export class DocumentEditComponent implements OnInit {
         };
 
       this.documentService.updateDocument(id, newDocument).subscribe({
-           next: () => {
-             console.log(newDocument);
-            this.toastr.success('Document updated successfully!', 'Success');
-             setTimeout(() => this.router.navigate(['admin/document-management']), 1500);
-           },
-            error: (err: any) => {
-             console.error('Failed to save changes:', err);
-              this.toastr.error('Failed to save changes.', 'Error');
-           }
-           });
-      }
+        next: (response: DocumentDto) => {
+          this.toastr.success('Document updated successfully!', 'Success');
+          setTimeout(() => this.router.navigate(['admin/document-management']), 1500);
+        },
+        error: (err: any) => {
+          this.toastr.error('Failed to save changes.', 'Error');
+        }
+      });
     }
+  }
 
   goBack(): void {
     this.router.navigate(['admin/document-management']);

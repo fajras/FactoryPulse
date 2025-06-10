@@ -6,25 +6,25 @@ import {AuthService} from '../../../services/auth-services/auth.service';
 import {Router} from '@angular/router';
 import {StorageEndpointService} from '../../../endpoints/storage-endpoints/storage-endpoint.service';
 import {ThemeService} from '../../../services/Theme-service/theme.service';
-
+import {MyPagedRequest} from '../../../helper/my-paged-request';
+import {AudioService} from '../../../services/Audio-service/audio.service';
 
 export interface Material {
   materialID: number;
   materialName: string;
   unitOfMeasure: string;
   quantityAvailable: number;
-  reorderLevel:number;
+  reorderLevel: number;
   status: boolean;
-
 }
 
 @Component({
-    selector: 'app-admin-storage',
-    templateUrl: './admin-storage.component.html',
-    styleUrl: './admin-storage.component.css',
-    standalone: false
+  selector: 'app-admin-storage',
+  templateUrl: './admin-storage.component.html',
+  styleUrl: './admin-storage.component.css',
+  standalone: false,
 })
-export class AdminStorageComponent  implements OnInit {
+export class AdminStorageComponent implements OnInit {
   materials: Material[] = [];
   filteredMaterials: Material[] = [];
   searchQuery: string = '';
@@ -35,15 +35,22 @@ export class AdminStorageComponent  implements OnInit {
   user?: User;
   currentStep = 1;
   showAddMaterialForm: boolean = false;
+  currentPage: number = 1;
+  pageNumber: number = 1;
+  totalPages: number = 0;
+  totalItems: number = 0;
+  pages: number[] = [];
 
-
-
-  constructor(private http: HttpClient,
-              private toastr: ToastrService,
-              private authService: AuthService,
-              private router: Router,
-              public themeService: ThemeService,
-              private storeageService: StorageEndpointService) {}
+  constructor(
+    private http: HttpClient,
+    private toastr: ToastrService,
+    private authService: AuthService,
+    private router: Router,
+    public themeService: ThemeService,
+    private storageService: StorageEndpointService,
+    private audioService: AudioService
+  ) {
+  }
 
   ngOnInit(): void {
     this.themeService.darkMode$.subscribe((mode) => {
@@ -70,22 +77,34 @@ export class AdminStorageComponent  implements OnInit {
     this.isDarkMode = !this.isDarkMode;
   }
 
-
-  loadMaterials(): void {
-    this.storeageService.getMaterials().subscribe({
+  loadMaterials(page: number = 1, pageSize: number = 10): void {
+    const request: MyPagedRequest = {pageNumber: page, pageSize: pageSize};
+    this.storageService.getMaterials(request).subscribe({
       next: (data) => {
-        this.materials = data;
+        if (data.dataItems.length == 0) {
+          if (this.currentPage > 1)
+            this.currentPage = this.currentPage - 1;
+          this.loadMaterials();
+        }
+
+        this.materials = data.dataItems.sort((a, b) =>
+          a.materialName.localeCompare(b.materialName)
+        );
         this.filteredMaterials = [...this.materials];
+        this.totalItems = data.totalCount;
+        this.totalPages = Math.ceil(this.totalItems / pageSize);
+        this.pages = Array.from({length: this.totalPages}, (_, i) => i + 1);
         this.selectedSuggestionIndex = -1;
       },
       error: (err) => {
-        console.error('Failed to load materials:', err);
+        this.audioService.playErrorAudio();
         this.toastr.error('Failed to load materials.', 'Error');
       },
     });
   }
 
   onLogout(): void {
+    this.audioService.playClickAudio();
     this.authService.logout();
     this.router.navigateByUrl('/landing-page');
   }
@@ -95,7 +114,6 @@ export class AdminStorageComponent  implements OnInit {
       this.router.navigate(['admin/dashboard']);
     }
   }
-
 
   filterMaterials(): void {
     const query = this.searchQuery.toLowerCase();
@@ -113,9 +131,7 @@ export class AdminStorageComponent  implements OnInit {
   onClickOutside(event: MouseEvent): void {
     const target = event.target as HTMLElement;
 
-    if (
-      !target.closest('.search-container')
-    ) {
+    if (!target.closest('.search-container')) {
       this.suggestedMaterials = [];
       this.selectedSuggestionIndex = -1;
     }
@@ -145,26 +161,32 @@ export class AdminStorageComponent  implements OnInit {
   }
 
   updateQuantity(material: Material): void {
-    this.storeageService.updateMaterialQuantity(material.materialID, material.quantityAvailable).subscribe({
-      next: () => {
-        this.toastr.success('Quantity updated successfully!', 'Success');
-      },
-      error: (err) => {
-        console.error('Failed to update quantity:', err);
-        this.toastr.error('Failed to update quantity.', 'Error');
-      },
-    });
+    this.storageService
+      .updateMaterialQuantity(material.materialID, material.quantityAvailable)
+      .subscribe({
+        next: () => {
+          this.toastr.success('Quantity updated successfully!', 'Success');
+        },
+        error: (err) => {
+          this.audioService.playErrorAudio();
+          this.toastr.error('Failed to update quantity.', 'Error');
+        },
+      });
   }
 
   deleteMaterial(materialID: number): void {
-    this.storeageService.deleteMaterial(materialID).subscribe({
+    this.storageService.deleteMaterial(materialID).subscribe({
       next: () => {
-        this.materials = this.materials.filter((m) => m.materialID !== materialID);
-        this.filteredMaterials = this.filteredMaterials.filter((m) => m.materialID !== materialID);
+        this.materials = this.materials.filter(
+          (m) => m.materialID !== materialID
+        );
+        this.filteredMaterials = this.filteredMaterials.filter(
+          (m) => m.materialID !== materialID
+        );
         this.toastr.success('Material deleted successfully!', 'Success');
       },
       error: (err) => {
-        console.error('Failed to delete material:', err);
+        this.audioService.playErrorAudio();
         this.toastr.error('Failed to delete material.', 'Error');
       },
     });
@@ -186,30 +208,30 @@ export class AdminStorageComponent  implements OnInit {
     materialName: '',
     unitOfMeasure: '',
     quantityAvailable: 0,
-    reorderLevel:0,
+    reorderLevel: 0,
     status: false,
   };
 
   addMaterial(): void {
-    this.storeageService.createMaterial(this.newMaterial).subscribe({
+    this.storageService.createMaterial(this.newMaterial).subscribe({
       next: (data) => {
         this.materials.push(data);
         this.filteredMaterials.push(data);
         this.toastr.success('Material added successfully!', 'Success');
         this.showAddMaterialForm = false;
-        this.newMaterial = { materialID: 0, materialName: '', unitOfMeasure: '', quantityAvailable: 0, reorderLevel: 0, status: false };
+        this.newMaterial = {
+          materialID: 0,
+          materialName: '',
+          unitOfMeasure: '',
+          quantityAvailable: 0,
+          reorderLevel: 0,
+          status: false,
+        };
       },
       error: (err) => {
-        console.error('Failed to add material:', err);
+        this.audioService.playErrorAudio();
         this.toastr.error('Failed to add material.', 'Error');
       },
     });
   }
 }
-
-
-
-
-
-
-

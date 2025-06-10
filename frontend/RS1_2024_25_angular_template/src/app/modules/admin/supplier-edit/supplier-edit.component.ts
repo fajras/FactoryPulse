@@ -1,13 +1,14 @@
-import { Component } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import {Component} from '@angular/core';
+import {ActivatedRoute, Router} from '@angular/router';
 import {ToastrService} from 'ngx-toastr';
 import {SupplierService} from '../../../endpoints/supplier-endpoints/supplier.service';
+import {AudioService} from '../../../services/Audio-service/audio.service';
 
 @Component({
-    selector: 'app-supplier-edit',
-    templateUrl: './supplier-edit.component.html',
-    styleUrls: ['./supplier-edit.component.css'],
-    standalone: false
+  selector: 'app-supplier-edit',
+  templateUrl: './supplier-edit.component.html',
+  styleUrls: ['./supplier-edit.component.css'],
+  standalone: false,
 })
 export class SupplierEditComponent {
   supplier: any;
@@ -16,9 +17,10 @@ export class SupplierEditComponent {
     private route: ActivatedRoute,
     private router: Router,
     private toastr: ToastrService,
-    private supplierService:SupplierService
-
-  ) {}
+    private supplierService: SupplierService,
+    private audioService: AudioService
+  ) {
+  }
 
   ngOnInit(): void {
     const id = this.route.snapshot.params['id'];
@@ -28,17 +30,16 @@ export class SupplierEditComponent {
   loadSupplierData(id: number): void {
     this.supplierService.getSupplierById(id).subscribe({
       next: (data) => {
-        console.log('Supplier data loaded:', data);
         this.supplier = data;
       },
       error: (err) => {
-        console.error('Failed to load supplier data:', err);
+        this.audioService.playErrorAudio();
+
         this.toastr.error('Failed to load supplier data.', 'Error');
         this.router.navigate(['admin/supplier-list']);
       },
     });
   }
-
 
   saveChanges(): void {
     const id = this.route.snapshot.params['id'];
@@ -48,7 +49,8 @@ export class SupplierEditComponent {
         setTimeout(() => this.router.navigate(['admin/supplier-list']), 1500);
       },
       error: (err) => {
-        console.error('Failed to save changes:', err);
+        this.audioService.playErrorAudio();
+
         this.toastr.error('Failed to save changes.', 'Error');
       },
     });
@@ -60,6 +62,5 @@ export class SupplierEditComponent {
 
   goBackOnce() {
     this.router.navigate(['admin/supplier-list']);
-
   }
 }

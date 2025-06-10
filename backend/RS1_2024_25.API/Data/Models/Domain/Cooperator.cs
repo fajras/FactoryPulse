@@ -3,7 +3,6 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace RS1_2024_25.API.Data.Models.Domain
 {
-
     public class Cooperator
     {
         [Key]
@@ -12,8 +11,6 @@ namespace RS1_2024_25.API.Data.Models.Domain
         public int UserID { get; set; } 
         public string CooperatorName { get; set; }
         public string CooperatorIdNumber { get; set; }
-
-
         public User User { get; set; }
     }
 }

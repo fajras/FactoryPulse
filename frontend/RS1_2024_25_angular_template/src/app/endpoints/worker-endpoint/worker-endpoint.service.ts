@@ -1,8 +1,11 @@
-import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import {Injectable} from '@angular/core';
+import {HttpClient} from '@angular/common/http';
+import {Observable} from 'rxjs';
 import {MyConfig} from '../../my-config';
 import {CreateWorkerDto} from '../../models/CreateUserDto';
+import {MyPagedRequest} from '../../helper/my-paged-request';
+import {buildHttpParams} from '../../helper/http-params.helper';
+import {MyPagedList} from '../../helper/My-Paged-List';
 
 export interface Worker {
   workerID: number;
@@ -24,10 +27,13 @@ export interface Worker {
 export class WorkerService {
   private readonly apiUrl = `${MyConfig.api_address}/worker`;
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) {
+  }
 
-  getAllWorkers(): Observable<Worker[]> {
-    return this.http.get<Worker[]>(`${this.apiUrl}?AddAuth=true`);
+
+  getAllWorkers(request: MyPagedRequest) {
+    const params = buildHttpParams(request);
+    return this.http.get<MyPagedList<Worker>>(`${this.apiUrl}?AddAuth=true`, {params});
   }
 
   getWorkerById(id: number): Observable<Worker> {
@@ -43,7 +49,6 @@ export class WorkerService {
   }
 
   deleteWorker(id: number): Observable<void> {
-    console.log("Brisem worker s id: ", id);
 
     return this.http.delete<void>(`${this.apiUrl}/${id}?AddAuth=true`);
   }

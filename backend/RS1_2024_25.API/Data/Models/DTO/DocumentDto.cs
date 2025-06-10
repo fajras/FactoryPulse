@@ -1,4 +1,6 @@
 ﻿using RS1_2024_25.API.Data.Models.Domain;
+using RS1_2024_25.API.Helper;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace RS1_2024_25.API.Data.Models.DTO
@@ -7,13 +9,22 @@ namespace RS1_2024_25.API.Data.Models.DTO
     {
         public class DocumentRequest
         {
-            public string DocumentName { get; set; } 
+            [Required]
+            public string DocumentName { get; set; }
+            [Required]
             public string DocumentType { get; set; }
+            [Required]
             public string Content { get; set; }
+            [Required]
             public DateTime CreatedDate { get; set; }
+            [Required]
+            [MinLength(0)]
             public string UserID { get; set; }
+            [Required]
             public bool Status { get; set; } // Boolean
+            [Required]
             public string Role { get; set; }
+            [Required]
             public string UserName { get; set; }
         }
         public class DocumentResponse
@@ -27,6 +38,11 @@ namespace RS1_2024_25.API.Data.Models.DTO
             public bool status { get; set; } // Boolean
             public string role { get; set; }
             public string userName { get; set; }
+        }
+
+        public class DocumentGetAllRequest : MyPagedRequest
+        {
+            public string Role { get; set; }
         }
     }
 }

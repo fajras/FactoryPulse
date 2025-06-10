@@ -30,13 +30,9 @@ namespace RS1_2024_25.API.Repositories.Implementation
                 .Include(c => c.User)
                 .FirstOrDefaultAsync(c => c.UserID == id);
         }
-
-        public async Task<IEnumerable<Cooperator>> GetAllCooperatorsAsync()
+        public IQueryable<Cooperator> GetAllCooperatorsAsync()
         {
-            return await dbContext.Cooperators
-                
-                .Include(c => c.User)
-                .ToListAsync();
+            return dbContext.Cooperators.Include(c => c.User).AsQueryable();
         }
 
         public async Task UpdateCooperatorAsync(Cooperator cooperator)
@@ -57,5 +53,8 @@ namespace RS1_2024_25.API.Repositories.Implementation
             await dbContext.SaveChangesAsync();
             return true;
         }
+        public async Task<int> GetCooperatorCountAsync() => await dbContext.Cooperators.CountAsync();
+
+
     }
 }

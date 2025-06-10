@@ -1,22 +1,24 @@
-import {Component, ElementRef, HostListener, OnInit} from '@angular/core';
-import { Router } from '@angular/router';
-import { DocumentService} from '../../../endpoints/document-endpoints/document.service';
-import { DocumentDto} from '../../../models/documentDto';
+import {Component, HostListener, OnInit} from '@angular/core';
+import {Router} from '@angular/router';
+import {DocumentService} from '../../../endpoints/document-endpoints/document.service';
+import {DocumentDto} from '../../../models/documentDto';
 import {ThemeService} from '../../../services/Theme-service/theme.service';
 import {User} from '../../../models/user.model';
 import {AuthService} from '../../../services/auth-services/auth.service';
 import {ToastrService} from 'ngx-toastr';
-import {MatSnackBar} from '@angular/material/snack-bar';
 import CryptoJS from 'crypto-js';
 import {HttpClient} from '@angular/common/http';
 import {AESDto} from '../../../models/AESDto';
 import {MyConfig} from '../../../my-config';
+import {AudioService} from '../../../services/Audio-service/audio.service';
+import {SnackBarService} from '../../../services/SnackBar-service/snack-bar.service';
+import {Base64HandlerService} from '../../../services/Base64Handler-service/base64-handler.service';
 
 @Component({
   selector: 'app-document-management',
   templateUrl: './cooperator-document-management.component.html',
   styleUrls: ['./cooperator-document-management.component.css'],
-  standalone: false
+  standalone: false,
 })
 export class CooperatorDocumentManagementComponent implements OnInit {
   //Varijable za manage filova --->
@@ -34,7 +36,7 @@ export class CooperatorDocumentManagementComponent implements OnInit {
 
   //LoginVar
   user?: User;
-  UserRole: string="";
+  UserRole: string = "";
 
   //TABLE VARS / FILTERS ------>
   isDarkMode: boolean = false;
@@ -46,7 +48,7 @@ export class CooperatorDocumentManagementComponent implements OnInit {
 
   //Paggin variabls
   pageNumber: number = 1;
-  pageSize: number = 10;
+  pageSize: number = 5;
   totalPages: number = 0;
   totalItems: number = 0;
   pages: number[] = [];
@@ -54,14 +56,17 @@ export class CooperatorDocumentManagementComponent implements OnInit {
   //DragAndDropVars
   dragActivated: boolean = false;
   dragAndDropBox: boolean = true;
+  fileUploadFailed: boolean = false;
 
   constructor(private router: Router,
               private documentService: DocumentService,
               public themeService: ThemeService,
               private authService: AuthService,
               private toastr: ToastrService,
-              private snackBar: MatSnackBar,
-              private http: HttpClient) {
+              private http: HttpClient,
+              private audioService: AudioService,
+              private snackBarService: SnackBarService,
+              private base64HandlerService: Base64HandlerService) {
   }
 
   ngOnInit() {
@@ -69,7 +74,7 @@ export class CooperatorDocumentManagementComponent implements OnInit {
     this.themeService.darkMode$.subscribe((mode) => {
       this.isDarkMode = mode;
     });
-    this.setEventLis();
+    this.SetEventLis();
 
     //Handle user-a
     this.authService.user().subscribe({
@@ -78,13 +83,12 @@ export class CooperatorDocumentManagementComponent implements OnInit {
       },
     });
     this.user = this.authService.getuser();
-      this.UserRole = this.user ? this.user?.role : '';
-    console.log(this.UserRole);
-    this.getDocuments();
+    this.UserRole = this.user ? this.user?.role : '';
+    this.GetDocuments();
   }
 
   //Handlovanje upload filova
-  uploadFile() {
+  UploadFile() {
     if (this.filesToUpload.length > 0) {
       if (this.filesToUpload[0].documentType != '') {
         this.isUploading = true;
@@ -92,83 +96,29 @@ export class CooperatorDocumentManagementComponent implements OnInit {
         this.filesToUpload.forEach((f: DocumentDto) => {
           this.documentService.createDocument(f).subscribe({
             next: (response: DocumentDto) => {
-              console.log('Document created:', response);
               this.fileContentResponse = response.content;
               this.isUploading = false;
               this.toastr.success('Document uploded!', 'SUCCESS');
-              this.playNotificationAudio();
-              this.getDocuments();
-              this.closeDropUpload();
+              this.audioService.playNotificationAudio();
+              this.GetDocuments();
+              this.CloseDropUpload();
             },
             error: (error: any) => {
-              console.error('Error creating Document:', error);
-              this.snackBar.open("Duplicated document or corrupted!", 'Close', {
-                duration: 3000, // Snackbar će trajati 3 sekunde
-                verticalPosition: 'top', // Može biti 'top' ili 'bottom'
-                horizontalPosition: 'left', // Može biti 'start', 'center', 'end', ili 'left'/'right'
-                panelClass: ['mat-snack-bar-container'],
-              });
-              this.playErrorAudio();
-              this.closeDropUpload();
+              this.snackBarService.openSnackBar("Duplicated document or corrupted!", 'Close', 3000);
+              this.audioService.playErrorAudio();
+              this.CloseDropUpload();
             }
           });
         })
       } else {
-        this.snackBar.open("Choose a type of file!", 'Close', {
-          duration: 3000, // Snackbar će trajati 3 sekunde
-          verticalPosition: 'top', // Može biti 'top' ili 'bottom'
-          horizontalPosition: 'left', // Može biti 'start', 'center', 'end', ili 'left'/'right'
-          panelClass: ['mat-snack-bar-container'],
-        });
-        this.playErrorAudio();
+        this.snackBarService.openSnackBar("Choose a type of file!", 'Close', 3000);
+        this.audioService.playErrorAudio();
       }
-    }
-  }
-
-  // Convert ArrayBuffer to Base64 string
-  arrayBufferToBase64(buffer: ArrayBuffer | null): string {
-    if (!buffer) return '';
-    let binary = '';
-    const bytes = new Uint8Array(buffer);
-    for (let i = 0; i < bytes.byteLength; i++) {
-      binary += String.fromCharCode(bytes[i]);
-    }
-    return window.btoa(binary); // Base64 encode
-  }
-
-  //Convertovanje base64 to binary array
-  base64ToArrayBuffer(base64: string): ArrayBuffer {
-    if (!base64) {
-      throw new Error('Invalid Base64 string: Input is empty');
-    }
-
-    // Sanitize Base64 string
-    const sanitizedBase64 = base64
-      .trim()                                  // Remove extra spaces
-      .replace(/-/g, '+')                     // Convert URL-safe Base64 to standard
-      .replace(/_/g, '/');                    // Convert URL-safe Base64 to standard
-
-    // Add missing padding if necessary
-    const paddedBase64 = sanitizedBase64.padEnd(sanitizedBase64.length + (4 - (sanitizedBase64.length % 4)) % 4, '=');
-
-    try {
-      const binaryString = window.atob(paddedBase64); // Decode Base64 string
-      const length = binaryString.length;
-      const buffer = new ArrayBuffer(length);
-      const bytes = new Uint8Array(buffer);
-
-      for (let i = 0; i < length; i++) {
-        bytes[i] = binaryString.charCodeAt(i);
-      }
-
-      return buffer;
-    } catch (err) {
-      throw new Error('Invalid Base64 string: Decoding failed');
     }
   }
 
 //skidanje fila
-  downloadWordProccesingFile(content: ArrayBuffer, filename: string): void {
+  DownloadWordProccesingFile(content: ArrayBuffer, filename: string): void {
     if (filename.endsWith('.docx')) {
       const blob = new Blob([content], {type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
       const url = URL.createObjectURL(blob);
@@ -180,6 +130,7 @@ export class CooperatorDocumentManagementComponent implements OnInit {
       document.body.removeChild(a);
       URL.revokeObjectURL(url); // Clean up
     }
+
     if (filename.endsWith('.pdf')) {
       const blob = new Blob([content], {type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
       const url = URL.createObjectURL(blob);
@@ -217,38 +168,80 @@ export class CooperatorDocumentManagementComponent implements OnInit {
   }
 
   //Getovanje fajlova iz baze podataka
-  getDocuments(): void {
-    this.documentService.getDocuments(this.pageNumber, this.pageSize,this.UserRole).subscribe(
-      {
-        next: (response: any) => {
-          // Safeguard: Ensure response.documents is an array
-          if (Array.isArray(response.documentArray)) {
-            this.documents = response.documentArray.sort((a: DocumentDto, b: DocumentDto) =>
-              a.documentName.localeCompare(b.documentName)
-            );
-            this.filteredDocuments = [...this.documents];
-          } else {
-            console.error('Invalid response format: documents array is missing');
-            this.documents = [];  // Set an empty array in case of error
+  GetDocuments(): void {
+    this.documentService.getDocuments({pageNumber: this.pageNumber, pageSize: this.pageSize, Role: this.UserRole})
+      .subscribe(
+        {
+          next: (response) => {
+            // Safeguard: Ensure response.documents is an array
+            if (Array.isArray(response.dataItems)) {
+              if (response.dataItems.length == 0) {
+                if (this.pageNumber > 1)
+                  this.pageNumber = this.pageNumber - 1;
+                this.GetDocuments();
+              }
+
+              this.documents = response.dataItems.sort((a: DocumentDto, b: DocumentDto) =>
+                a.documentName.localeCompare(b.documentName)
+              );
+              this.filteredDocuments = [...this.documents];
+            } else {
+              this.documents = [];  // Set an empty array in case of error
+            }
+
+            this.totalItems = response.totalCount;
+            this.totalPages = response.totalPages;
+            this.pages = Array.from({length: this.totalPages}, (_, i) => i + 1);
+
+            this.suggestedDocument = [];
+            this.selectedSuggestionIndex = -1;
+          },
+          error: (error: any) => {
           }
-
-          this.totalItems = response.totalDocuments;
-          this.totalPages = Math.ceil(this.totalItems / 10);
-          this.pages = Array.from({length: this.totalPages}, (_, i) => i + 1);
-
-          this.suggestedDocument = [];
-          this.selectedSuggestionIndex = -1;
-        },
-        error: (error: any) => {
-          console.error('Error fetching documents:', error);
         }
-      }
-    );
+      );
+  }
+
+  imagePreviews: string[] = [];
+  currentIndex = 0;
+
+  OnFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const files = input.files;
+
+    this.imagePreviews = [];
+    this.currentIndex = 0;
+
+    if (files && files.length > 0) {
+      Array.from(files).forEach(file => {
+        const fileType = file.type.toLowerCase();
+        if (fileType === 'image/jpeg' || fileType === 'image/png' || fileType === 'image/jpg') {
+          const reader = new FileReader();
+          reader.onload = (e: ProgressEvent<FileReader>) => {
+            const result = e.target?.result as string;
+            this.imagePreviews.push(result);
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+    }
+  }
+
+  NextImage(): void {
+    if (this.imagePreviews.length > 0) {
+      this.currentIndex = (this.currentIndex + 1) % this.imagePreviews.length;
+    }
+  }
+
+  PrevImage(): void {
+    if (this.imagePreviews.length > 0) {
+      this.currentIndex = (this.currentIndex - 1 + this.imagePreviews.length) % this.imagePreviews.length;
+    }
   }
 
 
   //ManuelnoUplodovanjeFajlova
-  manualfileUpload() {
+  ManualfileUpload() {
     document.getElementById('fileInput')?.addEventListener('change', (event: Event) => {
       const input = event.target as HTMLInputElement;
       const fileList = document.getElementById('fileList')!;
@@ -258,10 +251,12 @@ export class CooperatorDocumentManagementComponent implements OnInit {
       let base64Content: string = '';
       let idNumber: number = 0;
 
+
       if (input.files?.length) {
         this.isUploading = true;
         this.fileuploded = false;
         this.dragAndDropBox = false;
+        this.imagePreviews = [];
         Array.from(input.files).forEach((file) => {
           if (file.name.endsWith('.docx') || file.name.endsWith('.xlsx')
             || file.name.endsWith('.pdf') || file.name.endsWith('.jpg')
@@ -279,7 +274,7 @@ export class CooperatorDocumentManagementComponent implements OnInit {
             img.src = '../../../assets/img/Red_x.svg';
             img.id = 'ximg';
             img.onclick = (e: Event) => {
-              this.deleteDocumentFromList(div.id);
+              this.DeleteDocumentFromList(div.id);
             };
             img.style.width = '25px';
             img.style.height = '25px';
@@ -303,9 +298,9 @@ export class CooperatorDocumentManagementComponent implements OnInit {
 
             // File reader to read file as ArrayBuffer
             const reader = new FileReader();
-            reader.onload = (e: any) => {
+            reader.onload = async (e: any) => {
               this.fileContent = e.target.result;
-              base64Content = this.arrayBufferToBase64(this.fileContent);
+              base64Content = await this.base64HandlerService.arrayBufferToBase64Engine(this.fileContent);
               const date = new Date();
 
               const fileForArray: DocumentDto = {
@@ -331,7 +326,7 @@ export class CooperatorDocumentManagementComponent implements OnInit {
         });
         this.filesToUpload = filesArrayTemp;
       } else {
-        fileList.innerHTML = '<li>Nije izabran fajl</li>';
+        fileList.innerHTML = '<li>File is not chosen</li>';
       }
       setTimeout(() => {
         this.isUploading = false;
@@ -342,23 +337,30 @@ export class CooperatorDocumentManagementComponent implements OnInit {
   }
 
   ///DRAGANDDROP
-  setEventLis() {
+  SetEventLis() {
     let mainDiv = document.getElementById('main-container');
 
     if (mainDiv != null) {
       mainDiv.addEventListener('dragover', (event: Event) => {
         event.preventDefault();
+        this.imagePreviews = [];
         this.dragActivated = true;
-        this.manualfileUpload();
+        this.ManualfileUpload();
       });
     }
   }
 
-  closeDropUpload() {
+  CloseDropUpload() {
+    this.imagePreviews = [];
+    this.currentIndex = 0;
+    const fileInput = document.getElementById('fileInput') as HTMLInputElement;
+    if (fileInput) {
+      fileInput.value = '';
+    }
     this.dragActivated = false;
   }
 
-  filterDocuments(): void {
+  FilterDocuments(): void {
     const query = this.searchQuery.toLowerCase();
     this.filteredDocuments = this.documents.filter((doc: DocumentDto) =>
       doc.documentName.toLowerCase().includes(query)
@@ -370,9 +372,9 @@ export class CooperatorDocumentManagementComponent implements OnInit {
     this.selectedSuggestionIndex = -1;
   }
 
-  applySuggestion(suggestion: string): void {
+  ApplySuggestion(suggestion: string): void {
     this.searchQuery = suggestion;
-    this.filterDocuments();
+    this.FilterDocuments();
     this.suggestedDocument = [];
     this.selectedSuggestionIndex = -1;
   }
@@ -389,41 +391,39 @@ export class CooperatorDocumentManagementComponent implements OnInit {
     }
   }
 
-  onLogout(): void {
-    this.playClickAudio();
+  OnLogout(): void {
+    this.audioService.playClickAudio();
     this.authService.logout();
     this.router.navigateByUrl('/');
   }
 
   DownloadSelectedFile(documentname: string): void {
-    this.playClickAudio();
-    let base64Text: string="";
+    this.audioService.playClickAudio();
+    let base64Text: string = "";
     this.documentToDownload = this.documents.filter((document: DocumentDto) =>
       document.documentName.toLowerCase().includes(documentname.toLowerCase()));
 
     if (this.documentToDownload != null) {
-      this.http.get<AESDto>(`${MyConfig.api_address}/api/AES`).subscribe(
+      this.http.get<AESDto>(`${MyConfig.api_address}/api/AES/${this.user?.id}` + '?AddAuth=true').subscribe(
         {
-          next: (response: AESDto) => {
+          next: async (response: AESDto) => {
             this.Key = response.key;
             this.IV = response.iv;
             if (this.documentToDownload != null) {
-              base64Text = this.decryptContent(this.documentToDownload[0].content, this.Key, this.IV);
+              base64Text = this.DecryptContent(this.documentToDownload[0].content, this.Key, this.IV);
 
-              this.downloadWordProccesingFile(this.base64ToArrayBuffer(base64Text), this.documentToDownload[0].documentName);
+              this.DownloadWordProccesingFile(await this.base64HandlerService.Base64ToArrayBuffer(base64Text), this.documentToDownload[0].documentName);
             }
           },
-          error: err => {
-            console.log("ERROR while getting AES credidentials: " + err);
+          error: (err) => {
           }
         });
     }
   }
 
   loadPage(event: Event) {
-    console.log((event.target as HTMLSelectElement).value);
     this.pageNumber = parseInt(((event.target as HTMLSelectElement).value), 10);
-    this.getDocuments();
+    this.GetDocuments();
   }
 
   OnFileType(event: Event) {
@@ -435,22 +435,20 @@ export class CooperatorDocumentManagementComponent implements OnInit {
   }
 
   DeleteDocument(documentname: string) {
-    this.playClickAudio();
+    this.audioService.playClickAudio();
     let document: DocumentDto[] = this.documents.filter((document: DocumentDto) =>
       document.documentName.toLowerCase().includes(documentname.toLowerCase()));
 
     this.documentService.deleteDocument(document[0].id).subscribe(
       {
-        next: (response: any) => {
-          console.log("Document Deleted:", response);
+        next: (response: DocumentDto) => {
           this.toastr.success('Document deleted successfully - ' + response.documentName, 'SUCCESS');
-          this.playNotificationAudio();
-          this.getDocuments();
+          this.audioService.playNotificationAudio();
+          this.GetDocuments();
         },
         error: (err) => {
-          console.error(err);
           this.toastr.error('Error while deleting a document - ' + err, 'ERROR')
-          this.playErrorAudio()
+          this.audioService.playErrorAudio()
         }
       }
     )
@@ -471,7 +469,7 @@ export class CooperatorDocumentManagementComponent implements OnInit {
       } else if (event.key === 'Enter') {
         event.preventDefault();
         if (this.selectedSuggestionIndex >= 0) {
-          this.applySuggestion(
+          this.ApplySuggestion(
             this.suggestedDocument[this.selectedSuggestionIndex]
           );
         }
@@ -480,23 +478,17 @@ export class CooperatorDocumentManagementComponent implements OnInit {
   }
 
   ValidationOfDocuments(documentName: string) {
-    this.snackBar.open("Invalid file format: " + documentName, 'Close', {
-      duration: 70000, // Snackbar će trajati 3 sekunde
-      verticalPosition: 'top', // Može biti 'top' ili 'bottom'
-      horizontalPosition: 'left', // Može biti 'start', 'center', 'end', ili 'left'/'right'
-      panelClass: ['mat-snack-bar-container'],
-    });
-    this.playNotificationAudio();
-    this.closeDropUpload();
+    this.snackBarService.openSnackBar("Invalid file format: " + documentName, 'Close', 7000);
+    this.audioService.playErrorAudio();
+    this.CloseDropUpload();
   }
 
-  editDocument(documentId: number): void {
-    console.log(documentId);
-    this.playClickAudio();
-    this.router.navigate(['/document-edit', documentId]);
+  EditDocument(documentId: number): void {
+    this.audioService.playClickAudio();
+    this.router.navigate(['admin/document-edit/', documentId]);
   }
 
-  deleteDocumentFromList(divID: string) {
+  DeleteDocumentFromList(divID: string) {
     let div = document.getElementById(divID);
     let documentName: string | undefined = div?.getElementsByTagName('p')[0].innerHTML;
     let documentToDelete: DocumentDto | null = null;
@@ -511,12 +503,12 @@ export class CooperatorDocumentManagementComponent implements OnInit {
         if (div != null)
           div.remove();
         if (this.filesToUpload.length <= 0)
-          this.closeDropUpload();
+          this.CloseDropUpload();
       }
     }
   }
 
-  decryptContent(encryptedContent: string, encryptionKey2: string, iv2: string): string {
+  DecryptContent(encryptedContent: string, encryptionKey2: string, iv2: string): string {
     const encryptionKey: string = encryptionKey2;
     const iv = CryptoJS.enc.Base64.parse(iv2); // 16 bytes of zeros in hex
     const key = CryptoJS.enc.Utf8.parse(encryptionKey);
@@ -528,21 +520,5 @@ export class CooperatorDocumentManagementComponent implements OnInit {
     });
 
     return bytes.toString(CryptoJS.enc.Base64);
-  }
-
-  playNotificationAudio()
-  {
-    const audio= new Audio('../../../assets/Audio/notification.mp3');
-    audio.play();
-  }
-  playErrorAudio()
-  {
-    const audio=new Audio('../../../assets/Audio/error.mp3');
-    audio.play();
-  }
-  playClickAudio()
-  {
-    const audio=new Audio('../../../assets/Audio/click.mp3');
-    audio.play();
   }
 }

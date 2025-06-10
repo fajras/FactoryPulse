@@ -15,20 +15,36 @@
     "Purchases": "Einkäufe",
     "Storage": "Lager",
     "Documents": "Dokumente",
-    "Facility": "Einrichtung"
+    "Facility": "Einrichtung",
+    "Products": "Produkte"
+  },
+  "Dashboard": {
+    "CustomerCount": "Anzahl der Kunden",
+    "CooperatorCount": "Anzahl der Kooperationspartner",
+    "MachinesPerFacility": "Maschinen pro Einrichtung",
+    "SupplierCount": "Anzahl der Lieferanten",
+    "MachineStatus": "Maschinenstatus",
+    "LowStockMaterials": "Materialien unter Mindestbestand",
+    "TextWidget": "Textanzeige",
+    "ChartWidget": "Diagramm",
+    "TableWidget": "Tabelle",
+    "Remove": "Entfernen",
+    "Material": "Material",
+    "Quantity": "Menge",
+    "MinLevel": "Mindestbestand",
+    "AddWidget": "Widget hinzufügen"
+  },
+  "StorageSearch": {
+    "Placeholder": "Nach Materialnamen suchen"
   },
   "Common": {
     "Logout": "Abmelden",
     "Delete": "Löschen",
-    "Cancel": "Abbrechen"
+    "Cancel": "Abbrechen",
+    "Page": "Seite"
   },
   "Search": {
     "Placeholder": "Nach Einrichtungsnamen suchen..."
-  },
-  "Table": {
-    "MaterialName": "Material Name",
-    "UnitOfMeasure": "Maßeinheit",
-    "QuantityAvailable": "Verfügbare Menge"
   },
   "Form": {
     "AddMaterial": "Neues Material hinzufügen",
@@ -38,24 +54,23 @@
     "ReorderLevel": "Bestellniveau",
     "AddButton": "Material hinzufügen"
   },
-
   "CooperatorEdit": {
-  "EditCooperator": "Kooperationspartner bearbeiten",
-  "Name": "Name des Kooperationspartners",
-  "NameRequired": "Name des Kooperationspartners ist erforderlich.",
-  "IDNumber": "ID",
-  "IDNumberRequired": "Identifikationsnummer ist erforderlich.",
-  "FirstName": "Vorname",
-  "FirstNameRequired": "Vorname ist erforderlich.",
-  "LastName": "Nachname",
-  "LastNameRequired": "Nachname ist erforderlich.",
-  "Email": "E-Mail",
-  "EmailRequired": "Eine gültige E-Mail-Adresse ist erforderlich.",
-  "PhoneNumber": "Telefonnummer",
-  "PhoneNumberRequired": "Telefonnummer ist erforderlich.",
-  "SaveChanges": "Änderungen speichern",
-  "Close": "Schließen"
-},
+    "EditCooperator": "Kooperationspartner bearbeiten",
+    "Name": "Name des Kooperationspartners",
+    "NameRequired": "Name des Kooperationspartners ist erforderlich.",
+    "IDNumber": "ID",
+    "IDNumberRequired": "Identifikationsnummer ist erforderlich.",
+    "FirstName": "Vorname",
+    "FirstNameRequired": "Vorname ist erforderlich.",
+    "LastName": "Nachname",
+    "LastNameRequired": "Nachname ist erforderlich.",
+    "Email": "E-Mail",
+    "EmailRequired": "Eine gültige E-Mail-Adresse ist erforderlich.",
+    "PhoneNumber": "Telefonnummer",
+    "PhoneNumberRequired": "Telefonnummer ist erforderlich.",
+    "SaveChanges": "Änderungen speichern",
+    "Close": "Schließen"
+  },
   "CooperatorList": {
     "SearchPlaceholder": "Nach Kooperationspartner suchen...",
     "CooperatorName": "Name des Kooperationspartners",
@@ -99,12 +114,18 @@
   },
   "Facility": {
     "Logout": "Abmelden",
-    "SearchPlaceholder": "Nach Einrichtungsnamen suchen...",
-    "FacilityName": "Einrichtungsname",
+    "FacilityName": "Standortname",
     "NumberOfWorkers": "Anzahl der Arbeiter",
     "NumberOfOperations": "Anzahl der Operationen",
     "Location": "Standort",
-    "Delete": "Löschen"
+    "AddNewMachine": "Neue Maschine hinzufügen",
+    "MachineName": "Maschinenname",
+    "MachineType": "Maschinentyp",
+    "Save": "Speichern",
+    "Close": "Schließen",
+    "Machines": "Maschinen",
+    "Delete": "Löschen",
+    "SearchPlaceholder": "Nach Standortname suchen..."
   },
   "FacilityAdd": {
     "AddFacility": "Einrichtung hinzufügen",
@@ -120,6 +141,8 @@
   },
   "SupplierList": {
     "Logout": "Abmelden",
+    "NoResults": "Keine Ergebnisse gefunden.",
+    "ResultCount": "Anzahl der Ergebnisse",
     "SearchPlaceholder": "Nach Lieferantenname suchen...",
     "SupplierName": "Lieferantenname",
     "IDNumber": "Identifikationsnummer",
@@ -128,7 +151,27 @@
     "Email": "E-Mail",
     "PhoneNumber": "Telefonnummer",
     "Edit": "Bearbeiten",
-    "Delete": "Löschen"
+    "Delete": "Löschen",
+    "AllLocations": "Alle Standorte",
+    "AllStatuses": "Alle Status",
+    "Active": "Aktiv",
+    "Inactive": "Inaktiv"
+  },
+  "Table": {
+    "SupplierName": "Lieferant",
+    "OrderDate": "Bestelldatum",
+    "ExpectedDelivery": "Liefertermin",
+    "Status": "Status",
+    "Actions": "Aktionen",
+    "Material": "Material",
+    "Quantity": "Menge",
+    "UnitPrice": "Stückpreis",
+    "Details": "Details",
+    "Hide": "Verbergen",
+    "Delete": "Löschen",
+    "MaterialName": "Material Name",
+    "UnitOfMeasure": "Maßeinheit",
+    "QuantityAvailable": "Verfügbare Menge"
   },
   "SupplierEdit": {
     "EditSupplier": "Lieferanten bearbeiten",
@@ -170,7 +213,7 @@
     "Delete": "Löschen",
     "ProductDescription": "Produktbeschreibung",
     "CloseDescription": "Beschreibung schließen",
-    "View":"Ansicht"
+    "View": "Ansicht"
   },
   "AdminProductsAdd": {
     "AddProduct": "Produkt hinzufügen",
@@ -216,7 +259,115 @@
     "ChoseFile": "Dokument(e) auswählen",
     "FileNotChosen": "Kein Dokument ausgewählt!",
     "Exit": "Beenden"
+  },
+  "DocumentEdit": {
+    "EditDocument": "Dokument bearbeiten",
+    "DocumentName": "Dokumentname",
+    "DocumentNameRequired": "Dokumentname ist erforderlich",
+    "DocumentType": "Dokumenttyp",
+    "DocumentTypeRequired": "Dokumenttyp ist erforderlich",
+    "DocumentStatus": "Dokumentstatus",
+    "DocumentStatusRequired": "Dokumentstatus ist erforderlich",
+    "Active": "Aktiv",
+    "Inactive": "Inaktiv",
+    "SaveChanges": "Änderungen speichern",
+    "Close": "Schließen"
+  },
+  "PurchaseAdd": {
+    "AddPurchaseOrder": "Bestellung hinzufügen",
+    "Supplier": "Lieferant",
+    "OrderDate": "Bestelldatum",
+    "ExpectedDeliveryDate": "Voraussichtliches Lieferdatum",
+    "OrderDetails": "Bestelldetails",
+    "Remove": "Entfernen",
+    "AddDetail": "Position hinzufügen",
+    "Cancel": "Abbrechen",
+    "MaterialName": "Materialname",
+    "Quantity": "Menge",
+    "UnitCost": "Stückkosten"
+  },
+  "Orders": {
+    "OrderNo": "Bestellnummer",
+    "CustomerName": "Kundenname",
+    "OrderDate": "Bestelldatum",
+    "DeliveryDate": "Lieferdatum",
+    "Status": "Status",
+    "CooperatorOrder": "Kooperationsbestellung",
+    "TotalAmount": "Gesamtpreis",
+    "Currency": "Währung",
+    "View": "Ansehen",
+    "Edit": "Bearbeiten",
+    "Delete": "Löschen",
+    "Filter": "Filter",
+    "CustomerID": "Kunden-ID",
+    "NoFilter": "Kein Filter",
+    "OrderID": "Bestell-ID",
+    "AddNewOrder": "Neue Bestellung hinzufügen",
+    "OrderDateRequired": "Bestelldatum ist erforderlich",
+    "DeliveryDateRequired": "Lieferdatum ist erforderlich",
+    "StatusRequired": "Status ist erforderlich",
+    "CooperatorDetails": "Kooperationsdetails",
+    "AssignToCooperator": "Kooperationspartner zuweisen",
+    "Cooperators": "Kooperationspartner",
+    "LocationDetails": "Standortdetails",
+    "Country": "Land",
+    "City": "Stadt",
+    "PostalCode": "Postleitzahl",
+    "StateOrProvince": "Bundesland oder Region",
+    "Address": "Adresse",
+    "CountryRequired": "Land ist erforderlich",
+    "CityRequired": "Stadt ist erforderlich",
+    "PostalCodeRequired": "Postleitzahl ist erforderlich",
+    "StateOrProvinceRequired": "Bundesland oder Region ist erforderlich",
+    "AddressRequired": "Adresse ist erforderlich",
+    "OrderDetails": "Bestelldetails",
+    "ProductID": "Produkt-ID",
+    "Quantity": "Menge",
+    "AddProduct": "Produkt hinzufügen",
+    "Overall": "Gesamtsumme",
+    "Close": "Schließen",
+    "SearchPlaceholder": "Bestellung suchen...",
+    "EditOrder": "Bestellung bearbeiten",
+    "Order": "Bestellung",
+    "Product": "Produkt",
+    "Create": "Erstellen",
+    "Cancel": "Abbrechen",
+    "Save": "Speichern",
+    "UnitPrice": "Stückpreis",
+    "Actions": "Aktionen",
+    "ViewProduct": "Produkt ansehen"
+  },
+  "Tasks": {
+    "TaskName": "Aufgabenname",
+    "AssignedTo": "Zugewiesen an",
+    "StartDate": "Startdatum",
+    "EndDate": "Enddatum",
+    "Status": "Status",
+    "Priority": "Priorität",
+    "OrderID": "Bestell-ID",
+    "View": "Ansehen",
+    "Delete": "Löschen",
+    "PartsNeeded": "Benötigte Teile",
+    "PartsWasted": "Verbrauchte Teile",
+    "TaskNameRequired": "Aufgabenname ist erforderlich",
+    "AssignedToRequired": "Zugewiesene Person ist erforderlich",
+    "PartsNeededRequired": "Benötigte Teile sind erforderlich",
+    "StartDateRequired": "Startdatum ist erforderlich",
+    "EndDateRequired": "Enddatum ist erforderlich",
+    "StatusRequired": "Status ist erforderlich",
+    "PriorityRequired": "Priorität ist erforderlich",
+    "OrderIDRequired": "Bestell-ID ist erforderlich",
+    "Cancel": "Abbrechen",
+    "Edit": "Bearbeiten",
+    "Save": "Speichern",
+    "TaskDetails": "Aufgabendetails",
+    "AddNewTask": "Neue Aufgabe hinzufügen",
+    "SearchPlaceholder": "Aufgabe suchen...",
+    "Filter": "Filter"
+  },
+  "DeleteDialog": {
+    "ConfirmDeletion": "Löschen bestätigen",
+    "DeleteConfirmation": "Ja, löschen",
+    "No": "Nein"
   }
-
 }
-

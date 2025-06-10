@@ -33,6 +33,11 @@
         public string Email { get; set; }
         public string PhoneNumber { get; set; }
     }
+    public class SupplierNameDto
+    {
+        public int SupplierID { get; set; }
+        public string SupplierName { get; set; }
+    }
 
 
 }

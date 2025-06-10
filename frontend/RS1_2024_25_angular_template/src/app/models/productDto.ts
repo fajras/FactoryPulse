@@ -13,3 +13,10 @@ export interface Product
   machineName: string | null,
   facilityID: number
 }
+
+export interface ProductGetAll
+{
+  productID: number,
+  productName: string,
+  unitPrice: number
+}

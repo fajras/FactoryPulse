@@ -9,8 +9,8 @@ import {HomeComponent} from './home/home.component';
 import {PublicLayoutComponent} from './public-layout/public-layout.component';
 import {FormsModule} from '@angular/forms';
 import {DocumentManagementComponent} from '../admin/document-management/document-management.component';
-import {AdminModule} from "../admin/admin.module";
-import {TranslatePipe} from "@ngx-translate/core";
+import {TranslatePipe} from '@ngx-translate/core';
+import {AdminModule} from '../admin/admin.module';
 
 @NgModule({
   declarations: [
@@ -19,16 +19,15 @@ import {TranslatePipe} from "@ngx-translate/core";
     ContactUsComponent,
     HomeComponent,
     PublicLayoutComponent,
-    DocumentManagementComponent
+    DocumentManagementComponent,
   ],
-    imports: [
-        CommonModule,
-        PublicRoutingModule,
-        FormsModule,
-        AdminModule,
-        TranslatePipe
-    ],
-
+  imports: [
+    CommonModule,
+    PublicRoutingModule,
+    FormsModule,
+    TranslatePipe,
+    AdminModule,
+  ],
 })
 export class PublicModule {
 }

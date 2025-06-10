@@ -9,12 +9,7 @@ namespace RS1_2024_25.API.Data.Models.Domain
         public int WorkerID { get; set; }
         [ForeignKey(nameof(User))]
         public int UserID { get; set; }
-
         public string Position { get; set; }
-
         public User User { get; set; }
-
-
-       
     }
 }

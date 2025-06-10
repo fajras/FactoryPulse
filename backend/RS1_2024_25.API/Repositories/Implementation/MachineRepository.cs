@@ -2,6 +2,7 @@
 using RS1_2024_25.API.Data;
 using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Repositories.Interface;
+using static RS1_2024_25.API.Data.Models.DTO.MachineDto;
 
 namespace RS1_2024_25.API.Repositories.Implementation
 {
@@ -46,5 +47,19 @@ namespace RS1_2024_25.API.Repositories.Implementation
             await _context.SaveChangesAsync();
             return true;
         }
+
+        public async Task<IEnumerable<FacilityMachineStatDto>> GetMachineCountPerFacilityAsync()
+        {
+            return await _context.Facilities
+                .Select(f => new FacilityMachineStatDto
+                {
+                    FacilityID = f.FacilityID,
+                    FacilityName = f.FacilityName,
+                    MachineCount = _context.Machines.Count(m => m.FacilityID == f.FacilityID)
+                })
+                .ToListAsync();
+        }
+
+
     }
 }

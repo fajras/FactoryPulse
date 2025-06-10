@@ -14,12 +14,9 @@ namespace RS1_2024_25.API.Repositories.Implementation
             this.dbContext = dbContext;
         }
 
-        public async Task<IEnumerable<Worker>> GetAllWorkersAsync( )
+        public IQueryable<Worker> GetAllWorkersAsync()
         {
-            return await dbContext.Workers
-                
-                .Include(w => w.User)
-                .ToListAsync();
+            return dbContext.Workers.Include(c => c.User).AsQueryable();
         }
 
         public async Task<Worker> GetWorkerByIdAsync(int id )

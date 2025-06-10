@@ -1,60 +1,141 @@
 <div class="registration-container">
   <div class="registration-form">
     <button type="button" (click)="goBack()" class="btn-back">
-      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-tools" viewBox="0 0 16 16">
-        <path d="M1 0 0 1l2.2 3.081a1 1 0 0 0 .815.419h.07a1 1 0 1 1 .708.293l2.675 2.675-2.617 2.654A3.003 3.003 0 0 0 0 13a3 3 0 1 0 5.878-.851l2.654-2.617.968.968-.305.914a1 1 0 0 0 .242 1.023l3.27 3.27a.997.997 0 0 0 1.414 0l1.586-1.586a.997.997 0 0 0 0-1.414l-3.27-3.27a1 1 0 0 0-1.023-.242L10.5 9.5l-.96-.96 2.68-2.643A3.005 3.005 0 0 0 16 3q0-.405-.102-.777l-2.14 2.141L12 4l-.364-1.757L13.777.102a3 3 0 0 0-3.675 3.68L7.462 6.46 4.793 3.793a1 1 0 0 1-.293-.707v-.071a1 1 0 0 0-.419-.814z" />
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="32"
+        height="32"
+        fill="currentColor"
+        class="bi bi-tools"
+        viewBox="0 0 16 16"
+      >
+        <path
+          d="M1 0 0 1l2.2 3.081a1 1 0 0 0 .815.419h.07a1 1 0 1 1 .708.293l2.675 2.675-2.617 2.654A3.003 3.003 0 0 0 0 13a3 3 0 1 0 5.878-.851l2.654-2.617.968.968-.305.914a1 1 0 0 0 .242 1.023l3.27 3.27a.997.997 0 0 0 1.414 0l1.586-1.586a.997.997 0 0 0 0-1.414l-3.27-3.27a1 1 0 0 0-1.023-.242L10.5 9.5l-.96-.96 2.68-2.643A3.005 3.005 0 0 0 16 3q0-.405-.102-.777l-2.14 2.141L12 4l-.364-1.757L13.777.102a3 3 0 0 0-3.675 3.68L7.462 6.46 4.793 3.793a1 1 0 0 1-.293-.707v-.071a1 1 0 0 0-.419-.814z"
+        />
       </svg>
     </button>
-    <h2>{{ 'CooperatorEdit.EditCooperator' | translate }}</h2>
+    <p></p>
+    <h2>{{ "CooperatorEdit.EditCooperator" | translate }}</h2>
     <form #editForm="ngForm" (ngSubmit)="saveChanges()" *ngIf="cooperator">
       <div class="form-group">
-        <label for="cooperatorName">{{ 'CooperatorEdit.Name' | translate }}</label>
-        <input id="cooperatorName" [(ngModel)]="cooperator.cooperatorName" name="cooperatorName" class="form-control" required #cooperatorName="ngModel" />
-        <div *ngIf="cooperatorName.invalid && cooperatorName.touched" class="error-message">
-          {{ 'CooperatorEdit.NameRequired' | translate }}
+        <label for="cooperatorName">{{
+          "CooperatorEdit.Name" | translate
+        }}</label>
+        <input
+          id="cooperatorName"
+          [(ngModel)]="cooperator.cooperatorName"
+          name="cooperatorName"
+          class="form-control"
+          required
+          #cooperatorName="ngModel"
+        />
+        <div
+          *ngIf="cooperatorName.invalid && cooperatorName.touched"
+          class="error-message"
+        >
+          {{ "CooperatorEdit.NameRequired" | translate }}
         </div>
       </div>
       <div class="form-group">
-        <label for="cooperatorIdNumber">{{ 'CooperatorEdit.IDNumber' | translate }}</label>
-        <input id="cooperatorIdNumber" [(ngModel)]="cooperator.cooperatorIdNumber" name="cooperatorIdNumber" class="form-control" required #cooperatorIdNumber="ngModel" />
-        <div *ngIf="cooperatorIdNumber.invalid && cooperatorIdNumber.touched" class="error-message">
-          {{ 'CooperatorEdit.IDNumberRequired' | translate }}
+        <label for="cooperatorIdNumber">{{
+          "CooperatorEdit.IDNumber" | translate
+        }}</label>
+        <input
+          id="cooperatorIdNumber"
+          [(ngModel)]="cooperator.cooperatorIdNumber"
+          name="cooperatorIdNumber"
+          class="form-control"
+          required
+          #cooperatorIdNumber="ngModel"
+        />
+        <div
+          *ngIf="cooperatorIdNumber.invalid && cooperatorIdNumber.touched"
+          class="error-message"
+        >
+          {{ "CooperatorEdit.IDNumberRequired" | translate }}
         </div>
       </div>
       <div class="form-group">
-        <label for="firstName">{{ 'CooperatorEdit.FirstName' | translate }}</label>
-        <input id="firstName" [(ngModel)]="cooperator.firstName" name="firstName" class="form-control" required #firstName="ngModel" />
-        <div *ngIf="firstName.invalid && firstName.touched" class="error-message">
-          {{ 'CooperatorEdit.FirstNameRequired' | translate }}
+        <label for="firstName">{{
+          "CooperatorEdit.FirstName" | translate
+        }}</label>
+        <input
+          id="firstName"
+          [(ngModel)]="cooperator.firstName"
+          name="firstName"
+          class="form-control"
+          required
+          #firstName="ngModel"
+        />
+        <div
+          *ngIf="firstName.invalid && firstName.touched"
+          class="error-message"
+        >
+          {{ "CooperatorEdit.FirstNameRequired" | translate }}
         </div>
       </div>
       <div class="form-group">
-        <label for="lastName">{{ 'CooperatorEdit.LastName' | translate }}</label>
-        <input id="lastName" [(ngModel)]="cooperator.lastName" name="lastName" class="form-control" required #lastName="ngModel" />
+        <label for="lastName">{{
+          "CooperatorEdit.LastName" | translate
+        }}</label>
+        <input
+          id="lastName"
+          [(ngModel)]="cooperator.lastName"
+          name="lastName"
+          class="form-control"
+          required
+          #lastName="ngModel"
+        />
         <div *ngIf="lastName.invalid && lastName.touched" class="error-message">
-          {{ 'CooperatorEdit.LastNameRequired' | translate }}
+          {{ "CooperatorEdit.LastNameRequired" | translate }}
         </div>
       </div>
       <div class="form-group">
-        <label for="email">{{ 'CooperatorEdit.Email' | translate }}</label>
-        <input id="email" [(ngModel)]="cooperator.email" name="email" class="form-control" required email #email="ngModel" />
-        <div *ngIf="email.invalid && email.touched" class="error-message">
-          {{ 'CooperatorEdit.EmailRequired' | translate }}
-        </div>
+        <label for="email">{{ "CooperatorEdit.Email" | translate }}</label>
+        <input
+          id="email"
+          [(ngModel)]="cooperator.email"
+          name="email"
+          class="form-control"
+          required
+          email
+          readonly
+          #email="ngModel"
+        />
       </div>
       <div class="form-group">
-        <label for="phoneNumber">{{ 'CooperatorEdit.PhoneNumber' | translate }}</label>
-        <input id="phoneNumber" [(ngModel)]="cooperator.phoneNumber" name="phoneNumber" class="form-control" required #phoneNumber="ngModel" />
-        <div *ngIf="phoneNumber.invalid && phoneNumber.touched" class="error-message">
-          {{ 'CooperatorEdit.PhoneNumberRequired' | translate }}
+        <label for="phoneNumber">{{
+          "CooperatorEdit.PhoneNumber" | translate
+        }}</label>
+        <input
+          id="phoneNumber"
+          [(ngModel)]="cooperator.phoneNumber"
+          name="phoneNumber"
+          class="form-control"
+          required
+          #phoneNumber="ngModel"
+        />
+        <div
+          *ngIf="phoneNumber.invalid && phoneNumber.touched"
+          class="error-message"
+        >
+          {{ "CooperatorEdit.PhoneNumberRequired" | translate }}
         </div>
       </div>
       <div class="form-actions">
-        <button type="submit" class="btn-primary full-width" [disabled]="editForm.invalid">
-          {{ 'CooperatorEdit.SaveChanges' | translate }}
+        <button
+          type="submit"
+          class="btn-primary full-width"
+          [disabled]="editForm.invalid"
+        >
+          {{ "CooperatorEdit.SaveChanges" | translate }}
         </button>
-        <button type="button" class="btn-secondary full-width" (click)="goBackOnce()">
-          {{ 'CooperatorEdit.Close' | translate }}
+        <button
+          type="button"
+          class="btn-secondary full-width"
+          (click)="goBackOnce()"
+        >
+          {{ "CooperatorEdit.Close" | translate }}
         </button>
       </div>
     </form>

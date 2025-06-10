@@ -1,16 +1,18 @@
 import {Component, HostListener} from '@angular/core';
 import {User} from '../../../models/user.model';
 import {AuthService} from '../../../services/auth-services/auth.service';
-import { Router} from '@angular/router';
+import {Router} from '@angular/router';
 import {ToastrService} from 'ngx-toastr';
-import {Worker, WorkerService} from '../../../endpoints/worker-endpoint/worker-endpoint.service';
+import {Worker, WorkerService,} from '../../../endpoints/worker-endpoint/worker-endpoint.service';
 import {ThemeService} from '../../../services/Theme-service/theme.service';
+import {MyPagedRequest} from '../../../helper/my-paged-request';
+import {AudioService} from '../../../services/Audio-service/audio.service';
 
 @Component({
-    selector: 'app-worker-list',
-    templateUrl: './worker-list.component.html',
-    styleUrl: './worker-list.component.css',
-    standalone: false
+  selector: 'app-worker-list',
+  templateUrl: './worker-list.component.html',
+  styleUrl: './worker-list.component.css',
+  standalone: false,
 })
 export class WorkerListComponent {
   user?: User;
@@ -22,20 +24,26 @@ export class WorkerListComponent {
   isDarkMode: boolean = false;
   selectedSuggestionIndex: number = -1;
 
+  pageNumber: number = 1;
+  totalPages: number = 0;
+  totalItems: number = 0;
+  pages: number[] = [];
+
   constructor(
     private authService: AuthService,
     private router: Router,
     private toastr: ToastrService,
-    public themeService : ThemeService,
-    private workerService: WorkerService
-  ) {}
+    public themeService: ThemeService,
+    private workerService: WorkerService,
+    private audioService: AudioService
+  ) {
+  }
 
   ngOnInit(): void {
-
     this.themeService.darkMode$.subscribe((mode) => {
       this.isDarkMode = mode;
     });
-    this.loadSWorkers();
+    this.loadWorkers();
     this.authService.user().subscribe({
       next: (response) => {
         this.user = response;
@@ -45,8 +53,9 @@ export class WorkerListComponent {
   }
 
   onLogout(): void {
+    this.audioService.playClickAudio();
     this.authService.logout();
-    this.router.navigateByUrl('/');
+    this.router.navigateByUrl('/landing-page');
   }
 
   goBack(): void {
@@ -55,25 +64,33 @@ export class WorkerListComponent {
     }
   }
 
-  loadSWorkers(): void {
-    this.workerService.getAllWorkers().subscribe({
+  loadWorkers(page: number = 1, pageSize: number = 10): void {
+    const request: MyPagedRequest = {pageNumber: page, pageSize: pageSize};
+    this.workerService.getAllWorkers(request).subscribe({
       next: (data) => {
-        this.workers = data.sort((a, b) =>
+        this.workers = data.dataItems.sort((a, b) =>
           a.firstName.localeCompare(b.firstName)
-      );
+        );
         this.filteredWorkers = [...this.workers];
+        this.totalItems = data.totalCount;
+        this.totalPages = Math.ceil(this.totalItems / pageSize);
+        this.pages = Array.from({length: this.totalPages}, (_, i) => i + 1);
         this.selectedSuggestionIndex = -1;
       },
       error: (err) => {
-        console.error('Failed to load workers:', err);
+        this.audioService.playErrorAudio();
       },
     });
+  }
+
+  loadPage(event: Event) {
+    this.pageNumber = parseInt((event.target as HTMLSelectElement).value, 10);
+    this.loadWorkers();
   }
 
   toggleTheme(): void {
     this.isDarkMode = !this.isDarkMode;
   }
-
 
   filterWorkers(): void {
     const query = this.searchQuery.toLowerCase();
@@ -98,30 +115,31 @@ export class WorkerListComponent {
   onClickOutside(event: MouseEvent): void {
     const target = event.target as HTMLElement;
 
-    if (
-      !target.closest('.search-container')
-    ) {
+    if (!target.closest('.search-container')) {
       this.suggestedWorkers = [];
       this.selectedSuggestionIndex = -1;
     }
   }
 
-
   deleteWorker(workerId: number): void {
     this.workerService.deleteWorker(workerId).subscribe({
       next: () => {
-        this.workers = this.workers.filter(worker => worker.workerID !== workerId);
-        this.filteredWorkers = this.filteredWorkers.filter(worker => worker.workerID !== workerId);
+        this.workers = this.workers.filter(
+          (worker) => worker.workerID !== workerId
+        );
+        this.filteredWorkers = this.filteredWorkers.filter(
+          (worker) => worker.workerID !== workerId
+        );
 
         this.toastr.success('Worker deleted successfully!', 'Success');
       },
       error: (err) => {
-        console.error('Failed to delete worker:', err);
+        this.audioService.playErrorAudio();
+
         this.toastr.error('Failed to delete worker.', 'Error');
-      }
+      },
     });
   }
-
 
   updateWorker(worker: Worker): void {
     if (
@@ -131,7 +149,12 @@ export class WorkerListComponent {
       !worker.phoneNumber?.trim() ||
       !worker.position?.trim()
     ) {
-      this.toastr.error('All fields must be filled out before updating!', 'Validation Error');
+      this.audioService.playErrorAudio();
+      this.toastr.error(
+        'All fields must be filled out before updating!',
+        'Validation Error'
+      );
+
       worker.invalid = true;
       return;
     }
@@ -142,12 +165,12 @@ export class WorkerListComponent {
         worker.invalid = false;
       },
       error: (err) => {
-        console.error('Failed to update worker:', err);
+        this.audioService.playErrorAudio();
+
         this.toastr.error('Failed to update worker.', 'Error');
       },
     });
   }
-
 
   @HostListener('keydown', ['$event'])
   handleKeydown(event: KeyboardEvent): void {

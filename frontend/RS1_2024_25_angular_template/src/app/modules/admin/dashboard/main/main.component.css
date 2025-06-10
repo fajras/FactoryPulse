@@ -1,0 +1,79 @@
+button {
+  padding: 6px 12px;
+  background-color: #600808;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #600808;
+}
+
+gridster {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.widget-card {
+  position: relative;
+  background-color: #f8caca;
+  color: #600808;
+  height: 100%;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.widget-remove-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #600808;
+  transition: transform 0.2s ease;
+}
+
+.widget-card {
+  position: relative;
+  padding-top: 10px;
+  padding-right: 30px;
+}
+
+.widget-remove-btn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: transparent;
+  border: none;
+  z-index: 10;
+  cursor: pointer;
+}
+
+.widget-remove-btn:hover {
+  color: #a10000;
+  transform: scale(1.15);
+}
+
+.widget-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.animation-widget {
+  animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.6), 0 0 10px rgba(255, 0, 0, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.9), 0 0 30px rgba(255, 0, 0, 0.9);
+  }
+}

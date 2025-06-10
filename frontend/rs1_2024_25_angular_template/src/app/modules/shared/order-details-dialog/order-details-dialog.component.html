@@ -1,0 +1,53 @@
+<mat-dialog-content>
+  <table mat-table [dataSource]="orderDetails" class="mat-elevation-z8" *ngIf="orderDetails.length > 0">
+
+    <ng-container matColumnDef="ProductID">
+      <th mat-header-cell *matHeaderCellDef> {{ "Orders.Product" | translate }}</th>
+      <td mat-cell *matCellDef="let detail"> {{ detail.productID }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="Quantity">
+      <th mat-header-cell *matHeaderCellDef> {{ "Orders.Quantity" | translate }}</th>
+      <td mat-cell *matCellDef="let detail"> {{ detail.quantity }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="UnitPrice">
+      <th mat-header-cell *matHeaderCellDef> {{ "Orders.UnitPrice" | translate }}</th>
+      <td mat-cell *matCellDef="let detail" align="center"> {{ detail.unitPrice | currency }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="Actions">
+      <th mat-header-cell *matHeaderCellDef> {{ "Orders.Actions" | translate }}</th>
+      <td mat-cell *matCellDef="let detail">
+        <button mat-button color="primary" style="margin-top: 5px" [ngClass]="{'dark-mode': isDarkMode }"
+                (click)="viewProduct(detail);audioService.playClickAudio()">{{ "Orders.ViewProduct" | translate }}
+        </button>
+        <button mat-button color="warn" style="margin-top: 5px" [ngClass]="{'dark-mode': isDarkMode }"
+                (click)="deleteOrderDetail(detail)">
+          {{ "Orders.Delete" | translate }}
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+  <br>
+  <google-map
+    height="400px"
+    width="100%"
+    [center]="center"
+    [zoom]="zoom">
+
+    <map-marker
+      [position]="markerPosition"
+      [options]="{ animation: google.maps.Animation.DROP }">
+    </map-marker>
+  </google-map>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button [mat-dialog-close]="false" [ngClass]="{'dark-mode': isDarkMode }"
+          (click)="audioService.playClickAudio()">
+    {{ "Orders.Close" | translate }}
+  </button>
+</mat-dialog-actions>

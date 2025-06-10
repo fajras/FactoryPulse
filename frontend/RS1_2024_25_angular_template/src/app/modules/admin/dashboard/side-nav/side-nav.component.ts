@@ -1,16 +1,19 @@
 import {Component, HostListener} from '@angular/core';
-import { Router } from '@angular/router';
+import {Router} from '@angular/router';
 import {LanguageService} from '../../../../services/language.service';
+
 @Component({
-    selector: 'app-side-nav',
-    templateUrl: './side-nav.component.html',
-    styleUrls: ['./side-nav.component.css'],
-    standalone: false
+  selector: 'app-side-nav',
+  templateUrl: './side-nav.component.html',
+  styleUrls: ['./side-nav.component.css'],
+  standalone: false,
 })
 export class SideNavComponent {
-
-  constructor(private router: Router,
-              public languageService: LanguageService) {}
+  constructor(
+    private router: Router,
+    public languageService: LanguageService
+  ) {
+  }
 
   goToPage(pageNumber: number): void {
     switch (pageNumber) {
@@ -51,10 +54,10 @@ export class SideNavComponent {
         this.router.navigateByUrl('admin/admin-products');
         break;
       default:
-        console.error(`Invalid page number: ${pageNumber}`);
         break;
     }
   }
+
   @HostListener('document:keydown', ['$event'])
   handleKeyboardEvent(event: KeyboardEvent) {
     if (event.ctrlKey) {
@@ -92,7 +95,7 @@ export class SideNavComponent {
         case "'":
           this.router.navigate(['admin/facility']);
           break;
-        case "+":
+        case '+':
           this.router.navigate(['admin/admin-products']);
           break;
         default:
@@ -100,6 +103,7 @@ export class SideNavComponent {
       }
     }
   }
+
   isActive(route: string): boolean {
     return this.router.url.includes(route);
   }

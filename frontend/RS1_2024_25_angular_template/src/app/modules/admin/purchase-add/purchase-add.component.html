@@ -1,0 +1,117 @@
+<div class="registration-container">
+  <div class="registration-form">
+    <button type="button" (click)="goBack()" class="btn-back">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="32"
+        height="32"
+        fill="currentColor"
+        class="bi bi-tools"
+        viewBox="0 0 16 16"
+      >
+        <path d="..."/>
+      </svg>
+    </button>
+    <h2>{{ "PurchaseAdd.AddPurchaseOrder" | translate }}</h2>
+    <form #purchaseForm="ngForm" (ngSubmit)="addPurchaseOrder()">
+      <div class="form-group">
+        <label for="supplier">{{ "PurchaseAdd.Supplier" | translate }}</label>
+        <select
+          id="supplier"
+          [(ngModel)]="purchaseOrder.supplierID"
+          name="supplierID"
+          class="form-control dropdown-white"
+          required
+        >
+          <option
+            *ngFor="let supplier of suppliers"
+            [value]="supplier.supplierID"
+          >
+            {{ supplier.supplierName }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="orderDate">{{ "PurchaseAdd.OrderDate" | translate }}</label>
+        <input
+          id="orderDate"
+          type="date"
+          [(ngModel)]="purchaseOrder.orderDate"
+          name="orderDate"
+          class="form-control"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="deliveryDate">{{ "PurchaseAdd.ExpectedDeliveryDate" | translate }}</label>
+        <input
+          id="deliveryDate"
+          type="date"
+          [(ngModel)]="purchaseOrder.expectedDeliveryDate"
+          name="expectedDeliveryDate"
+          class="form-control"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label>{{ "PurchaseAdd.OrderDetails" | translate }}</label>
+        <div
+          *ngFor="let detail of purchaseOrder.orderDetails; let i = index"
+          class="order-detail"
+        >
+          <input
+            [(ngModel)]="detail.materialName"
+            name="materialName{{ i }}"
+            placeholder="{{'PurchaseAdd.MaterialName' | translate }}"
+            class="form-control"
+            required
+          />
+          <input
+            [(ngModel)]="detail.quantity"
+            name="quantity{{ i }}"
+            placeholder="{{'PurchaseAdd.Quantity' | translate }}"
+            class="form-control"
+            required
+          />
+          <input
+            [(ngModel)]="detail.unitPrice"
+            name="unitPrice{{ i }}"
+            placeholder="{{'PurchaseAdd.UnitCost' | translate }}"
+            class="form-control"
+            required
+          />
+          <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="removeDetail(i)"
+          >
+            {{ "PurchaseAdd.Remove" | translate }}
+          </button>
+        </div>
+        <button type="button" class="btn btn-primary" (click)="addDetail()">
+          {{ "PurchaseAdd.AddDetail" | translate }}
+        </button>
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="submit"
+          class="btn-primary full-width"
+          [disabled]="purchaseForm.invalid"
+        >
+          {{ "PurchaseAdd.AddPurchaseOrder" | translate }}
+        </button>
+        <button
+          type="button"
+          class="btn-secondary full-width"
+          (click)="goBackOnce()"
+        >
+          {{ "PurchaseAdd.Cancel" | translate }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

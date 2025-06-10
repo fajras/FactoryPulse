@@ -15,20 +15,33 @@
     "Purchases": "Purchases",
     "Storage": "Storage",
     "Documents": "Documents",
-    "Facility": "Facility"
+    "Facility": "Facilities",
+    "Product": "Products"
+  },
+  "Dashboard": {
+    "CustomerCount": "Number of customers",
+    "CooperatorCount": "Number of cooperators",
+    "MachinesPerFacility": "Machines per Facility",
+    "SupplierCount": "Number of suppliers",
+    "MachineStatus": "Machine status",
+    "LowStockMaterials": "Materials below minimum",
+    "TextWidget": "Text widget",
+    "ChartWidget": "Chart",
+    "TableWidget": "Table",
+    "Remove": "Remove",
+    "Material": "Material",
+    "Quantity": "Quantity",
+    "MinLevel": "Min. level",
+    "AddWidget": "Add widget"
   },
   "Common": {
     "Logout": "Logout",
     "Delete": "Delete",
-    "Cancel": "Cancel"
+    "Cancel": "Cancel",
+    "Page": "Page"
   },
   "Search": {
     "Placeholder": "Search by Facility Name..."
-  },
-  "Table": {
-    "MaterialName": "Material Name",
-    "UnitOfMeasure": "Unit of Measure",
-    "QuantityAvailable": "Quantity Available"
   },
   "Form": {
     "AddMaterial": "Add New Material",
@@ -37,6 +50,9 @@
     "QuantityAvailable": "Quantity Available",
     "ReorderLevel": "Reorder Level",
     "AddButton": "Add Material"
+  },
+  "StorageSearch": {
+    "Placeholder": "Search by material name"
   },
   "CooperatorEdit": {
     "EditCooperator": "Edit Cooperator",
@@ -65,7 +81,7 @@
     "PhoneNumber": "Phone Number",
     "Edit": "Edit",
     "Delete": "Delete",
-    "Logout": "Abmelden"
+    "Logout": "Logout"
   },
   "CustomerList": {
     "Logout": "Logout",
@@ -98,12 +114,18 @@
   },
   "Facility": {
     "Logout": "Logout",
-    "SearchPlaceholder": "Search by Facility Name...",
     "FacilityName": "Facility Name",
     "NumberOfWorkers": "Number of Workers",
     "NumberOfOperations": "Number of Operations",
     "Location": "Location",
-    "Delete": "Delete"
+    "AddNewMachine": "Add New Machine",
+    "MachineName": "Machine Name",
+    "MachineType": "Machine Type",
+    "Save": "Save",
+    "Close": "Close",
+    "Machines": "Machines",
+    "Delete": "Delete",
+    "SearchPlaceholder": "Search by Facility Name..."
   },
   "FacilityAdd": {
     "AddFacility": "Add Facility",
@@ -119,6 +141,8 @@
   },
   "SupplierList": {
     "Logout": "Logout",
+    "NoResults": "No results found.",
+    "ResultCount": "Number of results",
     "SearchPlaceholder": "Search by Supplier Name...",
     "SupplierName": "Supplier Name",
     "IDNumber": "ID Number",
@@ -127,7 +151,27 @@
     "Email": "Email",
     "PhoneNumber": "Phone Number",
     "Edit": "Edit",
-    "Delete": "Delete"
+    "Delete": "Delete",
+    "AllLocations": "All locations",
+    "AllStatuses": "All statuses",
+    "Active": "Active",
+    "Inactive": "Inactive"
+  },
+  "Table": {
+    "SupplierName": "Supplier Name",
+    "OrderDate": "Order Date",
+    "ExpectedDelivery": "Expected Delivery",
+    "Status": "Status",
+    "Actions": "Actions",
+    "Material": "Material",
+    "Quantity": "Quantity",
+    "UnitPrice": "Unit Price",
+    "Details": "Details",
+    "Hide": "Hide",
+    "Delete": "Delete",
+    "MaterialName": "Material Name",
+    "UnitOfMeasure": "Unit of Measure",
+    "QuantityAvailable": "Quantity Available"
   },
   "SupplierEdit": {
     "EditSupplier": "Edit Supplier",
@@ -215,6 +259,115 @@
     "ChoseFile": "Choose Document(s)",
     "FileNotChosen": "No document(s) chosen!",
     "Exit": "Exit"
+  },
+  "DocumentEdit": {
+    "EditDocument": "Edit Document",
+    "DocumentName": "Document Name",
+    "DocumentNameRequired": "Document name is required",
+    "DocumentType": "Document Type",
+    "DocumentTypeRequired": "Document type is required",
+    "DocumentStatus": "Document Status",
+    "DocumentStatusRequired": "Document status is required",
+    "Active": "Active",
+    "Inactive": "Inactive",
+    "SaveChanges": "Save Changes",
+    "Close": "Close"
+  },
+  "PurchaseAdd": {
+    "AddPurchaseOrder": "Add Purchase Order",
+    "Supplier": "Supplier",
+    "OrderDate": "Order Date",
+    "ExpectedDeliveryDate": "Expected Delivery Date",
+    "OrderDetails": "Order Details",
+    "Remove": "Remove",
+    "AddDetail": "Add Item",
+    "Cancel": "Cancel",
+    "MaterialName": "Material Name",
+    "Quantity": "Quantity",
+    "UnitCost": "Unit Cost"
+  },
+  "Orders": {
+    "OrderNo": "Order Number",
+    "CustomerName": "Customer Name",
+    "OrderDate": "Order Date",
+    "DeliveryDate": "Delivery Date",
+    "Status": "Status",
+    "CooperatorOrder": "Cooperator Order",
+    "TotalAmount": "Total Price",
+    "Currency": "Currency",
+    "View": "View",
+    "Edit": "Edit",
+    "Delete": "Delete",
+    "Filter": "Filter",
+    "CustomerID": "Customer ID",
+    "NoFilter": "No Filter",
+    "OrderID": "Order ID",
+    "AddNewOrder": "Add New Order",
+    "OrderDateRequired": "Order date is required",
+    "DeliveryDateRequired": "Delivery date is required",
+    "StatusRequired": "Status is required",
+    "CooperatorDetails": "Cooperator Details",
+    "AssignToCooperator": "Assign to Cooperator",
+    "Cooperators": "Cooperators",
+    "LocationDetails": "Location Details",
+    "Country": "Country",
+    "City": "City",
+    "PostalCode": "Postal Code",
+    "StateOrProvince": "State or Province",
+    "Address": "Address",
+    "CountryRequired": "Country is required",
+    "CityRequired": "City is required",
+    "PostalCodeRequired": "Postal code is required",
+    "StateOrProvinceRequired": "State or province is required",
+    "AddressRequired": "Address is required",
+    "OrderDetails": "Order Details",
+    "ProductID": "Product ID",
+    "Quantity": "Quantity",
+    "AddProduct": "Add Product",
+    "Overall": "Total",
+    "Close": "Close",
+    "SearchPlaceholder": "Search order...",
+    "EditOrder": "Edit Order",
+    "Order": "Order",
+    "Product": "Product",
+    "Create": "Create",
+    "Cancel": "Cancel",
+    "Save": "Save",
+    "UnitPrice": "Unit Price",
+    "Actions": "Actions",
+    "ViewProduct": "View Product"
+  },
+  "Tasks": {
+    "TaskName": "Task Name",
+    "AssignedTo": "Assigned To",
+    "StartDate": "Start Date",
+    "EndDate": "End Date",
+    "Status": "Status",
+    "Priority": "Priority",
+    "OrderID": "Order ID",
+    "View": "View",
+    "Delete": "Delete",
+    "PartsNeeded": "Parts Needed",
+    "PartsWasted": "Parts Wasted",
+    "TaskNameRequired": "Task name is required",
+    "AssignedToRequired": "Assigned person is required",
+    "PartsNeededRequired": "Parts needed are required",
+    "StartDateRequired": "Start date is required",
+    "EndDateRequired": "End date is required",
+    "StatusRequired": "Status is required",
+    "PriorityRequired": "Priority is required",
+    "OrderIDRequired": "Order ID is required",
+    "Cancel": "Cancel",
+    "Edit": "Edit",
+    "Save": "Save",
+    "TaskDetails": "Task Details",
+    "AddNewTask": "Add New Task",
+    "SearchPlaceholder": "Search task...",
+    "Filter": "Filter"
+  },
+  "DeleteDialog": {
+    "ConfirmDeletion": "Confirm deletion",
+    "DeleteConfirmation": "Yes, delete",
+    "No": "No"
   }
-
 }

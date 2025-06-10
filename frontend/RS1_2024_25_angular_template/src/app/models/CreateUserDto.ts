@@ -15,7 +15,7 @@ export interface CreateCustomerDto extends CreateUserDto {
 }
 
 export interface CreateCooperatorDto extends CreateUserDto {
-  companyName: string;
+  cooperatorName: string;
   cooperatorIdNumber: string;
 }
 
@@ -36,5 +36,3 @@ export interface CreateWorkerDto {
   locationID: number;
   position: string;
 }
-
-

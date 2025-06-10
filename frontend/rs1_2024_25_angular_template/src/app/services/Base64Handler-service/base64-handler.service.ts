@@ -1,11 +1,12 @@
-import { Injectable } from '@angular/core';
+import {Injectable} from '@angular/core';
 
 @Injectable({
   providedIn: 'root'
 })
 export class Base64HandlerService {
 
-  constructor() { }
+  constructor() {
+  }
 
   async ConvertArrayToBase64(event: Event) {
     let filesBase64: string[] = [];
@@ -15,40 +16,41 @@ export class Base64HandlerService {
       const files = input.files;
 
       for (let i = 0; i < files.length; i++) {
-        let byteArray = new Uint8Array(await files[i].arrayBuffer());
-        let Base64Array = '';
-
-        for (let j = 0; j < byteArray.byteLength; j++) {
-          Base64Array += String.fromCharCode(byteArray[j]);
-        }
-
-        const base64String = btoa(Base64Array);
+        const base64String = await this.arrayBufferToBase64Engine(await files[i].arrayBuffer());
         filesBase64.push(base64String);
       }
-
-      console.log(filesBase64);
       return filesBase64;
     }
-
     return [];
   }
 
-async FilesFormat(event: Event) {
-    let filesFormat: string[] = [];
-  const input = event.target as HTMLInputElement;
+  async arrayBufferToBase64Engine(buffer: ArrayBuffer | null) {
+    if (!buffer) return '';
+    let binary = '';
+    const bytes = new Uint8Array(buffer);
+    for (let i = 0; i < bytes.byteLength; i++) {
+      binary += String.fromCharCode(bytes[i]);
+    }
+    return window.btoa(binary); // Base64 encode
+  }
 
-  if (input.files && input.files.length > 0) {
-    const files = input.files;
-    for (let i = 0; i < files.length; i++) {
+
+  async FilesFormat(event: Event) {
+    let filesFormat: string[] = [];
+    const input = event.target as HTMLInputElement;
+
+    if (input.files && input.files.length > 0) {
+      const files = input.files;
+      for (let i = 0; i < files.length; i++) {
         filesFormat.push(files[i].type);
       }
     }
-  return [];
-}
+    return [];
+  }
 
-  Base64ToBlobInputElement(base64: string, event: Event) {
+  async Base64ToBlobInputElement(base64: string, event: Event) {
     try {
-      let buffer=this.Base64ToArrayBuffer(base64);
+      let buffer = await this.Base64ToArrayBuffer(base64);
       const input = event.target as HTMLInputElement;
 
       const blob = this.ArrayBufferToImage(buffer);
@@ -61,21 +63,21 @@ async FilesFormat(event: Event) {
     }
   }
 
-  Base64ToBlobURL(base64: string) {
+  async Base64ToBlobURL(base64: string) {
     try {
-      let buffer=this.Base64ToArrayBuffer(base64);
+      let buffer = await this.Base64ToArrayBuffer(base64);
 
       const blob = this.ArrayBufferToImage(buffer);
       const objectURL = URL.createObjectURL(blob);
 
-     return objectURL; // Set the image source
+      return objectURL; // Set the image source
 
     } catch (err) {
       throw new Error('Invalid Base64 string: Decoding failed');
     }
   }
 
-  Base64ToArrayBuffer(base64: string):ArrayBuffer {
+  async Base64ToArrayBuffer(base64: string) {
     if (!base64) {
       throw new Error('Invalid Base64 string: Input is empty');
     }
@@ -98,6 +100,6 @@ async FilesFormat(event: Event) {
   }
 
   ArrayBufferToImage(arrayBuffer: ArrayBuffer): Blob {
-    return new Blob([arrayBuffer], { type: 'image/png' });
+    return new Blob([arrayBuffer], {type: 'image/png'});
   }
 }
