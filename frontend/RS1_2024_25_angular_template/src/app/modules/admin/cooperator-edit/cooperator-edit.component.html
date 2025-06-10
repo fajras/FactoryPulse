@@ -14,6 +14,7 @@
         />
       </svg>
     </button>
+    <p></p>
     <h2>{{ "CooperatorEdit.EditCooperator" | translate }}</h2>
     <form #editForm="ngForm" (ngSubmit)="saveChanges()" *ngIf="cooperator">
       <div class="form-group">
@@ -98,11 +99,9 @@
           class="form-control"
           required
           email
+          readonly
           #email="ngModel"
         />
-        <div *ngIf="email.invalid && email.touched" class="error-message">
-          {{ "CooperatorEdit.EmailRequired" | translate }}
-        </div>
       </div>
       <div class="form-group">
         <label for="phoneNumber">{{

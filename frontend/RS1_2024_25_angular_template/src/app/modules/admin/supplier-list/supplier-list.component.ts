@@ -1,16 +1,16 @@
-import {Component, HostListener} from '@angular/core';
-import {User} from '../../../models/user.model';
-import {AuthService} from '../../../services/auth-services/auth.service';
-import {Router} from '@angular/router';
-import {ToastrService} from 'ngx-toastr';
-import {ThemeService} from '../../../services/Theme-service/theme.service';
-import {SupplierService} from '../../../endpoints/supplier-endpoints/supplier.service';
-import {Supplier} from '../../../models/supplier.model';
-import {MyPagedRequest} from '../../../helper/my-paged-request';
-import {Subject} from 'rxjs';
-import {debounceTime, map} from 'rxjs/operators';
-import {HttpClient} from '@angular/common/http';
-import {AudioService} from '../../../services/Audio-service/audio.service';
+import { Component, HostListener } from '@angular/core';
+import { User } from '../../../models/user.model';
+import { AuthService } from '../../../services/auth-services/auth.service';
+import { Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
+import { ThemeService } from '../../../services/Theme-service/theme.service';
+import { SupplierService } from '../../../endpoints/supplier-endpoints/supplier.service';
+import { Supplier } from '../../../models/supplier.model';
+import { MyPagedRequest } from '../../../helper/my-paged-request';
+import { Subject } from 'rxjs';
+import { debounceTime, map } from 'rxjs/operators';
+import { HttpClient } from '@angular/common/http';
+import { AudioService } from '../../../services/Audio-service/audio.service';
 
 export interface Location {
   locationID: number;
@@ -45,10 +45,8 @@ export class SupplierListComponent {
     private toastr: ToastrService,
     public themeService: ThemeService,
     private supplierService: SupplierService,
-    private audioService: AudioService,
-    private http: HttpClient
-  ) {
-  }
+    private audioService: AudioService
+  ) {}
 
   isDarkMode: boolean = false;
 
@@ -86,7 +84,7 @@ export class SupplierListComponent {
   }
 
   loadSuppliers(page: number = 1, pageSize: number = 10): void {
-    const request: MyPagedRequest = {pageNumber: page, pageSize: pageSize};
+    const request: MyPagedRequest = { pageNumber: page, pageSize: pageSize };
     this.supplierService.getSuppliers(request).subscribe({
       next: (data) => {
         this.suppliers = data.dataItems.sort((a, b) =>
@@ -95,7 +93,7 @@ export class SupplierListComponent {
         this.filteredSuppliers = [...this.suppliers];
         this.totalItems = data.totalCount;
         this.totalPages = Math.ceil(this.totalItems / pageSize);
-        this.pages = Array.from({length: this.totalPages}, (_, i) => i + 1);
+        this.pages = Array.from({ length: this.totalPages }, (_, i) => i + 1);
         this.selectedSuggestionIndex = -1;
       },
       error: (err) => {

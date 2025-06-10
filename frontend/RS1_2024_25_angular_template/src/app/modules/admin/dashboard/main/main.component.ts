@@ -57,7 +57,7 @@ export class MainComponent implements OnInit, AfterViewChecked {
       this.updateTranslatedNames();
     });
   }
-
+  charts: { [id: string]: Chart } = {};
   drawnCharts: Set<string> = new Set();
   options!: GridsterConfig;
   showDropdown = false;
@@ -80,8 +80,13 @@ export class MainComponent implements OnInit, AfterViewChecked {
         const canvas = document.getElementById(
           'chart-' + item.id
         ) as HTMLCanvasElement;
+
         if (canvas) {
-          new Chart(canvas.getContext('2d')!, {
+          if (this.charts[item.id]) {
+            this.charts[item.id].destroy();
+          }
+
+          this.charts[item.id] = new Chart(canvas.getContext('2d')!, {
             type: 'bar',
             data: {
               labels: item.labels,
@@ -89,8 +94,8 @@ export class MainComponent implements OnInit, AfterViewChecked {
                 {
                   label: 'Machines per Facility',
                   data: item.data,
-                  backgroundColor: ' #600808',
-                  borderColor: ' #600808',
+                  backgroundColor: '#600808',
+                  borderColor: '#600808',
                   borderWidth: 1,
                 },
               ],
@@ -231,11 +236,11 @@ export class MainComponent implements OnInit, AfterViewChecked {
       });
     }
     if (this.dashboard.find((w) => w.id === 'w5')) {
-      this.machineService
-        .getMachineCountsPerFacility()
-        .subscribe((materials) => {
-          this.updateOrAddWidget('w5', materials);
-        });
+      this.machineService.getMachineCountsPerFacility().subscribe((stats) => {
+        const labels = stats.map((s: FacilityMachineStat) => s.facilityName);
+        const data = stats.map((s: FacilityMachineStat) => s.machineCount);
+        this.updateOrAddWidget('w5', { labels, data });
+      });
     }
   }
 
@@ -371,5 +376,10 @@ export class MainComponent implements OnInit, AfterViewChecked {
   removeWidget(widget: CustomWidget): void {
     this.dashboard = this.dashboard.filter((w) => w.id !== widget.id);
     localStorage.setItem('dashboard', JSON.stringify(this.dashboard));
+  }
+
+  ngOnDestroy(): void {
+    Object.values(this.charts).forEach((chart) => chart.destroy());
+    this.charts = {};
   }
 }

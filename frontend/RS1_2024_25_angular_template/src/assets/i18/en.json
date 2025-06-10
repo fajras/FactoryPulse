@@ -51,6 +51,9 @@
     "ReorderLevel": "Reorder Level",
     "AddButton": "Add Material"
   },
+  "StorageSearch": {
+    "Placeholder": "Search by material name"
+  },
   "CooperatorEdit": {
     "EditCooperator": "Edit Cooperator",
     "Name": "Cooperator Name",

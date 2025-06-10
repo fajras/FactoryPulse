@@ -34,6 +34,9 @@
     "MinLevel": "Mindestbestand",
     "AddWidget": "Widget hinzufügen"
   },
+  "StorageSearch": {
+    "Placeholder": "Nach Materialnamen suchen"
+  },
   "Common": {
     "Logout": "Abmelden",
     "Delete": "Löschen",
