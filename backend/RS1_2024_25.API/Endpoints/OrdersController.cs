@@ -7,6 +7,8 @@ using RS1_2024_25.API.Data.Models.Domain;
 using RS1_2024_25.API.Data.Models.DTO;
 using RS1_2024_25.API.Data.Models.Enums;
 using RS1_2024_25.API.Helper;
+using RS1_2024_25.API.Helper.FirebaseNotification;
+using System.Reflection.Metadata;
 using System.Security.Claims;
 using static RS1_2024_25.API.Data.Models.DTO.OrderDto;
 
@@ -64,6 +66,14 @@ namespace RS1_2024_25.API.Endpoints
                     AssignedToCooperatorId = request.AssignedToCooperatorId,
                     LocationID = request.LocationID,
                 };
+
+                string title = "New order has been created!";
+                string body = "Order: " + order.OrderID;
+
+                if (order.IsAssignedToCooperator)
+                    await FirebaseNotificationSender.SendNotificationAsync("Cooperator", title, body);
+                else
+                    await FirebaseNotificationSender.SendNotificationAsync("Admin", title, body);
 
                 var response = new OrderResponse()
                 {
@@ -197,6 +207,13 @@ namespace RS1_2024_25.API.Endpoints
                 order.LocationID = request.LocationID;
                 _db.Orders.Update(order);
                 await _db.SaveChangesAsync(cancellationToken);
+
+                string title = "New order has been created!";
+                string body = "Order: " + order.OrderID;
+
+                if (order.IsAssignedToCooperator)
+                    await FirebaseNotificationSender.SendNotificationAsync("Cooperator", title, body);
+
                 return Ok(new OrderResponse
                 {
                     CustomerID = order.CustomerID,
