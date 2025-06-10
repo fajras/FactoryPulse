@@ -1,6 +1,6 @@
-import { Component, HostListener } from '@angular/core';
-import { Router } from '@angular/router';
-import { LanguageService } from '../../../../services/language.service';
+import {Component, HostListener} from '@angular/core';
+import {Router} from '@angular/router';
+import {LanguageService} from '../../../../services/language.service';
 
 @Component({
   selector: 'app-side-nav-worker',
@@ -12,7 +12,8 @@ export class SideNavWorkerComponent {
   constructor(
     private router: Router,
     public languageService: LanguageService
-  ) {}
+  ) {
+  }
 
   goToPage(pageNumber: number): void {
     switch (pageNumber) {
@@ -21,10 +22,10 @@ export class SideNavWorkerComponent {
         break;
 
       default:
-        console.error(`Invalid page number: ${pageNumber}`);
         break;
     }
   }
+
   @HostListener('document:keydown', ['$event'])
   handleKeyboardEvent(event: KeyboardEvent) {
     if (event.ctrlKey) {
@@ -35,6 +36,7 @@ export class SideNavWorkerComponent {
       }
     }
   }
+
   isActive(route: string): boolean {
     return this.router.url === route;
   }

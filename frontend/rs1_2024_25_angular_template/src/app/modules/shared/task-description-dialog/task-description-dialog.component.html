@@ -1,131 +1,129 @@
-<h2 mat-dialog-title>Task Details</h2>
+<h2 *ngIf="!isCreateMode" mat-dialog-title>{{ "Tasks.TaskDetails" | translate }}</h2>
+<h2 *ngIf="isCreateMode" mat-dialog-title>{{ "Tasks.AddNewTask" | translate }}</h2>
 
 <form [formGroup]="taskForm" class="task-form" autocomplete="off">
-    <mat-dialog-content class="task-dialog-content">
-        <div class="form-grid">
-            <mat-form-field appearance="outline">
-                <mat-label>Task Name</mat-label>
-                <input style="color:black; text-align: center" matInput formControlName="taskName"
-                       [readonly]="!isCreateMode && !isEditMode"/>
-                <mat-error *ngIf="taskForm.get('taskName')?.hasError('required') && taskForm.get('taskName')?.touched">
-                    Task Name is required.
-                </mat-error>
-            </mat-form-field>
+  <mat-dialog-content class="task-dialog-content">
+    <div class="form-grid">
+      <mat-form-field appearance="outline">
+        <mat-label>{{ "Tasks.TaskName" | translate }}</mat-label>
+        <input style="color:black; text-align: center" matInput formControlName="taskName"
+               [readonly]="!isCreateMode && !isEditMode"/>
+        <mat-error *ngIf="taskForm.get('taskName')?.hasError('required') && taskForm.get('taskName')?.touched">
+          {{ "Tasks.TaskNameRequired" | translate }}.
+        </mat-error>
+      </mat-form-field>
 
-            <mat-form-field appearance="outline">
-                <mat-label>Assigned To</mat-label>
-                <mat-select style="text-align: center" formControlName="assignedTo">
-                    <mat-option style="color:black;text-align: center;background-color:white"
-                                [disabled]="!isEditMode && !isCreateMode"
-                                *ngFor="let user of users" [value]="user.userID">
-                        {{ user.firstName + ' ' + user.lastName }}
-                    </mat-option>
-                </mat-select>
-                <mat-error
-                        *ngIf="taskForm.get('assignedTo')?.hasError('required') && taskForm.get('assignedTo')?.touched">
-                    Assigned To is required.
-                </mat-error>
-            </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>{{ "Tasks.AssignedTo" | translate }}</mat-label>
+        <mat-select style="text-align: center" formControlName="assignedTo">
+          <mat-option style="color:black;text-align: center;background-color:white"
+                      [disabled]="!isEditMode && !isCreateMode"
+                      *ngFor="let user of users" [value]="user.userID">
+            {{ user.firstName + ' ' + user.lastName }}
+          </mat-option>
+        </mat-select>
+        <mat-error
+          *ngIf="taskForm.get('assignedTo')?.hasError('required') && taskForm.get('assignedTo')?.touched">
+          {{ "Tasks.AssignedToRequired" | translate }}.
+        </mat-error>
+      </mat-form-field>
 
-            <mat-form-field appearance="outline">
-                <mat-label>Parts Needed</mat-label>
-                <textarea style="color:black; text-align: left; padding-left: 10px" matInput
-                          formControlName="partsNeeded"
-                          rows="5"
-                          [readonly]="!isCreateMode && !isEditMode"></textarea>
-                <mat-error
-                        *ngIf="taskForm.get('partsNeeded')?.hasError('required') && taskForm.get('partsNeeded')?.touched">
-                    Parts needed is required.
-                </mat-error>
-            </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>{{ "Tasks.PartsNeeded" | translate }}</mat-label>
+        <textarea style="color:black; text-align: left; padding-left: 10px" matInput
+                  formControlName="partsNeeded"
+                  rows="5"
+                  [readonly]="!isCreateMode && !isEditMode"></textarea>
+        <mat-error
+          *ngIf="taskForm.get('partsNeeded')?.hasError('required') && taskForm.get('partsNeeded')?.touched">
+          {{ "Tasks.PartsNeededRequired" | translate }}.
+        </mat-error>
+      </mat-form-field>
 
-            <mat-form-field appearance="outline">
-                <mat-label>Parts Wasted</mat-label>
-                <textarea style="color:black;text-align: left; padding-left: 10px" matInput
-                          formControlName="partsWasted"
-                          rows="5"
-                          [readonly]="!isCreateMode && !isEditMode"></textarea>
-                <mat-error
-                        *ngIf="taskForm.get('partsWasted')?.hasError('required') && taskForm.get('partsWasted')?.touched">
-                    Parts wasted is required.
-                </mat-error>
-            </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>{{ "Tasks.PartsWasted" | translate }}</mat-label>
+        <textarea style="color:black;text-align: left; padding-left: 10px" matInput
+                  formControlName="partsWasted"
+                  rows="5"
+                  [readonly]="!isCreateMode && !isEditMode"></textarea>
+      </mat-form-field>
 
-            <mat-form-field appearance="outline">
-                <mat-label>Start Date</mat-label>
-                <input style="color:black;text-align: center" matInput [matDatepicker]="startPicker"
-                       formControlName="startDate"
-                       [readonly]="!isCreateMode && !isEditMode"/>
-                <mat-datepicker-toggle matSuffix [for]="startPicker">
-                    <mat-icon matDatepickerToggleIcon>event</mat-icon>
-                </mat-datepicker-toggle>
-                <mat-datepicker #startPicker></mat-datepicker>
-                <mat-error
-                        *ngIf="taskForm.get('startDate')?.hasError('required') && taskForm.get('startDate')?.touched">
-                    Start Date is required.
-                </mat-error>
-            </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>{{ "Tasks.StartDate" | translate }}</mat-label>
+        <input style="color:black;text-align: center" matInput [matDatepicker]="startPicker"
+               formControlName="startDate"
+               [readonly]="!isCreateMode && !isEditMode"/>
+        <mat-datepicker-toggle matSuffix [for]="startPicker">
+          <mat-icon matDatepickerToggleIcon>event</mat-icon>
+        </mat-datepicker-toggle>
+        <mat-datepicker #startPicker></mat-datepicker>
+        <mat-error
+          *ngIf="taskForm.get('startDate')?.hasError('required') && taskForm.get('startDate')?.touched">
+          {{ "Tasks.StartDateRequired" | translate }}.
+        </mat-error>
+      </mat-form-field>
 
-            <mat-form-field appearance="outline">
-                <mat-label>End Date</mat-label>
-                <input style="color:black;text-align: center" matInput [matDatepicker]="endPicker"
-                       formControlName="endDate"
-                       [readonly]="!isCreateMode && !isEditMode"/>
-                <mat-datepicker-toggle matSuffix [for]="endPicker">
-                    <mat-icon matDatepickerToggleIcon>event</mat-icon>
-                </mat-datepicker-toggle>
-                <mat-datepicker #endPicker></mat-datepicker>
-                <mat-error *ngIf="taskForm.get('endDate')?.hasError('required') && taskForm.get('endDate')?.touched">
-                    End Date is required.
-                </mat-error>
-            </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>{{ "Tasks.EndDate" | translate }}e</mat-label>
+        <input style="color:black;text-align: center" matInput [matDatepicker]="endPicker"
+               formControlName="endDate"
+               [readonly]="!isCreateMode && !isEditMode"/>
+        <mat-datepicker-toggle matSuffix [for]="endPicker">
+          <mat-icon matDatepickerToggleIcon>event</mat-icon>
+        </mat-datepicker-toggle>
+        <mat-datepicker #endPicker></mat-datepicker>
+        <mat-error *ngIf="taskForm.get('endDate')?.hasError('required') && taskForm.get('endDate')?.touched">
+          {{ "Tasks.EndDateRequired" | translate }}.
+        </mat-error>
+      </mat-form-field>
 
-            <mat-form-field appearance="outline">
-                <mat-label>Status</mat-label>
-                <mat-select style="text-align: center" formControlName="status">
-                    <mat-option style="color:black;background-color:white;align-content: center"
-                                [value]="stringToEnum(status)"
-                                [disabled]="!isEditMode && !isCreateMode"
-                                *ngFor="let status of statuses">
-                        {{ status }}
-                    </mat-option>
-                </mat-select>
-                <mat-error *ngIf="taskForm.get('status')?.hasError('required') && taskForm.get('status')?.touched">
-                    Status is required.
-                </mat-error>
-            </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>{{ "Tasks.Status" | translate }}</mat-label>
+        <mat-select style="text-align: center" formControlName="status">
+          <mat-option style="color:black;background-color:white;align-content: center"
+                      [value]="stringToEnum(status)"
+                      [disabled]="!isEditMode && !isCreateMode"
+                      *ngFor="let status of statuses">
+            {{ status }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="taskForm.get('status')?.hasError('required') && taskForm.get('status')?.touched">
+          {{ "Tasks.StatusRequired" | translate }}.
+        </mat-error>
+      </mat-form-field>
 
-            <mat-form-field appearance="outline">
-                <mat-label>Priority</mat-label>
-                <input style="color:black;text-align: center" matInput formControlName="priority"
-                       [readonly]="!isCreateMode && !isEditMode"/>
-                <mat-error *ngIf="taskForm.get('priority')?.hasError('required') && taskForm.get('priority')?.touched">
-                    Priority is required.
-                </mat-error>
-            </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>{{ "Tasks.Priority" | translate }}</mat-label>
+        <input style="color:black;text-align: center" matInput formControlName="priority"
+               [readonly]="!isCreateMode && !isEditMode"/>
+        <mat-error *ngIf="taskForm.get('priority')?.hasError('required') && taskForm.get('priority')?.touched">
+          {{ "Tasks.PriorityRequired" | translate }}.
+        </mat-error>
+      </mat-form-field>
 
-            <mat-form-field appearance="outline">
-                <mat-label>Order ID</mat-label>
-                <input style="color:black;text-align: center" matInput formControlName="orderID" readonly
-                       [readonly]="!isCreateMode && !isEditMode"/>
-                <mat-error *ngIf="taskForm.get('orderID')?.hasError('required') && taskForm.get('orderID')?.touched">
-                    Order ID is required.
-                </mat-error>
-            </mat-form-field>
-        </div>
-    </mat-dialog-content>
+      <mat-form-field appearance="outline">
+        <mat-label>{{ "Tasks.OrderID" | translate }}</mat-label>
+        <input style="color:black;text-align: center" matInput formControlName="orderID" readonly
+               [readonly]="!isCreateMode && !isEditMode"/>
+        <mat-error *ngIf="taskForm.get('orderID')?.hasError('required') && taskForm.get('orderID')?.touched">
+          {{ "Tasks.OrderIDRequired" | translate }}.
+        </mat-error>
+      </mat-form-field>
+    </div>
+  </mat-dialog-content>
 
-    <mat-dialog-actions align="end">
-        <button mat-button [mat-dialog-close]="false" [ngClass]="{ 'dark-mode': data.darkMode }"
-                (click)="audioService.playClickAudio()">Cancel
-        </button>
-        <button *ngIf="!isEditMode && !isCreateMode" mat-button
-                [ngClass]="{ 'dark-mode': data.darkMode }"
-                (click)="audioService.playClickAudio();isEditMode=!isEditMode">Edit
-        </button>
-        <button *ngIf="isEditMode || isCreateMode" mat-flat-button color="primary"
-                [disabled]="taskForm.invalid"
-                [ngClass]="{ 'dark-mode': data.darkMode }" (click)="audioService.playClickAudio();onCreateTask()">Save
-        </button>
-    </mat-dialog-actions>
+  <mat-dialog-actions align="end">
+    <button mat-button [mat-dialog-close]="false" [ngClass]="{ 'dark-mode': data.darkMode }"
+            (click)="audioService.playClickAudio()">{{ "Tasks.Cancel" | translate }}
+    </button>
+    <button *ngIf="!isEditMode && !isCreateMode" mat-button
+            [ngClass]="{ 'dark-mode': data.darkMode }"
+            (click)="audioService.playClickAudio();isEditMode=!isEditMode">{{ "Tasks.Edit" | translate }}
+    </button>
+    <button *ngIf="isEditMode || isCreateMode" mat-flat-button color="primary"
+            [disabled]="taskForm.invalid"
+            [ngClass]="{ 'dark-mode': data.darkMode }"
+            (click)="audioService.playClickAudio();onCreateTask()">{{ "Tasks.Save" | translate }}
+    </button>
+  </mat-dialog-actions>
 </form>

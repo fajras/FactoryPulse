@@ -1,4 +1,4 @@
-<h2 mat-dialog-title align="center">Confirm Deletion</h2>
+<h2 mat-dialog-title align="center">{{ "DeleteDialog.ConfirmDeletion" | translate }}</h2>
 <h3 align="center">{{ data.Title }}</h3>
 <mat-dialog-content align="center">
   <img src="assets/img/delete-warning.png" alt="Delete warning">
@@ -6,10 +6,10 @@
 </mat-dialog-content>
 <mat-dialog-actions align="center">
   <button mat-button color="warn" [mat-dialog-close]="true" [ngClass]="{'dark-mode': isDarkMode }"
-          (click)="audioService.playClickAudio()">Yes, Delete
+          (click)="audioService.playClickAudio()">{{ "DeleteDialog.DeleteConfirmation" | translate }}
   </button>
   <button mat-button mat-dialog-close [ngClass]="{'dark-mode': isDarkMode }" [mat-dialog-close]="false"
           (click)="audioService.playClickAudio()">
-    No
+    {{ "DeleteDialog.No" | translate }}
   </button>
 </mat-dialog-actions>

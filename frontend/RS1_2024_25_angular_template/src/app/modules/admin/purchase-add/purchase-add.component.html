@@ -9,13 +9,13 @@
         class="bi bi-tools"
         viewBox="0 0 16 16"
       >
-        <path d="..." />
+        <path d="..."/>
       </svg>
     </button>
-    <h2>Add Purchase Order</h2>
+    <h2>{{ "PurchaseAdd.AddPurchaseOrder" | translate }}</h2>
     <form #purchaseForm="ngForm" (ngSubmit)="addPurchaseOrder()">
       <div class="form-group">
-        <label for="supplier">Supplier</label>
+        <label for="supplier">{{ "PurchaseAdd.Supplier" | translate }}</label>
         <select
           id="supplier"
           [(ngModel)]="purchaseOrder.supplierID"
@@ -33,7 +33,7 @@
       </div>
 
       <div class="form-group">
-        <label for="orderDate">Order Date</label>
+        <label for="orderDate">{{ "PurchaseAdd.OrderDate" | translate }}</label>
         <input
           id="orderDate"
           type="date"
@@ -45,7 +45,7 @@
       </div>
 
       <div class="form-group">
-        <label for="deliveryDate">Expected Delivery Date</label>
+        <label for="deliveryDate">{{ "PurchaseAdd.ExpectedDeliveryDate" | translate }}</label>
         <input
           id="deliveryDate"
           type="date"
@@ -57,7 +57,7 @@
       </div>
 
       <div class="form-group">
-        <label>Order Details</label>
+        <label>{{ "PurchaseAdd.OrderDetails" | translate }}</label>
         <div
           *ngFor="let detail of purchaseOrder.orderDetails; let i = index"
           class="order-detail"
@@ -65,21 +65,21 @@
           <input
             [(ngModel)]="detail.materialName"
             name="materialName{{ i }}"
-            placeholder="Material Name"
+            placeholder="{{'PurchaseAdd.MaterialName' | translate }}"
             class="form-control"
             required
           />
           <input
             [(ngModel)]="detail.quantity"
             name="quantity{{ i }}"
-            placeholder="Quantity"
+            placeholder="{{'PurchaseAdd.Quantity' | translate }}"
             class="form-control"
             required
           />
           <input
             [(ngModel)]="detail.unitPrice"
             name="unitPrice{{ i }}"
-            placeholder="Unit Price"
+            placeholder="{{'PurchaseAdd.UnitCost' | translate }}"
             class="form-control"
             required
           />
@@ -88,11 +88,11 @@
             class="btn btn-secondary"
             (click)="removeDetail(i)"
           >
-            Remove
+            {{ "PurchaseAdd.Remove" | translate }}
           </button>
         </div>
         <button type="button" class="btn btn-primary" (click)="addDetail()">
-          Add Detail
+          {{ "PurchaseAdd.AddDetail" | translate }}
         </button>
       </div>
 
@@ -102,14 +102,14 @@
           class="btn-primary full-width"
           [disabled]="purchaseForm.invalid"
         >
-          Add Purchase Order
+          {{ "PurchaseAdd.AddPurchaseOrder" | translate }}
         </button>
         <button
           type="button"
           class="btn-secondary full-width"
           (click)="goBackOnce()"
         >
-          Cancel
+          {{ "PurchaseAdd.Cancel" | translate }}
         </button>
       </div>
     </form>

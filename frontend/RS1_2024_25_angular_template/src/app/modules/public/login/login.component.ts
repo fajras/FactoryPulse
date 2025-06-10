@@ -134,7 +134,6 @@ export class LoginComponent {
     }
 
     // Default fallback if no roles match
-    console.error('No valid role found for redirection:', rolesArray);
     this.router.navigateByUrl('/unauthorized');
   }
 }

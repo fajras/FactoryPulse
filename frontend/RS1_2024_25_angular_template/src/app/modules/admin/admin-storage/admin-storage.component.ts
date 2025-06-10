@@ -98,7 +98,6 @@ export class AdminStorageComponent implements OnInit {
       },
       error: (err) => {
         this.audioService.playErrorAudio();
-        console.error('Failed to load materials:', err);
         this.toastr.error('Failed to load materials.', 'Error');
       },
     });
@@ -170,7 +169,6 @@ export class AdminStorageComponent implements OnInit {
         },
         error: (err) => {
           this.audioService.playErrorAudio();
-          console.error('Failed to update quantity:', err);
           this.toastr.error('Failed to update quantity.', 'Error');
         },
       });
@@ -189,7 +187,6 @@ export class AdminStorageComponent implements OnInit {
       },
       error: (err) => {
         this.audioService.playErrorAudio();
-        console.error('Failed to delete material:', err);
         this.toastr.error('Failed to delete material.', 'Error');
       },
     });
@@ -233,7 +230,6 @@ export class AdminStorageComponent implements OnInit {
       },
       error: (err) => {
         this.audioService.playErrorAudio();
-        console.error('Failed to add material:', err);
         this.toastr.error('Failed to add material.', 'Error');
       },
     });

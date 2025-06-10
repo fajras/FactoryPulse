@@ -103,7 +103,6 @@ export class FacilityListComponent implements OnInit {
       error: (err) => {
         this.audioService.playErrorAudio();
 
-        console.error('Failed to load facilities:', err);
       },
     });
   }
@@ -150,7 +149,6 @@ export class FacilityListComponent implements OnInit {
   }
 
   deleteFacility(facilityID: number): void {
-    console.log(facilityID);
     this.facilityService.deleteFacility(facilityID).subscribe({
       next: () => {
         this.facilities = this.facilities.filter(
@@ -165,7 +163,6 @@ export class FacilityListComponent implements OnInit {
       error: (err) => {
         this.audioService.playErrorAudio();
 
-        console.error('Failed to delete facility:', err);
         this.toastr.error('Failed to delete facility.', 'Error');
       },
     });
@@ -197,15 +194,12 @@ export class FacilityListComponent implements OnInit {
         error: (err) => {
           this.audioService.playErrorAudio();
 
-          console.error('Failed to update facility:', err);
-          this.toastr.error('Failed to update facility.', 'Error');
         },
       });
   }
 
   toggleMachinesDropdown(index: number): void {
     const facility = this.facilities[index];
-    console.log('Fetching machines for facility:', facility);
     if (!facility.showMachines) {
       // If machines are not loaded yet, fetch them
       this.facilityService
@@ -218,7 +212,6 @@ export class FacilityListComponent implements OnInit {
           error: (err) => {
             this.audioService.playErrorAudio();
 
-            console.error('Failed to load machines:', err);
           },
         });
     } else {
@@ -257,7 +250,6 @@ export class FacilityListComponent implements OnInit {
       error: (err) => {
         this.audioService.playErrorAudio();
 
-        console.error('Failed to add machine:', err);
         this.toastr.error('Failed to add machine.', 'Error');
       },
     });
@@ -276,7 +268,6 @@ export class FacilityListComponent implements OnInit {
       error: (err) => {
         this.audioService.playErrorAudio();
 
-        console.error('Failed to delete machine:', err);
         this.toastr.error('Failed to delete machine.', 'Error');
       },
     });

@@ -5,10 +5,10 @@ import {MyConfig} from '../../../my-config';
 import {MyAuthService} from '../../../services/auth-services/my-auth.service';
 
 @Component({
-    selector: 'app-logout',
-    templateUrl: './logout.component.html',
-    styleUrls: ['./logout.component.css'],
-    standalone: false
+  selector: 'app-logout',
+  templateUrl: './logout.component.html',
+  styleUrls: ['./logout.component.css'],
+  standalone: false
 })
 export class LogoutComponent implements OnInit {
   private apiUrl = `${MyConfig.api_address}/auth/logout`;
@@ -28,7 +28,6 @@ export class LogoutComponent implements OnInit {
     this.httpClient.post<void>(this.apiUrl, {}).subscribe({
       next: () => this.handleLogoutSuccessOrError(),
       error: (error) => {
-        console.error('Error during logout:', error);
         this.handleLogoutSuccessOrError();
       }
     });

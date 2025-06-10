@@ -22,7 +22,7 @@ public class UserDto
             RoleID = user.RoleID,
             PhoneNumber = user.PhoneNumber,
             Status = user.Status,
-            LocationID = user.LocationID
+            LocationID = user.LocationID,
         };
     }
 

@@ -147,7 +147,6 @@ export class AdminProductsComponent implements OnInit {
         });
       },
       error: (err) => {
-        console.error('Failed to load products:', err);
       }
     });
 
@@ -205,7 +204,6 @@ export class AdminProductsComponent implements OnInit {
 
 
   updateProduct(product: Product): void {
-    console.log(product);
     this.productService.updateProduct(product.productID, product)
       .pipe(
         debounceTime(300),
@@ -213,7 +211,6 @@ export class AdminProductsComponent implements OnInit {
       )
       .subscribe({
         next: (response) => {
-          console.log('Update response:', response);
           this.audioService.playNotificationAudio();
           this.toastr.success('Product updated successfully!', 'Success');
         },
@@ -319,7 +316,6 @@ export class AdminProductsComponent implements OnInit {
     });
 
     dialogRef.afterClosed().subscribe(result => {
-      console.log('Dialog closed', result);
     });
   }
 

@@ -1,5 +1,5 @@
-import { Component, HostListener } from '@angular/core';
-import { Router } from '@angular/router';
+import {Component, HostListener} from '@angular/core';
+import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-side-nav-supplier',
@@ -8,7 +8,8 @@ import { Router } from '@angular/router';
   standalone: false,
 })
 export class SideNavSupplierComponent {
-  constructor(private router: Router) {}
+  constructor(private router: Router) {
+  }
 
   goToPage(pageNumber: number): void {
     switch (pageNumber) {
@@ -17,10 +18,10 @@ export class SideNavSupplierComponent {
         break;
 
       default:
-        console.error(`Invalid page number: ${pageNumber}`);
         break;
     }
   }
+
   @HostListener('document:keydown', ['$event'])
   handleKeyboardEvent(event: KeyboardEvent) {
     if (event.ctrlKey) {
@@ -31,6 +32,7 @@ export class SideNavSupplierComponent {
       }
     }
   }
+
   isActive(route: string): boolean {
     return this.router.url === route;
   }
