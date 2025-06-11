@@ -16,14 +16,13 @@ import {MatButton} from '@angular/material/button';
 import {AudioService} from '../../../services/Audio-service/audio.service';
 import {Task, TaskRequest} from '../../../models/TaskDto';
 import {MatIcon} from '@angular/material/icon';
-import {UserResponse} from '../../../models/user.model';
 import {MatNativeDateModule} from '@angular/material/core';
 import {TaskStatusEnum} from '../../../Enums/TaskStatusEnum';
-import {UserService} from '../../../endpoints/user-endpoints/user.service';
 import {ToastrService} from 'ngx-toastr';
 import {TaskEndpointsService} from '../../../endpoints/task-endpoints/task-endpoints.service';
 import {MatError} from '@angular/material/form-field';
 import {TranslatePipe} from '@ngx-translate/core';
+import {Worker, WorkerService} from '../../../endpoints/worker-endpoint/worker-endpoint.service';
 
 @Component({
   selector: 'app-task-description-dialog',
@@ -58,7 +57,7 @@ export class TaskDescriptionDialogComponent implements OnInit {
   taskForm!: FormGroup;
   isEditMode = false;
   isCreateMode = false;
-  users: UserResponse[] = [];
+  Workers: Worker[] = [];
 
   statuses: string[] = Object.keys(TaskStatusEnum).filter(key => isNaN(Number(key)));
 
@@ -66,9 +65,9 @@ export class TaskDescriptionDialogComponent implements OnInit {
     private taskService: TaskEndpointsService,
     private fb: FormBuilder,
     protected audioService: AudioService,
-    private userService: UserService,
     private toastr: ToastrService,
     private dialogRef: MatDialogRef<TaskDescriptionDialogComponent>,
+    private WorkerService: WorkerService,
     @Inject(MAT_DIALOG_DATA) public data: {
       Task?: Task,
       isEditMode: boolean
@@ -118,9 +117,9 @@ export class TaskDescriptionDialogComponent implements OnInit {
   }
 
   loadUsers() {
-    this.userService.getUsers().subscribe({
-      next: (data: UserResponse[]) => {
-        this.users = data;
+    this.WorkerService.getAllWorkers({pageNumber: 1, pageSize: 9999}).subscribe({
+      next: (data) => {
+        this.Workers = data.dataItems;
         if (this.data?.Task) {
           this.populateFormFromTask(this.data.Task);
         }
