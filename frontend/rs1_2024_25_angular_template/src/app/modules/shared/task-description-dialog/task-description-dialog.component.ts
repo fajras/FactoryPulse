@@ -147,16 +147,14 @@ export class TaskDescriptionDialogComponent implements OnInit {
       if (this.isCreateMode)
         this.taskService.createTask(newTask).subscribe({
           next: () => {
-            this.toastr.success('Task updated !', "SUCCESS:");
-            this.audioService.playNotificationAudio();
-            this.dialogRef.close('Edit');
+            this.dialogRef.close('Create');
           }
         });
       if (this.isEditMode)
         if (this.data.Task != null)
           this.taskService.updateTask(this.data.Task?.taskID, newTask).subscribe({
             next: () => {
-              this.dialogRef.close('Create');
+              this.dialogRef.close('Edit');
             }
           })
     } else {
@@ -166,14 +164,11 @@ export class TaskDescriptionDialogComponent implements OnInit {
     }
   }
 
-  onSave(): void {
-    if (this.taskForm.valid) {
-      this.dialogRef.close(this.taskForm.value);
-    }
-  }
-
-  onCancel(): void {
-    this.dialogRef.close();
+  isDisabled(isExceptionField: boolean): boolean {
+    return (
+      (this.isWorker && (!this.isEditMode || !isExceptionField)) ||
+      (!this.isCreateMode && !this.isEditMode)
+    );
   }
 
 }

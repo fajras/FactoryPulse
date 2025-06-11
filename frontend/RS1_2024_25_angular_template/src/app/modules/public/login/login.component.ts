@@ -63,10 +63,6 @@ export class LoginComponent {
 
     this.authService.login(this.model).subscribe({
       next: (response: LoginResponse) => {
-        console.log('Login response:', response);
-        console.log('Role received:', response.role);
-        console.log('Id:', response.id);
-        console.log('Username:', response.userName);
 
         // Set auth cookie
         this.cookieService.set(

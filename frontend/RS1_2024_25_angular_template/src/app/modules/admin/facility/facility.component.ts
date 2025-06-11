@@ -1,19 +1,19 @@
-import { Component, HostListener, OnInit } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Router } from '@angular/router';
-import { AuthService } from '../../../services/auth-services/auth.service';
-import { User } from '../../../models/user.model';
-import { ToastrService } from 'ngx-toastr';
-import { ThemeService } from '../../../services/Theme-service/theme.service';
+import {Component, HostListener, OnInit} from '@angular/core';
+import {HttpClient} from '@angular/common/http';
+import {Router} from '@angular/router';
+import {AuthService} from '../../../services/auth-services/auth.service';
+import {User} from '../../../models/user.model';
+import {ToastrService} from 'ngx-toastr';
+import {ThemeService} from '../../../services/Theme-service/theme.service';
 import {
   Facility,
   FacilityEndpointService,
   Machine,
 } from '../../../endpoints/facility-endpoint/facility-endpoint.service';
-import { MyPagedRequest } from '../../../helper/my-paged-request';
-import { AudioService } from '../../../services/Audio-service/audio.service';
-import { LocationService } from '../../../endpoints/location-endpoints/location.service';
-import { LocationDto } from '../../../models/LocationDto';
+import {MyPagedRequest} from '../../../helper/my-paged-request';
+import {AudioService} from '../../../services/Audio-service/audio.service';
+import {LocationService} from '../../../endpoints/location-endpoints/location.service';
+import {LocationDto} from '../../../models/LocationDto';
 
 @Component({
   selector: 'app-facility',
@@ -36,7 +36,7 @@ export class FacilityListComponent implements OnInit {
   totalPages: number = 0;
   totalItems: number = 0;
   pages: number[] = [];
-  newMachine = { machineName: '', machineType: '' };
+  newMachine = {machineName: '', machineType: ''};
 
   constructor(
     private authService: AuthService,
@@ -47,7 +47,8 @@ export class FacilityListComponent implements OnInit {
     private facilityService: FacilityEndpointService,
     private audioService: AudioService,
     private locationService: LocationService
-  ) {}
+  ) {
+  }
 
   ngOnInit(): void {
     this.themeService.darkMode$.subscribe((mode: boolean) => {
@@ -76,7 +77,7 @@ export class FacilityListComponent implements OnInit {
   }
 
   loadFacilities(page: number = 1, pageSize: number = 10): void {
-    const request: MyPagedRequest = { pageNumber: page, pageSize: pageSize };
+    const request: MyPagedRequest = {pageNumber: page, pageSize: pageSize};
     this.facilityService.getFacilities(request).subscribe({
       next: (data) => {
         if (data.dataItems.length == 0) {
@@ -90,7 +91,7 @@ export class FacilityListComponent implements OnInit {
         this.filterFacility = [...this.facilities];
         this.totalItems = data.totalCount;
         this.totalPages = Math.ceil(this.totalItems / pageSize);
-        this.pages = Array.from({ length: this.totalPages }, (_, i) => i + 1);
+        this.pages = Array.from({length: this.totalPages}, (_, i) => i + 1);
         this.selectedSuggestionIndex = -1;
 
         this.facilities.forEach((facility) => {
@@ -217,9 +218,10 @@ export class FacilityListComponent implements OnInit {
   addNewFacility(): void {
     this.router.navigate(['admin/facility-add']);
   }
+
   toggleAddMachineForm(facility: Facility): void {
     facility.showAddMachineForm = !facility.showAddMachineForm;
-    this.newMachine = { machineName: '', machineType: '' };
+    this.newMachine = {machineName: '', machineType: ''};
   }
 
   addMachine(facility: Facility): void {
@@ -247,8 +249,6 @@ export class FacilityListComponent implements OnInit {
   }
 
   deleteMachine(machineID: number | undefined, facility: Facility): void {
-    console.log(machineID);
-    console.log(facility);
     if (!machineID) return;
 
     this.facilityService.deleteMachine(machineID).subscribe({
