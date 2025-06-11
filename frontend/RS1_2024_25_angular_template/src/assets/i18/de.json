@@ -43,6 +43,14 @@
     "Cancel": "Abbrechen",
     "Page": "Seite"
   },
+  "Navigation": {
+    "Orders": "Bestellungen"
+  },
+  "OrdersStatus": {
+    "Approve": "Genehmigen",
+    "Decline": "Ablehnen",
+    "Done": "Fertiggestellt"
+  },
   "Search": {
     "Placeholder": "Nach Einrichtungsnamen suchen..."
   },

@@ -1,5 +1,6 @@
-import {Component, HostListener} from '@angular/core';
-import {Router} from '@angular/router';
+import { Component, HostListener } from '@angular/core';
+import { Router } from '@angular/router';
+import { LanguageService } from '../../../../services/language.service';
 
 @Component({
   selector: 'app-side-nav-supplier',
@@ -8,8 +9,10 @@ import {Router} from '@angular/router';
   standalone: false,
 })
 export class SideNavSupplierComponent {
-  constructor(private router: Router) {
-  }
+  constructor(
+    private router: Router,
+    private languageService: LanguageService
+  ) {}
 
   goToPage(pageNumber: number): void {
     switch (pageNumber) {
@@ -35,5 +38,8 @@ export class SideNavSupplierComponent {
 
   isActive(route: string): boolean {
     return this.router.url === route;
+  }
+  changeLanguage(lang: string) {
+    this.languageService.changeLanguage(lang);
   }
 }

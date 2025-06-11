@@ -15,7 +15,7 @@
     <div class="user-actions">
       <span class="user-email">{{ user?.email }}</span>
       <button class="btn btn-primary logout-btn ms-3" (click)="onLogout()">
-        Logout
+        {{ "Common.Logout" | translate }}
       </button>
     </div>
 
@@ -39,11 +39,11 @@
         <table style="margin-top: 150px">
           <thead>
             <tr>
-              <th>Order Date</th>
-              <th>Expected Delivery</th>
-              <th>Status</th>
-              <th>Actions</th>
-              <th>Details</th>
+              <th>{{ "Table.OrderDate" | translate }}</th>
+              <th>{{ "Table.ExpectedDelivery" | translate }}</th>
+              <th>{{ "Table.Status" | translate }}</th>
+              <th>{{ "Table.Actions" | translate }}</th>
+              <th>{{ "Table.Details" | translate }}</th>
             </tr>
           </thead>
           <tbody>
@@ -69,22 +69,22 @@
                     *ngIf="order.status === 'created'"
                     (click)="updateStatus(order.purchaseOrderID, 'approved')"
                   >
-                    Approve
+                    {{ "OrdersStatus.Approve" | translate }}
                   </button>
                   <button
                     class="btn btn-danger me-1"
                     *ngIf="order.status === 'created'"
                     (click)="updateStatus(order.purchaseOrderID, 'declined')"
                   >
-                    Decline
+                    {{ "OrdersStatus.Decline" | translate }}
                   </button>
                   <button
                     class="btn btn-primary"
                     *ngIf="order.status === 'approved'"
-                    style="width: 90px"
+                    style="width: max-content"
                     (click)="updateStatus(order.purchaseOrderID, 'done')"
                   >
-                    Done
+                    {{ "OrdersStatus.Done" | translate }}
                   </button>
                 </td>
 
@@ -95,8 +95,8 @@
                   >
                     {{
                       expandedOrders.includes(order.purchaseOrderID)
-                        ? "Hide"
-                        : "Details"
+                        ? ("Table.Hide" | translate)
+                        : ("Table.Details" | translate)
                     }}
                   </button>
                 </td>
@@ -107,9 +107,9 @@
                   <table class="table table-sm table-bordered mt-2">
                     <thead>
                       <tr>
-                        <th>Product</th>
-                        <th>Quantity</th>
-                        <th>Unit Price</th>
+                        <th>{{ "Table.Material" | translate }}</th>
+                        <th>{{ "Table.Quantity" | translate }}</th>
+                        <th>{{ "Table.UnitPrice" | translate }}</th>
                       </tr>
                     </thead>
                     <tbody>

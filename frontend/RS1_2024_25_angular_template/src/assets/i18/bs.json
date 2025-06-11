@@ -257,6 +257,14 @@
     "FileNotChosen": "Dokument(i) nije odabran!",
     "Exit": "Exit"
   },
+  "OrdersStatus": {
+    "Approve": "Odobri",
+    "Decline": "Odbij",
+    "Done": "Završeno"
+  },
+  "Navigation": {
+    "Orders": "Narudžbe"
+  },
   "DocumentEdit": {
     "EditDocument": "Uređivanje dokumenta",
     "DocumentName": "Naziv dokumenta",

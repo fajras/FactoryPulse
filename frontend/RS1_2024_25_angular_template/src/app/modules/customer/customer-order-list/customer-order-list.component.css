@@ -3,7 +3,7 @@
 }
 
 body {
-  font-family: 'Poppins', sans-serif;
+  font-family: "Poppins", sans-serif;
   margin: 0;
   padding: 0;
   color: #ffffff;
@@ -15,7 +15,17 @@ body {
   background: url("/assets/img/bodyBack.jpg") center center no-repeat;
   background-size: cover;
 }
-
+.side-nav {
+  width: 13%;
+  min-width: 230px;
+  background-color: #600808;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 0;
+  animation: glow 1.5s infinite alternate;
+}
 
 table {
   width: 100%;
@@ -27,7 +37,8 @@ table {
   animation: glow 1.5s infinite alternate;
 }
 
-th, td {
+th,
+td {
   padding: 15px;
   text-align: center;
   font-size: 1rem;
@@ -55,11 +66,11 @@ tr:nth-child(odd) {
 
 tr:hover {
   background-color: #fde1e1;
-  color: #A10000;
+  color: #a10000;
 }
 
 tr:hover td {
-  color: #A10000;
+  color: #a10000;
 }
 
 td {
@@ -113,7 +124,7 @@ h2 {
 .logout-btn {
   padding: 0.75rem 1.5rem;
   font-size: 1rem;
-  background-color: #A10000;
+  background-color: #a10000;
   color: #ffffff;
   border: none;
   border-radius: 5px;
@@ -141,7 +152,7 @@ h2 {
   background-color: transparent;
   border: none;
   cursor: pointer;
-  color: #A10000;
+  color: #a10000;
   font-size: 1.5rem;
   display: flex;
   align-items: center;
@@ -193,19 +204,19 @@ h2 {
 }
 
 .btn-edit:hover {
-  background-color: #A10000;
+  background-color: #a10000;
   color: #ffffff;
   transform: scale(1.05);
 }
 
 .btn-delete:hover {
-  background-color: #A10000;
+  background-color: #a10000;
   color: #ffffff;
   transform: scale(1.05);
 }
 
 .btn-delete-machines:hover {
-  background-color: #A10000;
+  background-color: #a10000;
   color: #ffffff;
   transform: scale(1.05);
 }
@@ -313,15 +324,14 @@ table.dark-mode tr:hover {
 .form-control-worker {
   width: 90%;
   padding: 0.75rem;
-  color: #A10000;
+  color: #a10000;
   background-color: #fde1e1;
-  border: 1px solid #A10000;
+  border: 1px solid #a10000;
   border-radius: 5px;
   font-size: 1rem;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
-  font-family: 'Poppins', sans-serif;
+  font-family: "Poppins", sans-serif;
 }
-
 
 .btn-delete.dark-mode {
   padding: 0.5rem 1rem;
@@ -370,7 +380,7 @@ table.dark-mode tr:hover {
   border-radius: 5px;
   font-size: 1rem;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
-  font-family: 'Poppins', sans-serif;
+  font-family: "Poppins", sans-serif;
 }
 
 .form-group {
@@ -417,7 +427,7 @@ label {
 }
 
 .combo-container option:hover {
-  box-shadow: 0 0 10px 100px #A10000 inset;
+  box-shadow: 0 0 10px 100px #a10000 inset;
 }
 
 /* Style for the select element */
@@ -428,7 +438,8 @@ label {
   background: linear-gradient(145deg, #ffffff, #f0f0f0);
   border: 1px solid #ddd;
   border-radius: 8px;
-  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1), -2px -2px 6px rgba(255, 255, 255, 0.5);
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1),
+    -2px -2px 6px rgba(255, 255, 255, 0.5);
   transition: all 0.3s ease-in-out;
   appearance: none;
   cursor: pointer;
@@ -526,27 +537,29 @@ label {
 
 @keyframes dark-glow {
   0% {
-    box-shadow: 0 0 5px rgba(255, 255, 255, 0.6), 0 0 10px rgba(255, 255, 255, 0.6);
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.6),
+      0 0 10px rgba(255, 255, 255, 0.6);
   }
   100% {
-    box-shadow: 0 0 20px rgba(255, 255, 255, 0.9), 0 0 30px rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.9),
+      0 0 30px rgba(255, 255, 255, 0.9);
   }
 }
 
 @keyframes elegant-white-glow {
   0% {
     box-shadow: 0 0 2px rgba(255, 255, 255, 0.3),
-    0 0 4px rgba(255, 255, 255, 0.2);
+      0 0 4px rgba(255, 255, 255, 0.2);
     transform: scale(1);
   }
   50% {
     box-shadow: 0 0 4px rgba(255, 255, 255, 0.5),
-    0 0 6px rgba(255, 255, 255, 0.3);
+      0 0 6px rgba(255, 255, 255, 0.3);
     transform: scale(1.03);
   }
   100% {
     box-shadow: 0 0 2px rgba(255, 255, 255, 0.3),
-    0 0 4px rgba(255, 255, 255, 0.2);
+      0 0 4px rgba(255, 255, 255, 0.2);
     transform: scale(1);
   }
 }

@@ -51,6 +51,14 @@
     "ReorderLevel": "Reorder Level",
     "AddButton": "Add Material"
   },
+  "Navigation": {
+    "Orders": "Orders"
+  },
+  "OrdersStatus": {
+    "Approve": "Approve",
+    "Decline": "Decline",
+    "Done": "Done"
+  },
   "StorageSearch": {
     "Placeholder": "Search by material name"
   },

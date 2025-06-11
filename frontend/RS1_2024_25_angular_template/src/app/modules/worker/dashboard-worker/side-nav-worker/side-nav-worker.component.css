@@ -9,7 +9,7 @@
 }
 
 .nav-item:hover {
-  color: #A10000;
+  color: #a10000;
   background-color: rgba(0, 0, 0, 0.1);
   border-radius: 5px;
 }
@@ -19,13 +19,11 @@
   display: inline-block;
 }
 .nav-item.active {
-  color: #A10000;
+  color: #a10000;
   background-color: rgba(0, 0, 0, 0.1);
   border-radius: 5px;
   font-weight: bold;
 }
-
-
 
 .lang-btn {
   width: 45px;
@@ -62,5 +60,3 @@
 .lang-btn:hover {
   transform: scale(1.1);
 }
-
-

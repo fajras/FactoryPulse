@@ -34,6 +34,14 @@
     "MinLevel": "Niveau min.",
     "AddWidget": "Ajouter un widget"
   },
+  "Navigation": {
+    "Orders": "Commandes"
+  },
+  "OrdersStatus": {
+    "Approve": "Approuver",
+    "Decline": "Refuser",
+    "Done": "Terminé"
+  },
   "Common": {
     "Logout": "Déconnexion",
     "Delete": "Supprimer",
