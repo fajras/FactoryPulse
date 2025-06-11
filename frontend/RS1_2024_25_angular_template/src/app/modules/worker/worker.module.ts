@@ -1,13 +1,13 @@
-import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import {NgModule} from '@angular/core';
+import {CommonModule} from '@angular/common';
 
-import { WorkerRoutingModule } from './worker-routing.module';
-import { SideNavSupplierComponent } from '../supplier/dashboard-supplier/side-nav-supplier/side-nav-supplier.component';
-import { MainSupplierComponent } from '../supplier/dashboard-supplier/main-supplier/main-supplier.component';
-import { SideNavWorkerComponent } from './dashboard-worker/side-nav-worker/side-nav-worker.component';
-import { MainWorkerComponent } from './dashboard-worker/main-worker/main-worker.component';
-import { WorkerTasksComponent } from './worker-tasks/worker-tasks.component';
-import { TranslatePipe } from '@ngx-translate/core';
+import {WorkerRoutingModule} from './worker-routing.module';
+import {SideNavWorkerComponent} from './dashboard-worker/side-nav-worker/side-nav-worker.component';
+import {MainWorkerComponent} from './dashboard-worker/main-worker/main-worker.component';
+import {WorkerTasksComponent} from './worker-tasks/worker-tasks.component';
+import {TranslatePipe} from '@ngx-translate/core';
+import {AdminModule} from "../admin/admin.module";
+import {FormsModule, ReactiveFormsModule} from "@angular/forms";
 
 @NgModule({
   declarations: [
@@ -15,6 +15,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     MainWorkerComponent,
     WorkerTasksComponent,
   ],
-  imports: [CommonModule, WorkerRoutingModule, TranslatePipe],
+  imports: [CommonModule, WorkerRoutingModule, TranslatePipe, AdminModule, ReactiveFormsModule, FormsModule],
 })
-export class WorkerModule {}
+export class WorkerModule {
+}

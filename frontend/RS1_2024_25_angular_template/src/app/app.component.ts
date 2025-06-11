@@ -99,7 +99,7 @@ export class AppComponent implements OnInit {
       const messaging = getMessaging();
       onMessage(messaging, (payload) => {
         this.message = payload;
-        this.toastr.success(payload.notification?.body, 'New Document has been uploaded!');
+        this.toastr.success(payload.notification?.body, payload.notification?.title);
       });
     }
   }

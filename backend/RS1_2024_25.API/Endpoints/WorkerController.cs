@@ -32,7 +32,7 @@ namespace RS1_2024_25.API.Endpoints
 
 
         [HttpGet]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin,Worker")]
         public async Task<ActionResult<IEnumerable<WorkerDto>>> GetAllWorkers([FromQuery] MyPagedRequest request, CancellationToken cancellationToken = default)
         {
             var query = workerRepository.GetAllWorkersAsync()
