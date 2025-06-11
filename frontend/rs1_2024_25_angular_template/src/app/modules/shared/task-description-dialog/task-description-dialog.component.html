@@ -7,7 +7,7 @@
       <mat-form-field appearance="outline">
         <mat-label>{{ "Tasks.TaskName" | translate }}</mat-label>
         <input style="color:black; text-align: center" matInput formControlName="taskName"
-               [readonly]="true"/>
+               [readonly]="(!isCreateMode && !isEditMode) && isWorker"/>
         <mat-error *ngIf="taskForm.get('taskName')?.hasError('required') && taskForm.get('taskName')?.touched">
           {{ "Tasks.TaskNameRequired" | translate }}.
         </mat-error>
@@ -17,7 +17,7 @@
         <mat-label>{{ "Tasks.AssignedTo" | translate }}</mat-label>
         <mat-select style="text-align: center" formControlName="assignedTo">
           <mat-option style="color:black;text-align: center;background-color:white"
-                      [disabled]="true"
+                      [disabled]="(!isCreateMode && !isEditMode) && isWorker"
                       *ngFor="let worker of Workers" [value]="worker.userID">
             {{ worker.firstName + ' ' + worker.lastName }}
           </mat-option>
@@ -33,7 +33,7 @@
         <textarea style="color:black; text-align: left; padding-left: 10px" matInput
                   formControlName="partsNeeded"
                   rows="5"
-                  [readonly]="!isEditMode"></textarea>
+                  [readonly]="(!isCreateMode && !isEditMode) && !isWorker"></textarea>
         <mat-error
           *ngIf="taskForm.get('partsNeeded')?.hasError('required') && taskForm.get('partsNeeded')?.touched">
           {{ "Tasks.PartsNeededRequired" | translate }}.
@@ -45,14 +45,14 @@
         <textarea style="color:black;text-align: left; padding-left: 10px" matInput
                   formControlName="partsWasted"
                   rows="5"
-                  [readonly]="!isEditMode"></textarea>
+                  [readonly]="(!isCreateMode && !isEditMode) && !isWorker"></textarea>
       </mat-form-field>
 
       <mat-form-field appearance="outline">
         <mat-label>{{ "Tasks.StartDate" | translate }}</mat-label>
         <input style="color:black;text-align: center" matInput [matDatepicker]="startPicker"
                formControlName="startDate"
-               [readonly]="true"/>
+               [readonly]="(!isCreateMode && !isEditMode) && isWorker"/>
         <mat-datepicker-toggle matSuffix [for]="startPicker">
           <mat-icon matDatepickerToggleIcon>event</mat-icon>
         </mat-datepicker-toggle>
@@ -64,10 +64,10 @@
       </mat-form-field>
 
       <mat-form-field appearance="outline">
-        <mat-label>{{ "Tasks.EndDate" | translate }}</mat-label>
+        <mat-label>{{ "Tasks.EndDate" | translate }}e</mat-label>
         <input style="color:black;text-align: center" matInput [matDatepicker]="endPicker"
                formControlName="endDate"
-               [readonly]="true"/>
+               [readonly]="(!isCreateMode && !isEditMode) && isWorker"/>
         <mat-datepicker-toggle matSuffix [for]="endPicker">
           <mat-icon matDatepickerToggleIcon>event</mat-icon>
         </mat-datepicker-toggle>
@@ -82,7 +82,7 @@
         <mat-select style="text-align: center" formControlName="status">
           <mat-option style="color:black;background-color:white;align-content: center"
                       [value]="stringToEnum(status)"
-                      [disabled]="!isEditMode"
+                      [disabled]="(!isCreateMode && !isEditMode) && !isWorker"
                       *ngFor="let status of statuses">
             {{ status }}
           </mat-option>
@@ -95,7 +95,7 @@
       <mat-form-field appearance="outline">
         <mat-label>{{ "Tasks.Priority" | translate }}</mat-label>
         <input style="color:black;text-align: center" matInput formControlName="priority"
-               [readonly]="true"/>
+               [readonly]="(!isCreateMode && !isEditMode) && isWorker"/>
         <mat-error *ngIf="taskForm.get('priority')?.hasError('required') && taskForm.get('priority')?.touched">
           {{ "Tasks.PriorityRequired" | translate }}.
         </mat-error>
@@ -104,7 +104,7 @@
       <mat-form-field appearance="outline">
         <mat-label>{{ "Tasks.OrderID" | translate }}</mat-label>
         <input style="color:black;text-align: center" matInput formControlName="orderID" readonly
-               [readonly]="true"/>
+               [readonly]="(!isCreateMode && !isEditMode) && isWorker"/>
         <mat-error *ngIf="taskForm.get('orderID')?.hasError('required') && taskForm.get('orderID')?.touched">
           {{ "Tasks.OrderIDRequired" | translate }}.
         </mat-error>

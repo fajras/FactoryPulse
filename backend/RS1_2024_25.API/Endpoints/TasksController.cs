@@ -128,7 +128,7 @@ namespace RS1_2024_25.API.Endpoints
             }
 
             [HttpPut("{TaskID}")]
-            [Authorize(Roles = "Admin")]
+            [Authorize(Roles = "Admin,Worker")]
             public async Task<ActionResult<bool>> UpdateTask([FromRoute] int TaskID,[FromBody] TaskRequest request, CancellationToken cancellationToken)
             {
                 try

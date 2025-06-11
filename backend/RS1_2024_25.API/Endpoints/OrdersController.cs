@@ -186,7 +186,7 @@ namespace RS1_2024_25.API.Endpoints
         }
 
         [HttpPut("{OrderID}")]
-        [Authorize(Roles = "Admin,Cooperator")]
+        [Authorize(Roles = "Admin,Customer,Cooperator")]
         public async Task<ActionResult<OrderResponse>> UpdateOrder([FromRoute]Guid OrderID, [FromBody] OrderRequest request, CancellationToken cancellationToken)
         {
             try
@@ -208,8 +208,8 @@ namespace RS1_2024_25.API.Endpoints
                 _db.Orders.Update(order);
                 await _db.SaveChangesAsync(cancellationToken);
 
-                string title = "New order has been created!";
-                string body = "Order: " + order.OrderID;
+                string title = "Order is transfered to you";
+                string body = "Order: " + OrderID;
 
                 if (order.IsAssignedToCooperator)
                     await FirebaseNotificationSender.SendNotificationAsync("Cooperator", title, body);

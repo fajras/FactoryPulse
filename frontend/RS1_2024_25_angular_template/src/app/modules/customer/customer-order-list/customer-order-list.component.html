@@ -40,7 +40,7 @@
           class="filter-label"
           [ngClass]="{ 'dark-mode': isDarkMode }"
           for="orderFilter"
-          >{{ "Orders.Filter" | translate }}</label
+        >{{ "Orders.Filter" | translate }}</label
         >
         <div class="combo-container">
           <select
@@ -94,181 +94,168 @@
         class="table table-striped"
       >
         <thead>
-          <tr style="background-color: #600808; color: #ffffff">
-            <th>#</th>
-            <th>
-              {{ "Orders.OrderNo" | translate }}
-            </th>
-            <th>
-              {{ "Orders.CustomerName" | translate }}
-            </th>
-            <th>
-              {{ "Orders.OrderDate" | translate }}
-            </th>
-            <th>
-              {{ "Orders.DeliveryDate" | translate }}
-            </th>
-            <th>
-              {{ "Orders.Status" | translate }}
-            </th>
-            <th>
-              {{ "Orders.CooperatorOrder" | translate }}
-            </th>
-            <th>
-              {{ "Orders.TotalAmount" | translate }}
-            </th>
-            <th>
-              {{ "Orders.Currency" | translate }}
-            </th>
-            <th></th>
-            <th>
-              <div class="combo-container">
-                {{ "Common.Page" | translate }}
-                <select
-                  id="PageSelect"
-                  [(ngModel)]="currentPage"
-                  style="width: 50px"
-                  (change)="loadOrders(currentPage)"
+        <tr style="background-color: #600808; color: #ffffff">
+          <th>#</th>
+          <th>
+            {{ "Orders.OrderNo" | translate }}
+          </th>
+          <th>
+            {{ "Orders.CustomerName" | translate }}
+          </th>
+          <th>
+            {{ "Orders.OrderDate" | translate }}
+          </th>
+          <th>
+            {{ "Orders.DeliveryDate" | translate }}
+          </th>
+          <th>
+            {{ "Orders.Status" | translate }}
+          </th>
+          <th>
+            {{ "Orders.CooperatorOrder" | translate }}
+          </th>
+          <th>
+            {{ "Orders.TotalAmount" | translate }}
+          </th>
+          <th>
+            {{ "Orders.Currency" | translate }}
+          </th>
+          <th></th>
+          <th>
+            <div class="combo-container">
+              {{ "Common.Page" | translate }}
+              <select
+                id="PageSelect"
+                [(ngModel)]="currentPage"
+                style="width: 50px"
+                (change)="loadOrders(currentPage)"
+              >
+                <option
+                  value="{{ i + 1 }}"
+                  *ngFor="let item of [].constructor(pages); let i = index"
                 >
+                  {{ i + 1 }}
+                </option>
+              </select>
+            </div>
+          </th>
+          <th>
+            <i
+              class="bi bi-plus-circle-fill add-icon"
+              style="margin-left: 50px; cursor: pointer"
+              [ngClass]="{
+                  'dark-icon': isDarkMode,
+                  'light-icon': !isDarkMode
+                }"
+              (click)="openDialogCreate(); audioService.playClickAudio()"
+            >
+            </i>
+            <i
+              (click)="themeService.toggleTheme()"
+              [ngClass]="{
+                  'dark-icon': isDarkMode,
+                  'light-icon': !isDarkMode
+                }"
+              class="bi bi-lightbulb-fill toggle-theme"
+              style="margin-left: 50px; cursor: pointer"
+            >
+            </i>
+          </th>
+        </tr>
+        </thead>
+        <tbody>
+        <ng-container *ngFor="let order of filteredOrders; let i = index">
+          <tr>
+            <td>
+              {{ i + 1 }}
+            </td>
+            <td>
+              {{ order.orderID }}
+            </td>
+            <td>
+              {{ order.customerName }}
+            </td>
+            <td>
+              {{ order.orderDate | date : "dd/MM/yyyy" }}
+            </td>
+            <td>
+              {{ order.deliveryDate | date : "dd/MM/yyyy" }}
+            </td>
+            <td>
+              <p *ngIf="isEditActive == false">
+                {{ OrderStatus[order.status] }}
+              </p>
+              <div class="combo-container" *ngIf="isEditActive">
+                <select [(ngModel)]="order.status">
                   <option
-                    value="{{ i + 1 }}"
-                    *ngFor="let item of [].constructor(pages); let i = index"
+                    *ngFor="let status of orderStatusArray"
+                    [value]="stringToEnum(status)"
                   >
-                    {{ i + 1 }}
+                    {{ status }}
                   </option>
                 </select>
               </div>
-            </th>
-            <th>
-              <i
-                class="bi bi-plus-circle-fill add-icon"
-                style="margin-left: 50px; cursor: pointer"
-                [ngClass]="{
-                  'dark-icon': isDarkMode,
-                  'light-icon': !isDarkMode
-                }"
-                (click)="openDialogCreate(); audioService.playClickAudio()"
+            </td>
+            <td>
+              <mat-checkbox
+                [(ngModel)]="order.isAssignedToCooperator"
+                [disabled]="!isEditActive"
+                [ngClass]="{ 'dark-mode': isDarkMode }"
               >
-              </i>
-              <i
-                (click)="themeService.toggleTheme()"
-                [ngClass]="{
-                  'dark-icon': isDarkMode,
-                  'light-icon': !isDarkMode
-                }"
-                class="bi bi-lightbulb-fill toggle-theme"
-                style="margin-left: 50px; cursor: pointer"
-              >
-              </i>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <ng-container *ngFor="let order of filteredOrders; let i = index">
-            <tr>
-              <td>
-                {{ i + 1 }}
-              </td>
-              <td>
-                {{ order.orderID }}
-              </td>
-              <td>
-                {{ order.customerName }}
-              </td>
-              <td>
-                {{ order.orderDate | date : "dd/MM/yyyy" }}
-              </td>
-              <td>
-                {{ order.deliveryDate | date : "dd/MM/yyyy" }}
-              </td>
-              <td>
-                <p *ngIf="isEditActive == false">
-                  {{ OrderStatus[order.status] }}
-                </p>
-                <div class="combo-container" *ngIf="isEditActive">
-                  <select [(ngModel)]="order.status">
-                    <option
-                      *ngFor="let status of orderStatusArray"
-                      [value]="stringToEnum(status)"
-                    >
-                      {{ status }}
-                    </option>
-                  </select>
-                </div>
-              </td>
-              <td>
-                <mat-checkbox
-                  [(ngModel)]="order.isAssignedToCooperator"
-                  [disabled]="!isEditActive"
-                  [ngClass]="{ 'dark-mode': isDarkMode }"
-                >
-                </mat-checkbox>
-              </td>
-              <td>
-                <input
-                  class="form-control-worker"
-                  [(ngModel)]="order.totalAmount"
-                  [ngClass]="{ 'dark-mode': isDarkMode }"
-                  [disabled]="true"
-                />
-              </td>
-              <td style="font-size: larger">$</td>
-              <td>
-                <button
-                  class="btn btn-delete ms-2"
-                  [ngClass]="{ 'dark-mode': isDarkMode }"
-                  (click)="
+              </mat-checkbox>
+            </td>
+            <td>
+              <input
+                class="form-control-worker"
+                [(ngModel)]="order.totalAmount"
+                [ngClass]="{ 'dark-mode': isDarkMode }"
+                [disabled]="true"
+              />
+            </td>
+            <td style="font-size: larger">$</td>
+            <td>
+              <button
+                class="btn btn-delete ms-2"
+                [ngClass]="{ 'dark-mode': isDarkMode }"
+                (click)="
                     audioService.playClickAudio();
                     openDialogView(order.orderID, order.location)
                   "
-                >
-                  {{ "Orders.View" | translate }}
-                </button>
-              </td>
-              <td>
-                <button
-                  [ngClass]="{ 'dark-mode': isDarkMode }"
-                  class="btn btn-delete ms-2"
-                  (click)="
+              >
+                {{ "Orders.View" | translate }}
+              </button>
+            </td>
+            <td>
+              <button
+                [ngClass]="{ 'dark-mode': isDarkMode }"
+                class="btn btn-delete ms-2"
+                (click)="
                     openDialogCreate(order, true); audioService.playClickAudio()
                   "
-                >
-                  {{ "Orders.Edit" | translate }}
-                </button>
-              </td>
-              <td>
-                <button
-                  [ngClass]="{ 'dark-mode': isDarkMode }"
-                  class="btn btn-delete ms-2"
-                  (click)="
-                    openDialogDelete(
-                      order.orderID,
-                      'Are you sure that you want to delete this item?'
-                    );
-                    audioService.playClickAudio()
-                  "
-                >
-                  {{ "Orders.Delete" | translate }}
-                </button>
-              </td>
-            </tr>
-          </ng-container>
+              >
+                {{ "Orders.Edit" | translate }}
+              </button>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </ng-container>
         </tbody>
       </table>
     </main>
   </div>
   <div class="language-switcher">
     <button class="lang-btn" (click)="changeLanguage('en')">
-      <img src="assets/img/GB_flag.png" alt="English" />
+      <img src="assets/img/GB_flag.png" alt="English"/>
     </button>
     <button class="lang-btn" (click)="changeLanguage('bs')">
-      <img src="assets/img/bh_flag.png" alt="Bosanski" />
+      <img src="assets/img/bh_flag.png" alt="Bosanski"/>
     </button>
     <button class="lang-btn" (click)="changeLanguage('de')">
-      <img src="assets/img/de_flag.png" alt="Deutsch" />
+      <img src="assets/img/de_flag.png" alt="Deutsch"/>
     </button>
     <button class="lang-btn" (click)="changeLanguage('fr')">
-      <img src="assets/img/fr_flag.png" alt="French" />
+      <img src="assets/img/fr_flag.png" alt="French"/>
     </button>
   </div>
 </div>

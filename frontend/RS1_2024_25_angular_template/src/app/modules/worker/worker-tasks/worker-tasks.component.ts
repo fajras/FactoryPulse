@@ -180,6 +180,7 @@ export class WorkerTasksComponent implements OnInit {
         Task: task,
         isEditMode: isEditMode,
         isCreateMode: isCreateMode,
+        isWorker: true,
         darkMode: this.isDarkMode,
       },
     });

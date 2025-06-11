@@ -58,6 +58,7 @@ export class TaskDescriptionDialogComponent implements OnInit {
   isEditMode = false;
   isCreateMode = false;
   Workers: Worker[] = [];
+  isWorker: boolean = false;
 
   statuses: string[] = Object.keys(TaskStatusEnum).filter(key => isNaN(Number(key)));
 
@@ -70,8 +71,9 @@ export class TaskDescriptionDialogComponent implements OnInit {
     private WorkerService: WorkerService,
     @Inject(MAT_DIALOG_DATA) public data: {
       Task?: Task,
-      isEditMode: boolean
-      isCreateMode: boolean
+      isEditMode: boolean,
+      isCreateMode: boolean,
+      isWorker: boolean,
       darkMode: boolean,
     }
   ) {
@@ -94,6 +96,7 @@ export class TaskDescriptionDialogComponent implements OnInit {
 
     this.isEditMode = this.data.isEditMode;
     this.isCreateMode = this.data.isCreateMode;
+    this.isWorker = this.data.isWorker;
   }
 
   private populateFormFromTask(task: Task | undefined): void {
