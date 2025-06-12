@@ -52,7 +52,9 @@
     "AddButton": "Add Material"
   },
   "Navigation": {
-    "Orders": "Orders"
+    "Orders": "Orders",
+    "AvailableOrders": "Available Orders",
+    "Documents": "Documents"
   },
   "OrdersStatus": {
     "Approve": "Approve",

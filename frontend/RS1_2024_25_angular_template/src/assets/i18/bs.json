@@ -263,7 +263,9 @@
     "Done": "Završeno"
   },
   "Navigation": {
-    "Orders": "Narudžbe"
+    "Orders": "Narudžbe",
+    "AvailableOrders": "Dostupne narudžbe",
+    "Documents": "Dokumenti"
   },
   "DocumentEdit": {
     "EditDocument": "Uređivanje dokumenta",

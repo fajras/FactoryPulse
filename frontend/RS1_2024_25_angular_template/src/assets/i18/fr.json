@@ -35,7 +35,9 @@
     "AddWidget": "Ajouter un widget"
   },
   "Navigation": {
-    "Orders": "Commandes"
+    "Orders": "Commandes",
+    "AvailableOrders": "Commandes disponibles",
+    "Documents": "Documents"
   },
   "OrdersStatus": {
     "Approve": "Approuver",

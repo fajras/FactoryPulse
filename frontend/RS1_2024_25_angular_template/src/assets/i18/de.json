@@ -44,7 +44,9 @@
     "Page": "Seite"
   },
   "Navigation": {
-    "Orders": "Bestellungen"
+    "Orders": "Bestellungen",
+    "AvailableOrders": "Verfügbare Bestellungen",
+    "Documents": "Dokumente"
   },
   "OrdersStatus": {
     "Approve": "Genehmigen",
