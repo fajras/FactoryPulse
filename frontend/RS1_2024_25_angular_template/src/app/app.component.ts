@@ -9,12 +9,15 @@ import {TranslateService} from '@ngx-translate/core';
 import {HttpClient} from '@angular/common/http';
 import {AudioService} from './services/Audio-service/audio.service';
 import {MyConfig} from './my-config';
+import {slideInAnimation} from '../assets/Animations/route-animations';
+import {RouterOutlet} from '@angular/router';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
   standalone: false,
+  animations: [slideInAnimation],
 })
 export class AppComponent implements OnInit {
   title = 'FactoryPulse';
@@ -102,5 +105,9 @@ export class AppComponent implements OnInit {
         this.toastr.success(payload.notification?.body, payload.notification?.title);
       });
     }
+  }
+
+  prepareRoute(outlet: RouterOutlet) {
+    return outlet && outlet.activatedRouteData && outlet.activatedRouteData['animation'];
   }
 }

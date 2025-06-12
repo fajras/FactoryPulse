@@ -6,7 +6,7 @@
     <div class="form-grid">
       <mat-form-field appearance="outline">
         <mat-label>{{ "Tasks.TaskName" | translate }}</mat-label>
-        <input style="color:black; text-align: center" matInput formControlName="taskName"
+        <input type="text" style="color:black; text-align: center" matInput formControlName="taskName"
                [readonly]="isDisabled(false)"/>
         <mat-error *ngIf="taskForm.get('taskName')?.hasError('required') && taskForm.get('taskName')?.touched">
           {{ "Tasks.TaskNameRequired" | translate }}.
@@ -50,7 +50,7 @@
 
       <mat-form-field appearance="outline">
         <mat-label>{{ "Tasks.StartDate" | translate }}</mat-label>
-        <input style="color:black;text-align: center" matInput [matDatepicker]="startPicker"
+        <input placeholder="2025-01-01" style="color:black;text-align: center" matInput [matDatepicker]="startPicker"
                formControlName="startDate"
                [readonly]="isDisabled(false)"/>
         <mat-datepicker-toggle matSuffix [for]="startPicker">
@@ -64,8 +64,8 @@
       </mat-form-field>
 
       <mat-form-field appearance="outline">
-        <mat-label>{{ "Tasks.EndDate" | translate }}e</mat-label>
-        <input style="color:black;text-align: center" matInput [matDatepicker]="endPicker"
+        <mat-label>{{ "Tasks.EndDate" | translate }}</mat-label>
+        <input placeholder="2025-01-01" style="color:black;text-align: center" matInput [matDatepicker]="endPicker"
                formControlName="endDate"
                [readonly]="isDisabled(false)"/>
         <mat-datepicker-toggle matSuffix [for]="endPicker">
@@ -94,7 +94,7 @@
 
       <mat-form-field appearance="outline">
         <mat-label>{{ "Tasks.Priority" | translate }}</mat-label>
-        <input style="color:black;text-align: center" matInput formControlName="priority"
+        <input type="number" style="color:black;text-align: center" matInput formControlName="priority"
                [readonly]="isDisabled(false)"/>
         <mat-error *ngIf="taskForm.get('priority')?.hasError('required') && taskForm.get('priority')?.touched">
           {{ "Tasks.PriorityRequired" | translate }}.

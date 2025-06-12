@@ -16,7 +16,7 @@ import {MatButton} from '@angular/material/button';
 import {AudioService} from '../../../services/Audio-service/audio.service';
 import {Task, TaskRequest} from '../../../models/TaskDto';
 import {MatIcon} from '@angular/material/icon';
-import {MatNativeDateModule} from '@angular/material/core';
+import {MAT_DATE_LOCALE, MatNativeDateModule} from '@angular/material/core';
 import {TaskStatusEnum} from '../../../Enums/TaskStatusEnum';
 import {ToastrService} from 'ngx-toastr';
 import {TaskEndpointsService} from '../../../endpoints/task-endpoints/task-endpoints.service';
@@ -50,6 +50,9 @@ import {Worker, WorkerService} from '../../../endpoints/worker-endpoint/worker-e
     MatNativeDateModule,
     MatError,
     TranslatePipe
+  ],
+  providers: [
+    {provide: MAT_DATE_LOCALE, useValue: 'bs-BA'}
   ],
   styleUrl: './task-description-dialog.component.css'
 })

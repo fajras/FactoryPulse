@@ -1,7 +1,6 @@
-
 <!-- app.component.html -->
-<div [class.dark-mode]="themeService.isDarkMode()">
-  <router-outlet></router-outlet>
+<div [@routeAnimations]="prepareRoute(outlet)" [class.dark-mode]="themeService.isDarkMode()">
+  <router-outlet #outlet="outlet"></router-outlet>
 </div>
 
 <!--  <app-register-user></app-register-user>-->
