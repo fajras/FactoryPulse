@@ -35,7 +35,6 @@ export class WorkerTasksComponent implements OnInit {
   selectedSuggestionIndex: number = -1;
   taskFilterOption: TaskFilterEnum = TaskFilterEnum["No Filter"];
   filters = Object.keys(TaskFilterEnum).filter(key => isNaN(Number(key)));
-  isEditActive: boolean = false;
   currentPage: number = 1;
   pages: number = 0;
   selectedTaskStatus: TaskStatusEnum = TaskStatusEnum["No Status"];
@@ -180,6 +179,7 @@ export class WorkerTasksComponent implements OnInit {
         Task: task,
         isEditMode: isEditMode,
         isCreateMode: isCreateMode,
+        isWorker: true,
         darkMode: this.isDarkMode,
       },
     });
@@ -220,9 +220,6 @@ export class WorkerTasksComponent implements OnInit {
     });
   }
 
-  changeLanguage(lang: string) {
-    this.languageService.changeLanguage(lang);
-  }
 
   readonly dialogDescription: MatDialog = inject(MatDialog);
   readonly dialogDelete: MatDialog = inject(MatDialog);

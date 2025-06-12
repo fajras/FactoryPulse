@@ -16,7 +16,7 @@ import {MatButton} from '@angular/material/button';
 import {AudioService} from '../../../services/Audio-service/audio.service';
 import {Task, TaskRequest} from '../../../models/TaskDto';
 import {MatIcon} from '@angular/material/icon';
-import {MatNativeDateModule} from '@angular/material/core';
+import {MAT_DATE_LOCALE, MatNativeDateModule} from '@angular/material/core';
 import {TaskStatusEnum} from '../../../Enums/TaskStatusEnum';
 import {ToastrService} from 'ngx-toastr';
 import {TaskEndpointsService} from '../../../endpoints/task-endpoints/task-endpoints.service';
@@ -51,6 +51,9 @@ import {Worker, WorkerService} from '../../../endpoints/worker-endpoint/worker-e
     MatError,
     TranslatePipe
   ],
+  providers: [
+    {provide: MAT_DATE_LOCALE, useValue: 'bs-BA'}
+  ],
   styleUrl: './task-description-dialog.component.css'
 })
 export class TaskDescriptionDialogComponent implements OnInit {
@@ -58,6 +61,7 @@ export class TaskDescriptionDialogComponent implements OnInit {
   isEditMode = false;
   isCreateMode = false;
   Workers: Worker[] = [];
+  isWorker: boolean = false;
 
   statuses: string[] = Object.keys(TaskStatusEnum).filter(key => isNaN(Number(key)));
 
@@ -70,8 +74,9 @@ export class TaskDescriptionDialogComponent implements OnInit {
     private WorkerService: WorkerService,
     @Inject(MAT_DIALOG_DATA) public data: {
       Task?: Task,
-      isEditMode: boolean
-      isCreateMode: boolean
+      isEditMode: boolean,
+      isCreateMode: boolean,
+      isWorker: boolean,
       darkMode: boolean,
     }
   ) {
@@ -94,6 +99,7 @@ export class TaskDescriptionDialogComponent implements OnInit {
 
     this.isEditMode = this.data.isEditMode;
     this.isCreateMode = this.data.isCreateMode;
+    this.isWorker = this.data.isWorker;
   }
 
   private populateFormFromTask(task: Task | undefined): void {
@@ -144,16 +150,14 @@ export class TaskDescriptionDialogComponent implements OnInit {
       if (this.isCreateMode)
         this.taskService.createTask(newTask).subscribe({
           next: () => {
-            this.toastr.success('Task updated !', "SUCCESS:");
-            this.audioService.playNotificationAudio();
-            this.dialogRef.close('Edit');
+            this.dialogRef.close('Create');
           }
         });
       if (this.isEditMode)
         if (this.data.Task != null)
           this.taskService.updateTask(this.data.Task?.taskID, newTask).subscribe({
             next: () => {
-              this.dialogRef.close('Create');
+              this.dialogRef.close('Edit');
             }
           })
     } else {
@@ -163,14 +167,11 @@ export class TaskDescriptionDialogComponent implements OnInit {
     }
   }
 
-  onSave(): void {
-    if (this.taskForm.valid) {
-      this.dialogRef.close(this.taskForm.value);
-    }
-  }
-
-  onCancel(): void {
-    this.dialogRef.close();
+  isDisabled(isExceptionField: boolean): boolean {
+    return (
+      (this.isWorker && (!this.isEditMode || !isExceptionField)) ||
+      (!this.isCreateMode && !this.isEditMode)
+    );
   }
 
 }

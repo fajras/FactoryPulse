@@ -20,7 +20,7 @@
 }
 
 .nav-item.active {
-  color: #A10000;
+  color: #f8caca;
   background-color: rgba(0, 0, 0, 0.1);
   border-radius: 5px;
   font-weight: bold;

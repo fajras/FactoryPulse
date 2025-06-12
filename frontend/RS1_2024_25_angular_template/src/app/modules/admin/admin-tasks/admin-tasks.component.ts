@@ -178,6 +178,7 @@ export class AdminTasksComponent implements OnInit {
         Task: task,
         isEditMode: isEditMode,
         isCreateMode: isCreateMode,
+        isWorker: false,
         darkMode: this.isDarkMode,
       },
     });

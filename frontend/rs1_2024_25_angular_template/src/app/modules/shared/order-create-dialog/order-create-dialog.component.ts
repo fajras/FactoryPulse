@@ -114,10 +114,12 @@ export class OrderCreateDialogComponent implements OnInit {
       next: data => this.Products = data
     });
 
-    const request: MyPagedRequest = {pageNumber: 1, pageSize: 999};
-    this.cooperatorService.getCooperators(request).subscribe({
-      next: data => this.Cooperators = data.dataItems
-    });
+    if (this.data.Role == 'Admin') {
+      const request: MyPagedRequest = {pageNumber: 1, pageSize: 999};
+      this.cooperatorService.getCooperators(request).subscribe({
+        next: data => this.Cooperators = data.dataItems
+      });
+    }
 
     this.orderForm = this.fb.group({
       orderDate: [new Date(), Validators.required],
