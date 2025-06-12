@@ -1,20 +1,59 @@
-# Introduction 
-TODO: Give a short introduction of your project. Let this section explain the objectives or the motivation behind this project. 
+# 🏭 FactoryPulse – Smart Industrial Workflow Management
 
-# Getting Started
-TODO: Guide users through getting your code up and running on their own system. In this section you can talk about:
-1.	Installation process
-2.	Software dependencies
-3.	Latest releases
-4.	API references
+**FactoryPulse** is a web-based system for optimizing industrial operations through intuitive task management, role-based dashboards, document storage, and real-time notifications.
 
-# Build and Test
-TODO: Describe and show how to build your code and run the tests. 
+## 📌 Project Overview
 
-# Contribute
-TODO: Explain how other users and developers can contribute to make your code better. 
+FactoryPulse is designed with industrial production needs in mind. It provides tailored interfaces for:
+- **Admins**: Full control over orders, suppliers, workers, dashboards, and documents.
+- **Workers**: Simple task views and tablet-friendly interfaces for shop floor usage.
+- **Cooperators & Suppliers**: Access to relevant orders and delivery tracking.
+- **Clients**: Easy order submission and tracking.
 
-If you want to learn more about creating good readme files then refer the following [guidelines](https://docs.microsoft.com/en-us/azure/devops/repos/git/create-a-readme?view=azure-devops). You can also seek inspiration from the below readme files:
-- [ASP.NET Core](https://github.com/aspnet/Home)
-- [Visual Studio Code](https://github.com/Microsoft/vscode)
-- [Chakra Core](https://github.com/Microsoft/ChakraCore)
+The system supports real-time Firebase notifications and secure document uploads, and follows principles of **functional minimalism**, **role-based access**, and **error prevention**.
+
+---
+
+## 🛠️ Development Setup
+
+### 🔐 SSL Certificate for Firebase Push Notifications
+
+> Required for Firebase messaging in development (especially on localhost)
+
+To enable **push notifications** via Firebase on your local frontend, follow these steps to install the SSL certificate:
+
+1. Navigate to the `frontend/ssl/` folder.
+2. Double-click the certificate file (`server` or similar).
+3. Follow the OS certificate wizard:
+   - Choose `Install certificate`.
+   - Select **Local Machine** (or **Current User** if permissions are restricted).
+   - Browse to and select **Trusted Root Certification Authorities**.
+   - Complete the installation wizard by clicking **Finish**.
+4. You should see a success popup.
+5. Restart your browser and run the frontend again.
+
+This step is **mandatory** to allow Firebase push notifications on localhost.
+
+---
+
+## 🚀 Getting Started
+
+### 🔧 Prerequisites
+
+- Node.js (v18+)
+- Angular CLI
+- .NET SDK (for backend)
+- SQL Server or Azure Cloud
+- Firebase Project (for cloud messaging)
+- Docker (optional, for containerized deployment)
+
+### 📦 Installation
+
+```bash
+# Frontend setup
+cd frontend
+npm install
+
+# Backend setup
+cd ../backend
+dotnet restore
