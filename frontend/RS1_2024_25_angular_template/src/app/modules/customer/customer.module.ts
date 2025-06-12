@@ -8,9 +8,10 @@ import { AdminModule } from '../admin/admin.module';
 import { MatCheckbox } from '@angular/material/checkbox';
 import { TranslatePipe } from '@ngx-translate/core';
 import { SideNavCustomerComponent } from './side-nav-customer/side-nav-customer.component';
+import { CustomerProductsComponent } from './customer-product-list/customer-products/customer-products.component';
 
 @NgModule({
-  declarations: [CustomerOrderListComponent, SideNavCustomerComponent],
+  declarations: [CustomerOrderListComponent, SideNavCustomerComponent, CustomerProductsComponent],
   imports: [
     CommonModule,
     CustomerRoutingModule,

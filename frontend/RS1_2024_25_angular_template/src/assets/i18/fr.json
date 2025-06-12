@@ -16,7 +16,7 @@
     "Storage": "Stockage",
     "Documents": "Documents",
     "Facility": "Installation",
-    "Products": "Produits"
+    "Product": "Produits"
   },
   "Dashboard": {
     "CustomerCount": "Nombre de clients",

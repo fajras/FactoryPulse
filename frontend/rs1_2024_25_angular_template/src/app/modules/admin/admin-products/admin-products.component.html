@@ -175,7 +175,7 @@
               <button
                 class="btn btn-delete ms-2"
                 [ngClass]="{ 'dark-mode': isDarkMode }"
-                (click)="deleteProduct(product.productID)">
+                (click)=" audioService.playClickAudio();openDialogDelete(product)">
                 {{ 'AdminProducts.Delete' | translate }}
               </button>
             </td>

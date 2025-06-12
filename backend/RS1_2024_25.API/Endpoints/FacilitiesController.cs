@@ -23,7 +23,7 @@ namespace RS1_2024_25.API.Controllers
         }
 
         [HttpGet]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin,Customer")]
         public async Task<ActionResult<IEnumerable<FacilityDto>>> GetAll([FromQuery] MyPagedRequest request, CancellationToken cancellationToken = default)
         {
             var query = _repository.GetAllAsync()

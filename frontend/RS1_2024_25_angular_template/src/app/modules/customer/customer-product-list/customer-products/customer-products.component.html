@@ -1,0 +1,161 @@
+<div class="landing-container">
+  <!-- Sidebar -->
+  <aside class="side-nav">
+    <img class="logo" src="/assets/img/loogooo-removebg-preview.png" alt="Logo">
+    <app-side-nav-customer></app-side-nav-customer>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-container">
+    <!-- User Actions -->
+    <div class="user-actions">
+      <span class="user-email">{{ user?.email }}</span>
+      <button class="btn btn-primary logout-btn ms-3" (click)="onLogout()">{{ 'AdminProducts.Logout' | translate }}
+      </button>
+    </div>
+
+    <!-- Main Section -->
+    <main class="main">
+      <button type="button" (click)="goBack()" class="btn-back">
+        <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="currentColor" class="bi bi-tools"
+             viewBox="0 0 16 16">
+          <path
+            d="M1 0 0 1l2.2 3.081a1 1 0 0 0 .815.419h.07a1 1 0 0 1 .708.293l2.675 2.675-2.617 2.654A3.003 3.003 0 0 0 0 13a3 3 0 1 0 5.878-.851l2.654-2.617.968.968-.305.914a1 1 0 0 0 .242 1.023l3.27 3.27a.997.997 0 0 0 1.414 0l1.586-1.586a.997.997 0 0 0 0-1.414l-3.27-3.27a1 1 0 0 0-1.023-.242L10.5 9.5l-.96-.96 2.68-2.643A3.005 3.005 0 0 0 16 3q0-.405-.102-.777l-2.14 2.141L12 4l-.364-1.757L13.777.102a3 3 0 0 0-3.675 3.68L7.462 6.46 4.793 3.793a1 1 0 0 1-.293-.707v-.071a1 1 0 0 0-.419-.814zm9.646 10.646a.5.5 0 0 1 .708 0l2.914 2.915a.5.5 0 0 1-.707.707l-2.915-2.914a.5.5 0 0 1 0-.708M3 11l.471.242.529.026.287.445.445.287.026.529L5 13l-.242.471-.026.529-.445.287-.287.445-.529.026L3 15l-.471-.242L2 14.732l-.287-.445L1.268 14l-.026-.529L1 13l.242-.471.026-.529.445-.287.287-.445.529-.026z"/>
+        </svg>
+      </button>
+
+      <!-- Search Bar -->
+      <div class="search-bar">
+        <div class="search-container">
+          <input
+            #searchInput
+            type="text"
+            placeholder="{{'AdminProducts.SearchPlaceholder' | translate }}"
+            [(ngModel)]="searchQuery"
+            (input)="fillProducts()"
+            class="search-input"
+          />
+          <ul class="suggestions" *ngIf="suggestedProducts.length > 0">
+            <li
+              *ngFor="let suggestion of suggestedProducts; let i = index"
+              [class.active]="i === selectedSuggestionIndex"
+              (click)="applySuggestion(suggestion)">
+              {{ suggestion }}
+            </li>
+          </ul>
+        </div>
+      </div>
+
+
+      <!-- Table -->
+      <table class="table table-striped" [ngClass]="{ 'dark-mode': isDarkMode }">
+        <thead>
+        <tr style="background-color: #600808; color: #ffffff;">
+          <th>#</th>
+          <th>{{ 'AdminProducts.ProductName' | translate }}</th>
+          <th>{{ 'AdminProducts.MaterialName' | translate }}</th>
+          <th>{{ 'AdminProducts.UnitPrice' | translate }}</th>
+          <th>{{ 'AdminProducts.Process' | translate }}</th>
+          <th>{{ 'AdminProducts.Category' | translate }}</th>
+          <th>{{ 'AdminProducts.FacilityName' | translate }}</th>
+          <th>{{ 'AdminProducts.MachineName' | translate }}</th>
+          <th>
+            <div class="combo-container">
+              {{ 'Common.Page' | translate }}
+              <select id="PageSelect" [(ngModel)]="currentPage" style="width: 50px;"
+                      (change)="loadProducts(currentPage)">
+                <option value="{{i+1}}" *ngFor="let item of [].constructor(pages); let i = index">{{ i + 1 }}</option>
+              </select>
+            </div>
+          </th>
+
+          <th>
+            <i
+              class="bi bi-lightbulb-fill toggle-theme" style="margin-left: 50px"
+              [ngClass]="{ 'dark-icon': isDarkMode, 'light-icon': !isDarkMode }"
+              (click)="themeService.toggleTheme()"></i>
+          </th>
+        </tr>
+        </thead>
+        <tbody>
+        <ng-container *ngFor="let product of filterProducts; let i = index">
+          <!-- Product Row -->
+          <tr>
+            <td>{{ i + 1 }}</td>
+            <td>
+              <input
+                [(ngModel)]="product.productName"
+                class="form-control-worker"
+                [ngClass]="{ 'dark-mode': isDarkMode }"
+                readonly
+              />
+            </td>
+            <td>
+              <select
+                [(ngModel)]="product.materialName"
+                class="form-control-worker"
+                [ngClass]="{ 'dark-mode': isDarkMode }" disabled
+              >
+                <option *ngFor="let material of materials" [value]="material.materialName">{{ material.materialName }}
+                </option>
+              </select>
+            </td>
+            <td>
+              <input
+                [(ngModel)]="product.unitPrice"
+                type="number"
+                min="1"
+                max="999999"
+                class="form-control-worker"
+                [ngClass]="{ 'dark-mode': isDarkMode }"
+                readonly
+              />
+            </td>
+            <td>
+              <input
+                [(ngModel)]="product.process"
+                class="form-control-worker"
+                [ngClass]="{ 'dark-mode': isDarkMode }"
+                readonly
+              />
+            </td>
+            <td>
+              <input
+                [(ngModel)]="product.category"
+                class="form-control-worker"
+                [ngClass]="{ 'dark-mode': isDarkMode }"
+                readonly
+              />
+            </td>
+            <td>
+              <select [(ngModel)]="product.facilityID"
+                      class="form-control-worker"
+                      [ngClass]="{ 'dark-mode': isDarkMode }"
+                      disabled>
+                <option *ngFor="let facility of facilites" [value]="facility.facilityID">
+                  {{ facility.facilityName }}
+                </option>
+              </select>
+            </td>
+            <td>
+              <input [(ngModel)]="product.machineName"
+                     class="form-control-worker"
+                     [ngClass]="{ 'dark-mode': isDarkMode }" disabled/>
+            </td>
+            <td>
+              <button
+                class="btn btn-delete ms-2"
+                [ngClass]="{ 'dark-mode': isDarkMode }"
+                (click)="loadImages(product.productID);openDialog(this.productImages,product.productName,product.productDescription,isDarkMode);audioService.playClickAudio()">
+                {{ 'AdminProducts.View' | translate }}
+              </button>
+            </td>
+            <td>
+            </td>
+          </tr>
+        </ng-container>
+        </tbody>
+      </table>
+    </main>
+  </div>
+</div>

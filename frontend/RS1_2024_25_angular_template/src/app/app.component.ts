@@ -9,7 +9,7 @@ import {TranslateService} from '@ngx-translate/core';
 import {HttpClient} from '@angular/common/http';
 import {AudioService} from './services/Audio-service/audio.service';
 import {MyConfig} from './my-config';
-import {slideInAnimation} from '../assets/Animations/route-animations';
+import {epicRouteAnimation} from '../assets/Animations/route-animations';
 import {RouterOutlet} from '@angular/router';
 
 @Component({
@@ -17,7 +17,7 @@ import {RouterOutlet} from '@angular/router';
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
   standalone: false,
-  animations: [slideInAnimation],
+  animations: [epicRouteAnimation],
 })
 export class AppComponent implements OnInit {
   title = 'FactoryPulse';

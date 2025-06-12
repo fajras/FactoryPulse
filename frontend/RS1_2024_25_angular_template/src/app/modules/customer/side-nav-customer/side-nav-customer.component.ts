@@ -1,6 +1,6 @@
-import { Component, HostListener } from '@angular/core';
-import { Router } from '@angular/router';
-import { LanguageService } from '../../../services/language.service';
+import {Component, HostListener} from '@angular/core';
+import {Router} from '@angular/router';
+import {LanguageService} from '../../../services/language.service';
 
 @Component({
   selector: 'app-side-nav-customer',
@@ -12,14 +12,17 @@ export class SideNavCustomerComponent {
   constructor(
     private router: Router,
     public languageService: LanguageService
-  ) {}
+  ) {
+  }
 
   goToPage(pageNumber: number): void {
     switch (pageNumber) {
       case 1:
         this.router.navigateByUrl('/customer/customer-order-list');
         break;
-
+      case 2:
+        this.router.navigateByUrl('/customer/customer-product-list');
+        break;
       default:
         break;
     }

@@ -22,6 +22,7 @@ import {
 } from '../../shared/product-description-dialog/product-description-dialog.component';
 import {ProductImages} from '../../../models/productImagesDto';
 import {StorageEndpointService} from '../../../endpoints/storage-endpoints/storage-endpoint.service';
+import {DeleteDialogComponent} from '../../shared/delete-dialog/delete-dialog.component';
 
 
 @Component({
@@ -184,24 +185,32 @@ export class AdminProductsComponent implements OnInit {
     }
   }
 
-
-  deleteProduct(productID: number): void {
-    this.audioService.playClickAudio();
-    this.productService.deleteProduct(productID).subscribe({
-      next: (data: boolean) => {
-        this.products = this.products.filter(s => s.productID !== productID);
-        this.filterProducts = this.filterProducts.filter(s => s.productID !== productID);
-        this.audioService.playNotificationAudio();
-        this.toastr.success('Product deleted successfully.', 'Success');
-        this.productClicked = false;
-      },
-      error: (err) => {
-        this.audioService.playNotificationAudio();
-        this.toastr.error('Failed to delete product.', 'Error');
+  openDialogDelete(product: Product): void {
+    const dialogRef = this.dialog.open(DeleteDialogComponent, {
+      width: '600px',
+      data: {
+        Title: product.productName,
+        Description: 'Are you sure that you want to delete this product?',
+        darkMode: this.isDarkMode
       },
     });
-  }
 
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.productService.deleteProduct(product.productID).subscribe({
+          next: (resault: boolean) => {
+            this.toastr.success(`Product (${product.productName}) deleted!`, 'SUCCESS');
+            this.audioService.playNotificationAudio();
+            this.loadProducts(this.currentPage);
+          },
+          error: (err) => {
+            this.toastr.error(err.message, "ERROR:");
+            this.audioService.playErrorAudio();
+          }
+        });
+      }
+    });
+  }
 
   updateProduct(product: Product): void {
     this.productService.updateProduct(product.productID, product)
@@ -319,4 +328,5 @@ export class AdminProductsComponent implements OnInit {
     });
   }
 
+  readonly dialogDelete = inject(MatDialog);
 }

@@ -1,4 +1,4 @@
-import {Component, HostListener, OnInit} from '@angular/core';
+import {Component, HostListener, inject, OnInit} from '@angular/core';
 import {Router} from '@angular/router';
 import {DocumentService} from '../../../endpoints/document-endpoints/document.service';
 import {DocumentDto} from '../../../models/documentDto';
@@ -13,6 +13,8 @@ import {MyConfig} from '../../../my-config';
 import {AudioService} from '../../../services/Audio-service/audio.service';
 import {SnackBarService} from '../../../services/SnackBar-service/snack-bar.service';
 import {Base64HandlerService} from '../../../services/Base64Handler-service/base64-handler.service';
+import {DeleteDialogComponent} from '../../shared/delete-dialog/delete-dialog.component';
+import {MatDialog} from '@angular/material/dialog';
 
 @Component({
   selector: 'app-document-management',
@@ -64,7 +66,7 @@ export class DocumentManagementComponent implements OnInit {
               private authService: AuthService,
               private toastr: ToastrService,
               private http: HttpClient,
-              private audioService: AudioService,
+              public audioService: AudioService,
               private snackBarService: SnackBarService,
               private base64HandlerService: Base64HandlerService) {
   }
@@ -434,24 +436,31 @@ export class DocumentManagementComponent implements OnInit {
 
   }
 
-  DeleteDocument(documentname: string) {
-    this.audioService.playClickAudio();
-    let document: DocumentDto[] = this.documents.filter((document: DocumentDto) =>
-      document.documentName.toLowerCase().includes(documentname.toLowerCase()));
+  openDialogDelete(document: DocumentDto): void {
+    const dialogRef = this.dialog.open(DeleteDialogComponent, {
+      width: '600px',
+      data: {
+        Title: document.documentName,
+        Description: 'Are you sure that you want to delete this document?',
+        darkMode: this.isDarkMode
+      },
+    });
 
-    this.documentService.deleteDocument(document[0].id).subscribe(
-      {
-        next: (response: DocumentDto) => {
-          this.toastr.success('Document deleted successfully - ' + response.documentName, 'SUCCESS');
-          this.audioService.playNotificationAudio();
-          this.GetDocuments();
-        },
-        error: (err) => {
-          this.toastr.error('Error while deleting a document - ' + err, 'ERROR')
-          this.audioService.playErrorAudio()
-        }
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.documentService.deleteDocument(document.id).subscribe({
+          next: (resault: DocumentDto) => {
+            this.toastr.success(`Document (${document.documentName}) deleted!`, 'SUCCESS');
+            this.audioService.playNotificationAudio();
+            this.GetDocuments();
+          },
+          error: (err) => {
+            this.toastr.error(err.message, "ERROR:");
+            this.audioService.playErrorAudio();
+          }
+        });
       }
-    )
+    });
   }
 
   @HostListener('keydown', ['$event'])
@@ -522,4 +531,5 @@ export class DocumentManagementComponent implements OnInit {
     return bytes.toString(CryptoJS.enc.Base64);
   }
 
+  readonly dialog = inject(MatDialog);
 }
