@@ -37,8 +37,9 @@ export class SideNavSupplierComponent {
   }
 
   isActive(route: string): boolean {
-    return this.router.url === route;
+    return this.router.url.includes(route);
   }
+
   changeLanguage(lang: string) {
     this.languageService.changeLanguage(lang);
   }
