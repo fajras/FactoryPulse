@@ -171,6 +171,7 @@ namespace FIT_Api_Example.Endpoints
                 product.Category = request.Category;
                 product.MachineID = request.MachineID;
                 product.ProductName = request.ProductName;
+                product.MaterialID = request.MaterialID;
 
                 if (request.ProductImages.Count() > 0)
                 {

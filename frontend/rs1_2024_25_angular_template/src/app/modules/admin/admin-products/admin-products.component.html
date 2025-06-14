@@ -103,7 +103,7 @@
                 [ngClass]="{ 'dark-mode': isDarkMode }"
                 (change)="updateProduct(product)"
               >
-                <option *ngFor="let material of materials" [value]="material.materialName">{{ material.materialName }}
+                <option *ngFor="let material of materials" [value]="material.materialID">{{ material.materialName }}
                 </option>
               </select>
             </td>
