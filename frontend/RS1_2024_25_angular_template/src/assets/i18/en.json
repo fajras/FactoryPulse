@@ -223,7 +223,9 @@
     "Delete": "Delete",
     "ProductDescription": "Product Description",
     "CloseDescription": "Close Description",
-    "View": "View"
+    "View": "View",
+    "Edit": "Edit",
+    "SaveChanges": "Save Changes"
   },
   "AdminProductsAdd": {
     "AddProduct": "Add Product",

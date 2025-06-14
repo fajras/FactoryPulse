@@ -223,7 +223,9 @@
     "Delete": "Löschen",
     "ProductDescription": "Produktbeschreibung",
     "CloseDescription": "Beschreibung schließen",
-    "View": "Ansicht"
+    "View": "Ansicht",
+    "Edit": "Bearbeiten",
+    "SaveChanges": "Änderungen speichern"
   },
   "AdminProductsAdd": {
     "AddProduct": "Produkt hinzufügen",

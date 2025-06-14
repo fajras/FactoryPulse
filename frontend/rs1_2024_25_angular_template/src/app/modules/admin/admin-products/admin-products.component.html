@@ -167,7 +167,7 @@
               <button
                 class="btn btn-delete ms-2"
                 [ngClass]="{ 'dark-mode': isDarkMode }"
-                (click)="loadImages(product.productID);openDialog(this.productImages,product.productName,product.productDescription,isDarkMode);audioService.playClickAudio()">
+                (click)="loadImages(product.productID);openDialog(this.productImages,product.productName,product.productDescription,isDarkMode,product);audioService.playClickAudio()">
                 {{ 'AdminProducts.View' | translate }}
               </button>
             </td>

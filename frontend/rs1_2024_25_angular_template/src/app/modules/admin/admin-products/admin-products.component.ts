@@ -318,13 +318,24 @@ export class AdminProductsComponent implements OnInit {
     });
   }
 
-  openDialog(productImages: ProductImages[], productName: string, productDescription: string, darkMode: boolean) {
+  openDialog(productImages: ProductImages[], productName: string, productDescription: string, darkMode: boolean, product: Product) {
     const dialogRef = this.dialog.open(ProductDescriptionDialogComponent, {
       width: '600px',
-      data: {images: productImages, productName: productName, productDescription: productDescription, darkMode}, // Pass images as data
+      data: {
+        images: productImages,
+        productName: productName,
+        productDescription: productDescription,
+        darkMode,
+        product: product
+      }, // Pass images as data
     });
 
     dialogRef.afterClosed().subscribe(result => {
+      if (result == 'Edit') {
+        this.toastr.success('Product updated !', "SUCCESS:");
+        this.audioService.playNotificationAudio();
+      }
+      this.loadProducts(this.currentPage);
     });
   }
 

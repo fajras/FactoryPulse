@@ -210,7 +210,9 @@
     "Delete": "Obriši",
     "ProductDescription": "Opis Proizvoda",
     "CloseDescription": "Zatvori Opis",
-    "View": "Pogledaj"
+    "View": "Pogledaj",
+    "Edit": "Uredi",
+    "SaveChanges": "Spasi izmjene"
   },
   "AdminProductsAdd": {
     "AddProduct": "Dodaj Proizvod",
