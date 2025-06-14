@@ -1,0 +1,740 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<DirectedGraph DataVirtualized="True" Layout="Sugiyama" ZoomLevel="-1" xmlns="http://schemas.microsoft.com/vs/2009/dgml">
+  <Nodes>
+    <Node Id="(@1 @3 @11 @43)" Category="CodeSchema_Method" Bounds="72.1573425801595,-168.457764065565,71.6933333333333,25.96" CodeSchemaProperty_IsConstructor="True" CodeSchemaProperty_IsPublic="True" CodeSchemaProperty_IsSpecialName="True" DelayedCrossGroupLinksState="Fetched" Label="Facility" />
+    <Node Id="(@1 @3 @11 @49)" Category="CodeSchema_Property" Bounds="72.1573106263313,-112.49765932356,115.179061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="LocationID" />
+    <Node Id="(@1 @3 @11 @59)" Category="CodeSchema_Property" Bounds="173.850677866235,-168.457772571012,90.5590614540482,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Status" />
+    <Node Id="(@1 @3 @11 Member=FacilityID)" Category="CodeSchema_Property" Bounds="294.409739320284,-168.457772571012,105.749061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="FacilityID" />
+    <Node Id="(@1 @3 @11 Member=FacilityName)" Category="CodeSchema_Property" Bounds="217.336372080379,-112.497772571012,125.839061454049,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="FacilityName" />
+    <Node Id="(@1 @3 @11 Member=NumberOfOperations)" Category="CodeSchema_Property" Bounds="72.1573106263313,-2.4974593235597,173.402394787382,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="NumberOfOperations" />
+    <Node Id="(@1 @3 @11 Member=NumberOfWorkers)" Category="CodeSchema_Property" Bounds="72.157310626332,-57.4975593235599,158.309061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="NumberOfWorkers" />
+    <Node Id="(@1 @3 @13 @43)" Category="CodeSchema_Method" Bounds="-187.049993878564,-449.407085633869,81.1233333333333,25.96" CodeSchemaProperty_IsConstructor="True" CodeSchemaProperty_IsPublic="True" CodeSchemaProperty_IsSpecialName="True" DelayedCrossGroupLinksState="Fetched" Label="Location" />
+    <Node Id="(@1 @3 @13 @49)" Category="CodeSchema_Property" Bounds="-187.049988082733,-338.446844457388,115.179061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="LocationID" />
+    <Node Id="(@1 @3 @13 Member=Address)" Category="CodeSchema_Property" Bounds="-56.514259962017,-393.447056639696,100.959061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Address" />
+    <Node Id="(@1 @3 @13 Member=City)" Category="CodeSchema_Property" Bounds="-75.9266547493989,-449.406965463214,78.6590614540482,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="City" />
+    <Node Id="(@1 @3 @13 Member=Country)" Category="CodeSchema_Property" Bounds="-187.049988082733,-393.446985633869,100.535728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Country" />
+    <Node Id="(@1 @3 @13 Member=PostalCode)" Category="CodeSchema_Property" Bounds="-41.8709266286839,-338.446956639696,117.732394787382,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="PostalCode" />
+    <Node Id="(@1 @3 @13 Member=StateOrProvince)" Category="CodeSchema_Property" Bounds="-187.049988082732,-283.446744671282,143.359061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="StateOrProvince" />
+    <Node Id="(@1 @3 @15 @43)" Category="CodeSchema_Method" Bounds="32.8492567927671,114.299576073993,81.19,25.96" CodeSchemaProperty_IsConstructor="True" CodeSchemaProperty_IsPublic="True" CodeSchemaProperty_IsSpecialName="True" DelayedCrossGroupLinksState="Fetched" Label="Machine" />
+    <Node Id="(@1 @3 @15 @59)" Category="CodeSchema_Property" Bounds="144.039270776106,114.299579712756,90.5590614540482,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Status" />
+    <Node Id="(@1 @3 @15 Member=FacilityID)" Category="CodeSchema_Property" Bounds="32.8492707761063,170.259679952763,105.749061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="FacilityID" />
+    <Node Id="(@1 @3 @15 Member=MachineID)" Category="CodeSchema_Property" Bounds="168.598332230154,170.259579712756,115.245728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="MachineID" />
+    <Node Id="(@1 @3 @15 Member=MachineName)" Category="CodeSchema_Property" Bounds="191.251665563488,225.259679712757,135.335728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="MachineName" />
+    <Node Id="(@1 @3 @15 Member=MachineType)" Category="CodeSchema_Property" Bounds="32.849270776106,225.259779952764,128.402394787382,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="MachineType" />
+    <Node Id="(@1 @3 @17 @43)" Category="CodeSchema_Method" Bounds="-388.687008984308,14.8208099111311,79.32,25.96" CodeSchemaProperty_IsConstructor="True" CodeSchemaProperty_IsPublic="True" CodeSchemaProperty_IsSpecialName="True" DelayedCrossGroupLinksState="Fetched" Label="Material" />
+    <Node Id="(@1 @3 @17 @59)" Category="CodeSchema_Property" Bounds="-279.367008574337,14.8208993332586,90.5590614540482,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Status" />
+    <Node Id="(@1 @3 @17 Member=MaterialID)" Category="CodeSchema_Property" Bounds="-388.687008574337,70.7809099111311,113.375728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="MaterialID" />
+    <Node Id="(@1 @3 @17 Member=MaterialName)" Category="CodeSchema_Property" Bounds="-388.687008574337,125.781009911131,133.465728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="MaterialName" />
+    <Node Id="(@1 @3 @17 Member=QuantityAvailable)" Category="CodeSchema_Property" Bounds="-388.687008574337,180.781109911131,151.545728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="QuantityAvailable" />
+    <Node Id="(@1 @3 @17 Member=ReorderLevel)" Category="CodeSchema_Property" Bounds="-245.311280453622,70.7808493332586,127.129061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="ReorderLevel" />
+    <Node Id="(@1 @3 @17 Member=UnitOfMeasure)" Category="CodeSchema_Property" Bounds="-225.221280453622,125.780949333259,138.752394787382,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="UnitOfMeasure" />
+    <Node Id="(@1 @3 @19 @49)" Category="CodeSchema_Property" Bounds="-338.058250597836,-682.391655416603,115.179061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="LocationID" />
+    <Node Id="(@1 @3 @19 @59)" Category="CodeSchema_Property" Bounds="-241.32158393117,-793.351939670853,90.5590614540482,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Status" />
+    <Node Id="(@1 @3 @19 Member=AssignedToCooperatorId)" Category="CodeSchema_Property" Bounds="-120.772522477122,-572.391560983051,189.259061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="AssignedToCooperatorId" />
+    <Node Id="(@1 @3 @19 Member=CustomerID)" Category="CodeSchema_Property" Bounds="-192.879189143786,-682.391767233072,121.252394787382,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="CustomerID" />
+    <Node Id="(@1 @3 @19 Member=DeliveryDate)" Category="CodeSchema_Property" Bounds="-338.058250597842,-627.391555416603,125.819061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="DeliveryDate" />
+    <Node Id="(@1 @3 @19 Member=IsAssignedToCooperator)" Category="CodeSchema_Property" Bounds="-338.058250597837,-572.391367916644,187.285728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="IsAssignedToCooperator" />
+    <Node Id="(@1 @3 @19 Member=OrderDate)" Category="CodeSchema_Property" Bounds="-64.8401276897432,-737.391867233072,114.049061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="OrderDate" />
+    <Node Id="(@1 @3 @19 Member=OrderID)" Category="CodeSchema_Property" Bounds="-120.762522477122,-793.351867233072,100.792394787381,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="OrderID" />
+    <Node Id="(@1 @3 @19 Member=TotalAmount)" Category="CodeSchema_Property" Bounds="-182.239189143793,-627.391660983051,126.429061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="TotalAmount" />
+    <Node Id="(@1 @3 @21 @43)" Category="CodeSchema_Method" Bounds="-662.401514781095,-636.245526143393,102.506666666667,25.96" CodeSchemaProperty_IsConstructor="True" CodeSchemaProperty_IsPublic="True" CodeSchemaProperty_IsSpecialName="True" DelayedCrossGroupLinksState="Fetched" Label="OrderDetails" />
+    <Node Id="(@1 @3 @21 Member=OrderID)" Category="CodeSchema_Property" Bounds="-532.562214142166,-580.285426143393,100.792394787381,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="OrderID" />
+    <Node Id="(@1 @3 @21 Member=ProductID)" Category="CodeSchema_Property" Bounds="-662.401275596216,-470.285166108329,111.445728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="ProductID" />
+    <Node Id="(@1 @3 @21 Member=Quantity)" Category="CodeSchema_Property" Bounds="-662.401275596219,-525.285266108329,104.029061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Quantity" />
+    <Node Id="(@1 @3 @21 Member=UnitPrice)" Category="CodeSchema_Property" Bounds="-528.37221414217,-525.285331050666,106.075728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="UnitPrice" />
+    <Node Id="(@1 @3 @23 @43)" Category="CodeSchema_Method" Bounds="-660.420175550383,-321.140049311582,77.39,25.96" CodeSchemaProperty_IsConstructor="True" CodeSchemaProperty_IsPublic="True" CodeSchemaProperty_IsSpecialName="True" DelayedCrossGroupLinksState="Fetched" Label="Product" />
+    <Node Id="(@1 @3 @23 Member=Category)" Category="CodeSchema_Property" Bounds="-390.705394159067,-265.180087458689,106.405728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Category" />
+    <Node Id="(@1 @3 @23 Member=MachineID)" Category="CodeSchema_Property" Bounds="-375.598727492401,-210.179987458688,115.245728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="MachineID" />
+    <Node Id="(@1 @3 @23 Member=MaterialID)" Category="CodeSchema_Property" Bounds="-518.974455613116,-210.179987458688,113.375728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="MaterialID" />
+    <Node Id="(@1 @3 @23 Member=Process)" Category="CodeSchema_Property" Bounds="-553.030175550383,-321.139993733823,98.3790614540483,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Process" />
+    <Node Id="(@1 @3 @23 Member=ProductDescription)" Category="CodeSchema_Property" Bounds="-660.420183733831,-100.179649311581,160.092394787382,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="ProductDescription" />
+    <Node Id="(@1 @3 @23 Member=ProductID)" Category="CodeSchema_Property" Bounds="-660.42018373383,-210.179849311581,111.445728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="ProductID" />
+    <Node Id="(@1 @3 @23 Member=ProductName)" Category="CodeSchema_Property" Bounds="-660.42018373383,-155.179780153349,131.535728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="ProductName" />
+    <Node Id="(@1 @3 @23 Member=UnitPrice)" Category="CodeSchema_Property" Bounds="-526.781122279782,-265.180087458689,106.075728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="UnitPrice" />
+    <Node Id="(@1 @3 @25 @43)" Category="CodeSchema_Method" Bounds="-699.97189667962,32.8064379882808,110.37,25.96" CodeSchemaProperty_IsConstructor="True" CodeSchemaProperty_IsPublic="True" CodeSchemaProperty_IsSpecialName="True" DelayedCrossGroupLinksState="Fetched" Label="ProductImage" />
+    <Node Id="(@1 @3 @25 Member=Image)" Category="CodeSchema_Property" Bounds="-559.601876166506,32.8064774863942,91.4290614540482,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Image" />
+    <Node Id="(@1 @3 @25 Member=ProductID)" Category="CodeSchema_Property" Bounds="-570.132814712459,88.7665745997811,111.445728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="ProductID" />
+    <Node Id="(@1 @3 @25 Member=ProductImageID)" Category="CodeSchema_Property" Bounds="-699.971876166507,143.766674599781,144.425728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="ProductImageID" />
+    <Node Id="(@1 @3 @27 @43)" Category="CodeSchema_Method" Bounds="1003.27902256554,-449.184574584961,114.23,25.96" CodeSchemaProperty_IsConstructor="True" CodeSchemaProperty_IsPublic="True" CodeSchemaProperty_IsSpecialName="True" DelayedCrossGroupLinksState="Fetched" Label="PurchaseOrder" />
+    <Node Id="(@1 @3 @27 @59)" Category="CodeSchema_Property" Bounds="1147.50912048198,-449.184399036378,90.5590614540488,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Status" />
+    <Node Id="(@1 @3 @27 Member=ExpectedDeliveryDate)" Category="CodeSchema_Property" Bounds="1181.5648486027,-283.223984431769,173.679061454049,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="ExpectedDeliveryDate" />
+    <Node Id="(@1 @3 @27 Member=OrderDate)" Category="CodeSchema_Property" Bounds="1003.27912048198,-338.224247514193,114.049061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="OrderDate" />
+    <Node Id="(@1 @3 @27 Member=PurchaseOrderID)" Category="CodeSchema_Property" Bounds="1003.27912048198,-283.22411482461,148.285728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="PurchaseOrderID" />
+    <Node Id="(@1 @3 @27 Member=SupplierID)" Category="CodeSchema_Property" Bounds="1135.26151526937,-393.224423321734,113.589061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="SupplierID" />
+    <Node Id="(@1 @3 @29 @43)" Category="CodeSchema_Method" Bounds="1228.78838361656,-792.220386962891,150,25.96" CodeSchemaProperty_IsConstructor="True" CodeSchemaProperty_IsPublic="True" CodeSchemaProperty_IsSpecialName="True" DelayedCrossGroupLinksState="Fetched" Label="PurchaseOrderDetails" />
+    <Node Id="(@1 @3 @29 Member=MaterialName)" Category="CodeSchema_Property" Bounds="1228.78874171993,-681.260180568631,133.465728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="MaterialName" />
+    <Node Id="(@1 @3 @29 Member=OrderDetailID)" Category="CodeSchema_Property" Bounds="1364.86446976607,-736.260280568631,131.469061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="OrderDetailID" />
+    <Node Id="(@1 @3 @29 Member=PurchaseOrderID)" Category="CodeSchema_Property" Bounds="1228.78874795573,-626.260080568631,148.285728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="PurchaseOrderID" />
+    <Node Id="(@1 @3 @29 Member=Quantity)" Category="CodeSchema_Property" Bounds="1408.78874164535,-792.220280568631,104.029061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Quantity" />
+    <Node Id="(@1 @3 @29 Member=UnitPrice)" Category="CodeSchema_Property" Bounds="1228.78874164535,-736.260280568631,106.075728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="UnitPrice" />
+    <Node Id="(@1 @3 @31 @43)" Category="CodeSchema_Method" Bounds="-183.571893160201,-166.379673881253,59.04,25.96" CodeSchemaProperty_IsConstructor="True" CodeSchemaProperty_IsPublic="True" CodeSchemaProperty_IsSpecialName="True" DelayedCrossGroupLinksState="Fetched" Label="Role" />
+    <Node Id="(@1 @3 @31 Member=RoleID)" Category="CodeSchema_Property" Bounds="-94.5318951270452,-166.379614422863,93.0957281207147,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="RoleID" />
+    <Node Id="(@1 @3 @31 Member=RoleName)" Category="CodeSchema_Property" Bounds="-183.571895127046,-110.419564709059,113.185728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="RoleName" />
+    <Node Id="(@1 @3 @33 @43)" Category="CodeSchema_Method" Bounds="-606.067949589417,-807.205698424825,64.1333333333333,25.96" CodeSchemaProperty_IsConstructor="True" CodeSchemaProperty_IsPublic="True" CodeSchemaProperty_IsSpecialName="True" DelayedCrossGroupLinksState="Fetched" Label="Roles" />
+    <Node Id="(@1 @3 @33 Member=RoleID)" Category="CodeSchema_Property" Bounds="-511.934578909589,-807.205598424825,93.0957281207147,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="RoleID" />
+    <Node Id="(@1 @3 @33 Member=RoleName)" Category="CodeSchema_Property" Bounds="-606.067912242922,-751.245598424824,113.185728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="RoleName" />
+    <Node Id="(@1 @3 @35 @43)" Category="CodeSchema_Method" Bounds="762.023010541093,-96.3542408752441,79.5333333333333,25.96" CodeSchemaProperty_IsConstructor="True" CodeSchemaProperty_IsPublic="True" CodeSchemaProperty_IsSpecialName="True" DelayedCrossGroupLinksState="Fetched" Label="Supplier" />
+    <Node Id="(@1 @3 @35 @68)" Category="CodeSchema_Property" Bounds="762.023047266164,-40.3941306426884,93.8423947873816,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="UserID" />
+    <Node Id="(@1 @3 @35 Member=SupplierID)" Category="CodeSchema_Property" Bounds="885.865442053547,-40.3942356773778,113.589061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="SupplierID" />
+    <Node Id="(@1 @3 @35 Member=SupplierIdNumber)" Category="CodeSchema_Property" Bounds="762.023047266164,69.6060693573111,155.849061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="SupplierIdNumber" />
+    <Node Id="(@1 @3 @35 Member=SupplierName)" Category="CodeSchema_Property" Bounds="762.023047266165,14.6059677985913,133.679061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="SupplierName" />
+    <Node Id="(@1 @3 @37 @43)" Category="CodeSchema_Method" Bounds="153.32893624265,-797.8087048955,63.1966666666667,25.96" CodeSchemaProperty_IsConstructor="True" CodeSchemaProperty_IsPublic="True" CodeSchemaProperty_IsSpecialName="True" DelayedCrossGroupLinksState="Fetched" Label="Tasks" />
+    <Node Id="(@1 @3 @37 @59)" Category="CodeSchema_Property" Bounds="358.76133736622,-797.808769637943,90.5590614540486,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Status" />
+    <Node Id="(@1 @3 @37 Member=AssignedTo)" Category="CodeSchema_Property" Bounds="153.328947690794,-631.848404895499,118.629061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="AssignedTo" />
+    <Node Id="(@1 @3 @37 Member=EndDate)" Category="CodeSchema_Property" Bounds="153.32894198479,-686.848504895499,103.239061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="EndDate" />
+    <Node Id="(@1 @3 @37 Member=OrderID)" Category="CodeSchema_Property" Bounds="401.720398226221,-741.848717756885,100.792394787382,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="OrderID" />
+    <Node Id="(@1 @3 @37 Member=PartsNeeded)" Category="CodeSchema_Property" Bounds="153.328946220971,-576.848304895499,126.139061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="PartsNeeded" />
+    <Node Id="(@1 @3 @37 Member=PartsWasted)" Category="CodeSchema_Property" Bounds="301.958009144843,-631.848404895499,123.549061454049,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="PartsWasted" />
+    <Node Id="(@1 @3 @37 Member=Priority)" Category="CodeSchema_Property" Bounds="275.488003438839,-741.848769637944,96.2323947873815,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Priority" />
+    <Node Id="(@1 @3 @37 Member=StartDate)" Category="CodeSchema_Property" Bounds="286.568003438838,-686.848617756885,107.712394787382,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="StartDate" />
+    <Node Id="(@1 @3 @37 Member=TaskID)" Category="CodeSchema_Property" Bounds="153.32894198479,-741.8486048955,92.1590614540483,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="TaskID" />
+    <Node Id="(@1 @3 @37 Member=TaskName)" Category="CodeSchema_Property" Bounds="424.280398226221,-686.848504895499,112.249061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="TaskName" />
+    <Node Id="(@1 @3 @39 @43)" Category="CodeSchema_Method" Bounds="513.0618363444,-454.475449671229,59.7866666666666,25.96" CodeSchemaProperty_IsConstructor="True" CodeSchemaProperty_IsPublic="True" CodeSchemaProperty_IsSpecialName="True" DelayedCrossGroupLinksState="Fetched" Label="User" />
+    <Node Id="(@1 @3 @39 @49)" Category="CodeSchema_Property" Bounds="796.369961111486,-343.515254703389,115.179061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="LocationID" />
+    <Node Id="(@1 @3 @39 @59)" Category="CodeSchema_Property" Bounds="719.624232990772,-454.475354703389,90.5590614540479,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Status" />
+    <Node Id="(@1 @3 @39 @68)" Category="CodeSchema_Property" Bounds="513.061838203387,-398.515333545665,93.8423947873816,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="UserID" />
+    <Node Id="(@1 @3 @39 Member=Email)" Category="CodeSchema_Property" Bounds="602.848504870056,-454.475356617332,86.7757281207148,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Email" />
+    <Node Id="(@1 @3 @39 Member=FirstName)" Category="CodeSchema_Property" Bounds="654.12423299077,-343.515256617332,112.245728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="FirstName" />
+    <Node Id="(@1 @3 @39 Member=IdentityUserId)" Category="CodeSchema_Property" Bounds="661.880899657438,-288.515154703389,132.669061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="IdentityUserId" />
+    <Node Id="(@1 @3 @39 Member=LastName)" Category="CodeSchema_Property" Bounds="513.061838203389,-343.515233545665,111.062394787381,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="LastName" />
+    <Node Id="(@1 @3 @39 Member=PasswordHash)" Category="CodeSchema_Property" Bounds="513.061838203388,-233.515033545665,134.505728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="PasswordHash" />
+    <Node Id="(@1 @3 @39 Member=PhoneNumber)" Category="CodeSchema_Property" Bounds="677.567566324106,-233.515022106217,135.662394787382,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="PhoneNumber" />
+    <Node Id="(@1 @3 @39 Member=RoleID)" Category="CodeSchema_Property" Bounds="840.18329444482,-454.475353427427,93.0957281207147,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="RoleID" />
+    <Node Id="(@1 @3 @41 @43)" Category="CodeSchema_Method" Bounds="606.529479667826,-791.457184900721,74.3566666666667,25.96" CodeSchemaProperty_IsConstructor="True" CodeSchemaProperty_IsPublic="True" CodeSchemaProperty_IsSpecialName="True" DelayedCrossGroupLinksState="Fetched" Label="Worker" />
+    <Node Id="(@1 @3 @41 @68)" Category="CodeSchema_Property" Bounds="606.529461651573,-735.497058175094,93.8423947873816,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="UserID" />
+    <Node Id="(@1 @3 @41 Member=Position)" Category="CodeSchema_Property" Bounds="730.371856438955,-735.497079461554,100.549061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Position" />
+    <Node Id="(@1 @3 @41 Member=WorkerID)" Category="CodeSchema_Property" Bounds="606.529461651572,-680.496958175093,108.412394787382,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="WorkerID" />
+    <Node Id="(@1 @3 @5 @43)" Category="CodeSchema_Method" Bounds="904.520212888084,-794.728608240565,96.37,25.96" CodeSchemaProperty_IsConstructor="True" CodeSchemaProperty_IsPublic="True" CodeSchemaProperty_IsSpecialName="True" DelayedCrossGroupLinksState="Fetched" Label="Cooperator" />
+    <Node Id="(@1 @3 @5 @68)" Category="CodeSchema_Property" Bounds="904.520212813502,-738.768449277481,93.8423947873816,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="UserID" />
+    <Node Id="(@1 @3 @5 Member=CooperatorID)" Category="CodeSchema_Property" Bounds="1028.36260760088,-738.768449277481,130.425728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="CooperatorID" />
+    <Node Id="(@1 @3 @5 Member=CooperatorIdNumber)" Category="CodeSchema_Property" Bounds="904.520219123889,-628.768249277481,172.685728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="CooperatorIdNumber" />
+    <Node Id="(@1 @3 @5 Member=CooperatorName)" Category="CodeSchema_Property" Bounds="904.520212813504,-683.768349277481,150.515728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="CooperatorName" />
+    <Node Id="(@1 @3 @7 @43)" Category="CodeSchema_Method" Bounds="165.625665690104,-449.418464975281,87.1966666666667,25.96" CodeSchemaProperty_IsConstructor="True" CodeSchemaProperty_IsPublic="True" CodeSchemaProperty_IsSpecialName="True" DelayedCrossGroupLinksState="Fetched" Label="Customer" />
+    <Node Id="(@1 @3 @7 @68)" Category="CodeSchema_Property" Bounds="165.625728105212,-393.458272571012,93.8423947873816,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="UserID" />
+    <Node Id="(@1 @3 @7 Member=CompanyName)" Category="CodeSchema_Property" Bounds="165.625728105212,-338.458172571012,140.699061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="CompanyName" />
+    <Node Id="(@1 @3 @7 Member=CustomerID)" Category="CodeSchema_Property" Bounds="289.468122892593,-393.458322698881,121.252394787382,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="CustomerID" />
+    <Node Id="(@1 @3 @7 Member=CustomerIdNumber)" Category="CodeSchema_Property" Bounds="165.625728105211,-283.458072571012,163.512394787382,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="CustomerIdNumber" />
+    <Node Id="(@1 @3 @9 @43)" Category="CodeSchema_Method" Bounds="1123.35683459708,-142.090683441162,91.2466666666667,25.96" CodeSchemaProperty_IsConstructor="True" CodeSchemaProperty_IsPublic="True" CodeSchemaProperty_IsSpecialName="True" DelayedCrossGroupLinksState="Fetched" Label="Document" />
+    <Node Id="(@1 @3 @9 @59)" Category="CodeSchema_Property" Bounds="1123.35689765362,-86.1305636756954,90.5590614540479,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Status" />
+    <Node Id="(@1 @3 @9 @68)" Category="CodeSchema_Property" Bounds="1243.91595910767,-86.1305636756954,93.8423947873816,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="UserID" />
+    <Node Id="(@1 @3 @9 Member=Content)" Category="CodeSchema_Property" Bounds="1367.75835389505,-86.1306970396101,100.899061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Content" />
+    <Node Id="(@1 @3 @9 Member=CreatedDate)" Category="CodeSchema_Property" Bounds="1267.289292441,-31.1304636756943,124.709061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="CreatedDate" />
+    <Node Id="(@1 @3 @9 Member=DocumentName)" Category="CodeSchema_Property" Bounds="1291.81595910767,23.869636324306,145.392394787381,24.9999999999999" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="DocumentName" />
+    <Node Id="(@1 @3 @9 Member=DocumentType)" Category="CodeSchema_Property" Bounds="1123.35689765362,23.869636324306,138.459061454048,24.9999999999999" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="DocumentType" />
+    <Node Id="(@1 @3 @9 Member=ID)" Category="CodeSchema_Property" Bounds="1244.60356432029,-142.090697039611,70.0557281207148,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="ID" />
+    <Node Id="(@1 @3 @9 Member=Role)" Category="CodeSchema_Property" Bounds="1344.659292441,-142.090697039611,81.4890614540482,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Role" />
+    <Node Id="(@1 @3 @9 Member=UserName)" Category="CodeSchema_Property" Bounds="1123.35689765362,-31.1304636756952,113.932394787381,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="UserName" />
+    <Node Id="@10" Category="CodeSchema_Class" Bounds="1103.35683459708,-182.090797039611,385.300580752018,250.960533363917" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Fetched" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="10" Group="Expanded" Label="Document" UseManualLocation="True" />
+    <Node Id="@12" Category="CodeSchema_Class" Bounds="52.1573106263313,-208.457872571012,368.001490148001,250.960513247452" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Fetched" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="7" Group="Expanded" Label="Facility" UseManualLocation="True" />
+    <Node Id="@14" Category="CodeSchema_Class" Bounds="-207.049993878564,-489.407185633869,302.911462037262,250.960540962587" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Fetched" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="7" Group="Expanded" Label="Location" UseManualLocation="True" />
+    <Node Id="@16" Category="CodeSchema_Class" Bounds="12.8492567927671,74.2994797127549,333.738136891435,195.960400240007" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Fetched" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="6" Group="Expanded" Label="Machine" UseManualLocation="True" />
+    <Node Id="@18" Category="CodeSchema_Class" Bounds="-408.687008984308,-25.179290088869,342.218123318067,250.9605" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Fetched" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="7" Group="Expanded" Label="Material" UseManualLocation="True" />
+    <Node Id="@2" Category="CodeSchema_Assembly" AssemblyTimestamp="06/14/2025 20:07:56" Bounds="-759.971925612951,-927.206195199227,2348.90545697018,1237.47320963514" CodeSchemaProperty_StrongName="RS1_2024_25.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" CommonLabel="RS1_2024_25.API" DelayedChildNodesState="Incomplete" DelayedCrossGroupLinksState="Fetched" FilePath="$(88d8e34a-713a-42bb-a5cc-246fa15bd7c0.OutputPath)" Group="Expanded" Label="RS1_2024_25.API.dll" />
+    <Node Id="@20" Category="CodeSchema_Class" Bounds="-358.05832170042,-833.352039670854,461.387255464732,305.960771754209" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Fetched" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="13" Group="Expanded" Label="Order" UseManualLocation="True" />
+    <Node Id="@22" Category="CodeSchema_Class" Bounds="-682.401514781095,-676.245626143393,280.10502875964,250.960560035064" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Fetched" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="7" Group="Expanded" Label="OrderDetails" UseManualLocation="True" />
+    <Node Id="@24" Category="CodeSchema_Class" Bounds="-680.420183733831,-361.140149311582,440.067184362145,305.960600000001" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Fetched" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="12" Group="Expanded" Label="Product" UseManualLocation="True" />
+    <Node Id="@26" Category="CodeSchema_Class" Bounds="-719.97189667962,-7.19363116995123,281.284810087876,195.960405769732" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Fetched" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="5" Group="Expanded" Label="ProductImage" UseManualLocation="True" />
+    <Node Id="@28" Category="CodeSchema_Class" Bounds="983.279022565536,-489.184674584961,391.96488749121,250.960790153191" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Fetched" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="8" Group="Expanded" Label="PurchaseOrder" UseManualLocation="True" />
+    <Node Id="@30" Category="CodeSchema_Class" Bounds="1208.78838361656,-832.220486962891,340.145147678139,250.96050639426" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Fetched" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="7" Group="Expanded" Label="PurchaseOrderDetails" UseManualLocation="True" />
+    <Node Id="@32" Category="CodeSchema_Class" Bounds="-203.571895127046,-206.379773881255,222.135728120715,140.960309172194" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Fetched" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="3" Group="Expanded" Label="Role" UseManualLocation="True" />
+    <Node Id="@34" Category="CodeSchema_Class" Bounds="-626.067949589417,-847.205798424824,227.229098800543,140.9603" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Fetched" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="3" Group="Expanded" Label="Roles" UseManualLocation="True" />
+    <Node Id="@36" Category="CodeSchema_Class" Bounds="742.023010541093,-136.354339316525,277.431492966503,250.960508673836" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Fetched" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="6" Group="Expanded" Label="Supplier" UseManualLocation="True" />
+    <Node Id="@38" Category="CodeSchema_Class" Bounds="133.328936305181,-837.808869637944,423.200523437619,305.960664742445" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Fetched" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="12" Group="Expanded" Label="Tasks" UseManualLocation="True" />
+    <Node Id="@4" Category="CodeSchema_Namespace" Bounds="-739.971925612951,-887.206095199227,2308.90545697018,1177.47300963514" CodeSchemaProperty_IsPublic="True" CodeSchemaProperty_IsStatic="True" CommonLabel="RS1_2024_25.API.Data.Models.Domain" DelayedChildNodesState="Fetched" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="19" Group="Expanded" Label="RS1_2024_25.API.Data.Models.Domain" UseManualLocation="True" />
+    <Node Id="@40" Category="CodeSchema_Class" Bounds="493.0618363444,-494.475549671229,460.217186221135,305.960627565012" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Fetched" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="14" Group="Expanded" Label="User" UseManualLocation="True" />
+    <Node Id="@42" Category="CodeSchema_Class" Bounds="586.529449945701,-831.457284900721,264.391479653175,195.960426725628" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Fetched" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="5" Group="Expanded" Label="Worker" UseManualLocation="True" />
+    <Node Id="@44" Category="CodeSchema_Method" Bounds="-338.05832170042,-793.351859606279,66.7366666666667,25.96" CodeSchemaProperty_IsConstructor="True" CodeSchemaProperty_IsPublic="True" CodeSchemaProperty_IsSpecialName="True" DelayedCrossGroupLinksState="Fetched" Label="Order" />
+    <Node Id="@45" Category="CodeSchema_Property" Bounds="513.06183820339,-288.515133545665,118.819061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Cooperator" />
+    <Node Id="@46" Category="CodeSchema_Property" Bounds="-204.485855810458,-737.391867233072,109.645728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Customer" />
+    <Node Id="@47" Category="CodeSchema_Property" Bounds="768.886627778152,-398.515390490465,109.645728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Customer" />
+    <Node Id="@48" Category="CodeSchema_Property" Bounds="-338.05825059784,-737.391755416603,103.572394787382,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Location" />
+    <Node Id="@50" Category="CodeSchema_Property" Bounds="-660.420183733831,-265.179949311582,103.639061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Machine" />
+    <Node Id="@51" Category="CodeSchema_Property" Bounds="-424.651114096334,-321.139904616176,101.769061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Material" />
+    <Node Id="@52" Category="CodeSchema_Property" Bounds="-529.89460892955,-636.245355929886,89.1857281207149,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Order" />
+    <Node Id="@53" Category="CodeSchema_Property" Bounds="-41.6267943564033,-682.391760983051,124.955728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="OrderDetails" />
+    <Node Id="@54" Category="CodeSchema_Property" Bounds="1147.32818193603,-338.22421482461,124.955728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="OrderDetails" />
+    <Node Id="@55" Category="CodeSchema_Property" Bounds="-662.401275596218,-580.285374763321,99.8390614540483,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Product" />
+    <Node Id="@56" Category="CodeSchema_Property" Bounds="-699.971876166508,88.7665437580131,99.8390614540483,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Product" />
+    <Node Id="@57" Category="CodeSchema_Property" Bounds="-498.884455613115,-155.179887458688,137.912394787382,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="ProductImages" />
+    <Node Id="@58" Category="CodeSchema_Property" Bounds="1392.25446984065,-681.260180568631,136.679061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="PurchaseOrder" />
+    <Node Id="@6" Category="CodeSchema_Class" Bounds="884.520212813501,-834.728708240565,294.268122908097,250.960558963084" CodeSchemaProperty_IsPublic="True" CommonLabel="Cooperator" DelayedChildNodesState="Fetched" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="6" Group="Expanded" Icon="CodeSchema_Class" Label="Cooperator" SourceLocation="(Assembly=file:///C:/Work/FactoryPulse/backend/RS1_2024_25.API/Data/Models/Domain/Cooperator.cs StartLineNumber=5 StartCharacterOffset=17 EndLineNumber=5 EndCharacterOffset=27)" UseManualLocation="True" />
+    <Node Id="@60" Category="CodeSchema_Property" Bounds="1003.27912048198,-393.224347514193,101.982394787382,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Supplier" />
+    <Node Id="@61" Category="CodeSchema_Property" Bounds="636.90423299077,-398.515356617332,101.982394787382,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Supplier" />
+    <Node Id="@63" Category="CodeSchema_Property" Bounds="1030.89021288808,-794.728449277481,82.2357281207151,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="User" />
+    <Node Id="@64" Category="CodeSchema_Property" Bounds="282.822394771878,-449.418272571012,82.235728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="User" />
+    <Node Id="@65" Category="CodeSchema_Property" Bounds="871.556380599498,-96.3542341186587,82.2357281207148,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="User" />
+    <Node Id="@66" Category="CodeSchema_Property" Bounds="246.525609245505,-797.808769637944,82.2357281207148,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="User" />
+    <Node Id="@67" Category="CodeSchema_Property" Bounds="710.886146334493,-791.457079461554,82.2357281207155,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="User" />
+    <Node Id="@8" Category="CodeSchema_Class" Bounds="145.625665690104,-489.418564975281,285.094851989871,250.960592404269" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Fetched" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="6" Group="Expanded" Label="Customer" UseManualLocation="True" />
+  </Nodes>
+  <Links>
+    <Link Source="@10" Target="(@1 @3 @9 @43)" Category="Contains" FetchingParent="@10" />
+    <Link Source="@10" Target="(@1 @3 @9 @59)" Category="Contains" FetchingParent="@10" />
+    <Link Source="@10" Target="(@1 @3 @9 @68)" Category="Contains" FetchingParent="@10" />
+    <Link Source="@10" Target="(@1 @3 @9 Member=Content)" Category="Contains" FetchingParent="@10" />
+    <Link Source="@10" Target="(@1 @3 @9 Member=CreatedDate)" Category="Contains" FetchingParent="@10" />
+    <Link Source="@10" Target="(@1 @3 @9 Member=DocumentName)" Category="Contains" FetchingParent="@10" />
+    <Link Source="@10" Target="(@1 @3 @9 Member=DocumentType)" Category="Contains" FetchingParent="@10" />
+    <Link Source="@10" Target="(@1 @3 @9 Member=ID)" Category="Contains" FetchingParent="@10" />
+    <Link Source="@10" Target="(@1 @3 @9 Member=Role)" Category="Contains" FetchingParent="@10" />
+    <Link Source="@10" Target="(@1 @3 @9 Member=UserName)" Category="Contains" FetchingParent="@10" />
+    <Link Source="@12" Target="(@1 @3 @11 @43)" Category="Contains" FetchingParent="@12" />
+    <Link Source="@12" Target="(@1 @3 @11 @49)" Category="Contains" FetchingParent="@12" />
+    <Link Source="@12" Target="(@1 @3 @11 @59)" Category="Contains" FetchingParent="@12" />
+    <Link Source="@12" Target="(@1 @3 @11 Member=FacilityID)" Category="Contains" FetchingParent="@12" />
+    <Link Source="@12" Target="(@1 @3 @11 Member=FacilityName)" Category="Contains" FetchingParent="@12" />
+    <Link Source="@12" Target="(@1 @3 @11 Member=NumberOfOperations)" Category="Contains" FetchingParent="@12" />
+    <Link Source="@12" Target="(@1 @3 @11 Member=NumberOfWorkers)" Category="Contains" FetchingParent="@12" />
+    <Link Source="@14" Target="(@1 @3 @13 @43)" Category="Contains" FetchingParent="@14" />
+    <Link Source="@14" Target="(@1 @3 @13 @49)" Category="Contains" FetchingParent="@14" />
+    <Link Source="@14" Target="(@1 @3 @13 Member=Address)" Category="Contains" FetchingParent="@14" />
+    <Link Source="@14" Target="(@1 @3 @13 Member=City)" Category="Contains" FetchingParent="@14" />
+    <Link Source="@14" Target="(@1 @3 @13 Member=Country)" Category="Contains" FetchingParent="@14" />
+    <Link Source="@14" Target="(@1 @3 @13 Member=PostalCode)" Category="Contains" FetchingParent="@14" />
+    <Link Source="@14" Target="(@1 @3 @13 Member=StateOrProvince)" Category="Contains" FetchingParent="@14" />
+    <Link Source="@16" Target="(@1 @3 @15 @43)" Category="Contains" FetchingParent="@16" />
+    <Link Source="@16" Target="(@1 @3 @15 @59)" Category="Contains" FetchingParent="@16" />
+    <Link Source="@16" Target="(@1 @3 @15 Member=FacilityID)" Category="Contains" FetchingParent="@16" />
+    <Link Source="@16" Target="(@1 @3 @15 Member=MachineID)" Category="Contains" FetchingParent="@16" />
+    <Link Source="@16" Target="(@1 @3 @15 Member=MachineName)" Category="Contains" FetchingParent="@16" />
+    <Link Source="@16" Target="(@1 @3 @15 Member=MachineType)" Category="Contains" FetchingParent="@16" />
+    <Link Source="@18" Target="(@1 @3 @17 @43)" Category="Contains" FetchingParent="@18" />
+    <Link Source="@18" Target="(@1 @3 @17 @59)" Category="Contains" FetchingParent="@18" />
+    <Link Source="@18" Target="(@1 @3 @17 Member=MaterialID)" Category="Contains" FetchingParent="@18" />
+    <Link Source="@18" Target="(@1 @3 @17 Member=MaterialName)" Category="Contains" FetchingParent="@18" />
+    <Link Source="@18" Target="(@1 @3 @17 Member=QuantityAvailable)" Category="Contains" FetchingParent="@18" />
+    <Link Source="@18" Target="(@1 @3 @17 Member=ReorderLevel)" Category="Contains" FetchingParent="@18" />
+    <Link Source="@18" Target="(@1 @3 @17 Member=UnitOfMeasure)" Category="Contains" FetchingParent="@18" />
+    <Link Source="@2" Target="@4" Category="Contains" FetchingParent="@2" />
+    <Link Source="@20" Target="(@1 @3 @19 @49)" Category="Contains" FetchingParent="@20" />
+    <Link Source="@20" Target="(@1 @3 @19 @59)" Category="Contains" FetchingParent="@20" />
+    <Link Source="@20" Target="(@1 @3 @19 Member=AssignedToCooperatorId)" Category="Contains" FetchingParent="@20" />
+    <Link Source="@20" Target="(@1 @3 @19 Member=CustomerID)" Category="Contains" FetchingParent="@20" />
+    <Link Source="@20" Target="(@1 @3 @19 Member=DeliveryDate)" Category="Contains" FetchingParent="@20" />
+    <Link Source="@20" Target="(@1 @3 @19 Member=IsAssignedToCooperator)" Category="Contains" FetchingParent="@20" />
+    <Link Source="@20" Target="(@1 @3 @19 Member=OrderDate)" Category="Contains" FetchingParent="@20" />
+    <Link Source="@20" Target="(@1 @3 @19 Member=OrderID)" Category="Contains" FetchingParent="@20" />
+    <Link Source="@20" Target="(@1 @3 @19 Member=TotalAmount)" Category="Contains" FetchingParent="@20" />
+    <Link Source="@20" Target="@44" Category="Contains" FetchingParent="@20" />
+    <Link Source="@20" Target="@46" Category="Contains" FetchingParent="@20" />
+    <Link Source="@20" Target="@48" Category="Contains" FetchingParent="@20" />
+    <Link Source="@20" Target="@53" Category="Contains" FetchingParent="@20" />
+    <Link Source="@22" Target="(@1 @3 @21 @43)" Category="Contains" FetchingParent="@22" />
+    <Link Source="@22" Target="(@1 @3 @21 Member=OrderID)" Category="Contains" FetchingParent="@22" />
+    <Link Source="@22" Target="(@1 @3 @21 Member=ProductID)" Category="Contains" FetchingParent="@22" />
+    <Link Source="@22" Target="(@1 @3 @21 Member=Quantity)" Category="Contains" FetchingParent="@22" />
+    <Link Source="@22" Target="(@1 @3 @21 Member=UnitPrice)" Category="Contains" FetchingParent="@22" />
+    <Link Source="@22" Target="@52" Category="Contains" FetchingParent="@22" />
+    <Link Source="@22" Target="@55" Category="Contains" FetchingParent="@22" />
+    <Link Source="@24" Target="(@1 @3 @23 @43)" Category="Contains" FetchingParent="@24" />
+    <Link Source="@24" Target="(@1 @3 @23 Member=Category)" Category="Contains" FetchingParent="@24" />
+    <Link Source="@24" Target="(@1 @3 @23 Member=MachineID)" Category="Contains" FetchingParent="@24" />
+    <Link Source="@24" Target="(@1 @3 @23 Member=MaterialID)" Category="Contains" FetchingParent="@24" />
+    <Link Source="@24" Target="(@1 @3 @23 Member=Process)" Category="Contains" FetchingParent="@24" />
+    <Link Source="@24" Target="(@1 @3 @23 Member=ProductDescription)" Category="Contains" FetchingParent="@24" />
+    <Link Source="@24" Target="(@1 @3 @23 Member=ProductID)" Category="Contains" FetchingParent="@24" />
+    <Link Source="@24" Target="(@1 @3 @23 Member=ProductName)" Category="Contains" FetchingParent="@24" />
+    <Link Source="@24" Target="(@1 @3 @23 Member=UnitPrice)" Category="Contains" FetchingParent="@24" />
+    <Link Source="@24" Target="@50" Category="Contains" FetchingParent="@24" />
+    <Link Source="@24" Target="@51" Category="Contains" FetchingParent="@24" />
+    <Link Source="@24" Target="@57" Category="Contains" FetchingParent="@24" />
+    <Link Source="@26" Target="(@1 @3 @25 @43)" Category="Contains" FetchingParent="@26" />
+    <Link Source="@26" Target="(@1 @3 @25 Member=Image)" Category="Contains" FetchingParent="@26" />
+    <Link Source="@26" Target="(@1 @3 @25 Member=ProductID)" Category="Contains" FetchingParent="@26" />
+    <Link Source="@26" Target="(@1 @3 @25 Member=ProductImageID)" Category="Contains" FetchingParent="@26" />
+    <Link Source="@26" Target="@56" Category="Contains" FetchingParent="@26" />
+    <Link Source="@28" Target="(@1 @3 @27 @43)" Category="Contains" FetchingParent="@28" />
+    <Link Source="@28" Target="(@1 @3 @27 @59)" Category="Contains" FetchingParent="@28" />
+    <Link Source="@28" Target="(@1 @3 @27 Member=ExpectedDeliveryDate)" Category="Contains" FetchingParent="@28" />
+    <Link Source="@28" Target="(@1 @3 @27 Member=OrderDate)" Category="Contains" FetchingParent="@28" />
+    <Link Source="@28" Target="(@1 @3 @27 Member=PurchaseOrderID)" Category="Contains" FetchingParent="@28" />
+    <Link Source="@28" Target="(@1 @3 @27 Member=SupplierID)" Category="Contains" FetchingParent="@28" />
+    <Link Source="@28" Target="@54" Category="Contains" FetchingParent="@28" />
+    <Link Source="@28" Target="@60" Category="Contains" FetchingParent="@28" />
+    <Link Source="@30" Target="(@1 @3 @29 @43)" Category="Contains" FetchingParent="@30" />
+    <Link Source="@30" Target="(@1 @3 @29 Member=MaterialName)" Category="Contains" FetchingParent="@30" />
+    <Link Source="@30" Target="(@1 @3 @29 Member=OrderDetailID)" Category="Contains" FetchingParent="@30" />
+    <Link Source="@30" Target="(@1 @3 @29 Member=PurchaseOrderID)" Category="Contains" FetchingParent="@30" />
+    <Link Source="@30" Target="(@1 @3 @29 Member=Quantity)" Category="Contains" FetchingParent="@30" />
+    <Link Source="@30" Target="(@1 @3 @29 Member=UnitPrice)" Category="Contains" FetchingParent="@30" />
+    <Link Source="@30" Target="@58" Category="Contains" FetchingParent="@30" />
+    <Link Source="@32" Target="(@1 @3 @31 @43)" Category="Contains" FetchingParent="@32" />
+    <Link Source="@32" Target="(@1 @3 @31 Member=RoleID)" Category="Contains" FetchingParent="@32" />
+    <Link Source="@32" Target="(@1 @3 @31 Member=RoleName)" Category="Contains" FetchingParent="@32" />
+    <Link Source="@34" Target="(@1 @3 @33 @43)" Category="Contains" FetchingParent="@34" />
+    <Link Source="@34" Target="(@1 @3 @33 Member=RoleID)" Category="Contains" FetchingParent="@34" />
+    <Link Source="@34" Target="(@1 @3 @33 Member=RoleName)" Category="Contains" FetchingParent="@34" />
+    <Link Source="@36" Target="(@1 @3 @35 @43)" Category="Contains" FetchingParent="@36" />
+    <Link Source="@36" Target="(@1 @3 @35 @68)" Category="Contains" FetchingParent="@36" />
+    <Link Source="@36" Target="(@1 @3 @35 Member=SupplierID)" Category="Contains" FetchingParent="@36" />
+    <Link Source="@36" Target="(@1 @3 @35 Member=SupplierIdNumber)" Category="Contains" FetchingParent="@36" />
+    <Link Source="@36" Target="(@1 @3 @35 Member=SupplierName)" Category="Contains" FetchingParent="@36" />
+    <Link Source="@36" Target="@65" Category="Contains" FetchingParent="@36" />
+    <Link Source="@38" Target="(@1 @3 @37 @43)" Category="Contains" FetchingParent="@38" />
+    <Link Source="@38" Target="(@1 @3 @37 @59)" Category="Contains" FetchingParent="@38" />
+    <Link Source="@38" Target="(@1 @3 @37 Member=AssignedTo)" Category="Contains" FetchingParent="@38" />
+    <Link Source="@38" Target="(@1 @3 @37 Member=EndDate)" Category="Contains" FetchingParent="@38" />
+    <Link Source="@38" Target="(@1 @3 @37 Member=OrderID)" Category="Contains" FetchingParent="@38" />
+    <Link Source="@38" Target="(@1 @3 @37 Member=PartsNeeded)" Category="Contains" FetchingParent="@38" />
+    <Link Source="@38" Target="(@1 @3 @37 Member=PartsWasted)" Category="Contains" FetchingParent="@38" />
+    <Link Source="@38" Target="(@1 @3 @37 Member=Priority)" Category="Contains" FetchingParent="@38" />
+    <Link Source="@38" Target="(@1 @3 @37 Member=StartDate)" Category="Contains" FetchingParent="@38" />
+    <Link Source="@38" Target="(@1 @3 @37 Member=TaskID)" Category="Contains" FetchingParent="@38" />
+    <Link Source="@38" Target="(@1 @3 @37 Member=TaskName)" Category="Contains" FetchingParent="@38" />
+    <Link Source="@38" Target="@66" Category="Contains" FetchingParent="@38" />
+    <Link Source="@4" Target="@10" Category="Contains" FetchingParent="@4" />
+    <Link Source="@4" Target="@12" Category="Contains" FetchingParent="@4" />
+    <Link Source="@4" Target="@14" Category="Contains" FetchingParent="@4" />
+    <Link Source="@4" Target="@16" Category="Contains" FetchingParent="@4" />
+    <Link Source="@4" Target="@18" Category="Contains" FetchingParent="@4" />
+    <Link Source="@4" Target="@20" Category="Contains" FetchingParent="@4" />
+    <Link Source="@4" Target="@22" Category="Contains" FetchingParent="@4" />
+    <Link Source="@4" Target="@24" Category="Contains" FetchingParent="@4" />
+    <Link Source="@4" Target="@26" Category="Contains" FetchingParent="@4" />
+    <Link Source="@4" Target="@28" Category="Contains" FetchingParent="@4" />
+    <Link Source="@4" Target="@30" Category="Contains" FetchingParent="@4" />
+    <Link Source="@4" Target="@32" Category="Contains" FetchingParent="@4" />
+    <Link Source="@4" Target="@34" Category="Contains" FetchingParent="@4" />
+    <Link Source="@4" Target="@36" Category="Contains" FetchingParent="@4" />
+    <Link Source="@4" Target="@38" Category="Contains" FetchingParent="@4" />
+    <Link Source="@4" Target="@40" Category="Contains" FetchingParent="@4" />
+    <Link Source="@4" Target="@42" Category="Contains" FetchingParent="@4" />
+    <Link Source="@4" Target="@6" Category="Contains" FetchingParent="@4" />
+    <Link Source="@4" Target="@8" Category="Contains" FetchingParent="@4" />
+    <Link Source="@40" Target="(@1 @3 @39 @43)" Category="Contains" FetchingParent="@40" />
+    <Link Source="@40" Target="(@1 @3 @39 @49)" Category="Contains" FetchingParent="@40" />
+    <Link Source="@40" Target="(@1 @3 @39 @59)" Category="Contains" FetchingParent="@40" />
+    <Link Source="@40" Target="(@1 @3 @39 @68)" Category="Contains" FetchingParent="@40" />
+    <Link Source="@40" Target="(@1 @3 @39 Member=Email)" Category="Contains" FetchingParent="@40" />
+    <Link Source="@40" Target="(@1 @3 @39 Member=FirstName)" Category="Contains" FetchingParent="@40" />
+    <Link Source="@40" Target="(@1 @3 @39 Member=IdentityUserId)" Category="Contains" FetchingParent="@40" />
+    <Link Source="@40" Target="(@1 @3 @39 Member=LastName)" Category="Contains" FetchingParent="@40" />
+    <Link Source="@40" Target="(@1 @3 @39 Member=PasswordHash)" Category="Contains" FetchingParent="@40" />
+    <Link Source="@40" Target="(@1 @3 @39 Member=PhoneNumber)" Category="Contains" FetchingParent="@40" />
+    <Link Source="@40" Target="(@1 @3 @39 Member=RoleID)" Category="Contains" FetchingParent="@40" />
+    <Link Source="@40" Target="@45" Category="Contains" FetchingParent="@40" />
+    <Link Source="@40" Target="@47" Category="Contains" FetchingParent="@40" />
+    <Link Source="@40" Target="@61" Category="Contains" FetchingParent="@40" />
+    <Link Source="@42" Target="(@1 @3 @41 @43)" Category="Contains" FetchingParent="@42" />
+    <Link Source="@42" Target="(@1 @3 @41 @68)" Category="Contains" FetchingParent="@42" />
+    <Link Source="@42" Target="(@1 @3 @41 Member=Position)" Category="Contains" FetchingParent="@42" />
+    <Link Source="@42" Target="(@1 @3 @41 Member=WorkerID)" Category="Contains" FetchingParent="@42" />
+    <Link Source="@42" Target="@67" Category="Contains" FetchingParent="@42" />
+    <Link Source="@44" Target="@22" Category="References" Bounds="-309.460742120634,-710.799493855651,242.772750400728,148.04778458817" Weight="2" />
+    <Link Source="@45" Target="@6" Category="References" Bounds="544.785533134913,-575.466333209949,375.078683596756,439.334287332515" IsSourceVirtualized="True" Weight="4">
+      <Category Ref="CodeSchema_ReturnTypeLink" />
+    </Link>
+    <Link Source="@46" Target="@8" Category="References" Bounds="-134.660952419122,-712.391964000474,273.904620467699,228.222907960465" IsSourceVirtualized="True" Weight="4">
+      <Category Ref="CodeSchema_ReturnTypeLink" />
+    </Link>
+    <Link Source="@47" Target="@8" Category="References" Bounds="439.98334110324,-321.753838613784,302.001370812716,75.6223875205446" IsSourceVirtualized="True" Weight="4">
+      <Category Ref="CodeSchema_ReturnTypeLink" />
+    </Link>
+    <Link Source="@48" Target="@14" Category="References" Bounds="-278.164086843153,-712.391906613,139.73867294071,215.43422036893" IsSourceVirtualized="True" Weight="4">
+      <Category Ref="CodeSchema_ReturnTypeLink" />
+    </Link>
+    <Link Source="@50" Target="@16" Category="References" Bounds="-585.412598066371,-240.179949311582,590.339630186322,318.234772010177" IsSourceVirtualized="True" Weight="4">
+      <Category Ref="CodeSchema_ReturnTypeLink" />
+    </Link>
+    <Link Source="@51" Target="@18" Category="References" IsSourceVirtualized="True" Weight="4">
+      <Category Ref="CodeSchema_ReturnTypeLink" />
+    </Link>
+    <Link Source="@52" Target="@20" Category="References" Bounds="-433.623091246218,-642.099431296091,70.3055741576911,11.231007600349" IsSourceVirtualized="True" Weight="4">
+      <Category Ref="CodeSchema_ReturnTypeLink" />
+    </Link>
+    <Link Source="@53" Target="@22" Category="References" Bounds="-308.304071863223,-601.770917235031,528.002364489059,100.711834228268" IsSourceVirtualized="True" Weight="4" />
+    <Link Source="@54" Target="@30" Category="References" Bounds="1175.75513136717,-572.750844719657,156.942407392676,455.525562795735" IsSourceVirtualized="True" Weight="4" />
+    <Link Source="@55" Target="@24" Category="References" Bounds="-533.938819762608,-477.179041432607,6.14781084893275,166.675232253839" IsSourceVirtualized="True" Weight="4">
+      <Category Ref="CodeSchema_ReturnTypeLink" />
+    </Link>
+    <Link Source="@56" Target="@24" Category="References" Bounds="-783.338304829542,12.0983117330034,143.765675735723,231.717070445964" IsSourceVirtualized="True" Weight="4">
+      <Category Ref="CodeSchema_ReturnTypeLink" />
+    </Link>
+    <Link Source="@57" Target="@26" Category="References" Bounds="-531.263309430764,-70.5497974557536,19.8947849757551,129.954633433594" IsSourceVirtualized="True" Weight="4" />
+    <Link Source="@58" Target="@28" Category="References" Bounds="1301.08509734307,-656.26018057086,147.980994189051,160.459491973659" IsSourceVirtualized="True" Weight="4">
+      <Category Ref="CodeSchema_ReturnTypeLink" />
+    </Link>
+    <Link Source="@6" Target="(@1 @3 @5 @43)" Category="Contains" FetchingParent="@6" />
+    <Link Source="@6" Target="(@1 @3 @5 @68)" Category="Contains" FetchingParent="@6" />
+    <Link Source="@6" Target="(@1 @3 @5 Member=CooperatorID)" Category="Contains" FetchingParent="@6" />
+    <Link Source="@6" Target="(@1 @3 @5 Member=CooperatorIdNumber)" Category="Contains" FetchingParent="@6" />
+    <Link Source="@6" Target="(@1 @3 @5 Member=CooperatorName)" Category="Contains" FetchingParent="@6" />
+    <Link Source="@6" Target="@63" Category="Contains" FetchingParent="@6" />
+    <Link Source="@60" Target="@36" Category="References" Bounds="940.943887227383,-368.224347514193,107.330457258059,223.755281821501" IsSourceVirtualized="True" Weight="4">
+      <Category Ref="CodeSchema_ReturnTypeLink" />
+    </Link>
+    <Link Source="@61" Target="@36" Category="References" Bounds="694.216472064015,-372.058343835751,115.13018972072,227.67250153786" IsSourceVirtualized="True" Weight="4">
+      <Category Ref="CodeSchema_ReturnTypeLink" />
+    </Link>
+    <Link Source="@63" Target="@40" Category="References" Bounds="850.18134258713,-768.271436495901,211.948205916633,268.19173966675" IsSourceVirtualized="True" Weight="4">
+      <Category Ref="CodeSchema_ReturnTypeLink" />
+    </Link>
+    <Link Source="@64" Target="@40" Category="References" Bounds="365.197308524906,-423.170946051436,119.629510681672,27.7405149147455" IsSourceVirtualized="True" Weight="4">
+      <Category Ref="CodeSchema_ReturnTypeLink" />
+    </Link>
+    <Link Source="@65" Target="@40" Category="References" Bounds="790.213447275989,-178.737489800241,95.4617367983606,231.512501513085" IsSourceVirtualized="True" Weight="4">
+      <Category Ref="CodeSchema_ReturnTypeLink" />
+    </Link>
+    <Link Source="@66" Target="@40" Category="References" Bounds="300.004367382233,-768.504808048016,266.092283201609,269.086795794788" IsSourceVirtualized="True" Weight="4">
+      <Category Ref="CodeSchema_ReturnTypeLink" />
+    </Link>
+    <Link Source="@67" Target="@40" Category="References" Bounds="734.180750134742,-765.000066679973,17.0145720925243,263.000298915844" IsSourceVirtualized="True" Weight="4">
+      <Category Ref="CodeSchema_ReturnTypeLink" />
+    </Link>
+    <Link Source="@8" Target="(@1 @3 @7 @43)" Category="Contains" FetchingParent="@8" />
+    <Link Source="@8" Target="(@1 @3 @7 @68)" Category="Contains" FetchingParent="@8" />
+    <Link Source="@8" Target="(@1 @3 @7 Member=CompanyName)" Category="Contains" FetchingParent="@8" />
+    <Link Source="@8" Target="(@1 @3 @7 Member=CustomerID)" Category="Contains" FetchingParent="@8" />
+    <Link Source="@8" Target="(@1 @3 @7 Member=CustomerIdNumber)" Category="Contains" FetchingParent="@8" />
+    <Link Source="@8" Target="@64" Category="Contains" FetchingParent="@8" />
+  </Links>
+  <Categories>
+    <Category Id="CodeSchema_Assembly" Label="Assembly" BasedOn="File" CanBeDataDriven="True" DefaultAction="Microsoft.Contains" Icon="CodeSchema_Assembly" NavigationActionLabel="Assemblies" />
+    <Category Id="CodeSchema_Class" Label="Class" BasedOn="CodeSchema_Type" CanBeDataDriven="True" DefaultAction="Node:Both:CodeSchema_Member" Icon="CodeSchema_Class" NavigationActionLabel="Classes" />
+    <Category Id="CodeSchema_Member" Label="Member" CanBeDataDriven="True" DefaultAction="Microsoft.Contains" Icon="CodeSchema_Field" NavigationActionLabel="Members" />
+    <Category Id="CodeSchema_Method" Label="Method" BasedOn="CodeSchema_Member" CanBeDataDriven="True" DefaultAction="Link:Forward:CodeSchema_Calls" Icon="CodeSchema_Method" NavigationActionLabel="Methods" />
+    <Category Id="CodeSchema_Namespace" Label="Namespace" CanBeDataDriven="True" DefaultAction="Node:Both:CodeSchema_Type" Icon="CodeSchema_Namespace" NavigationActionLabel="Namespaces" />
+    <Category Id="CodeSchema_Property" Label="Property" BasedOn="CodeSchema_Member" CanBeDataDriven="True" DefaultAction="Microsoft.Contains" Icon="CodeSchema_Property" NavigationActionLabel="Properties" />
+    <Category Id="CodeSchema_ReturnTypeLink" Label="Return" CanBeDataDriven="True" CanLinkedNodesBeDataDriven="True" IncomingActionLabel="Return types" OutgoingActionLabel="Return types" />
+    <Category Id="CodeSchema_Type" Label="Type" CanBeDataDriven="True" DefaultAction="Node:Both:CodeSchema_Member" Icon="CodeSchema_Class" NavigationActionLabel="Types" />
+    <Category Id="Contains" Label="Contains" Description="Whether the source of the link contains the target object" CanBeDataDriven="False" CanLinkedNodesBeDataDriven="True" IncomingActionLabel="Contained By" IsContainment="True" OutgoingActionLabel="Contains" />
+    <Category Id="File" Label="File" CanBeDataDriven="True" DefaultAction="Microsoft.Contains" Icon="File" NavigationActionLabel="Files" />
+    <Category Id="References" Label="References" CanBeDataDriven="True" CanLinkedNodesBeDataDriven="True" IncomingActionLabel="Referenced By" OutgoingActionLabel="References" />
+  </Categories>
+  <Properties>
+    <Property Id="AssemblyTimestamp" DataType="System.DateTime" />
+    <Property Id="Bounds" DataType="System.Windows.Rect" />
+    <Property Id="CanBeDataDriven" Label="CanBeDataDriven" Description="CanBeDataDriven" DataType="System.Boolean" />
+    <Property Id="CanLinkedNodesBeDataDriven" Label="CanLinkedNodesBeDataDriven" Description="CanLinkedNodesBeDataDriven" DataType="System.Boolean" />
+    <Property Id="CodeSchemaProperty_IsConstructor" Label="Is Constructor" Description="Flag to indicate the method is a constructor" DataType="System.Boolean" />
+    <Property Id="CodeSchemaProperty_IsPublic" Label="Is Public" Description="Flag to indicate the scope is Public" DataType="System.Boolean" />
+    <Property Id="CodeSchemaProperty_IsSpecialName" Label="Is Special Name" Description="Flag to indicate the method is treated in a special way by some compilers" DataType="System.Boolean" />
+    <Property Id="CodeSchemaProperty_IsStatic" Label="Is Static" Description="Flag to indicate the member is a static member" DataType="System.Boolean" />
+    <Property Id="CodeSchemaProperty_StrongName" Label="StrongName" Description="StrongName" DataType="System.String" />
+    <Property Id="CommonLabel" DataType="System.String" />
+    <Property Id="DataVirtualized" Label="Data Virtualized" Description="If true, the graph can contain nodes and links that represent data for virtualized nodes/links (i.e. not actually created in the graph)." DataType="System.Boolean" />
+    <Property Id="DefaultAction" Label="DefaultAction" Description="DefaultAction" DataType="System.String" />
+    <Property Id="DelayedChildNodesState" Label="Delayed Child Nodes State" Description="Unspecified if the delayed child nodes state is not specified. NotFetched if the group contains child nodes that are not fetched into the graph yet. Fetched if the group has all its delayed child nodes already fetched." DataType="Microsoft.VisualStudio.GraphModel.DelayedDataState" />
+    <Property Id="DelayedCrossGroupLinksState" Label="Delayed Cross-Group Links State" Description="Unspecified if the delayed cross-group links state is not specified. NotFetched if delayed cross-group links on this node are not fetched into the graph yet. Fetched if all delayed cross-group links have already fetched." DataType="Microsoft.VisualStudio.GraphModel.DelayedDataState" />
+    <Property Id="Expression" DataType="System.String" />
+    <Property Id="FetchedChildrenCount" DataType="System.Int32" />
+    <Property Id="FetchingParent" DataType="Microsoft.VisualStudio.GraphModel.GraphNodeId" />
+    <Property Id="FilePath" Label="File Path" Description="File Path" DataType="System.String" />
+    <Property Id="Group" Label="Group" Description="Display the node as a group" DataType="Microsoft.VisualStudio.GraphModel.GraphGroupStyle" />
+    <Property Id="GroupLabel" DataType="System.String" />
+    <Property Id="Icon" Label="Icon" DataType="System.String" />
+    <Property Id="IncomingActionLabel" Label="IncomingActionLabel" Description="IncomingActionLabel" DataType="System.String" />
+    <Property Id="IsContainment" DataType="System.Boolean" />
+    <Property Id="IsEnabled" DataType="System.Boolean" />
+    <Property Id="IsSourceVirtualized" Label="Link Source Virtualized" Description="If true, the link source end contains data for virtualized nodes/links (i.e. not actually created in the graph)." DataType="System.Boolean" />
+    <Property Id="Label" Label="Label" Description="Displayable label of an Annotatable object" DataType="System.String" />
+    <Property Id="Layout" DataType="System.String" />
+    <Property Id="NavigationActionLabel" Label="NavigationActionLabel" Description="NavigationActionLabel" DataType="System.String" />
+    <Property Id="OutgoingActionLabel" Label="OutgoingActionLabel" Description="OutgoingActionLabel" DataType="System.String" />
+    <Property Id="SourceLocation" Label="Start Line Number" DataType="Microsoft.VisualStudio.GraphModel.CodeSchema.SourceLocation" />
+    <Property Id="TargetType" DataType="System.Type" />
+    <Property Id="UseManualLocation" DataType="System.Boolean" />
+    <Property Id="Value" DataType="System.String" />
+    <Property Id="ValueLabel" DataType="System.String" />
+    <Property Id="Visibility" Label="Visibility" Description="Defines whether a node in the graph is visible or not" DataType="System.Windows.Visibility" />
+    <Property Id="Weight" Label="Weight" Description="Weight" DataType="System.Double" />
+    <Property Id="ZoomLevel" DataType="System.String" />
+  </Properties>
+  <QualifiedNames>
+    <Name Id="Assembly" Label="Assembly" ValueType="Uri" />
+    <Name Id="Member" Label="Member" ValueType="System.Object" />
+    <Name Id="Namespace" Label="Namespace" ValueType="System.String" />
+    <Name Id="Type" Label="Type" ValueType="System.Object" />
+  </QualifiedNames>
+  <IdentifierAliases>
+    <Alias n="1" Uri="Assembly=$(88d8e34a-713a-42bb-a5cc-246fa15bd7c0.OutputPathUri)" />
+    <Alias n="2" Id="(@1)" />
+    <Alias n="3" Id="Namespace=RS1_2024_25.API.Data.Models.Domain" />
+    <Alias n="4" Id="(@1 @3)" />
+    <Alias n="5" Id="Type=Cooperator" />
+    <Alias n="6" Id="(@1 @3 @5)" />
+    <Alias n="7" Id="Type=Customer" />
+    <Alias n="8" Id="(@1 @3 @7)" />
+    <Alias n="9" Id="Type=Document" />
+    <Alias n="10" Id="(@1 @3 @9)" />
+    <Alias n="11" Id="Type=Facility" />
+    <Alias n="12" Id="(@1 @3 @11)" />
+    <Alias n="13" Id="Type=Location" />
+    <Alias n="14" Id="(@1 @3 @13)" />
+    <Alias n="15" Id="Type=Machine" />
+    <Alias n="16" Id="(@1 @3 @15)" />
+    <Alias n="17" Id="Type=Material" />
+    <Alias n="18" Id="(@1 @3 @17)" />
+    <Alias n="19" Id="Type=Order" />
+    <Alias n="20" Id="(@1 @3 @19)" />
+    <Alias n="21" Id="Type=OrderDetails" />
+    <Alias n="22" Id="(@1 @3 @21)" />
+    <Alias n="23" Id="Type=Product" />
+    <Alias n="24" Id="(@1 @3 @23)" />
+    <Alias n="25" Id="Type=ProductImage" />
+    <Alias n="26" Id="(@1 @3 @25)" />
+    <Alias n="27" Id="Type=PurchaseOrder" />
+    <Alias n="28" Id="(@1 @3 @27)" />
+    <Alias n="29" Id="Type=PurchaseOrderDetails" />
+    <Alias n="30" Id="(@1 @3 @29)" />
+    <Alias n="31" Id="Type=Role" />
+    <Alias n="32" Id="(@1 @3 @31)" />
+    <Alias n="33" Id="Type=Roles" />
+    <Alias n="34" Id="(@1 @3 @33)" />
+    <Alias n="35" Id="Type=Supplier" />
+    <Alias n="36" Id="(@1 @3 @35)" />
+    <Alias n="37" Id="Type=Tasks" />
+    <Alias n="38" Id="(@1 @3 @37)" />
+    <Alias n="39" Id="Type=User" />
+    <Alias n="40" Id="(@1 @3 @39)" />
+    <Alias n="41" Id="Type=Worker" />
+    <Alias n="42" Id="(@1 @3 @41)" />
+    <Alias n="43" Id="Member=.ctor" />
+    <Alias n="44" Id="(@1 @3 @19 @43)" />
+    <Alias n="45" Id="(@1 @3 @39 Member=Cooperator)" />
+    <Alias n="46" Id="(@1 @3 @19 Member=Customer)" />
+    <Alias n="47" Id="(@1 @3 @39 Member=Customer)" />
+    <Alias n="48" Id="(@1 @3 @19 Member=Location)" />
+    <Alias n="49" Id="Member=LocationID" />
+    <Alias n="50" Id="(@1 @3 @23 Member=Machine)" />
+    <Alias n="51" Id="(@1 @3 @23 Member=Material)" />
+    <Alias n="52" Id="(@1 @3 @21 Member=Order)" />
+    <Alias n="53" Id="(@1 @3 @19 Member=OrderDetails)" />
+    <Alias n="54" Id="(@1 @3 @27 Member=OrderDetails)" />
+    <Alias n="55" Id="(@1 @3 @21 Member=Product)" />
+    <Alias n="56" Id="(@1 @3 @25 Member=Product)" />
+    <Alias n="57" Id="(@1 @3 @23 Member=ProductImages)" />
+    <Alias n="58" Id="(@1 @3 @29 Member=PurchaseOrder)" />
+    <Alias n="59" Id="Member=Status" />
+    <Alias n="60" Id="(@1 @3 @27 Member=Supplier)" />
+    <Alias n="61" Id="(@1 @3 @39 Member=Supplier)" />
+    <Alias n="62" Id="Member=User" />
+    <Alias n="63" Id="(@1 @3 @5 @62)" />
+    <Alias n="64" Id="(@1 @3 @7 @62)" />
+    <Alias n="65" Id="(@1 @3 @35 @62)" />
+    <Alias n="66" Id="(@1 @3 @37 @62)" />
+    <Alias n="67" Id="(@1 @3 @41 @62)" />
+    <Alias n="68" Id="Member=UserID" />
+  </IdentifierAliases>
+  <Styles>
+    <Style TargetType="Node" GroupLabel="Results" ValueLabel="True">
+      <Condition Expression="HasCategory('QueryResult')" />
+      <Setter Property="Background" Value="#FFBCFFBE" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Test Project" ValueLabel="Test Project">
+      <Condition Expression="HasCategory('CodeMap_TestProject')" />
+      <Setter Property="Icon" Value="CodeMap_TestProject" />
+      <Setter Property="Background" Value="#FF307A69" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Web Project" ValueLabel="Web Project">
+      <Condition Expression="HasCategory('CodeMap_WebProject')" />
+      <Setter Property="Icon" Value="CodeMap_WebProject" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Windows Store Project" ValueLabel="Windows Store Project">
+      <Condition Expression="HasCategory('CodeMap_WindowsStoreProject')" />
+      <Setter Property="Icon" Value="CodeMap_WindowsStoreProject" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Phone Project" ValueLabel="Phone Project">
+      <Condition Expression="HasCategory('CodeMap_PhoneProject')" />
+      <Setter Property="Icon" Value="CodeMap_PhoneProject" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Portable Library" ValueLabel="Portable Library">
+      <Condition Expression="HasCategory('CodeMap_PortableLibraryProject')" />
+      <Setter Property="Icon" Value="CodeMap_PortableLibraryProject" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="WPF Project" ValueLabel="WPF Project">
+      <Condition Expression="HasCategory('CodeMap_WpfProject')" />
+      <Setter Property="Icon" Value="CodeMap_WpfProject" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="VSIX Project" ValueLabel="VSIX Project">
+      <Condition Expression="HasCategory('CodeMap_VsixProject')" />
+      <Setter Property="Icon" Value="CodeMap_VsixProject" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Modeling Project" ValueLabel="Modeling Project">
+      <Condition Expression="HasCategory('CodeMap_ModelingProject')" />
+      <Setter Property="Icon" Value="CodeMap_ModelingProject" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Assembly" ValueLabel="Has category">
+      <Condition Expression="HasCategory('CodeSchema_Assembly')" />
+      <Setter Property="Background" Value="#FF094167" />
+      <Setter Property="Stroke" Value="#FF094167" />
+      <Setter Property="Icon" Value="CodeSchema_Assembly" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Namespace" ValueLabel="Has category">
+      <Condition Expression="HasCategory('CodeSchema_Namespace')" />
+      <Setter Property="Background" Value="#FF0E619A" />
+      <Setter Property="Stroke" Value="#FF0E619A" />
+      <Setter Property="Icon" Value="CodeSchema_Namespace" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Interface" ValueLabel="Has category">
+      <Condition Expression="HasCategory('CodeSchema_Interface')" />
+      <Setter Property="Background" Value="#FF1382CE" />
+      <Setter Property="Stroke" Value="#FF1382CE" />
+      <Setter Property="Icon" Value="CodeSchema_Interface" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Struct" ValueLabel="Has category">
+      <Condition Expression="HasCategory('CodeSchema_Struct')" />
+      <Setter Property="Background" Value="#FF1382CE" />
+      <Setter Property="Stroke" Value="#FF1382CE" />
+      <Setter Property="Icon" Value="CodeSchema_Struct" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Enumeration" ValueLabel="Has category">
+      <Condition Expression="HasCategory('CodeSchema_Enum')" />
+      <Setter Property="Background" Value="#FF1382CE" />
+      <Setter Property="Stroke" Value="#FF1382CE" />
+      <Setter Property="Icon" Value="CodeSchema_Enum" />
+      <Setter Property="LayoutSettings" Value="List" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Delegate" ValueLabel="Has category">
+      <Condition Expression="HasCategory('CodeSchema_Delegate')" />
+      <Setter Property="Background" Value="#FF1382CE" />
+      <Setter Property="Stroke" Value="#FF1382CE" />
+      <Setter Property="Icon" Value="CodeSchema_Delegate" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Class" ValueLabel="Has category">
+      <Condition Expression="HasCategory('CodeSchema_Type')" />
+      <Setter Property="Background" Value="#FF0E70C0" />
+      <Setter Property="Stroke" Value="#FF0E70C0" />
+      <Setter Property="Icon" Value="CodeSchema_Class" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Property" ValueLabel="Has category">
+      <Condition Expression="HasCategory('CodeSchema_Property')" />
+      <Setter Property="Background" Value="#FFE0E0E0" />
+      <Setter Property="Stroke" Value="#FFE0E0E0" />
+      <Setter Property="Icon" Value="CodeSchema_Property" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Method" ValueLabel="Has category">
+      <Condition Expression="HasCategory('CodeSchema_Method') Or HasCategory('CodeSchema_CallStackUnresolvedMethod')" />
+      <Setter Property="Background" Value="#FFE0E0E0" />
+      <Setter Property="Stroke" Value="#FFE0E0E0" />
+      <Setter Property="Icon" Value="CodeSchema_Method" />
+      <Setter Property="LayoutSettings" Value="List" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Event" ValueLabel="Has category">
+      <Condition Expression="HasCategory('CodeSchema_Event')" />
+      <Setter Property="Background" Value="#FFE0E0E0" />
+      <Setter Property="Stroke" Value="#FFE0E0E0" />
+      <Setter Property="Icon" Value="CodeSchema_Event" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Field" ValueLabel="Has category">
+      <Condition Expression="HasCategory('CodeSchema_Field')" />
+      <Setter Property="Background" Value="#FFE0E0E0" />
+      <Setter Property="Stroke" Value="#FFE0E0E0" />
+      <Setter Property="Icon" Value="CodeSchema_Field" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Out Parameter" ValueLabel="Has category">
+      <Condition Expression="CodeSchemaProperty_IsOut = 'True'" />
+      <Setter Property="Icon" Value="CodeSchema_OutParameter" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Parameter" ValueLabel="Has category">
+      <Condition Expression="HasCategory('CodeSchema_Parameter')" />
+      <Setter Property="Icon" Value="CodeSchema_Parameter" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Local Variable" ValueLabel="Has category">
+      <Condition Expression="HasCategory('CodeSchema_LocalExpression')" />
+      <Setter Property="Icon" Value="CodeSchema_LocalExpression" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Externals" ValueLabel="Has category">
+      <Condition Expression="HasCategory('Externals')" />
+      <Setter Property="Background" Value="#FF424242" />
+      <Setter Property="Stroke" Value="#FF424242" />
+    </Style>
+    <Style TargetType="Link" GroupLabel="Inherits From" ValueLabel="True">
+      <Condition Expression="HasCategory('InheritsFrom')" />
+      <Setter Property="Stroke" Value="#FF00A600" />
+      <Setter Property="StrokeDashArray" Value="2 0" />
+      <Setter Property="DrawArrow" Value="true" />
+    </Style>
+    <Style TargetType="Link" GroupLabel="Implements" ValueLabel="True">
+      <Condition Expression="HasCategory('Implements')" />
+      <Setter Property="Stroke" Value="#8000A600" />
+      <Setter Property="StrokeDashArray" Value="2 2" />
+      <Setter Property="DrawArrow" Value="true" />
+    </Style>
+    <Style TargetType="Link" GroupLabel="Calls" ValueLabel="True">
+      <Condition Expression="HasCategory('CodeSchema_Calls')" />
+      <Setter Property="Stroke" Value="#FFFF00FF" />
+      <Setter Property="StrokeDashArray" Value="2 0" />
+      <Setter Property="DrawArrow" Value="true" />
+    </Style>
+    <Style TargetType="Link" GroupLabel="Function Pointer" ValueLabel="True">
+      <Condition Expression="HasCategory('CodeSchema_FunctionPointer')" />
+      <Setter Property="Stroke" Value="#FFFF00FF" />
+      <Setter Property="StrokeDashArray" Value="2 2" />
+      <Setter Property="DrawArrow" Value="true" />
+    </Style>
+    <Style TargetType="Link" GroupLabel="Field Read" ValueLabel="True">
+      <Condition Expression="HasCategory('CodeSchema_FieldRead')" />
+      <Setter Property="Stroke" Value="#FF00AEEF" />
+      <Setter Property="StrokeDashArray" Value="2 2" />
+      <Setter Property="DrawArrow" Value="true" />
+    </Style>
+    <Style TargetType="Link" GroupLabel="Field Write" ValueLabel="True">
+      <Condition Expression="HasCategory('CodeSchema_FieldWrite')" />
+      <Setter Property="Stroke" Value="#FF00AEEF" />
+      <Setter Property="DrawArrow" Value="true" />
+      <Setter Property="IsHidden" Value="false" />
+    </Style>
+    <Style TargetType="Link" GroupLabel="Inherits From" ValueLabel="True" Visibility="Hidden">
+      <Condition Expression="HasCategory('InheritsFrom') And Target.HasCategory('CodeSchema_Class')" />
+      <Setter Property="TargetDecorator" Value="OpenArrow" />
+    </Style>
+    <Style TargetType="Link" GroupLabel="Implements" ValueLabel="True" Visibility="Hidden">
+      <Condition Expression="HasCategory('Implements') And Target.HasCategory('CodeSchema_Interface')" />
+      <Setter Property="TargetDecorator" Value="OpenArrow" />
+    </Style>
+    <Style TargetType="Link" GroupLabel="Comment Link" ValueLabel="True" Visibility="Hidden">
+      <Condition Expression="Source.HasCategory('Comment')" />
+      <Setter Property="Stroke" Value="#FFE5C365" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Cursor Location Changed" ValueLabel="True" Visibility="Hidden">
+      <Condition Expression="IsCursorLocation" />
+      <Setter Property="IndicatorWest" Value="WestIndicator" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Disabled Breakpoint Location Changed" ValueLabel="True" Visibility="Hidden">
+      <Condition Expression="DisabledBreakpointCount" />
+      <Setter Property="IndicatorWest" Value="WestIndicator" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Enabled Breakpoint Location Changed" ValueLabel="True" Visibility="Hidden">
+      <Condition Expression="EnabledBreakpointCount" />
+      <Setter Property="IndicatorWest" Value="WestIndicator" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Instruction Pointer Location Changed" ValueLabel="True" Visibility="Hidden">
+      <Condition Expression="IsInstructionPointerLocation" />
+      <Setter Property="IndicatorWest" Value="WestIndicator" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Current Callstack Changed" ValueLabel="True" Visibility="Hidden">
+      <Condition Expression="IsCurrentCallstackFrame" />
+      <Setter Property="IndicatorWest" Value="WestIndicator" />
+    </Style>
+    <Style TargetType="Link" GroupLabel="Return" ValueLabel="True" Visibility="Hidden">
+      <Condition Expression="HasCategory('CodeSchema_ReturnTypeLink')" />
+    </Style>
+    <Style TargetType="Link" GroupLabel="References" ValueLabel="True" Visibility="Hidden">
+      <Condition Expression="HasCategory('References')" />
+    </Style>
+    <Style TargetType="Link" GroupLabel="Uses Attribute" ValueLabel="True" Visibility="Hidden">
+      <Condition Expression="HasCategory('CodeSchema_AttributeUse')" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Solution Folder" ValueLabel="True" Visibility="Hidden">
+      <Condition Expression="HasCategory('CodeMap_SolutionFolder')" />
+      <Setter Property="Background" Value="#FFDEBA83" />
+    </Style>
+    <Style TargetType="Link" GroupLabel="Project Reference" ValueLabel="Project Reference">
+      <Condition Expression="HasCategory('CodeMap_ProjectReference')" />
+      <Setter Property="Stroke" Value="#9A9A9A" />
+      <Setter Property="StrokeDashArray" Value="2 2" />
+      <Setter Property="DrawArrow" Value="true" />
+    </Style>
+    <Style TargetType="Link" GroupLabel="External Reference" ValueLabel="External Reference">
+      <Condition Expression="HasCategory('CodeMap_ExternalReference')" />
+      <Setter Property="Stroke" Value="#9A9A9A" />
+      <Setter Property="StrokeDashArray" Value="2 2" />
+      <Setter Property="DrawArrow" Value="true" />
+    </Style>
+  </Styles>
+  <Paths>
+    <Path Id="88d8e34a-713a-42bb-a5cc-246fa15bd7c0.OutputPath" Value="C:\Work\FactoryPulse\backend\RS1_2024_25.API\bin\Debug\net8.0\RS1_2024_25.API.dll" />
+    <Path Id="88d8e34a-713a-42bb-a5cc-246fa15bd7c0.OutputPathUri" Value="file:///C:/Work/FactoryPulse/backend/RS1_2024_25.API/bin/Debug/net8.0/RS1_2024_25.API.dll" />
+  </Paths>
+</DirectedGraph>
