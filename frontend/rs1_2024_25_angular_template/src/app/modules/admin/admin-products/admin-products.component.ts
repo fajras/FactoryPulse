@@ -326,7 +326,8 @@ export class AdminProductsComponent implements OnInit {
         productName: productName,
         productDescription: productDescription,
         darkMode,
-        product: product
+        product: product,
+        Role: this.user?.role
       }, // Pass images as data
     });
 

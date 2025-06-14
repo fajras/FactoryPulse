@@ -45,7 +45,6 @@ export class AppComponent implements OnInit {
       this.authService.user().subscribe({
         next: (response) => {
           this.user = response;
-
           // POZOVI NAKON što user postoji
           this.requestPermission();
           this.listen();
@@ -81,7 +80,6 @@ export class AppComponent implements OnInit {
     const role = this.user?.role;
 
     if (!role || !['Admin', 'Cooperator', 'Supplier'].includes(role)) {
-      console.warn('Unsupported or missing user role:', role);
       return;
     }
 

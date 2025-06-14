@@ -17,7 +17,7 @@ import {MatDialog} from '@angular/material/dialog';
 import {DeleteDialogComponent} from '../../shared/delete-dialog/delete-dialog.component';
 
 @Component({
-  selector: 'app-document-management',
+  selector: 'app-cooperator-document-management',
   templateUrl: './cooperator-document-management.component.html',
   styleUrls: ['./cooperator-document-management.component.css'],
   standalone: false,

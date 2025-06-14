@@ -20,6 +20,7 @@ import {ProductService} from '../../../endpoints/product-endpoints/product.servi
 import {Product} from '../../../models/productDto';
 import {debounceTime, distinctUntilChanged} from 'rxjs';
 import {ToastrService} from 'ngx-toastr';
+import {Base64HandlerService} from '../../../services/Base64Handler-service/base64-handler.service';
 
 @Component({
   selector: 'app-product-description-dialog',
@@ -50,7 +51,8 @@ export class ProductDescriptionDialogComponent implements OnInit {
   editForm: FormGroup;
   previewImages: string[] = [];
   product?: Product;
-
+  productImages: string[] = [];
+  role: string = '';
 
   ngOnInit(): void {
     this.themeService.darkMode$.subscribe((mode: boolean) => {
@@ -61,13 +63,15 @@ export class ProductDescriptionDialogComponent implements OnInit {
   constructor(private fb: FormBuilder,
               private productService: ProductService,
               private toastr: ToastrService,
+              private base64Handler: Base64HandlerService,
               private dialogRef: MatDialogRef<ProductDescriptionDialogComponent>,
               @Inject(MAT_DIALOG_DATA) public data: {
                 images: any[],
                 productName: string,
                 productDescription: string,
                 darkMode: boolean,
-                product: Product
+                product: Product,
+                Role: string,
               },
               public themeService: ThemeService,
               public audioService: AudioService) {
@@ -78,9 +82,10 @@ export class ProductDescriptionDialogComponent implements OnInit {
     this.images = data.images;
     this.isDarkMode = data.darkMode;
     this.product = data.product;
+    this.role = data.Role;
   }
 
-  onImageSelected(event: Event): void {
+  async onImageSelected(event: Event): Promise<void> {
     const files = (event.target as HTMLInputElement).files;
     if (files) {
       this.previewImages = [];
@@ -89,15 +94,15 @@ export class ProductDescriptionDialogComponent implements OnInit {
         reader.onload = (e: any) => this.previewImages.push(e.target.result);
         reader.readAsDataURL(files[i]);
       }
+      this.productImages = await this.base64Handler.ConvertArrayToBase64(event);
     }
   }
 
   saveChanges(): void {
-    if (this.editForm.valid) {
-      console.log("form failed");
+    if (this.editForm.valid && this.productImages.length > 0) {
       if (this.product != null) {
         this.product.productDescription = this.editForm.value.productDescription;
-        this.product.productImages = this.previewImages;
+        this.product.productImages = this.productImages;
         this.productService.updateProduct(this.product.productID, this.product)
           .pipe(
             debounceTime(300),
@@ -111,6 +116,8 @@ export class ProductDescriptionDialogComponent implements OnInit {
       }
     } else {
       this.editForm.markAllAsTouched(); // show error if invalid
+      this.audioService.playErrorAudio();
+      this.toastr.error("You must upload images!", "Error");
     }
   }
 
