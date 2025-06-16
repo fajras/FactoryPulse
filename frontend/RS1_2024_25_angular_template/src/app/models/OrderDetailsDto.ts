@@ -1,5 +1,4 @@
 import {Product} from './productDto';
-import {LocationDto} from './LocationDto';
 
 export interface OrderDetails {
   orderID: string;
@@ -10,6 +9,7 @@ export interface OrderDetails {
 }
 
 export interface OrderDetailsRequest {
+  product?: Product;
   orderID: string;
   productID: number;
   quantity: number;
