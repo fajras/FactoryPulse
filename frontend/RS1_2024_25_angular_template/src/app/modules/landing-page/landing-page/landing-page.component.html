@@ -14,8 +14,8 @@
     </div>
     <div class="subheadline">Ready to get started?</div>
     <div class="button-container">
-      <button routerLink="/register" class="btn-lp">REGISTER</button>
-      <button routerLink="/login" class="btn-lp">LOGIN</button>
+      <button routerLink="/register" (click)="audioService.playClickAudio()" class="btn-lp">REGISTER</button>
+      <button routerLink="/login" (click)="audioService.playClickAudio()" class="btn-lp">LOGIN</button>
     </div>
   </div>
 </div>
@@ -28,7 +28,7 @@
       </p>
     </div>
     <div class="image-section-2" style="width: 80%">
-      <img src="assets/img/landing.png" alt="Devices" class="content-image-2" />
+      <img src="assets/img/landing.png" alt="Devices" class="content-image-2"/>
     </div>
   </div>
 </div>

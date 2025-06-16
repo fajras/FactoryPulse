@@ -96,13 +96,6 @@ export class CooperatorAvailableOrdersComponent implements OnInit {
     });
   }
 
-  goBack(): void {
-    if (this.currentStep === 1) {
-      this.audioService.playClickAudio();
-      this.router.navigate(['/landing-page']);
-    }
-  }
-
   onLogout(): void {
     this.audioService.playClickAudio();
     this.authService.logout();

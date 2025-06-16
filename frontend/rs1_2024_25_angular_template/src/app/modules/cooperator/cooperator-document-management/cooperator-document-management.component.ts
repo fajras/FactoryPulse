@@ -531,5 +531,10 @@ export class CooperatorDocumentManagementComponent implements OnInit {
     return bytes.toString(CryptoJS.enc.Base64);
   }
 
+  goBack(): void {
+    this.audioService.playClickAudio();
+    this.router.navigate(['cooperator/cooperator-available-orders']);
+  }
+
   readonly dialog = inject(MatDialog);
 }

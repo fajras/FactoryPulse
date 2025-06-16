@@ -124,7 +124,7 @@ export class AdminProductsComponent implements OnInit {
   goBack(): void {
     if (this.currentStep === 1) {
       this.audioService.playClickAudio();
-      this.router.navigate(['/landing-page']);
+      this.router.navigate(['admin/dashboard']);
     }
   }
 

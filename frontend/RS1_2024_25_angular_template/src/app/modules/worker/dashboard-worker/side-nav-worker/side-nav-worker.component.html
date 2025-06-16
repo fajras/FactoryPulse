@@ -2,23 +2,23 @@
   <div
     class="nav-item"
     [class.active]="isActive('worker/worker-tasks')"
-    (click)="goToPage(2)"
+    (click)="audioService.playClickAudio();goToPage(2)"
   >
     <i class="bi bi-list-task"></i>
     <span>{{ "WORKER.TASKS" | translate }}</span>
   </div>
 </div>
 <div class="language-switcher">
-  <button class="lang-btn" (click)="changeLanguage('en')">
-    <img src="assets/img/GB_flag.png" alt="English" />
+  <button class="lang-btn" (click)="audioService.playClickAudio();changeLanguage('en')">
+    <img src="assets/img/GB_flag.png" alt="English"/>
   </button>
-  <button class="lang-btn" (click)="changeLanguage('bs')">
-    <img src="assets/img/bh_flag.png" alt="Bosanski" />
+  <button class="lang-btn" (click)="audioService.playClickAudio();changeLanguage('bs')">
+    <img src="assets/img/bh_flag.png" alt="Bosanski"/>
   </button>
-  <button class="lang-btn" (click)="changeLanguage('de')">
-    <img src="assets/img/de_flag.png" alt="Deutsch" />
+  <button class="lang-btn" (click)="audioService.playClickAudio();changeLanguage('de')">
+    <img src="assets/img/de_flag.png" alt="Deutsch"/>
   </button>
-  <button class="lang-btn" (click)="changeLanguage('fr')">
-    <img src="assets/img/fr_flag.png" alt="French" />
+  <button class="lang-btn" (click)="audioService.playClickAudio();changeLanguage('fr')">
+    <img src="assets/img/fr_flag.png" alt="French"/>
   </button>
 </div>

@@ -1,6 +1,6 @@
 <div class="registration-container">
   <div class="registration-form">
-    <button type="button" (click)="goBack()" class="btn-back">
+    <button type="button" (click)="audioService.playClickAudio();goBack()" class="btn-back">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="32"
@@ -140,6 +140,7 @@
               'is-invalid': registerForm.get('role')?.invalid && submitted
             }"
             (change)="onRoleChange()"
+            (click)="audioService.playClickAudio()"
           >
             <option value="" disabled selected>SELECT ROLE</option>
             <option *ngFor="let role of roles" [value]="role">
@@ -295,7 +296,7 @@
           </div>
         </div>
         <!-- Next Button -->
-        <button type="button" class="btn btn-primary" (click)="goToNextStep()">
+        <button type="button" class="btn btn-primary" (click)="audioService.playClickAudio();goToNextStep()">
           Next
         </button>
       </div>
@@ -358,7 +359,7 @@
         </div>
 
         <!-- Register Button -->
-        <button type="submit" class="btn btn-primary">Register</button>
+        <button type="submit" class="btn btn-primary" (click)="audioService.playClickAudio()">Register</button>
       </div>
     </form>
       
