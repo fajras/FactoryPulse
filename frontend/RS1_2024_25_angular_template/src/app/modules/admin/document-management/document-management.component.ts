@@ -15,6 +15,7 @@ import {SnackBarService} from '../../../services/SnackBar-service/snack-bar.serv
 import {Base64HandlerService} from '../../../services/Base64Handler-service/base64-handler.service';
 import {DeleteDialogComponent} from '../../shared/delete-dialog/delete-dialog.component';
 import {MatDialog} from '@angular/material/dialog';
+import {DocumentPreview} from '../../../models/DocumentPreviewDto';
 
 @Component({
   selector: 'app-document-management',
@@ -58,7 +59,8 @@ export class DocumentManagementComponent implements OnInit {
   //DragAndDropVars
   dragActivated: boolean = false;
   dragAndDropBox: boolean = true;
-  fileUploadFailed: boolean = false;
+  imagePreviews: DocumentPreview[] = [];
+  currentIndex = 0;
 
   constructor(private router: Router,
               private documentService: DocumentService,
@@ -204,9 +206,6 @@ export class DocumentManagementComponent implements OnInit {
       );
   }
 
-  imagePreviews: string[] = [];
-  currentIndex = 0;
-
   OnFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
     const files = input.files;
@@ -221,7 +220,13 @@ export class DocumentManagementComponent implements OnInit {
           const reader = new FileReader();
           reader.onload = (e: ProgressEvent<FileReader>) => {
             const result = e.target?.result as string;
-            this.imagePreviews.push(result);
+            const documentPreview: DocumentPreview =
+              {
+                document: result,
+                documentName: file.name
+              };
+
+            this.imagePreviews.push(documentPreview);
           };
           reader.readAsDataURL(file);
         }
@@ -501,14 +506,26 @@ export class DocumentManagementComponent implements OnInit {
     let div = document.getElementById(divID);
     let documentName: string | undefined = div?.getElementsByTagName('p')[0].innerHTML;
     let documentToDelete: DocumentDto | null = null;
+    let filesToUploadTemp: any [] = [];
     if (documentName != undefined) {
       this.filesToUpload.forEach((doc: any) => {
         if (doc.documentName == documentName) {
           documentToDelete = doc;
+        } else {
+          filesToUploadTemp.push(doc);
         }
-      })
+      });
       if (documentToDelete != null) {
-        this.filesToUpload.pop(documentToDelete);
+        this.filesToUpload = filesToUploadTemp;
+        let imagesPreviewTemp: DocumentPreview[] = []
+        this.imagePreviews.forEach(i => {
+          if (i.documentName != documentName) {
+            imagesPreviewTemp.push(i);
+          }
+        });
+
+        this.imagePreviews = [];
+        this.imagePreviews = imagesPreviewTemp;
         if (div != null)
           div.remove();
         if (this.filesToUpload.length <= 0)
