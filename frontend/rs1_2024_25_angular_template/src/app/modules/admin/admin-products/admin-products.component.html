@@ -98,12 +98,12 @@
             </td>
             <td>
               <select
-                [(ngModel)]="product.materialName"
+                [(ngModel)]="product.materialID"
                 class="form-control-worker"
                 [ngClass]="{ 'dark-mode': isDarkMode }"
                 (change)="updateProduct(product)"
               >
-                <option *ngFor="let material of materials" [value]="material.materialName">{{ material.materialName }}
+                <option *ngFor="let material of materials" [value]="material.materialID">{{ material.materialName }}
                 </option>
               </select>
             </td>
@@ -167,7 +167,7 @@
               <button
                 class="btn btn-delete ms-2"
                 [ngClass]="{ 'dark-mode': isDarkMode }"
-                (click)="loadImages(product.productID);openDialog(this.productImages,product.productName,product.productDescription,isDarkMode);audioService.playClickAudio()">
+                (click)="loadImages(product.productID);openDialog(this.productImages,product.productName,product.productDescription,isDarkMode,product);audioService.playClickAudio()">
                 {{ 'AdminProducts.View' | translate }}
               </button>
             </td>

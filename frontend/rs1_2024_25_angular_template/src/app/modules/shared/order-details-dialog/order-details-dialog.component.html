@@ -3,7 +3,7 @@
 
     <ng-container matColumnDef="ProductID">
       <th mat-header-cell *matHeaderCellDef> {{ "Orders.Product" | translate }}</th>
-      <td mat-cell *matCellDef="let detail"> {{ detail.productID }}</td>
+      <td mat-cell *matCellDef="let detail"> {{ detail.product.productName }}</td>
     </ng-container>
 
     <ng-container matColumnDef="Quantity">

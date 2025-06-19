@@ -152,24 +152,29 @@ export class OrderCreateDialogComponent implements OnInit {
   }
 
   addOrderDetail(): void {
-    const detail: OrderDetailsRequest = {
-      orderID: '', // Assuming this remains empty or is set elsewhere
-      productID: this.orderForm.value.productID,
-      quantity: this.orderForm.value.quantity
-    };
+    const productID = this.orderForm.value.productID;
+    this.productService.getProduct(productID).subscribe({
+      next: data => {
+        const detail: OrderDetailsRequest = {
+          orderID: '', // Assuming this remains empty or is set elsewhere
+          productID: productID,
+          quantity: this.orderForm.value.quantity,
+          product: data
+        };
+        const existingDetail = this.orderDetails.find(od =>
+          od.productID === detail.productID
+        );
 
-    const existingDetail = this.orderDetails.find(od =>
-      od.productID === detail.productID
-    );
+        if (existingDetail) {
+          existingDetail.quantity += detail.quantity;
+        } else {
+          this.orderDetails.push(detail);
+        }
 
-    if (existingDetail) {
-      existingDetail.quantity += detail.quantity;
-    } else {
-      this.orderDetails.push(detail);
-    }
-
-    this.isChanged = true;
-    this.updateTotalAmount();
+        this.isChanged = true;
+        this.updateTotalAmount();
+      }
+    });
   }
 
   removeOrderDetail(index: number): void {
@@ -332,7 +337,6 @@ export class OrderCreateDialogComponent implements OnInit {
                 });
                 this.dialogRef.close();
               }
-
             });
         }
       });

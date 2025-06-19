@@ -2,7 +2,7 @@
   <div
     class="nav-item"
     [class.active]="isActive('/customer/customer-order-list')"
-    (click)="goToPage(1)"
+    (click)="audioService.playClickAudio();goToPage(1)"
   >
     <i class="bi bi-list-task"></i>
     <span>{{ "Navigation.Orders" | translate }}</span>
@@ -10,7 +10,7 @@
   <div
     class="nav-item"
     [class.active]="isActive('/customer/customer-product-list')"
-    (click)="goToPage(2)"
+    (click)="audioService.playClickAudio();goToPage(2)"
   >
     <i class="bi bi-list-task"></i>
     <span>{{ "Admin.Product" | translate }}</span>
@@ -18,16 +18,16 @@
 
 
   <div class="language-switcher">
-    <button class="lang-btn" (click)="changeLanguage('en')">
+    <button class="lang-btn" (click)="audioService.playClickAudio();changeLanguage('en')">
       <img src="assets/img/GB_flag.png" alt="English"/>
     </button>
-    <button class="lang-btn" (click)="changeLanguage('bs')">
+    <button class="lang-btn" (click)="audioService.playClickAudio();changeLanguage('bs')">
       <img src="assets/img/bh_flag.png" alt="Bosanski"/>
     </button>
-    <button class="lang-btn" (click)="changeLanguage('de')">
+    <button class="lang-btn" (click)="audioService.playClickAudio();changeLanguage('de')">
       <img src="assets/img/de_flag.png" alt="Deutsch"/>
     </button>
-    <button class="lang-btn" (click)="changeLanguage('fr')">
+    <button class="lang-btn" (click)="audioService.playClickAudio();changeLanguage('fr')">
       <img src="assets/img/fr_flag.png" alt="French"/>
     </button>
   </div>

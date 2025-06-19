@@ -1,13 +1,13 @@
 /* Style for mat-dialog-container to add padding and a rounded border */
-h2{
+h2 {
   text-align: center;
 }
 
-p
-{
-  margin-right:30px;
-  text-align:justify;
+p {
+  margin-right: 30px;
+  text-align: justify;
 }
+
 ::ng-deep mat-dialog-container {
   padding: 20px;
   background: #ffffff;
@@ -97,7 +97,6 @@ p
 }
 
 
-
 /* For responsive design */
 @media (max-width: 600px) {
   ::ng-deep .owl-carousel .owl-item img {
@@ -108,4 +107,73 @@ p
     padding: 10px;
     max-width: 100%;
   }
+}
+
+.edit-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.edit-form {
+  background: #fff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+}
+
+.edit-title {
+  margin-bottom: 20px;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.custom-file-upload {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  cursor: pointer;
+  border-radius: 8px;
+  background-color: #3f51b5;
+  color: #fff;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+  user-select: none;
+  margin-bottom: 10px;
+}
+
+.custom-file-upload:hover {
+  background-color: #303f9f;
+}
+
+.custom-file-upload:active {
+  transform: scale(0.96);
+}
+
+.custom-file-upload input[type="file"] {
+  display: none;
+}
+
+.material-icons {
+  font-size: 20px;
+}
+
+.preview img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  margin: 10px 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.full-width {
+  width: 100%;
 }

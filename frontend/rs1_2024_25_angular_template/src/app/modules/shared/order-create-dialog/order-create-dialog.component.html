@@ -120,7 +120,8 @@
       <mat-list>
         <mat-list-item *ngFor="let detail of orderDetails; let i = index">
           <div class="order-detail-item">
-            <span>{{ "Orders.Product" | translate }}: {{ detail.productID }} | {{ "Orders.Quantity" | translate }}
+            <span>{{ "Orders.Product" | translate }}: {{ detail.product?.productName }}
+              | {{ "Orders.Quantity" | translate }}
               : {{ detail.quantity }}</span>
             <button mat-icon-button color="warn" [ngClass]="{ 'dark-mode': data.darkMode }"
                     (click)="removeOrderDetail(i)">

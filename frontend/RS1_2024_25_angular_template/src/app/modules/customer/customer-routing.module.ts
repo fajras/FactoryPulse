@@ -8,11 +8,13 @@ const routes: Routes = [
   {
     path: 'customer-order-list',
     component: CustomerOrderListComponent,
+    data: {animation: 'admin-productsPage'},
     canActivate: [authGuard],
   },
   {
     path: 'customer-product-list',
     component: CustomerProductsComponent,
+    data: {animation: 'admin-productsPage'},
     canActivate: [authGuard],
   }
 ];

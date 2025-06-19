@@ -1,6 +1,6 @@
 <h2 mat-dialog-title>{{ data.productName }}</h2>
 <mat-dialog-content>
-  <owl-carousel-o [options]="customOptions">
+  <owl-carousel-o *ngIf="!isEditMode" [options]="customOptions">
     <ng-container *ngFor="let img of images">
       <ng-template carouselSlide>
         <img [src]="img.src" [alt]="img.alt" width="100%" height="auto">
@@ -8,9 +8,39 @@
       </ng-template>
     </ng-container>
   </owl-carousel-o>
+
+  <div *ngIf="isEditMode" class="edit-section">
+    <form [formGroup]="editForm" class="edit-form">
+      <label class="custom-file-upload">
+        <input type="file" (change)="onImageSelected($event)" accept="image/*" multiple/>
+        <span class="material-icons">cloud_upload</span>{{ 'AdminProductsAdd.ProductImages' | translate }}
+      </label>
+
+      <div *ngFor="let img of previewImages" class="preview">
+        <img [src]="img" alt="product img"/>
+      </div>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Edit Description</mat-label>
+        <textarea matInput formControlName="productDescription" rows="5"></textarea>
+        <mat-error *ngIf="editForm.get('productDescription')?.hasError('required')">
+          Description is required.
+        </mat-error>
+      </mat-form-field>
+    </form>
+  </div>
+
 </mat-dialog-content>
 <mat-dialog-actions align="end">
   <button mat-button mat-dialog-close [ngClass]="{'dark-mode': isDarkMode }"
           (click)="audioService.playClickAudio()">
-    {{'AdminProducts.CloseDescription' | translate}}</button>
+    {{ 'AdminProducts.CloseDescription' | translate }}
+  </button>
+  <button *ngIf="!isEditMode && role == 'Admin'" mat-button [ngClass]="{'dark-mode': isDarkMode }"
+          (click)="audioService.playClickAudio();isEditMode=!isEditMode">
+    {{ 'AdminProducts.Edit' | translate }}
+  </button>
+  <button *ngIf="isEditMode" mat-button color="primary" (click)="saveChanges()">
+    {{ 'AdminProducts.SaveChanges' | translate }}
+  </button>
 </mat-dialog-actions>

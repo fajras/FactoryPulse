@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {
   AbstractControl,
   FormBuilder,
@@ -7,28 +7,28 @@ import {
   ValidationErrors,
   Validators,
 } from '@angular/forms';
-import { CooperatorService } from '../../../endpoints/cooperator-endpoints/cooperator.service';
-import { SupplierService } from '../../../endpoints/supplier-endpoints/supplier.service';
-import { CustomerService } from '../../../endpoints/customer-endpoints/customer.service';
+import {CooperatorService} from '../../../endpoints/cooperator-endpoints/cooperator.service';
+import {SupplierService} from '../../../endpoints/supplier-endpoints/supplier.service';
+import {CustomerService} from '../../../endpoints/customer-endpoints/customer.service';
 import {
   CreateCooperatorDto,
   CreateCustomerDto,
   CreateSupplierDto,
   CreateWorkerDto,
 } from '../../../models/CreateUserDto';
-import { LocationService } from '../../../endpoints/location-endpoints/location.service';
-import { Router } from '@angular/router';
-import { LocationDto } from '../../../models/LocationDto';
-import { WorkerService } from '../../../endpoints/worker-endpoint/worker-endpoint.service';
-import { NgClass, NgForOf, NgIf } from '@angular/common';
-import { ToastrService } from 'ngx-toastr';
-import { AudioService } from '../../../services/Audio-service/audio.service';
+import {LocationService} from '../../../endpoints/location-endpoints/location.service';
+import {Router} from '@angular/router';
+import {LocationDto} from '../../../models/LocationDto';
+import {WorkerService} from '../../../endpoints/worker-endpoint/worker-endpoint.service';
+import {NgClass, NgForOf, NgIf} from '@angular/common';
+import {ToastrService} from 'ngx-toastr';
+import {AudioService} from '../../../services/Audio-service/audio.service';
 
 export function noWhitespaceValidator(
   control: AbstractControl
 ): ValidationErrors | null {
   const isValid = control.value && control.value.trim().length >= 2;
-  return isValid ? null : { whitespace: true };
+  return isValid ? null : {whitespace: true};
 }
 
 @Component({
@@ -58,9 +58,10 @@ export class RegisterUserComponent implements OnInit {
     private workerService: WorkerService,
     private locationService: LocationService,
     private router: Router,
-    private audioService: AudioService,
+    public audioService: AudioService,
     private toastr: ToastrService
-  ) {}
+  ) {
+  }
 
   ngOnInit(): void {
     this.registerForm = this.fb.group({
@@ -144,7 +145,8 @@ export class RegisterUserComponent implements OnInit {
 
           this.createUser();
         },
-        error: (error) => {},
+        error: (error) => {
+        },
       });
     }
   }
@@ -176,8 +178,8 @@ export class RegisterUserComponent implements OnInit {
               typeof error.error === 'string'
                 ? error.error
                 : Array.isArray(error.error)
-                ? error.error.join(', ')
-                : error.error?.message || 'Registration failed.';
+                  ? error.error.join(', ')
+                  : error.error?.message || 'Registration failed.';
             this.toastr.error(
               'Email already exists, try different one.',
               'Error'
@@ -211,8 +213,8 @@ export class RegisterUserComponent implements OnInit {
               typeof error.error === 'string'
                 ? error.error
                 : Array.isArray(error.error)
-                ? error.error.join(', ')
-                : error.error?.message || 'Registration failed.';
+                  ? error.error.join(', ')
+                  : error.error?.message || 'Registration failed.';
             this.toastr.error(
               'Email already exists, try different one.',
               'Error'
@@ -245,8 +247,8 @@ export class RegisterUserComponent implements OnInit {
               typeof error.error === 'string'
                 ? error.error
                 : Array.isArray(error.error)
-                ? error.error.join(', ')
-                : error.error?.message || 'Registration failed.';
+                  ? error.error.join(', ')
+                  : error.error?.message || 'Registration failed.';
             this.toastr.error(
               'Email already exists, try different one.',
               'Error'
@@ -279,8 +281,8 @@ export class RegisterUserComponent implements OnInit {
               typeof error.error === 'string'
                 ? error.error
                 : Array.isArray(error.error)
-                ? error.error.join(', ')
-                : error.error?.message || 'Registration failed.';
+                  ? error.error.join(', ')
+                  : error.error?.message || 'Registration failed.';
             this.toastr.error(
               'Email already exists, try different one.',
               'Error'

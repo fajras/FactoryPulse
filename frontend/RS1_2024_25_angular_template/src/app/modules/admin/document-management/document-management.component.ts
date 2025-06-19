@@ -531,5 +531,10 @@ export class DocumentManagementComponent implements OnInit {
     return bytes.toString(CryptoJS.enc.Base64);
   }
 
+  goBack(): void {
+    this.audioService.playClickAudio();
+    this.router.navigate(['admin/dashboard']);
+  }
+
   readonly dialog = inject(MatDialog);
 }

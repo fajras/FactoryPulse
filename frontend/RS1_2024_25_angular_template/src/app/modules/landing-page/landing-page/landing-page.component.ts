@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
-import { Router } from '@angular/router';
+import {Component} from '@angular/core';
+import {Router} from '@angular/router';
+import {AudioService} from '../../../services/Audio-service/audio.service';
 
 @Component({
   selector: 'app-landing-page',
@@ -8,7 +9,9 @@ import { Router } from '@angular/router';
   standalone: false,
 })
 export class LandingPageComponent {
-  constructor(private router: Router) {}
+  constructor(private router: Router,
+              public audioService: AudioService) {
+  }
 
   navigateToRegister() {
     this.router.navigate(['/register']);
@@ -17,6 +20,7 @@ export class LandingPageComponent {
   navigateToLogin() {
     this.router.navigate(['/login']);
   }
+
   faqs = [
     {
       question: 'What is FactoryPulse?',

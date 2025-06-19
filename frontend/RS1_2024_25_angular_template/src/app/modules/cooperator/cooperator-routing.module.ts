@@ -10,11 +10,13 @@ const routes: Routes = [
   {
     path: 'cooperator-available-orders',
     component: CooperatorAvailableOrdersComponent,
+    data: {animation: 'admin-productsPage'},
     canActivate: [authGuard],
   },
   {
     path: 'cooperator-document-management',
     component: CooperatorDocumentManagementComponent,
+    data: {animation: 'admin-productsPage'},
     canActivate: [authGuard],
   },
 ];

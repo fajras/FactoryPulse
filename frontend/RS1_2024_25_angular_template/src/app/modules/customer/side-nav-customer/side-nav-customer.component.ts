@@ -1,6 +1,7 @@
 import {Component, HostListener} from '@angular/core';
 import {Router} from '@angular/router';
 import {LanguageService} from '../../../services/language.service';
+import {AudioService} from '../../../services/Audio-service/audio.service';
 
 @Component({
   selector: 'app-side-nav-customer',
@@ -11,7 +12,8 @@ import {LanguageService} from '../../../services/language.service';
 export class SideNavCustomerComponent {
   constructor(
     private router: Router,
-    public languageService: LanguageService
+    public languageService: LanguageService,
+    public audioService: AudioService,
   ) {
   }
 

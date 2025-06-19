@@ -17,7 +17,7 @@ import {MatDialog} from '@angular/material/dialog';
 import {DeleteDialogComponent} from '../../shared/delete-dialog/delete-dialog.component';
 
 @Component({
-  selector: 'app-document-management',
+  selector: 'app-cooperator-document-management',
   templateUrl: './cooperator-document-management.component.html',
   styleUrls: ['./cooperator-document-management.component.css'],
   standalone: false,
@@ -529,6 +529,11 @@ export class CooperatorDocumentManagementComponent implements OnInit {
     });
 
     return bytes.toString(CryptoJS.enc.Base64);
+  }
+
+  goBack(): void {
+    this.audioService.playClickAudio();
+    this.router.navigate(['cooperator/cooperator-available-orders']);
   }
 
   readonly dialog = inject(MatDialog);
