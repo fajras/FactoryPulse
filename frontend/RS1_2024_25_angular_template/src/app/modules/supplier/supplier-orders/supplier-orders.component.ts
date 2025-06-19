@@ -1,16 +1,16 @@
-import {Component} from '@angular/core';
-import {Router} from '@angular/router';
-import {ToastrService} from 'ngx-toastr';
+import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
 import {
   PurchaseOrderGetDto,
   PurchaseOrderService,
 } from '../../../endpoints/purchase-order-endpoints/purchaseorder.service';
-import {User} from '../../../models/user.model';
+import { User } from '../../../models/user.model';
 
-import {AuthService} from '../../../services/auth-services/auth.service';
-import {ThemeService} from '../../../services/Theme-service/theme.service';
-import {SupplierService} from '../../../endpoints/supplier-endpoints/supplier.service';
-import {AudioService} from '../../../services/Audio-service/audio.service';
+import { AuthService } from '../../../services/auth-services/auth.service';
+import { ThemeService } from '../../../services/Theme-service/theme.service';
+import { SupplierService } from '../../../endpoints/supplier-endpoints/supplier.service';
+import { AudioService } from '../../../services/Audio-service/audio.service';
 
 @Component({
   selector: 'app-supplier-orders',
@@ -41,8 +41,7 @@ export class SupplierOrdersComponent {
     private purchaseService: PurchaseOrderService,
     private audioService: AudioService,
     private supplierService: SupplierService
-  ) {
-  }
+  ) {}
 
   ngOnInit(): void {
     this.themeService.darkMode$.subscribe((mode) => (this.isDarkMode = mode));
