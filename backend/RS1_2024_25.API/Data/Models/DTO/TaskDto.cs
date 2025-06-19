@@ -40,7 +40,7 @@ namespace RS1_2024_25.API.Data.Models.DTO
             public DateTime StartDate { get; set; }
             public DateTime EndDate { get; set; }
             public TaskStatusEnum Status { get; set; } // e.g., "Pending", "In Progress", "Completed"
-            public string Priority { get; set; } // e.g., "Low", "Medium", "High"
+            public string Priority { get; set; } 
             public Guid OrderID { get; set; } // Foreign key to Order
         }
 
