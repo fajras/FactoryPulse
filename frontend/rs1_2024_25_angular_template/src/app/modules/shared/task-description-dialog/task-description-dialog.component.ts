@@ -143,7 +143,7 @@ export class TaskDescriptionDialogComponent implements OnInit {
         startDate: this.taskForm.value.startDate,
         endDate: this.taskForm.value.endDate,
         status: this.taskForm.value.status,
-        priority: this.taskForm.value.priority,
+        priority: this.taskForm.value.priority.toString(),
         orderID: this.taskForm.value.orderID
       }
 
